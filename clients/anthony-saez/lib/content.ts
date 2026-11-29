@@ -44,7 +44,7 @@ export const AREAS = ['real-estate', 'portraits', 'business', 'hospitality'] as 
 export type Area = (typeof AREAS)[number]
 export const AREA_IMAGE: Record<Area, { src: string; w: number; h: number }> = {
   'real-estate': { src: '/images/areas/real-estate.jpg', w: 1600, h: 1200 },
-  portraits: { src: '/images/areas/portraits.jpg', w: 1200, h: 1500 },
+  portraits: { src: '/images/areas/portraits.jpg', w: 828, h: 1239 },
   business: { src: '/images/areas/business.jpg', w: 1600, h: 1200 },
   hospitality: { src: '/images/areas/hospitality.jpg', w: 1600, h: 1200 },
 }
