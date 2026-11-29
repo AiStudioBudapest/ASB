@@ -13,7 +13,7 @@ npm run build      # génère le site complet dans out/
 
 ## Remplacer les images (le plus important)
 
-Toutes les images actuelles sont des **illustrations provisoires** générées par `tools/make-placeholders.py` (aucun droit d'auteur, aucune vraie personne). Pour les remplacer : déposer vos photos **avec le même nom de fichier** dans `public/images/` (ou changer le chemin dans le fichier de contenu).
+Les photos des domaines Portraits et Intérieurs sont de vraies photos (fournies par Anthony). Les autres images (accueil, à propos, Business, Hospitality) sont des **illustrations provisoires** générées par `tools/make-placeholders.py`. Pour en remplacer une : déposer votre photo **avec le même nom de fichier** dans `public/images/` (ou changer le chemin dans le fichier de contenu).
 
 | Fichier | Où il apparaît |
 |---|---|
@@ -27,7 +27,7 @@ Conseils : JPEG, 2000 px de large maximum, 300 à 500 Ko par image (le site rest
 ## Ajouter un projet au portfolio
 
 1. Créer un dossier `public/portfolio/mon-projet/` et y déposer les photos.
-2. Copier `content/projects/sample-property-transformation.json` (transformation d'un bien) ou `sample-portrait-series.json` (portraits) vers `content/projects/mon-projet.json`.
+2. Copier `content/projects/interiors.json` (intérieurs ; ajoutez `before`/`transformation`/`after` pour une transformation) ou `portraits.json` vers `content/projects/mon-projet.json`.
 3. Modifier le texte : chaque texte existe en `en`, `fr`, `hu`. Mettre `"placeholder": false` (ou supprimer la ligne), `"slug"` = le nom du fichier sans `.json`, `"category"` = `real-estate` ou `portraits`, `"featured": true` pour l'afficher sur l'accueil.
 4. Pour un projet de transformation : remplir `before`, `transformation` (avec `steps`), `after`, `beforeAfter` (curseur avant/après) et `film`. Les rubriques absentes ne s'affichent pas.
 5. Vidéo : coller le lien YouTube ou Vimeo dans `film.video.url` (elle ne se charge qu'au clic), ou déposer un `.mp4` léger dans `public/` et mettre son chemin (`/portfolio/mon-projet/film.mp4`).

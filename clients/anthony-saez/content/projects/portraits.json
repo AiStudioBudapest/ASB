@@ -1,0 +1,103 @@
+{
+  "placeholder": false,
+  "slug": "portraits",
+  "category": "portraits",
+  "featured": true,
+  "order": 2,
+  "title": {
+    "en": "Portraits",
+    "fr": "Portraits",
+    "hu": "Portrék"
+  },
+  "summary": {
+    "en": "A selection of portraits, in colour and in black and white.",
+    "fr": "Une sélection de portraits, en couleur et en noir et blanc.",
+    "hu": "Válogatás portrékból, színesben és fekete-fehérben."
+  },
+  "intro": {
+    "en": "A selection of portraits, in colour and in black and white.",
+    "fr": "Une sélection de portraits, en couleur et en noir et blanc.",
+    "hu": "Válogatás portrékból, színesben és fekete-fehérben."
+  },
+  "scope": {
+    "en": [
+      "Photography"
+    ],
+    "fr": [
+      "Photographie"
+    ],
+    "hu": [
+      "Fotó"
+    ]
+  },
+  "cover": "/images/projects/portraits-1.jpg",
+  "coverAlt": {
+    "en": "Portrait of a young woman with copper hair, colour",
+    "fr": "Portrait d’une jeune femme aux cheveux cuivrés, en couleur",
+    "hu": "Rézszínű hajú fiatal nő portréja, színes"
+  },
+  "gallery": [
+    {
+      "src": "/images/projects/portraits-1.jpg",
+      "alt": {
+        "en": "Portrait of a young woman with copper hair, colour",
+        "fr": "Portrait d’une jeune femme aux cheveux cuivrés, en couleur",
+        "hu": "Rézszínű hajú fiatal nő portréja, színes"
+      }
+    },
+    {
+      "src": "/images/projects/portraits-2.jpg",
+      "alt": {
+        "en": "Portrait of a man in a dark suit, colour",
+        "fr": "Portrait d’un homme en costume sombre, en couleur",
+        "hu": "Sötét öltönyös férfi portréja, színes"
+      }
+    },
+    {
+      "src": "/images/projects/portraits-3.jpg",
+      "alt": {
+        "en": "Black and white portrait of a young woman, hand in her hair",
+        "fr": "Portrait noir et blanc d’une jeune femme, la main dans les cheveux",
+        "hu": "Fekete-fehér portré egy fiatal nőről, kezével a hajában"
+      }
+    },
+    {
+      "src": "/images/projects/portraits-4.jpg",
+      "alt": {
+        "en": "Close portrait of a man in a dark suit, colour",
+        "fr": "Portrait rapproché d’un homme en costume sombre, en couleur",
+        "hu": "Közeli portré sötét öltönyös férfiról, színes"
+      }
+    },
+    {
+      "src": "/images/projects/portraits-5.jpg",
+      "alt": {
+        "en": "Black and white portrait of a young woman, frontal",
+        "fr": "Portrait noir et blanc d’une jeune femme, de face",
+        "hu": "Fekete-fehér portré egy fiatal nőről, szemből"
+      }
+    },
+    {
+      "src": "/images/projects/portraits-6.jpg",
+      "alt": {
+        "en": "Black and white portrait of a man in a white shirt and tie",
+        "fr": "Portrait noir et blanc d’un homme en chemise blanche et cravate",
+        "hu": "Fekete-fehér portré fehér ingben és nyakkendőben álló férfiról"
+      }
+    },
+    {
+      "src": "/images/projects/portraits-7.jpg",
+      "alt": {
+        "en": "Close portrait of a young woman with copper hair, hand in her hair",
+        "fr": "Portrait rapproché d’une jeune femme aux cheveux cuivrés, la main dans les cheveux",
+        "hu": "Közeli portré egy rézszínű hajú fiatal nőről, kezével a hajában"
+      }
+    }
+  ],
+  "film": {
+    "video": {
+      "url": "",
+      "poster": ""
+    }
+  }
+}

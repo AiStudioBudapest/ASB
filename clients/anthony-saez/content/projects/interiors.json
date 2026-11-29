@@ -1,0 +1,87 @@
+{
+  "placeholder": false,
+  "slug": "interiors",
+  "category": "real-estate",
+  "featured": true,
+  "order": 1,
+  "title": {
+    "en": "Interiors",
+    "fr": "Intérieurs",
+    "hu": "Belsők"
+  },
+  "summary": {
+    "en": "A selection of interior photographs of apartments and homes.",
+    "fr": "Une sélection de photographies d’intérieurs : appartements et maisons.",
+    "hu": "Válogatás lakások és házak belső tereiről készült fotókból."
+  },
+  "intro": {
+    "en": "A selection of interior photographs of apartments and homes.",
+    "fr": "Une sélection de photographies d’intérieurs : appartements et maisons.",
+    "hu": "Válogatás lakások és házak belső tereiről készült fotókból."
+  },
+  "scope": {
+    "en": [
+      "Photography"
+    ],
+    "fr": [
+      "Photographie"
+    ],
+    "hu": [
+      "Fotó"
+    ]
+  },
+  "cover": "/images/projects/interiors-1.jpg",
+  "coverAlt": {
+    "en": "Bright living room with a kitchen, tall windows and globe pendant lights",
+    "fr": "Séjour lumineux avec cuisine, hautes fenêtres et suspensions globes",
+    "hu": "Világos nappali konyhával, magas ablakokkal és gömb függőlámpákkal"
+  },
+  "gallery": [
+    {
+      "src": "/images/projects/interiors-1.jpg",
+      "alt": {
+        "en": "Bright living room with a kitchen, tall windows and globe pendant lights",
+        "fr": "Séjour lumineux avec cuisine, hautes fenêtres et suspensions globes",
+        "hu": "Világos nappali konyhával, magas ablakokkal és gömb függőlámpákkal"
+      }
+    },
+    {
+      "src": "/images/projects/interiors-2.jpg",
+      "alt": {
+        "en": "Living room with a cream sofa, herringbone parquet and a green artwork",
+        "fr": "Salon avec canapé crème, parquet à chevrons et tableau vert",
+        "hu": "Nappali krémszínű kanapéval, halszálkás parkettával és zöld festménnyel"
+      }
+    },
+    {
+      "src": "/images/projects/interiors-3.jpg",
+      "alt": {
+        "en": "Bedroom with moulded wall panels, a crystal chandelier and dark parquet",
+        "fr": "Chambre avec boiseries murales, lustre en cristal et parquet sombre",
+        "hu": "Hálószoba faliburkolattal, kristálycsillárral és sötét parkettával"
+      }
+    },
+    {
+      "src": "/images/projects/interiors-4.jpg",
+      "alt": {
+        "en": "Living room with large glass doors opening onto a terrace, and a grey sofa",
+        "fr": "Salon avec grandes baies vitrées sur une terrasse et canapé gris",
+        "hu": "Nappali nagy üvegajtókkal a teraszra és szürke kanapéval"
+      }
+    },
+    {
+      "src": "/images/projects/interiors-5.jpg",
+      "alt": {
+        "en": "Loft apartment with a mezzanine, a light staircase and a ring chandelier",
+        "fr": "Appartement en mezzanine avec escalier clair et lustre en anneaux",
+        "hu": "Galériás lakás világos lépcsővel és gyűrű alakú csillárral"
+      }
+    }
+  ],
+  "film": {
+    "video": {
+      "url": "",
+      "poster": ""
+    }
+  }
+}
