@@ -79,11 +79,14 @@ h1{font:400 clamp(3.6rem,19vw,7rem)/.86 var(--cond);letter-spacing:.004em;text-t
 .pv b{font-size:.92rem;font-weight:700;white-space:nowrap}
 .pv small{font-size:.62rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;opacity:.75}
 
-.gz{display:flex;align-items:flex-end;gap:10px;margin-top:12px;color:var(--ink)}
-.gz svg{flex:none;opacity:.85}
-.gt{font-size:.74rem;line-height:1.25;color:var(--muted);min-width:0}
-.gt em{display:block;margin-top:2px;font:400 1.5rem/1 var(--cond);font-style:normal;letter-spacing:.02em;color:var(--ink)}
-.gt b{display:block;font-weight:700;color:var(--ink);text-transform:uppercase;letter-spacing:.05em;font-size:.66rem}
+.gz{display:flex;align-items:flex-end;gap:14px;margin-top:14px;color:var(--ink)}
+.gz svg{flex:none;overflow:visible;stroke:currentColor;stroke-width:1;stroke-linecap:round;stroke-linejoin:round}
+.gz svg *{vector-effect:non-scaling-stroke}
+.gz svg .dt{stroke-opacity:.38}
+.gz svg .lq{stroke:#a8864e;stroke-opacity:.9}
+.gt{display:flex;flex-direction:column;gap:5px;min-width:0;padding-bottom:2px;border-left:1px solid var(--line);padding-left:12px}
+.gt i{font:300 .6rem/1.35 var(--sans);font-style:normal;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.gt em{font:300 1.05rem/1 var(--sans);font-style:normal;letter-spacing:.1em;color:var(--ink)}
 
 /* lignes (snacks…) */
 .rows{margin-top:10px;border-radius:var(--r);padding:6px 16px;background:#fff;border:1px solid var(--line)}

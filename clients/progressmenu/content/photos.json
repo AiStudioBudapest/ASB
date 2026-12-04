@@ -118,14 +118,14 @@
   "_glasses": "Quantité servie (cl) = somme des liquides de la recette fournie par le client (04/12/2026) ; 'est': 1 = une partie du volume n'est pas indiquée dans la recette (tonic en 1/3 de bouteille, soda « pour compléter »…) et est estimée, À VALIDER. cm = hauteur du verre pour l'échelle des silhouettes : valeur PROVISOIRE (tailles habituelles), non affichée. t = forme du verre. Les dilutions par la glace ne sont pas comptées.",
   "glasses": {
     "Negroni": {
-      "t": "rocks",
+      "t": "negroni",
       "cm": 9,
       "cl": 9,
       "est": 0,
       "prov": true
     },
     "pr09re55 Sbagliato": {
-      "t": "rocks",
+      "t": "negroni",
       "cm": 9,
       "cl": 9,
       "est": 0,
@@ -167,21 +167,21 @@
       "prov": true
     },
     "Volcán Margarita": {
-      "t": "coupe",
+      "t": "margarita",
       "cm": 15,
       "cl": 10,
       "est": 0,
       "prov": true
     },
     "Old Fashioned": {
-      "t": "rocks",
-      "cm": 9,
+      "t": "whiskey",
+      "cm": 9.5,
       "cl": 6,
       "est": 0,
       "prov": true
     },
     "Paradise GT": {
-      "t": "ballon",
+      "t": "balloon",
       "cm": 20,
       "cl": 11,
       "est": 1,
@@ -195,7 +195,7 @@
       "prov": true
     },
     "Tom Collins": {
-      "t": "highball",
+      "t": "artdeco",
       "cm": 16,
       "cl": 16.5,
       "est": 0,
@@ -203,41 +203,41 @@
     },
     "Moscow Mule": {
       "t": "mug",
-      "cm": 10,
+      "cm": 10.5,
       "cl": 21.5,
       "est": 0,
       "prov": true
     },
     "Raspberry Mule": {
       "t": "mug",
-      "cm": 10,
+      "cm": 10.5,
       "cl": 21.5,
       "est": 0,
       "prov": true
     },
     "Royal Aperol Spritz": {
-      "t": "ballon",
+      "t": "aperol",
       "cm": 20,
       "cl": 20,
       "est": 1,
       "prov": true
     },
     "Dolce Vita": {
-      "t": "highball",
+      "t": "artdeco",
       "cm": 16,
       "cl": 14.5,
       "est": 1,
       "prov": true
     },
     "Gimber Twist": {
-      "t": "highball",
-      "cm": 16,
+      "t": "collins",
+      "cm": 15.5,
       "cl": 16,
       "est": 1,
       "prov": true
     },
     "Garibaldi": {
-      "t": "highball",
+      "t": "artdeco",
       "cm": 16,
       "cl": 16,
       "est": 0,
