@@ -14,7 +14,7 @@ export default function HeroMedia({ image, video, alt }: { image: string; video?
   return (
     <div className="absolute inset-0 overflow-hidden" aria-hidden={useVideo ? true : undefined}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={image} alt={alt} width={2400} height={1350} fetchPriority="high" className="kenburns absolute inset-0 h-full w-full object-cover" />
+      <img src={image} alt={alt} width={2400} height={1350} fetchPriority="high" className="kenburns absolute inset-0 h-full w-full object-cover object-[78%_center] lg:object-center" />
       {useVideo && <video ref={ref} src={video} poster={image} autoPlay muted loop playsInline preload="metadata" className="absolute inset-0 h-full w-full object-cover" />}
       <div className="absolute inset-0 bg-gradient-to-b from-ink/60 via-ink/20 to-ink" />
       <div className="absolute inset-0 bg-gradient-to-r from-ink/70 via-transparent to-transparent" />
