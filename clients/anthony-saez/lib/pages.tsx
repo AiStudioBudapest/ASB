@@ -4,7 +4,7 @@ import { notFound } from 'next/navigation'
 import { getDict, href, loc, LANGS, OG_LOCALE, DEFAULT_LANG, type Lang } from './i18n'
 import { site, getProjects, getProject, allPaths, AREAS, AREA_IMAGE, SERVICE_ONLY, type Area, type Img } from './content'
 import Reveal from '@/components/Reveal'
-import HeroMedia from '@/components/HeroMedia'
+import ParticleHero from '@/components/ParticleHero'
 import Gallery from '@/components/Lightbox'
 import BeforeAfter from '@/components/BeforeAfter'
 import VideoBlock from '@/components/VideoBlock'
@@ -74,22 +74,41 @@ function Home({ lang }: { lang: Lang }) {
   const layout = ['lg:col-span-7', 'lg:col-span-5', 'lg:col-span-5', 'lg:col-span-7']
   return (
     <>
-      <section className="relative flex min-h-[100svh] items-end overflow-hidden pb-14 pt-32 sm:pb-20">
-        <HeroMedia image="/images/site/anthony-hero.jpg" video={site.heroVideo || undefined} alt="" />
-        <div className="wrap relative">
-          <p className="eyebrow">{d.brand.tagline}</p>
-          <h1 className="mt-6 font-display text-[clamp(3rem,11vw,10.5rem)] leading-[0.92] tracking-tight">{d.hero.headline}</h1>
-          <div className="mt-8 flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
-            <div>
-              <p className="lead max-w-xl">{d.hero.sub}</p>
-              <p className="mt-5 text-[11px] uppercase tracking-[0.26em] text-beige">{d.brand.location}</p>
-              <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-                <Link href={href(lang, '/portfolio')} className="btn btn-solid">{d.hero.cta}</Link>
-                <Link href={href(lang, '/contact')} className="btn">{d.hero.cta2}</Link>
+      <section className="hero-particles relative bg-ink">
+        <div className="hero-stage relative overflow-hidden">
+          <div className="pointer-events-none absolute inset-0" style={{ background: 'radial-gradient(60% 55% at 50% 78%, rgba(216,176,74,0.16), transparent 70%), radial-gradient(70% 60% at 50% 45%, rgba(143,184,224,0.07), transparent 70%)' }} />
+          <div className="hero-title absolute inset-x-0 top-[17svh] z-0 px-5 text-center sm:top-[19svh]">
+            <h1 className="font-display text-[clamp(2.6rem,9.2vw,9.5rem)] leading-[0.95] tracking-tight text-bone/70">{d.hero.headline}</h1>
+          </div>
+          <ParticleHero mask="/images/site/anthony-particles.png" alt={d.about.portraitAlt} />
+          <div className="hero-fade pointer-events-none absolute inset-x-0 bottom-0 z-[6] h-[46%] bg-gradient-to-t from-ink via-ink/85 to-transparent" />
+          <div className="hero-cards absolute inset-x-5 bottom-[6svh] z-10 grid grid-cols-2 gap-3 lg:inset-x-0 lg:bottom-auto lg:top-[24svh] lg:block" aria-hidden="true">
+            {d.areas.items.map((it, i) => (
+              <div key={it.slug} className={`glass p-4 lg:absolute lg:w-[min(24vw,340px)] lg:p-6 ${i % 2 ? 'lg:right-[6vw]' : 'lg:left-[6vw]'}`} data-i={i}>
+                <p className="text-[10px] uppercase tracking-[0.22em] text-amber">0{i + 1}</p>
+                <p className="mt-2 font-display text-lg leading-tight text-bone lg:text-2xl">{it.title}</p>
+                <p className="mt-3 hidden text-sm leading-relaxed text-sand/80 lg:block">{it.short}</p>
               </div>
-            </div>
-            <div className="hidden items-center gap-4 text-[11px] uppercase tracking-[0.26em] text-stone lg:flex" aria-hidden>
-              {d.hero.scroll}<span className="scrollcue block h-14 w-px bg-bone/60" />
+            ))}
+          </div>
+          <div className="hero-statement pointer-events-none absolute inset-x-0 top-[32svh] z-10 px-6 text-center" aria-hidden="true">
+            <p className="mx-auto max-w-4xl font-display text-[clamp(2rem,5.4vw,5rem)] leading-[1.05] text-bone">{d.hero.sub}</p>
+            <p className="mt-6 text-[11px] uppercase tracking-[0.26em] text-beige">{d.brand.location}</p>
+          </div>
+          <div className="wrap relative z-10 flex min-h-[100svh] flex-col justify-end pb-12 pt-32 sm:pb-16">
+            <div className="hero-copy flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
+              <div>
+                <p className="eyebrow">{d.brand.tagline}</p>
+                <p className="lead mt-5 max-w-xl">{d.hero.sub}</p>
+                <p className="mt-5 text-[11px] uppercase tracking-[0.26em] text-beige">{d.brand.location}</p>
+                <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+                  <Link href={href(lang, '/portfolio')} className="btn btn-solid">{d.hero.cta}</Link>
+                  <Link href={href(lang, '/contact')} className="btn">{d.hero.cta2}</Link>
+                </div>
+              </div>
+              <div className="hidden items-center gap-4 text-[11px] uppercase tracking-[0.26em] text-stone lg:flex" aria-hidden>
+                {d.hero.scroll}<span className="scrollcue block h-14 w-px bg-bone/60" />
+              </div>
             </div>
           </div>
         </div>
