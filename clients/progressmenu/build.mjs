@@ -63,6 +63,22 @@ const PAGE = Object.fromEntries(menu.pages.filter(p => p.sections).map(p => [p.s
 const cardSections = new Set(photos.cardSections)
 const cardNames = new Set(photos.cardNames.map(norm))
 const explode = photos.explode || {}
+const glasses = Object.fromEntries(Object.entries(photos.glasses || {}).map(([k, v]) => [norm(k), v]))
+const GLASS_NAME = { coupe: ['Koktélpohár', 'Coupe glass', 'Coupe'], tumbler: ['Tumbler', 'Tumbler', 'Tumbler'], ballon: ['Ballon pohár', 'Balloon glass', 'Verre ballon'] }
+// Silhouettes à la MÊME échelle (PX_CM px par cm) : viewBox = cm réels, la hauteur CSS suit.
+const PX_CM = 6
+const GLASS_PATH = {
+  coupe: (h) => `<path d="M0.5 0.5h8c0 4-2.2 6-4 6.3-1.8-0.3-4-2.3-4-6.3z"/><rect x="3.9" y="6.5" width="1.2" height="${h - 7.7}"/><rect x="1.5" y="${h - 1.2}" width="6" height="1.2" rx=".5"/>`,
+  tumbler: (h) => `<path d="M0 0h8l-0.8 ${h}H0.8z"/>`,
+  ballon: (h) => `<path d="M3 0.5h7.8c1.8 3.2 2.8 6 2.2 8.2-0.7 2.4-3.2 4-6.1 4.3-2.9-0.3-5.4-1.9-6.1-4.3C-0.8 6.500 1.2 3.700 3 0.5z"/><rect x="6.3" y="12.8" width="1.2" height="${h - 14}"/><rect x="3.4" y="${h - 1.2}" width="7" height="1.2" rx=".5"/>`
+}
+function glassBox(en) {
+  const g = glasses[norm(en)]
+  if (!g || !GLASS_PATH[g.t]) return ''
+  const w = g.t === 'ballon' ? 13.8 : 9
+  const n = GLASS_NAME[g.t]
+  return `<p class="gz"><svg viewBox="0 0 ${w} ${g.cm}" style="height:${g.cm * PX_CM}px;width:${(w * PX_CM).toFixed(0)}px" aria-hidden="true" fill="currentColor">${GLASS_PATH[g.t](g.cm)}</svg><span class="gt"><b>${L3(n[0], n[1], n[2])}</b>${g.cl} cl · ${g.cm} cm</span></p>`
+}
 const explodeNames = new Set(Object.keys(explode).map(norm))
 const missing = []
 
@@ -126,7 +142,7 @@ function card(it, g, sec) {
   const xvHint = xv ? `<p class="xvh" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.8 20 7.4v9.2L12 21.2 4 16.6V7.4z"/><path d="M4 7.4 12 12l8-4.6M12 12v9.2"/></svg><span>${L3('3D nézet', 'View in 3D', 'Voir en 3D')}</span></p>` : ''
   return `<li class="card${img ? '' : ' noimg'}${xv ? ' has-xv' : ''}" style="--a:${g.a}"${xvData}>
   <div class="ph">${ph}</div>
-  <div class="tx"><h4>${L(it.name)}</h4>${it.desc ? `<p class="d">${L(it.desc)}</p>` : ''}<p class="pr">${priceCells(it, sec)}</p>${xvHint}</div>${xvBtn}
+  <div class="tx"><h4>${L(it.name)}</h4>${it.desc ? `<p class="d">${L(it.desc)}</p>` : ''}<p class="pr">${priceCells(it, sec)}</p>${glassBox(en)}${xvHint}</div>${xvBtn}
 </li>`
 }
 const row = (it, sec) => `<li class="row"><div class="rn"><h4>${L(it.name)}</h4>${it.desc ? `<p class="d">${L(it.desc)}</p>` : ''}</div><p class="pr">${priceCells(it, sec)}</p></li>`

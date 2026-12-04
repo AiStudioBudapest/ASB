@@ -79,6 +79,11 @@ h1{font:400 clamp(3.6rem,19vw,7rem)/.86 var(--cond);letter-spacing:.004em;text-t
 .pv b{font-size:.92rem;font-weight:700;white-space:nowrap}
 .pv small{font-size:.62rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;opacity:.75}
 
+.gz{display:flex;align-items:flex-end;gap:10px;margin-top:12px;color:var(--ink)}
+.gz svg{flex:none;opacity:.85}
+.gt{font-size:.74rem;line-height:1.25;color:var(--muted);min-width:0}
+.gt b{display:block;font-weight:700;color:var(--ink);text-transform:uppercase;letter-spacing:.05em;font-size:.66rem}
+
 /* lignes (snacks…) */
 .rows{margin-top:10px;border-radius:var(--r);padding:6px 16px;background:#fff;border:1px solid var(--line)}
 .cards+.rows{margin-top:18px}
