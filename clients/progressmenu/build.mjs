@@ -64,20 +64,34 @@ const cardSections = new Set(photos.cardSections)
 const cardNames = new Set(photos.cardNames.map(norm))
 const explode = photos.explode || {}
 const glasses = Object.fromEntries(Object.entries(photos.glasses || {}).map(([k, v]) => [norm(k), v]))
-const GLASS_NAME = { coupe: ['Koktélpohár', 'Coupe glass', 'Coupe'], tumbler: ['Tumbler', 'Tumbler', 'Tumbler'], ballon: ['Ballon pohár', 'Balloon glass', 'Verre ballon'] }
+const GLASS_NAME = {
+  coupe: ['Koktélpohár', 'Coupe glass', 'Coupe'], nick: ['Nick & Nora pohár', 'Nick & Nora glass', 'Verre Nick & Nora'],
+  martini: ['Martini pohár', 'Martini glass', 'Verre à martini'], flute: ['Pezsgőspohár', 'Champagne flute', 'Flûte à champagne'],
+  rocks: ['Whiskey pohár', 'Rocks glass', 'Verre old fashioned'], highball: ['Hosszú pohár', 'Highball glass', 'Verre long drink'],
+  mug: ['Fém bögre', 'Metal mug', 'Mug en métal'], ballon: ['Talpas gömb pohár', 'Balloon glass', 'Verre ballon'],
+  fishbowl: ['Fishbowl pohár', 'Fishbowl glass', 'Verre bocal']
+}
 // Silhouettes à la MÊME échelle (PX_CM px par cm) : viewBox = cm réels, la hauteur CSS suit.
 const PX_CM = 6
-const GLASS_PATH = {
-  coupe: (h) => `<path d="M0.5 0.5h8c0 4-2.2 6-4 6.3-1.8-0.3-4-2.3-4-6.3z"/><rect x="3.9" y="6.5" width="1.2" height="${h - 7.7}"/><rect x="1.5" y="${h - 1.2}" width="6" height="1.2" rx=".5"/>`,
-  tumbler: (h) => `<path d="M0 0h8l-0.8 ${h}H0.8z"/>`,
-  ballon: (h) => `<path d="M3 0.5h7.8c1.8 3.2 2.8 6 2.2 8.2-0.7 2.4-3.2 4-6.1 4.3-2.9-0.3-5.4-1.9-6.1-4.3C-0.8 6.500 1.2 3.700 3 0.5z"/><rect x="6.3" y="12.8" width="1.2" height="${h - 14}"/><rect x="3.4" y="${h - 1.2}" width="7" height="1.2" rx=".5"/>`
+const stem = (h, cx, y0, bw) => `<rect x="${cx - 0.6}" y="${y0}" width="1.2" height="${h - y0 - 0.6}"/><rect x="${cx - bw / 2}" y="${h - 1.2}" width="${bw}" height="1.2" rx=".5"/>`
+const GLASS = {
+  coupe: { w: 9, d: h => `<path d="M0.5 0.5h8c0 4-2.2 6-4 6.3-1.8-0.3-4-2.3-4-6.3z"/>${stem(h, 4.5, 6.5, 6)}` },
+  nick: { w: 7.6, d: h => `<path d="M0.4 0.5h6.8c0.3 4-1.4 6-3.4 6.3C1.8 6.500 0.1 4.500 0.4 0.5z"/>${stem(h, 3.8, 6.5, 5)}` },
+  martini: { w: 10, d: h => `<path d="M0.3 0.5h9.4L5.6 7.6v0.4H4.4V7.6z"/>${stem(h, 5, 7.4, 6)}` },
+  flute: { w: 6.6, d: h => `<path d="M1.5 0.5h3.6c0.3 6-0.5 10.4-1.8 11C2 10.900 1.200 6.500 1.500 0.500z"/>${stem(h, 3.3, 11, 5)}` },
+  rocks: { w: 8, d: h => `<path d="M0 0h8l-0.8 ${h}H0.8z"/>` },
+  highball: { w: 7, d: h => `<path d="M0.6 0h5.8l-0.5 ${h}H1.1z"/>` },
+  mug: { w: 11, d: h => `<path d="M0.3 0h8l-0.7 ${h}H1z"/><path d="M8.2 2.200h1.200c1.200 0 1.800 1 1.800 2.400S10.600 7 9.400 7H7.600v-1.100h1.800c0.500 0 0.800-0.500 0.800-1.300s-0.300-1.300-0.800-1.300H8.100z"/>` },
+  ballon: { w: 13.8, d: h => `<path d="M3 0.5h7.8c1.8 3.2 2.8 6 2.2 8.2-0.7 2.4-3.2 4-6.1 4.3-2.9-0.3-5.4-1.9-6.1-4.3C-0.8 6.500 1.200 3.700 3 0.500z"/>${stem(h, 6.9, 12.8, 7)}` },
+  fishbowl: { w: 11, d: h => `<path transform="scale(1 ${(h / 12).toFixed(3)})" d="M2.200 0.5h6.600c2.600 2.200 3.100 5.400 2.100 7.400-0.900 2.200-3.200 3.600-5.400 3.600s-4.500-1.400-5.400-3.600C-0.100 5.900-0.400 2.700 2.200 0.500z"/>` }
 }
+const clTxt = n => L3(`${n}`.replace('.', ',') + ' cl', `${n} cl`, `${n}`.replace('.', ',') + ' cl')
 function glassBox(en) {
   const g = glasses[norm(en)]
-  if (!g || !GLASS_PATH[g.t]) return ''
-  const w = g.t === 'ballon' ? 13.8 : 9
+  const sh = g && GLASS[g.t]
+  if (!sh) return ''
   const n = GLASS_NAME[g.t]
-  return `<p class="gz"><svg viewBox="0 0 ${w} ${g.cm}" style="height:${g.cm * PX_CM}px;width:${(w * PX_CM).toFixed(0)}px" aria-hidden="true" fill="currentColor">${GLASS_PATH[g.t](g.cm)}</svg><span class="gt"><b>${L3(n[0], n[1], n[2])}</b>${g.cl} cl · ${g.cm} cm</span></p>`
+  return `<p class="gz"><svg viewBox="0 0 ${sh.w} ${g.cm}" style="height:${g.cm * PX_CM}px;width:${(sh.w * PX_CM).toFixed(0)}px" aria-hidden="true" fill="currentColor">${sh.d(g.cm)}</svg><span class="gt"><b>${L3(n[0], n[1], n[2])}</b><em>${clTxt(g.cl)}</em></span></p>`
 }
 const explodeNames = new Set(Object.keys(explode).map(norm))
 const missing = []
