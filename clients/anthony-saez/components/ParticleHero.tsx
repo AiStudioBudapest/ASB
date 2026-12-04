@@ -36,10 +36,10 @@ export default function ParticleHero({ mask, alt }: { mask: string; alt: string 
     let vx = new Float32Array(0), vy = new Float32Array(0)
     let sx = new Float32Array(0), sy = new Float32Array(0), ph = new Float32Array(0)
     const bucketStart: number[] = []
-    const LEVELS = 8
+    const LEVELS = 12
     const colors: string[] = []
     for (let a = 0; a < 2; a++) for (let l = 0; l < LEVELS; l++) {
-      const k = 0.5 + 0.5 * (l / (LEVELS - 1))
+      const k = 0.2 + 0.8 * (l / (LEVELS - 1))
       colors.push(a ? `rgb(${Math.round(240 * k)},${Math.round(186 * k)},${Math.round(72 * k)})` : `rgb(${Math.round(244 * k)},${Math.round(240 * k)},${Math.round(232 * k)})`)
     }
 
@@ -59,14 +59,16 @@ export default function ParticleHero({ mask, alt }: { mask: string; alt: string 
       const cx = c.getContext('2d', { willReadFrequently: true })!
       cx.drawImage(img, 0, 0)
       const d = cx.getImageData(0, 0, c.width, c.height).data
-      const target = small ? 5200 : 13000
+      const target = small ? 7500 : 18000
       const cand: number[] = []
       for (let i = 0; i < d.length; i += 4) if (d[i + 3] > 128) cand.push(i)
-      const keep = Math.min(1, target / cand.length)
+      let sumW = 0
+      for (const i of cand) sumW += d[i + 1] / 255
+      const keep = target / sumW
       const items: { hx: number; hy: number; b: number }[] = []
       for (const i of cand) {
         const lum = d[i] / 255
-        if (Math.random() > keep * (0.55 + 0.9 * lum)) continue
+        if (Math.random() > keep * (d[i + 1] / 255)) continue
         const px = (i / 4) % c.width, py = Math.floor(i / 4 / c.width)
         const lvl = Math.min(LEVELS - 1, Math.floor(lum * LEVELS))
         items.push({ hx: (px + Math.random()) / c.width, hy: (py + Math.random()) / c.height, b: (d[i + 2] > 128 ? LEVELS : 0) + lvl })
@@ -100,7 +102,7 @@ export default function ParticleHero({ mask, alt }: { mask: string; alt: string 
       const e = sm(0.66, 1)
       const zz = animated ? 1 + 1.35 * sm(0.1, 0.55) : 1
       const zx = size * 0.5, zy = size * 0.3
-      const dot = Math.max(1.2, size / (small ? 300 : 360)) * (1 + (zz - 1) * 0.3)
+      const dot = Math.max(1.1, size / (small ? 340 : 440)) * (1 + (zz - 1) * 0.3)
       ctx!.setTransform(dpr, 0, 0, dpr, 0, 0)
       ctx!.clearRect(0, 0, size, size)
       ctx!.globalAlpha = Math.max(0, (1 - 0.65 * sm(0.66, 0.85)) * (1 - sm(0.88, 1)))

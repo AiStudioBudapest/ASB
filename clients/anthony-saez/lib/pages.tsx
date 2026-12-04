@@ -77,7 +77,7 @@ function Home({ lang }: { lang: Lang }) {
       <section className="hero-particles relative bg-ink">
         <div className="hero-stage relative overflow-hidden">
           <div className="pointer-events-none absolute inset-0" style={{ background: 'radial-gradient(60% 55% at 50% 78%, rgba(216,176,74,0.16), transparent 70%), radial-gradient(70% 60% at 50% 45%, rgba(143,184,224,0.07), transparent 70%)' }} />
-          <div className="hero-title absolute inset-x-0 top-[17svh] z-0 px-5 text-center sm:top-[19svh]">
+          <div className="hero-title absolute inset-x-0 top-[17svh] z-0 px-5 text-center sm:top-[10svh]">
             <h1 className="font-display text-[clamp(2.6rem,9.2vw,9.5rem)] leading-[0.95] tracking-tight text-bone/70">{d.hero.headline}</h1>
           </div>
           <ParticleHero mask="/images/site/anthony-particles.png" alt={d.about.portraitAlt} />
