@@ -115,24 +115,132 @@
     "Elderberry lemonade",
     "Raspberry lemonade"
   ],
-  "_glasses": "Taille des verres (essai du 04/12/2026). cm = hauteur réelle, cl = contenance, t = forme (coupe, tumbler, ballon). VALEURS PROVISOIRES (tailles habituelles) à valider par le client avant de généraliser ; 'prov': true les marque. Toutes les silhouettes sont à la même échelle.",
+  "_glasses": "Quantité servie (cl) = somme des liquides de la recette fournie par le client (04/12/2026) ; 'est': 1 = une partie du volume n'est pas indiquée dans la recette (tonic en 1/3 de bouteille, soda « pour compléter »…) et est estimée, À VALIDER. cm = hauteur du verre pour l'échelle des silhouettes : valeur PROVISOIRE (tailles habituelles), non affichée. t = forme du verre. Les dilutions par la glace ne sont pas comptées.",
   "glasses": {
+    "Negroni": {
+      "t": "rocks",
+      "cm": 9,
+      "cl": 9,
+      "est": 0,
+      "prov": true
+    },
+    "pr09re55 Sbagliato": {
+      "t": "rocks",
+      "cm": 9,
+      "cl": 9,
+      "est": 0,
+      "prov": true
+    },
+    "French 75": {
+      "t": "flute",
+      "cm": 22,
+      "cl": 12,
+      "est": 0,
+      "prov": true
+    },
     "Revolver": {
+      "t": "nick",
+      "cm": 14,
+      "cl": 7.5,
+      "est": 0,
+      "prov": true
+    },
+    "Espresso Martini": {
+      "t": "martini",
+      "cm": 15,
+      "cl": 11.7,
+      "est": 0,
+      "prov": true
+    },
+    "Manhattan": {
       "t": "coupe",
       "cm": 14,
-      "cl": 15,
+      "cl": 9,
+      "est": 0,
+      "prov": true
+    },
+    "Mrs. James Bond": {
+      "t": "martini",
+      "cm": 15,
+      "cl": 10.5,
+      "est": 0,
+      "prov": true
+    },
+    "Volcán Margarita": {
+      "t": "coupe",
+      "cm": 15,
+      "cl": 10,
+      "est": 0,
       "prov": true
     },
     "Old Fashioned": {
-      "t": "tumbler",
+      "t": "rocks",
       "cm": 9,
-      "cl": 30,
+      "cl": 6,
+      "est": 0,
       "prov": true
     },
     "Paradise GT": {
       "t": "ballon",
       "cm": 20,
-      "cl": 65,
+      "cl": 11,
+      "est": 1,
+      "prov": true
+    },
+    "Bobby’s GT": {
+      "t": "fishbowl",
+      "cm": 12,
+      "cl": 11,
+      "est": 1,
+      "prov": true
+    },
+    "Tom Collins": {
+      "t": "highball",
+      "cm": 16,
+      "cl": 16.5,
+      "est": 0,
+      "prov": true
+    },
+    "Moscow Mule": {
+      "t": "mug",
+      "cm": 10,
+      "cl": 21.5,
+      "est": 0,
+      "prov": true
+    },
+    "Raspberry Mule": {
+      "t": "mug",
+      "cm": 10,
+      "cl": 21.5,
+      "est": 0,
+      "prov": true
+    },
+    "Royal Aperol Spritz": {
+      "t": "ballon",
+      "cm": 20,
+      "cl": 20,
+      "est": 1,
+      "prov": true
+    },
+    "Dolce Vita": {
+      "t": "highball",
+      "cm": 16,
+      "cl": 14.5,
+      "est": 1,
+      "prov": true
+    },
+    "Gimber Twist": {
+      "t": "highball",
+      "cm": 16,
+      "cl": 16,
+      "est": 1,
+      "prov": true
+    },
+    "Garibaldi": {
+      "t": "highball",
+      "cm": 16,
+      "cl": 16,
+      "est": 0,
       "prov": true
     }
   }
