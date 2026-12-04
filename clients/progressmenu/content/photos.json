@@ -115,7 +115,7 @@
     "Elderberry lemonade",
     "Raspberry lemonade"
   ],
-  "_glasses": "Quantité servie (cl) = somme des liquides de la recette fournie par le client (04/12/2026) ; 'est': 1 = une partie du volume n'est pas indiquée dans la recette (tonic en 1/3 de bouteille, soda « pour compléter »…) et est estimée, À VALIDER. cm = hauteur du verre pour l'échelle des silhouettes : valeur PROVISOIRE (tailles habituelles), non affichée. t = forme du verre. Les dilutions par la glace ne sont pas comptées.",
+  "_glasses": "Quantité servie (cl) = somme des liquides de la recette fournie par le client (04/12/2026) ; 'est': 1 = une partie du volume n'est pas indiquée dans la recette (tonic en 1/3 de bouteille, soda « pour compléter »…) et est estimée, À VALIDER. cm = hauteur du verre pour l'échelle des silhouettes : valeur PROVISOIRE (tailles habituelles), non affichée. t = forme du verre. Bouteilles de tonic / Aperitivo Bitter J. Gasco et Barker & Quin : 200 ml (fiches des revendeurs), 1/3 de bouteille = 6,7 cl. Une cuillère à cocktail = ~0,5 cl (Old Fashioned). Les dilutions par la glace ne sont pas comptées.",
   "glasses": {
     "Negroni": {
       "t": "negroni",
@@ -176,21 +176,21 @@
     "Old Fashioned": {
       "t": "whiskey",
       "cm": 9.5,
-      "cl": 6,
+      "cl": 6.5,
       "est": 0,
       "prov": true
     },
     "Paradise GT": {
       "t": "balloon",
       "cm": 20,
-      "cl": 11,
+      "cl": 10.7,
       "est": 1,
       "prov": true
     },
     "Bobby’s GT": {
       "t": "fishbowl",
       "cm": 12,
-      "cl": 11,
+      "cl": 10.7,
       "est": 1,
       "prov": true
     },
