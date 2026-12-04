@@ -73,54 +73,31 @@ const GLASS_NAME = {
   collins: ['Tom Collins pohár', 'Collins glass', 'Verre Collins'], mug: ['Fém bögre', 'Copper mug', 'Mug en cuivre'],
   aperol: ['Aperol pohár', 'Aperol glass', 'Verre à Aperol']
 }
-// Verres dessinés un par un, au trait fin, tous à la MÊME échelle (PX_CM px par cm ; viewBox = cm réels).
-const PX_CM = 5
-const f1 = n => (+n.toFixed(2)).toString()
-// courbe lisse (Catmull-Rom -> Bézier) à travers des points
-function smooth(pts) {
-  let d = `M${f1(pts[0][0])} ${f1(pts[0][1])}`
-  for (let i = 0; i < pts.length - 1; i++) {
-    const p0 = pts[i - 1] || pts[i], p1 = pts[i], p2 = pts[i + 1], p3 = pts[i + 2] || p2
-    d += `C${f1(p1[0] + (p2[0] - p0[0]) / 6)} ${f1(p1[1] + (p2[1] - p0[1]) / 6)} ${f1(p2[0] - (p3[0] - p1[0]) / 6)} ${f1(p2[1] - (p3[1] - p1[1]) / 6)} ${f1(p2[0])} ${f1(p2[1])}`
-  }
-  return d
-}
-const hwAt = (prof, y) => { for (let i = 0; i < prof.length - 1; i++) if (y <= prof[i + 1][0]) { const [y0, w0] = prof[i], [y1, w1] = prof[i + 1]; return w0 + (w1 - w0) * (y - y0) / (y1 - y0) } return prof[prof.length - 1][1] }
-const ell = (cx, cy, rx, ry, cls = '') => `<ellipse${cls ? ` class="${cls}"` : ''} cx="${f1(cx)}" cy="${f1(cy)}" rx="${f1(rx)}" ry="${f1(ry)}"/>`
-const arcFront = (cx, cy, rx, ry, cls) => `<path class="${cls}" d="M${f1(cx - rx)} ${f1(cy)}A${f1(rx)} ${f1(ry)} 0 0 0 ${f1(cx + rx)} ${f1(cy)}"/>`
-const line = (x1, y1, x2, y2, cls = 'dt') => `<path class="${cls}" d="M${f1(x1)} ${f1(y1)}L${f1(x2)} ${f1(y2)}"/>`
-// Silhouettes TRACÉES depuis la vraie image de chaque verre (tools/trace-glasses.py -> content/glass-shapes.json, en cm).
-const shapes = JSON.parse(fs.readFileSync(path.join(here, 'content/glass-shapes.json'), 'utf8'))
-function traced(sh) {
-  const cx = sh.w / 2, h = sh.h, ry = sh.rim[1]
-  const L = sh.prof.map(([y, hw]) => [cx - hw, y]), R = sh.prof.map(([y, hw]) => [cx + hw, y])
-  let o = `<path d="${smooth(L)}"/><path d="${smooth(R)}"/>` + ell(cx, 0, sh.rim[0], ry)
-  if (sh.mode !== 'stem' && sh.mode !== 'round') {
-    const hwb = sh.prof[sh.prof.length - 1][1]
-    o += arcFront(cx, h, hwb, Math.max(0.28, hwb * .1), '')
-    if (sh.base) o += arcFront(cx, h - sh.base, hwAt(sh.prof, h - sh.base) * .97, Math.max(0.25, hwAt(sh.prof, h - sh.base) * .09), 'dt')
-  }
-  if (sh.mode === 'stem' || sh.mode === 'round') {
-    const [ex, ey] = L[L.length - 1], [fx] = R[R.length - 1]
-    o += `<path d="M${f1(ex)} ${f1(ey)}Q${f1(cx)} ${f1(ey + Math.max(.18, (fx - ex) * .22))} ${f1(fx)} ${f1(ey)}"/>`
-  }
-  if (sh.liq) o += arcFront(cx, sh.liq[0], sh.liq[1], ry * .9, 'lq')
-  if (sh.handle) {
-    const hy0 = sh.handle[0][1], hy1 = sh.handle[sh.handle.length - 1][1]
-    const out = [[cx + hwAt(sh.prof, hy0), hy0], ...sh.handle.map(([x, y]) => [cx + x, y]), [cx + hwAt(sh.prof, hy1), hy1]]
-    const inn = [[cx + hwAt(sh.prof, hy0 + .6), hy0 + .6], ...sh.handle.slice(1, -1).map(([x, y]) => [cx + Math.max(x - 0.6, hwAt(sh.prof, y) + 0.12), y]), [cx + hwAt(sh.prof, hy1 - .6), hy1 - .6]]
-    o += `<path d="${smooth(out)}"/><path d="${smooth(inn)}"/>`
-  }
-  return o
+// Icônes de verre : TOUTES dans la même boîte 40x56, même trait fin, même alignement (régularité avant tout).
+// Ce ne sont pas des échelles réelles : la quantité exacte est donnée en cl à côté.
+const base = 'M13 52Q20 50.6 27 52'
+const stem = (y, w = 0) => `M20 ${y}V50.6`
+const GLYPH = {
+  negroni:   { d: 'M9 22L11 49Q11 52 14 52H26Q29 52 29 49L31 22', liq: [32, 10.3, 29.7] },
+  whiskey:   { d: 'M8 24L10 49Q10 52 13 52H27Q30 52 30 49L32 24', liq: [35, 9.3, 30.7] },
+  flute:     { d: 'M15 6C15 20 18 30 20 33C22 30 25 20 25 6M20 33V50.6' + base, liq: [14, 15.1, 24.9] },
+  nick:      { d: 'M11 14C11 30 16 34 20 34C24 34 29 30 29 14M20 34V50.6' + base, liq: [19, 11.1, 28.9] },
+  martini:   { d: 'M7 8L20 33L33 8M20 33V50.6' + base, liq: [14, 10.1, 29.9] },
+  coupe:     { d: 'M6 14C6 28 14 34 20 34C26 34 34 28 34 14M20 34V50.6' + base, liq: [19, 6.3, 33.7] },
+  margarita: { d: 'M6 12C7 20 13 24 17 27Q20 29 20 31M34 12C33 20 27 24 23 27Q20 29 20 31M20 31V50.6' + base, liq: [17, 7.6, 32.4] },
+  balloon:   { d: 'M13 8C3 14 3 32 20 34C37 32 37 14 27 8M20 34V50.6' + base, liq: [20, 5.2, 34.8] },
+  fishbowl:  { d: 'M12 14C3 20 3 38 20 43C37 38 37 20 28 14M11 47H29', liq: [26, 5.5, 34.5] },
+  artdeco:   { d: 'M12 6L13 49Q13 52 16 52H24Q27 52 27 49L28 6', liq: [20, 12.4, 27.6] },
+  collins:   { d: 'M13 6L14 49Q14 52 17 52H23Q26 52 26 49L27 6', liq: [20, 13.4, 26.6] },
+  mug:       { d: 'M9 14L10 48Q10 51 13 51H25Q28 51 28 48L29 14M29 20C38 20 38 38 28.6 38', clip: 'M9 14L10 48Q10 51 13 51H25Q28 51 28 48L29 14Z', liq: [22, 9.6, 28.5] },
+  aperol:    { d: 'M10 8C10 24 15 32 20 33C25 32 30 24 30 8M20 33V50.6' + base, liq: [16, 10.1, 29.9] }
 }
 const clTxt = n => L3(`${n}`.replace('.', ',') + ' cl', `${n} cl`, `${n}`.replace('.', ',') + ' cl')
 function glassBox(en) {
   const g = glasses[norm(en)]
-  const sh = g && (shapes[en] || Object.entries(shapes).find(([k]) => norm(k) === norm(en))?.[1])
-  if (!sh) return ''
-  const n = GLASS_NAME[g.t]
-  const wv = sh.w / 2 + Math.max(sh.w / 2, sh.handleW || 0) + 0.6
-  return `<p class="gz"><svg viewBox="-0.3 -0.7 ${f1(wv)} ${f1(sh.h + 1.4)}" style="height:${((sh.h + 1.4) * PX_CM).toFixed(0)}px;width:${(wv * PX_CM).toFixed(0)}px" aria-hidden="true" fill="none">${traced(sh)}</svg><span class="gt"><i>${L3(n[0], n[1], n[2])}</i><em>${clTxt(g.cl)}</em></span></p>`
+  if (!g || !GLYPH[g.t]) return ''
+  const n = GLASS_NAME[g.t], gl = GLYPH[g.t]
+  return `<p class="gz"><svg viewBox="0 0 40 56" aria-hidden="true" fill="none"><path d="${gl.d}"/><clipPath id="c-${g.t}"><path d="${(gl.clip || gl.d)}"/></clipPath><path class="lq" clip-path="url(#c-${g.t})" d="M0 ${gl.liq[0]}H40"/></svg><span class="gt"><em>${clTxt(g.cl)}</em><i>${L3(n[0], n[1], n[2])}</i></span></p>`
 }
 const explodeNames = new Set(Object.keys(explode).map(norm))
 const missing = []
