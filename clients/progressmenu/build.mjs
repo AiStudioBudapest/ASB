@@ -65,25 +65,85 @@ const cardNames = new Set(photos.cardNames.map(norm))
 const explode = photos.explode || {}
 const glasses = Object.fromEntries(Object.entries(photos.glasses || {}).map(([k, v]) => [norm(k), v]))
 const GLASS_NAME = {
-  coupe: ['Koktélpohár', 'Coupe glass', 'Coupe'], nick: ['Nick & Nora pohár', 'Nick & Nora glass', 'Verre Nick & Nora'],
-  martini: ['Martini pohár', 'Martini glass', 'Verre à martini'], flute: ['Pezsgőspohár', 'Champagne flute', 'Flûte à champagne'],
-  rocks: ['Whiskey pohár', 'Rocks glass', 'Verre old fashioned'], highball: ['Hosszú pohár', 'Highball glass', 'Verre long drink'],
-  mug: ['Fém bögre', 'Metal mug', 'Mug en métal'], ballon: ['Talpas gömb pohár', 'Balloon glass', 'Verre ballon'],
-  fishbowl: ['Fishbowl pohár', 'Fishbowl glass', 'Verre bocal']
+  negroni: ['Negroni pohár', 'Negroni glass', 'Verre à Negroni'], whiskey: ['Whiskey pohár', 'Whiskey glass', 'Verre à whisky'],
+  flute: ['Magnifico pezsgőspohár', 'Champagne flute', 'Flûte à champagne'], nick: ['Nick & Nora pohár', 'Nick & Nora glass', 'Verre Nick & Nora'],
+  martini: ['Martini pohár', 'Martini glass', 'Verre à martini'], coupe: ['Coupe pohár', 'Coupe glass', 'Coupe'],
+  margarita: ['Margarita pohár', 'Margarita glass', 'Verre à margarita'], balloon: ['Talpas gömb pohár', 'Gin balloon', 'Verre ballon'],
+  fishbowl: ['Fishbowl pohár', 'Fishbowl glass', 'Verre bocal'], artdeco: ['Art Déco hosszú pohár', 'Art Deco highball', 'Verre long Art déco'],
+  collins: ['Tom Collins pohár', 'Collins glass', 'Verre Collins'], mug: ['Fém bögre', 'Copper mug', 'Mug en cuivre'],
+  aperol: ['Aperol pohár', 'Aperol glass', 'Verre à Aperol']
 }
-// Silhouettes à la MÊME échelle (PX_CM px par cm) : viewBox = cm réels, la hauteur CSS suit.
-const PX_CM = 6
-const stem = (h, cx, y0, bw) => `<rect x="${cx - 0.6}" y="${y0}" width="1.2" height="${h - y0 - 0.6}"/><rect x="${cx - bw / 2}" y="${h - 1.2}" width="${bw}" height="1.2" rx=".5"/>`
+// Verres dessinés un par un, au trait fin, tous à la MÊME échelle (PX_CM px par cm ; viewBox = cm réels).
+const PX_CM = 5
+const f1 = n => (+n.toFixed(2)).toString()
+// courbe lisse (Catmull-Rom -> Bézier) à travers des points
+function smooth(pts) {
+  let d = `M${f1(pts[0][0])} ${f1(pts[0][1])}`
+  for (let i = 0; i < pts.length - 1; i++) {
+    const p0 = pts[i - 1] || pts[i], p1 = pts[i], p2 = pts[i + 1], p3 = pts[i + 2] || p2
+    d += `C${f1(p1[0] + (p2[0] - p0[0]) / 6)} ${f1(p1[1] + (p2[1] - p0[1]) / 6)} ${f1(p2[0] - (p3[0] - p1[0]) / 6)} ${f1(p2[1] - (p3[1] - p1[1]) / 6)} ${f1(p2[0])} ${f1(p2[1])}`
+  }
+  return d
+}
+const hwAt = (prof, y) => { for (let i = 0; i < prof.length - 1; i++) if (y <= prof[i + 1][0]) { const [y0, w0] = prof[i], [y1, w1] = prof[i + 1]; return w0 + (w1 - w0) * (y - y0) / (y1 - y0) } return prof[prof.length - 1][1] }
+const ell = (cx, cy, rx, ry, cls = '') => `<ellipse${cls ? ` class="${cls}"` : ''} cx="${f1(cx)}" cy="${f1(cy)}" rx="${f1(rx)}" ry="${f1(ry)}"/>`
+const arcFront = (cx, cy, rx, ry, cls) => `<path class="${cls}" d="M${f1(cx - rx)} ${f1(cy)}A${f1(rx)} ${f1(ry)} 0 0 0 ${f1(cx + rx)} ${f1(cy)}"/>`
+const line = (x1, y1, x2, y2, cls = 'dt') => `<path class="${cls}" d="M${f1(x1)} ${f1(y1)}L${f1(x2)} ${f1(y2)}"/>`
+// bol (profil [y, demi-largeur]) + pied
+function stemmed({ w, h, prof, stemHw, stemFootHw, footHw, rimRy = 0.38, liq, dots }) {
+  const cx = w / 2, top = prof[0][0], yb = prof[prof.length - 1][0]
+  const L = prof.map(([y, hw]) => [cx - hw, y]), R = prof.map(([y, hw]) => [cx + hw, y])
+  const yFoot = h - 0.9
+  let o = `<path d="${smooth(L)}"/><path d="${smooth(R)}"/>` + ell(cx, top, prof[0][1], rimRy)
+  o += `<path d="M${f1(cx - stemHw)} ${f1(yb)}C${f1(cx - stemHw)} ${f1(yb + (yFoot - yb) * .6)} ${f1(cx - stemFootHw)} ${f1(yFoot - 0.9)} ${f1(cx - stemFootHw - 0.25)} ${f1(yFoot - 0.1)}"/><path d="M${f1(cx + stemHw)} ${f1(yb)}C${f1(cx + stemHw)} ${f1(yb + (yFoot - yb) * .6)} ${f1(cx + stemFootHw)} ${f1(yFoot - 0.9)} ${f1(cx + stemFootHw + 0.25)} ${f1(yFoot - 0.1)}"/>`
+  o += `<path d="M${f1(cx - footHw)} ${f1(h - 0.5)}C${f1(cx - footHw * .55)} ${f1(h + 0.02)} ${f1(cx + footHw * .55)} ${f1(h + 0.02)} ${f1(cx + footHw)} ${f1(h - 0.5)}C${f1(cx + footHw * .7)} ${f1(yFoot - 0.2)} ${f1(cx - footHw * .7)} ${f1(yFoot - 0.2)} ${f1(cx - footHw)} ${f1(h - 0.5)}Z"/>`
+  if (liq != null) o += arcFront(cx, liq, hwAt(prof, liq), rimRy * .9, 'lq')
+  // reflet : fin trait de lumière dans le bol
+  const y1 = top + (yb - top) * .22, y2 = top + (yb - top) * .62
+  o += `<path class="dt" d="M${f1(cx - hwAt(prof, y1) * .8)} ${f1(y1)}Q${f1(cx - hwAt(prof, (y1 + y2) / 2) * .86)} ${f1((y1 + y2) / 2)} ${f1(cx - hwAt(prof, y2) * .72)} ${f1(y2)}"/>`
+  if (dots) o += dots
+  return o
+}
+// gobelet droit (tumbler / long drink) : parois, fond épais, cannelures
+function tumbler({ w, h, topHw, botHw, base, liq, flutes = 0, fluteFrom = 0.25, rimRy = 0.36, extra = '' }) {
+  const cx = w / 2
+  let o = `<path d="M${f1(cx - topHw)} 0.4L${f1(cx - botHw)} ${f1(h - 0.35)}Q${f1(cx - botHw)} ${f1(h)} ${f1(cx - botHw + 0.35)} ${f1(h)}H${f1(cx + botHw - 0.35)}Q${f1(cx + botHw)} ${f1(h)} ${f1(cx + botHw)} ${f1(h - 0.35)}L${f1(cx + topHw)} 0.4"/>` + ell(cx, 0.4, topHw, rimRy)
+  const yb = h - base
+  const hwB = topHw + (botHw - topHw) * (yb - 0.4) / (h - 0.75)
+  o += `<path class="dt" d="M${f1(cx - hwB)} ${f1(yb)}Q${f1(cx)} ${f1(yb + 0.5)} ${f1(cx + hwB)} ${f1(yb)}"/>`
+  if (liq != null) o += arcFront(cx, liq, topHw + (botHw - topHw) * (liq - 0.4) / (h - 0.75), rimRy * .9, 'lq')
+  for (let i = 1; i <= flutes; i++) {
+    const t = i / (flutes + 1), x0 = cx - topHw + 2 * topHw * t, x1 = cx - botHw + 2 * botHw * t
+    const ya = 0.4 + (yb - 0.4) * fluteFrom, xa = x0 + (x1 - x0) * fluteFrom
+    o += line(xa, ya, x1, yb - 0.1)
+  }
+  return o + extra
+}
 const GLASS = {
-  coupe: { w: 9, d: h => `<path d="M0.5 0.5h8c0 4-2.2 6-4 6.3-1.8-0.3-4-2.3-4-6.3z"/>${stem(h, 4.5, 6.5, 6)}` },
-  nick: { w: 7.6, d: h => `<path d="M0.4 0.5h6.8c0.3 4-1.4 6-3.4 6.3C1.8 6.500 0.1 4.500 0.4 0.5z"/>${stem(h, 3.8, 6.5, 5)}` },
-  martini: { w: 10, d: h => `<path d="M0.3 0.5h9.4L5.6 7.6v0.4H4.4V7.6z"/>${stem(h, 5, 7.4, 6)}` },
-  flute: { w: 6.6, d: h => `<path d="M1.5 0.5h3.6c0.3 6-0.5 10.4-1.8 11C2 10.900 1.200 6.500 1.500 0.500z"/>${stem(h, 3.3, 11, 5)}` },
-  rocks: { w: 8, d: h => `<path d="M0 0h8l-0.8 ${h}H0.8z"/>` },
-  highball: { w: 7, d: h => `<path d="M0.6 0h5.8l-0.5 ${h}H1.1z"/>` },
-  mug: { w: 11, d: h => `<path d="M0.3 0h8l-0.7 ${h}H1z"/><path d="M8.2 2.200h1.200c1.200 0 1.800 1 1.800 2.400S10.600 7 9.400 7H7.600v-1.100h1.800c0.500 0 0.800-0.500 0.800-1.300s-0.300-1.300-0.800-1.300H8.100z"/>` },
-  ballon: { w: 13.8, d: h => `<path d="M3 0.5h7.8c1.8 3.2 2.8 6 2.2 8.2-0.7 2.4-3.2 4-6.1 4.3-2.9-0.3-5.4-1.9-6.1-4.3C-0.8 6.500 1.200 3.700 3 0.500z"/>${stem(h, 6.9, 12.8, 7)}` },
-  fishbowl: { w: 11, d: h => `<path transform="scale(1 ${(h / 12).toFixed(3)})" d="M2.200 0.5h6.600c2.600 2.200 3.100 5.400 2.100 7.400-0.900 2.200-3.200 3.600-5.400 3.600s-4.500-1.400-5.400-3.600C-0.100 5.900-0.400 2.700 2.200 0.500z"/>` }
+  coupe: { w: 9.6, d: h => stemmed({ w: 9.6, h, prof: [[0.35, 4.5], [1.4, 4.4], [3.2, 3.6], [5.1, 2.1], [6.4, 0.5]], stemHw: 0.26, stemFootHw: 0.5, footHw: 3, liq: 1.35 }) },
+  nick: { w: 7.6, d: h => stemmed({ w: 7.6, h, prof: [[0.35, 3.3], [1.3, 3.25], [3.0, 2.6], [4.6, 1.4], [5.6, 0.4]], stemHw: 0.24, stemFootHw: 0.45, footHw: 2.5, liq: 1.2 }) },
+  martini: { w: 10.6, d: h => stemmed({ w: 10.6, h, prof: [[0.35, 5.1], [2.4, 3.55], [4.8, 1.95], [6.7, 0.6], [7.3, 0.26]], stemHw: 0.24, stemFootHw: 0.45, footHw: 2.8, liq: 1.7 }) },
+  flute: { w: 6.6, d: h => stemmed({ w: 6.6, h, rimRy: 0.3, prof: [[0.35, 2.25], [1.8, 2.4], [4.5, 2.25], [7.8, 1.6], [10.6, 0.8], [11.9, 0.28]], stemHw: 0.22, stemFootHw: 0.4, footHw: 2.5, liq: 2.4, dots: [[3.2, 5.6], [3.5, 7.4], [3.0, 3.9], [3.4, 9.0]].map(([x, y]) => `<circle class="dt" cx="${x}" cy="${y}" r=".11"/>`).join('') }) },
+  margarita: { w: 12.4, d: h => stemmed({ w: 12.4, h, rimRy: .4, prof: [[0.35, 5.9], [1.8, 5.35], [3.1, 3.9], [4.3, 2.3], [5.3, 1.6], [6.6, 1.05], [7.6, 0.3]], stemHw: 0.26, stemFootHw: 0.5, footHw: 3.1, liq: 1.7, dots: `<path class="dt" d="M${f1(6.2 - 3.55)} 3.6Q6.2 4.6 ${f1(6.2 + 3.55)} 3.6"/>` }) },
+  balloon: { w: 13.4, d: h => stemmed({ w: 13.4, h, rimRy: .42, prof: [[0.4, 5.7], [1.3, 6.2], [3.4, 6.5], [6.4, 6.1], [9.0, 4.6], [11.0, 2.3], [12.2, 0.32]], stemHw: 0.3, stemFootHw: 0.55, footHw: 3.5, liq: 2.4 }) },
+  aperol: { w: 12, d: h => stemmed({ w: 12, h, rimRy: .4, prof: [[0.35, 5.4], [1.5, 5.75], [4.0, 5.45], [7.0, 4.0], [9.3, 1.9], [10.5, 0.3]], stemHw: 0.28, stemFootHw: 0.5, footHw: 3.2, liq: 2.0 }) },
+  fishbowl: { w: 11.4, d: h => {
+    const cx = 5.7, prof = [[0.4, 4.5], [1.6, 5.35], [4.0, 5.65], [6.6, 4.95], [8.8, 3.5], [10.3, 1.9]]
+    return `<path d="${smooth(prof.map(([y, hw]) => [cx - hw, y]))}"/><path d="${smooth(prof.map(([y, hw]) => [cx + hw, y]))}"/>` + ell(cx, 0.4, 4.5, .38)
+      + `<path d="M${cx - 1.9} 10.3C${cx - 1.3} ${h - 0.35} ${cx + 1.3} ${h - 0.35} ${cx + 1.9} 10.3"/><path d="M${cx - 1.1} ${h - 0.18}Q${cx} ${h + 0.1} ${cx + 1.1} ${h - 0.18}"/>` + arcFront(cx, 2.4, 5.3, .5, 'lq')
+      + `<path class="dt" d="M${cx - 4.4} 2.8Q${cx - 4.8} 5.4 ${cx - 3.2} 7.4"/>`
+  } },
+  negroni: { w: 8.4, d: h => tumbler({ w: 8.4, h, topHw: 3.9, botHw: 3.3, base: 1.5, liq: 1.6, flutes: 6, fluteFrom: 0.45 }) },
+  whiskey: { w: 9, d: h => tumbler({ w: 9, h, topHw: 4.1, botHw: 3.8, base: 1.9, liq: 2.4, flutes: 0,
+    extra: `<circle class="dt" cx="4.5" cy="${f1(h - 4.3)}" r="2.1"/>` }) },
+  artdeco: { w: 7.4, d: h => tumbler({ w: 7.4, h, topHw: 3.2, botHw: 2.9, base: 1.4, liq: 2.0, flutes: 5, fluteFrom: 0.12 }) },
+  collins: { w: 6.8, d: h => tumbler({ w: 6.8, h, topHw: 2.9, botHw: 2.65, base: 0.7, liq: 1.9, flutes: 0 }) },
+  mug: { w: 12, d: h => {
+    const cx = 4.4
+    return `<path d="M${cx - 3.9} 0.4L${cx - 3.3} ${h - .35}Q${cx - 3.3} ${h} ${cx - 2.95} ${h}H${cx + 2.95}Q${cx + 3.3} ${h} ${cx + 3.3} ${h - .35}L${cx + 3.9} 0.4"/>` + ell(cx, 0.4, 3.9, .36)
+      + `<path d="M${cx + 3.75} 2.0C${cx + 6.9} 1.6 ${cx + 7.2} 7.0 ${cx + 3.45} 7.6"/><path d="M${cx + 3.7} 3.0C${cx + 5.9} 2.8 ${cx + 6.0} 6.2 ${cx + 3.5} 6.6"/>`
+      + `<path class="dt" d="M${cx - 3.5} 3.2Q${cx} 3.9 ${cx + 3.6} 3.2M${cx - 3.4} 5.4Q${cx} 6.1 ${cx + 3.4} 5.4M${cx - 3.3} 7.6Q${cx} 8.3 ${cx + 3.2} 7.6"/>` + arcFront(cx, 1.8, 3.7, .34, 'lq')
+  } }
 }
 const clTxt = n => L3(`${n}`.replace('.', ',') + ' cl', `${n} cl`, `${n}`.replace('.', ',') + ' cl')
 function glassBox(en) {
@@ -91,7 +151,7 @@ function glassBox(en) {
   const sh = g && GLASS[g.t]
   if (!sh) return ''
   const n = GLASS_NAME[g.t]
-  return `<p class="gz"><svg viewBox="0 0 ${sh.w} ${g.cm}" style="height:${g.cm * PX_CM}px;width:${(sh.w * PX_CM).toFixed(0)}px" aria-hidden="true" fill="currentColor">${sh.d(g.cm)}</svg><span class="gt"><b>${L3(n[0], n[1], n[2])}</b><em>${clTxt(g.cl)}</em></span></p>`
+  return `<p class="gz"><svg viewBox="-0.3 -0.7 ${sh.w + 0.6} ${g.cm + 1.4}" style="height:${((g.cm + 1.4) * PX_CM).toFixed(0)}px;width:${((sh.w + 0.6) * PX_CM).toFixed(0)}px" aria-hidden="true" fill="none">${sh.d(g.cm)}</svg><span class="gt"><i>${L3(n[0], n[1], n[2])}</i><em>${clTxt(g.cl)}</em></span></p>`
 }
 const explodeNames = new Set(Object.keys(explode).map(norm))
 const missing = []
