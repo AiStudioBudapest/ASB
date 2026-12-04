@@ -120,13 +120,13 @@ function tumbler({ w, h, topHw, botHw, base, liq, flutes = 0, fluteFrom = 0.25, 
   return o + extra
 }
 const GLASS = {
-  coupe: { w: 9.6, d: h => stemmed({ w: 9.6, h, prof: [[0.35, 4.5], [1.4, 4.4], [3.2, 3.6], [5.1, 2.1], [6.4, 0.5]], stemHw: 0.26, stemFootHw: 0.5, footHw: 3, liq: 1.35 }) },
+  coupe: { w: 9.3, d: h => stemmed({ w: 9.3, h, prof: [[0.35, 4.5], [1.9, 4.62], [3.4, 3.86], [5.0, 2.2], [6.2, 0.9], [7.2, 0.3]], stemHw: 0.26, stemFootHw: 0.5, footHw: 3.1, liq: 1.6 }) },
   nick: { w: 6.9, d: h => stemmed({ w: 6.9, h, prof: [[0.35, 3.27], [1.3, 3.27], [2.4, 3.25], [4.1, 2.85], [5.6, 1.9], [6.7, 0.67], [7.5, 0.27]], stemHw: 0.24, stemFootHw: 0.5, footHw: 2.8, liq: 1.9 }) },
-  martini: { w: 10.6, d: h => stemmed({ w: 10.6, h, prof: [[0.35, 5.1], [2.4, 3.55], [4.8, 1.95], [6.7, 0.6], [7.3, 0.26]], stemHw: 0.24, stemFootHw: 0.45, footHw: 2.8, liq: 1.7 }) },
+  martini: { w: 9.2, d: h => stemmed({ w: 9.2, h, prof: [[0.35, 4.5], [2.4, 3.3], [4.8, 1.8], [6.7, 0.75], [7.5, 0.28]], stemHw: 0.24, stemFootHw: 0.45, footHw: 2.8, liq: 1.4 }) },
   flute: { w: 7.9, d: h => stemmed({ w: 7.9, h, rimRy: 0.34, prof: [[0.35, 3.1], [1.8, 3.45], [4.2, 3.72], [6.1, 3.79], [8.2, 2.77], [10.6, 1.3], [11.9, 0.3]], stemHw: 0.26, stemFootHw: 0.48, footHw: 3.25, liq: 2.4, dots: [[3.6, 5.6], [4.3, 7.4], [3.3, 3.9], [4.1, 9.0], [3.9, 4.8]].map(([x, y]) => `<circle class="dt" cx="${x}" cy="${y}" r=".11"/>`).join('') }) },
-  margarita: { w: 12.4, d: h => stemmed({ w: 12.4, h, rimRy: .4, prof: [[0.35, 5.9], [1.8, 5.35], [3.1, 3.9], [4.3, 2.3], [5.3, 1.6], [6.6, 1.05], [7.6, 0.3]], stemHw: 0.26, stemFootHw: 0.5, footHw: 3.1, liq: 1.7, dots: `<path class="dt" d="M${f1(6.2 - 3.55)} 3.6Q6.2 4.6 ${f1(6.2 + 3.55)} 3.6"/>` }) },
-  balloon: { w: 13.4, d: h => stemmed({ w: 13.4, h, rimRy: .42, prof: [[0.4, 5.7], [1.3, 6.2], [3.4, 6.5], [6.4, 6.1], [9.0, 4.6], [11.0, 2.3], [12.2, 0.32]], stemHw: 0.3, stemFootHw: 0.55, footHw: 3.5, liq: 2.4 }) },
-  aperol: { w: 12, d: h => stemmed({ w: 12, h, rimRy: .4, prof: [[0.35, 5.4], [1.5, 5.75], [4.0, 5.45], [7.0, 4.0], [9.3, 1.9], [10.5, 0.3]], stemHw: 0.28, stemFootHw: 0.5, footHw: 3.2, liq: 2.0 }) },
+  margarita: { w: 11.5, d: h => stemmed({ w: 11.5, h, rimRy: .5, prof: [[0.35, 5.4], [1.4, 5.5], [2.7, 4.5], [3.9, 2.9], [5.2, 1.8], [6.6, 1.3], [8.0, 0.32]], stemHw: 0.26, stemFootHw: 0.5, footHw: 3.4, liq: 1.2, dots: `<path class="dt" d="M${f1(5.75 - 4.2)} 2.2Q5.75 3.1 ${f1(5.75 + 4.2)} 2.2"/>` }) },
+  balloon: { w: 10.8, d: h => stemmed({ w: 10.8, h, rimRy: .34, prof: [[0.35, 3.3], [1.0, 4.5], [3.0, 5.2], [5.3, 5.41], [7.4, 4.83], [9.3, 2.82], [10.8, 0.64], [11.5, 0.3]], stemHw: 0.3, stemFootHw: 0.55, footHw: 3.8, liq: 3.6 }) },
+  aperol: { w: 8.4, d: h => stemmed({ w: 8.4, h, rimRy: .34, prof: [[0.35, 3.25], [1.5, 3.7], [4.4, 4.07], [6.5, 4.2], [9.1, 3.56], [10.7, 2.22], [12.1, 0.7], [12.8, 0.3]], stemHw: 0.28, stemFootHw: 0.5, footHw: 3.3, liq: 2.4 }) },
   fishbowl: { w: 12.4, d: h => {
     const cx = 6.2, prof = [[0.4, 3.45], [1.2, 4.2], [2.6, 5.15], [4.4, 5.9], [6.0, 6.1], [7.7, 5.95], [9.2, 5.4], [10.6, 4.3], [11.5, 2.9]]
     return `<path d="${smooth(prof.map(([y, hw]) => [cx - hw, y]))}"/><path d="${smooth(prof.map(([y, hw]) => [cx + hw, y]))}"/>` + ell(cx, 0.4, 3.45, .36)
@@ -134,11 +134,11 @@ const GLASS = {
       + `<path class="dt" d="M${cx - 3.9} ${h - 0.05}Q${cx} ${h + 0.55} ${cx + 3.9} ${h - 0.05}"/>` + arcFront(cx, 3.2, 5.45, .5, 'lq')
       + `<path class="dt" d="M${cx - 4.9} 5.0Q${cx - 5.4} 7.8 ${cx - 3.9} 9.8"/>`
   } },
-  negroni: { w: 8.4, d: h => tumbler({ w: 8.4, h, topHw: 3.9, botHw: 3.3, base: 1.5, liq: 1.6, flutes: 6, fluteFrom: 0.45 }) },
-  whiskey: { w: 9, d: h => tumbler({ w: 9, h, topHw: 4.1, botHw: 3.8, base: 1.9, liq: 2.4, flutes: 0,
-    extra: `<circle class="dt" cx="4.5" cy="${f1(h - 4.3)}" r="2.1"/>` }) },
-  artdeco: { w: 7.4, d: h => tumbler({ w: 7.4, h, topHw: 3.2, botHw: 2.9, base: 1.4, liq: 2.0, flutes: 5, fluteFrom: 0.12 }) },
-  collins: { w: 6.8, d: h => tumbler({ w: 6.8, h, topHw: 2.9, botHw: 2.65, base: 0.7, liq: 1.9, flutes: 0 }) },
+  negroni: { w: 7.6, d: h => tumbler({ w: 7.6, h, topHw: 3.6, botHw: 3.2, base: 1.5, liq: 1.6, flutes: 6, fluteFrom: 0.45 }) },
+  whiskey: { w: 7.4, d: h => tumbler({ w: 7.4, h, topHw: 3.5, botHw: 3.4, base: 1.9, liq: 2.4, flutes: 0,
+    extra: `<circle class="dt" cx="3.7" cy="${f1(h - 4.3)}" r="1.9"/>` }) },
+  artdeco: { w: 7.0, d: h => tumbler({ w: 7.0, h, topHw: 3.45, botHw: 3.05, base: 1.4, liq: 2.0, flutes: 5, fluteFrom: 0.12 }) },
+  collins: { w: 7.4, d: h => tumbler({ w: 7.4, h, topHw: 3.6, botHw: 3.1, base: 0.7, liq: 1.9, flutes: 0 }) },
   mug: { w: 12.4, d: h => {
     const cx = 4.8
     return `<path d="M${cx - 4.5} 0.4C${cx - 4.8} 3 ${cx - 4.8} 7 ${cx - 4.4} ${h - .4}Q${cx - 4.3} ${h} ${cx - 3.9} ${h}H${cx + 3.9}Q${cx + 4.3} ${h} ${cx + 4.4} ${h - .4}C${cx + 4.8} 7 ${cx + 4.8} 3 ${cx + 4.5} 0.4"/>` + ell(cx, 0.4, 4.5, .46)
