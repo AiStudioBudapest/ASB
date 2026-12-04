@@ -75,7 +75,7 @@ function Home({ lang }: { lang: Lang }) {
   return (
     <>
       <section className="relative flex min-h-[100svh] items-end overflow-hidden pb-14 pt-32 sm:pb-20">
-        <HeroMedia image="/images/site/hero.jpg" video={site.heroVideo || undefined} alt="" />
+        <HeroMedia image="/images/site/anthony-hero.jpg" video={site.heroVideo || undefined} alt="" />
         <div className="wrap relative">
           <p className="eyebrow">{d.brand.tagline}</p>
           <h1 className="mt-6 font-display text-[clamp(3rem,11vw,10.5rem)] leading-[0.92] tracking-tight">{d.hero.headline}</h1>
@@ -363,8 +363,7 @@ function About({ lang }: { lang: Lang }) {
           <Reveal className="lg:col-span-5">
             <div className="relative aspect-[4/5] overflow-hidden bg-anthracite">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/images/site/about-portrait.jpg" alt={a.portraitAlt} width={1200} height={1500} loading="lazy" className="h-full w-full object-cover" />
-              <span className="badge absolute left-3 top-3 whitespace-normal">{a.portraitNote}</span>
+              <img src="/images/site/anthony-portrait.jpg" alt={a.portraitAlt} width={1000} height={1250} loading="lazy" className="h-full w-full object-cover" />
             </div>
           </Reveal>
           <Reveal className="lg:col-span-7" delay={100}>

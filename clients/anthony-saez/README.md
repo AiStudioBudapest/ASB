@@ -17,8 +17,8 @@ Les photos des domaines Portraits et Intérieurs sont de vraies photos (fournies
 
 | Fichier | Où il apparaît |
 |---|---|
-| `public/images/site/hero.jpg` (2400×1350) | grand visuel d'accueil |
-| `public/images/site/about-portrait.jpg` (1200×1500) | portrait de la page « À propos » |
+| `public/images/site/anthony-hero.jpg` (2400×1350) | grand visuel d'accueil (portrait d'Anthony à droite, fondu vers le noir à gauche) |
+| `public/images/site/anthony-portrait.jpg` (1000×1250) | portrait de la page « À propos » |
 | `public/images/site/og.jpg` (1200×630) | aperçu sur WhatsApp, Facebook, LinkedIn |
 | `public/images/areas/real-estate.jpg`, `portraits.jpg`, `business.jpg`, `hospitality.jpg` | les 4 grands blocs (accueil, services) |
 

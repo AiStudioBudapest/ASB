@@ -23,7 +23,7 @@ h1, h2, h3, h4 { overflow-wrap: anywhere; }
 
 @layer components {
   .wrap { @apply mx-auto w-full max-w-[1480px] px-5 sm:px-8 lg:px-14; }
-  .eyebrow { @apply text-[11px] font-medium uppercase tracking-[0.24em] text-beige; }
+  .eyebrow { @apply text-[11px] font-medium uppercase tracking-[0.24em] text-amber; }
   .display { @apply font-display font-normal leading-[1.02] tracking-tight; }
   .h-xl { @apply display text-[clamp(2.6rem,8vw,7.5rem)]; }
   .h-lg { @apply display text-[clamp(2.1rem,5vw,4.6rem)]; }
