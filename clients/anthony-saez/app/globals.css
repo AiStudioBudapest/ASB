@@ -64,3 +64,22 @@ h1, h2, h3, h4 { overflow-wrap: anywhere; }
 .light { @apply bg-bone text-ink; color-scheme: light; }
 .light .eyebrow { @apply text-graphite; }
 .light .lead { @apply text-graphite; }
+
+/* Hero en particules : défilement collant. --p (0 à 1) est posé par ParticleHero sur la section. */
+.hero-particles { --p: 0; height: 330svh; }
+.hero-particles .hero-stage { position: sticky; top: 0; height: 100svh; }
+.hero-particles .hero-title { transform: translate3d(0, calc(var(--p) * -14svh), 0); opacity: clamp(0, calc(1 - var(--p) * 6), 1); }
+.hero-particles .hero-copy { opacity: clamp(0, calc(1 - var(--p) * 7), 1); }
+.hero-particles .hero-fade { opacity: clamp(0, calc(1 - var(--p) * 4), 1); }
+.hero-particles .hero-cards > * { opacity: min(clamp(0, calc((var(--p) - 0.24) * 9), 1), clamp(0, calc((0.64 - var(--p)) * 9), 1)); transform: translate3d(0, calc((0.3 - var(--p)) * 40px), 0); }
+.hero-particles .hero-statement { opacity: clamp(0, calc((var(--p) - 0.68) * 8), 1); transform: translate3d(0, calc((0.8 - var(--p)) * 60px), 0); }
+@media (min-width: 1024px) {
+  .hero-particles .hero-cards > [data-i="0"], .hero-particles .hero-cards > [data-i="1"] { top: 0; }
+  .hero-particles .hero-cards > [data-i="2"], .hero-particles .hero-cards > [data-i="3"] { top: 17rem; }
+}
+.glass { background: rgba(241, 237, 230, 0.07); border: 1px solid rgba(241, 237, 230, 0.16); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-radius: 14px; }
+@media (prefers-reduced-motion: reduce) {
+  .hero-particles { height: auto; }
+  .hero-particles .hero-stage { position: relative; }
+  .hero-particles .hero-cards, .hero-particles .hero-statement { display: none; }
+}

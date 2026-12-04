@@ -17,7 +17,7 @@ Les photos des domaines Portraits et Intérieurs sont de vraies photos (fournies
 
 | Fichier | Où il apparaît |
 |---|---|
-| `public/images/site/anthony-hero.jpg` (2400×1350) | grand visuel d'accueil (portrait d'Anthony à droite, fondu vers le noir à gauche) |
+| `public/images/site/anthony-particles.png` (240×240) | masque du portrait en particules de l’accueil (alpha = silhouette, rouge = luminosité, bleu = reflet doré). Pour changer de photo, regénérer ce masque |
 | `public/images/site/anthony-portrait.jpg` (1000×1250) | portrait de la page « À propos » |
 | `public/images/site/og.jpg` (1200×630) | aperçu sur WhatsApp, Facebook, LinkedIn |
 | `public/images/areas/real-estate.jpg`, `portraits.jpg`, `business.jpg`, `hospitality.jpg` | les 4 grands blocs (accueil, services) |
@@ -42,7 +42,6 @@ Les fichiers dont le nom commence par `_` sont ignorés.
 | `baseUrl` | adresse finale du site (SEO, sitemap, aperçus) — à mettre à jour avec le vrai domaine |
 | `email`, `phone`, `instagram` | affichés dans le pied de page et la page Contact **seulement s'ils sont remplis** (rien n'est inventé) |
 | `formEndpoint` | adresse qui reçoit le formulaire de contact (voir ci-dessous) |
-| `heroVideo` | chemin d'une vidéo d'accueil en boucle (ex. `/video/hero.mp4`, ≤ 3 Mo conseillé) ; vide = image |
 | `analytics.googleAnalyticsId` | identifiant `G-XXXXXXX` pour activer Google Analytics |
 | `analytics.googleSearchConsoleToken` | code de vérification Google Search Console |
 
