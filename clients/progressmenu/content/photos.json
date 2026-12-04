@@ -15,13 +15,17 @@
       "scene": "negroni",
       "seq": {
         "dir": "assets/seq/negroni",
-        "cartoon": [0.2217, 0.86, 0.7667]
+        "cartoon": [
+          0.2217,
+          0.86,
+          0.7667
+        ]
       },
       "layers": [
         {
           "t": "orange",
           "n": {
-            "hu": "Narancs\u00adkarika",
+            "hu": "Narancs­karika",
             "en": "Orange slice",
             "fr": "Rondelle d’orange"
           }
@@ -110,5 +114,26 @@
     "Lemonade « maison »",
     "Elderberry lemonade",
     "Raspberry lemonade"
-  ]
+  ],
+  "_glasses": "Taille des verres (essai du 04/12/2026). cm = hauteur réelle, cl = contenance, t = forme (coupe, tumbler, ballon). VALEURS PROVISOIRES (tailles habituelles) à valider par le client avant de généraliser ; 'prov': true les marque. Toutes les silhouettes sont à la même échelle.",
+  "glasses": {
+    "Revolver": {
+      "t": "coupe",
+      "cm": 14,
+      "cl": 15,
+      "prov": true
+    },
+    "Old Fashioned": {
+      "t": "tumbler",
+      "cm": 9,
+      "cl": 30,
+      "prov": true
+    },
+    "Paradise GT": {
+      "t": "ballon",
+      "cm": 20,
+      "cl": 65,
+      "prov": true
+    }
+  }
 }
