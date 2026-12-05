@@ -283,7 +283,7 @@ address{font:400 clamp(24px,2vw,30px)/1.2 var(--serif);font-style:normal}
 
 .ck-spreads{display:grid;gap:clamp(70px,9vw,140px);padding-bottom:clamp(90px,11vw,160px)}
 .spread{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(30px,6vw,110px);align-items:center}
-.spread figure img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.spread figure img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
 .spread-r figure{order:2}
 .spread h2{margin-bottom:20px}
 
