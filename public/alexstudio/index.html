@@ -722,6 +722,10 @@ section.band .about p{padding:calc(26*var(--u)) calc(32*var(--u));border:1px sol
 @keyframes chooseBob{0%,100%{transform:translateY(0);}50%{transform:translateY(5px);}}
 @media (prefers-reduced-motion:reduce){.pricing-tab,.tab-go{animation:none;}}
 .pricing-panel[hidden]{display:none;}
+/* The 3-site showcase now lives inside the business panel (only shown after "Business"): compact, not a full screen. */
+#pricingBiz .stage{min-height:0;padding:0 0 calc(50*var(--u));transform:none;}
+#pricingBiz .showcase{padding-top:0;}
+#pricingChoose{scroll-margin-top:calc(140*var(--u));}
 #pricing:not(.has-choice) #pricingAddon,#pricing:not(.has-choice) .pricing-note{display:none;}
 @media (max-width:640px){
   .choose-q{font-size:calc(26*var(--u));}
@@ -1251,7 +1255,22 @@ html.soft-gl *,html.soft-gl *::before,html.soft-gl *::after{backdrop-filter:none
   </div>
 </section>
 
-<main id="showcase" class="stage showcase enter">
+<section class="band" id="pricing">
+  <div class="band-head band-reveal">
+    <span class="eyebrow" data-i18n="pricingEyebrow">Csomagok és árak</span>
+    <h2 data-i18n="pricingH2">Három szint, egyértelmű árakkal</h2>
+    <p class="pricing-lead" data-i18n="pricingP">Válaszd a vállalkozásodhoz illő szintet — mindegyik rögzített tartalommal, nem induló ártól.</p>
+  </div>
+  <div class="pricing-choose band-reveal" id="pricingChoose">
+    <p class="choose-q" data-i18n="chooseQ">Ki vagy te?</p>
+    <div class="pricing-tabs" role="tablist" aria-label="Csomagtípus" data-i18n-aria="tabsAria">
+      <button type="button" class="pricing-tab" role="tab" id="tabBiz" aria-selected="false" aria-controls="pricingBiz" data-tab="biz" tabindex="0"><span class="tab-ico" aria-hidden="true">💼</span><span class="tab-title" data-i18n="tabBiz">Vállalkozás / Egyéni vállalkozó</span><span class="tab-sub" data-i18n="tabBizSub">Üzlet, szolgáltatás, szabadúszó</span><span class="tab-go" aria-hidden="true">▾</span></button>
+      <button type="button" class="pricing-tab" role="tab" id="tabClubs" aria-selected="false" aria-controls="clubs" data-tab="clubs" tabindex="0"><span class="tab-ico" aria-hidden="true">🏆</span><span class="tab-title" data-i18n="tabClubs">Sportklub</span><span class="tab-sub" data-i18n="tabClubsSub">Egyesület, csapat, edzőterem</span><span class="tab-go" aria-hidden="true">▾</span></button>
+    </div>
+    <p class="choose-hint" data-i18n="chooseHint">Kattints az egyikre az ajánlatok megtekintéséhez</p>
+  </div>
+  <div class="pricing-panel" id="pricingBiz" role="tabpanel" aria-labelledby="tabBiz" hidden>
+<div id="showcase" class="stage showcase enter">
   <div class="headline-group" id="headlineGroup">
     <h1 class="headline" id="headline" aria-live="polite">
       <span class="mask"><span style="--d:.05s">PRÉMIUM</span></span>
@@ -1297,12 +1316,8 @@ html.soft-gl *,html.soft-gl *::before,html.soft-gl *::after{backdrop-filter:none
     <span id="metaCategory">PRÉMIUM WEBOLDAL</span>
     <span class="dash"></span>
   </div>
+</div>
 
-  <a href="#pricing" class="scroll-arrow" aria-label="Görgess az árak megtekintéséhez" data-i18n-aria="scrollArrowAria">
-    <span class="scroll-arrow-label" data-i18n="scrollArrowLabel">Árak</span>
-    <span class="scroll-arrow-chevrons" aria-hidden="true"><span></span><span></span><span></span></span>
-  </a>
-</main>
 
 <!-- Persistent live-preview iframes. They are moved between slots by the
      switcher script — never destroyed, never re-sourced — so no project
@@ -1327,22 +1342,6 @@ html.soft-gl *,html.soft-gl *::before,html.soft-gl *::after{backdrop-filter:none
     </div>
   </div>
 </div>
-
-<section class="band" id="pricing">
-  <div class="band-head band-reveal">
-    <span class="eyebrow" data-i18n="pricingEyebrow">Csomagok és árak</span>
-    <h2 data-i18n="pricingH2">Három szint, egyértelmű árakkal</h2>
-    <p class="pricing-lead" data-i18n="pricingP">Válaszd a vállalkozásodhoz illő szintet — mindegyik rögzített tartalommal, nem induló ártól.</p>
-  </div>
-  <div class="pricing-choose band-reveal" id="pricingChoose">
-    <p class="choose-q" data-i18n="chooseQ">Ki vagy te?</p>
-    <div class="pricing-tabs" role="tablist" aria-label="Csomagtípus" data-i18n-aria="tabsAria">
-      <button type="button" class="pricing-tab" role="tab" id="tabBiz" aria-selected="false" aria-controls="pricingBiz" data-tab="biz" tabindex="0"><span class="tab-ico" aria-hidden="true">💼</span><span class="tab-title" data-i18n="tabBiz">Vállalkozás / Egyéni vállalkozó</span><span class="tab-sub" data-i18n="tabBizSub">Üzlet, szolgáltatás, szabadúszó</span><span class="tab-go" aria-hidden="true">▾</span></button>
-      <button type="button" class="pricing-tab" role="tab" id="tabClubs" aria-selected="false" aria-controls="clubs" data-tab="clubs" tabindex="0"><span class="tab-ico" aria-hidden="true">🏆</span><span class="tab-title" data-i18n="tabClubs">Sportklub</span><span class="tab-sub" data-i18n="tabClubsSub">Egyesület, csapat, edzőterem</span><span class="tab-go" aria-hidden="true">▾</span></button>
-    </div>
-    <p class="choose-hint" data-i18n="chooseHint">Kattints az egyikre az ajánlatok megtekintéséhez</p>
-  </div>
-  <div class="pricing-panel" id="pricingBiz" role="tabpanel" aria-labelledby="tabBiz" hidden>
   <div class="pricing-grid">
     <div class="pricing-card band-reveal">
       <h3 id="planEssName" data-i18n="planEss">Esszencia</h3>
@@ -2998,7 +2997,7 @@ applyLang(currentLang);
     });
   }
   /* Desktop: start right away (nothing heavy competes with them any more). */
-  if(!window.matchMedia('(max-width:1024px), (pointer:coarse)').matches){ loadFrames(); return; }
+  if(!window.matchMedia('(max-width:1024px), (pointer:coarse)').matches){ window.aisLoadFrames = loadFrames; return; }
   /* Phones / tablets / touch: each demo is a whole 1440 px website (the Prémium one with animations and a video) drawn
      scaled down. Three of them alive at once, plus the page's own scroll effects, exhausted the memory of phones and the
      browser tab crashed when the page was scrolled fast. So only ONE demo is ever alive: the featured (centre) one, and
@@ -3112,6 +3111,7 @@ if(logoLink){
   }
   function jumpTo(id, smooth){
     if(id === 'clubs') setPricingTab('clubs');
+    if(id === 'showcase') setPricingTab('biz');
     var el = id === 'top' ? null : document.getElementById(id);
     if(id !== 'top' && !el) return false;
     /* html{scroll-behavior:smooth} is what makes a plain scroll smooth; an
@@ -3165,12 +3165,18 @@ function setPricingTab(which){
     var on = (b.getAttribute('data-tab') === 'biz') === biz;
     b.classList.toggle('is-on', on); b.setAttribute('aria-selected', on ? 'true' : 'false');
   });
+  if(biz && window.aisLoadFrames){ window.aisLoadFrames(); window.aisLoadFrames = null; } /* desktop: demos load only once "Business" is chosen */
+  rescaleAll(); requestAnimationFrame(rescaleAll);
   window.dispatchEvent(new Event('scroll')); /* recompute the reveal values of the newly shown cards */
 }
 (function(){
   var tabs = document.querySelectorAll('.pricing-tab');
   tabs.forEach(function(b, i){
-    b.addEventListener('click', function(){ setPricingTab(b.getAttribute('data-tab')); });
+    b.addEventListener('click', function(){
+      setPricingTab(b.getAttribute('data-tab'));
+      var ch = document.getElementById('pricingChoose');
+      if(ch) ch.scrollIntoView({block:'start', behavior: reduceMotion ? 'auto' : 'smooth'});
+    });
   });
 })();
 
