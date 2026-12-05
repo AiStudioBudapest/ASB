@@ -813,16 +813,20 @@ section.band .about p{padding:calc(26*var(--u)) calc(32*var(--u));border:1px sol
 }
 @media (max-width:640px){
   .cx{margin-top:calc(36*var(--u));}
-  .cx-grid{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;padding:4px 2px 12px;scrollbar-width:none;}
-  .cx-grid::-webkit-scrollbar{display:none;}
-  .cx-card{flex:0 0 82%;scroll-snap-align:center;}
-  .cx-shot{aspect-ratio:4/3.4;}
+  /* Téléphone : pile de grandes cartes pleine largeur qui se recouvrent au défilement vertical (CSS seul, aucun défilement horizontal) */
+  .cx-grid{display:flex;flex-direction:column;gap:18px;overflow:visible;padding:0 0 6px;}
+  .cx-card{--n:0;position:sticky;top:calc(72px + var(--n)*14px);padding:10px 10px 14px;border-radius:20px;background:#0c0e1a;border:1px solid color-mix(in srgb,var(--acc) 38%,rgba(255,255,255,.1));box-shadow:0 -14px 34px -14px rgba(0,0,0,.85),0 0 28px -14px var(--acc);}
+  .cx-card:nth-child(2){--n:1}.cx-card:nth-child(3){--n:2}.cx-card:nth-child(4){--n:3}
+  .cx-ready .cx-card:not(.is-in){transform:none;}
+  .cx-frame{border-radius:14px;}
+  .cx-shot{aspect-ratio:4/4.3;}
+  .cx-cap{margin-top:12px;padding:0 6px;justify-content:space-between;}
   .cx-head h3{font-size:clamp(22px,6.4vw,28px);}
-  .cx-sport{font-size:19px;}
-  .cx-dots{display:flex;justify-content:center;gap:8px;margin-top:6px;}
-  .cx-dots button{width:8px;height:8px;padding:0;border:0;border-radius:99px;background:rgba(255,255,255,.28);transition:width .25s,background .25s;position:relative;}
-  .cx-dots button::after{content:"";position:absolute;inset:-18px -6px;}
-  .cx-dots button.on{width:22px;background:#34d399;}
+  .cx-sport{font-size:20px;}
+  .cx-dots{display:none;}
+  .cx-lb{padding:0;}
+  .cx-lb-card{height:100%;max-height:100%;border-radius:0;border:0;}
+  .cx-lb-scroll{flex:1;min-height:0;}
 }
 @media (prefers-reduced-motion:reduce){.cx-card,.cx-frame,.cx-shot img{transition:none!important;}.cx-ready .cx-card:not(.is-in){opacity:1;transform:none;}}
 /* lightbox */
@@ -831,7 +835,7 @@ section.band .about p{padding:calc(26*var(--u)) calc(32*var(--u));border:1px sol
 .cx-lb-card{position:relative;width:min(1100px,100%);max-height:100%;display:flex;flex-direction:column;border-radius:14px;overflow:hidden;background:#0a0c14;border:1px solid rgba(255,255,255,.18);}
 .cx-lb-top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px 10px 16px;border-bottom:1px solid rgba(255,255,255,.1);color:#fff;font-size:14px;}
 .cx-lb-top button{flex:none;width:44px;height:44px;border:0;border-radius:50%;background:rgba(255,255,255,.1);color:#fff;font-size:22px;line-height:1;cursor:pointer;}
-.cx-lb-scroll{overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;}
+.cx-lb-scroll{touch-action:pan-y;overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;}
 .cx-lb-scroll img{display:block;width:100%;height:auto;}
 .cx-lb-note{margin:0;padding:10px 16px;font-size:12px;color:#aab3c0;border-top:1px solid rgba(255,255,255,.1);}
 
@@ -1442,28 +1446,28 @@ html.soft-gl *,html.soft-gl *::before,html.soft-gl *::after{backdrop-filter:none
       <li class="cx-card" style="--acc:#fbbf24;--y0:0%;--y1:30%">
         <button type="button" class="cx-open" data-full="/alexstudio/clubs/hockey-1200.webp" data-k="1" data-i18n-aria="clubExOpen1" aria-label="Nagyítás: Jégkorong">
           <span class="cx-frame"><span class="cx-bar" aria-hidden="true"><i></i><i></i><i></i></span>
-          <span class="cx-shot"><img src="/alexstudio/clubs/hockey-800.webp" srcset="/alexstudio/clubs/hockey-480.webp 480w,/alexstudio/clubs/hockey-800.webp 800w,/alexstudio/clubs/hockey-1200.webp 1200w" sizes="(max-width:640px) 82vw,(max-width:1150px) 46vw,540px" width="1448" height="1086" loading="lazy" decoding="async" data-i18n-alt="clubExAlt1" alt="Jégkorong – példa sportklub weboldal"><span class="cx-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4M11 8v6M8 11h6"/></svg><span data-i18n="clubExZoom">Nagyítás</span></span></span></span>
+          <span class="cx-shot"><img src="/alexstudio/clubs/hockey-800.webp" srcset="/alexstudio/clubs/hockey-480.webp 480w,/alexstudio/clubs/hockey-800.webp 800w,/alexstudio/clubs/hockey-1200.webp 1200w" sizes="(max-width:640px) 92vw,(max-width:1150px) 46vw,540px" width="1448" height="1086" loading="lazy" decoding="async" data-i18n-alt="clubExAlt1" alt="Jégkorong – példa sportklub weboldal"><span class="cx-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4M11 8v6M8 11h6"/></svg><span data-i18n="clubExZoom">Nagyítás</span></span></span></span>
         </button>
         <div class="cx-cap"><span class="cx-sport" data-i18n="clubEx1Sport">Jégkorong</span><span class="cx-pal" data-i18n="clubEx1Color">fekete és sárga</span></div>
       </li>
       <li class="cx-card" style="--acc:#ef4444;--y0:0%;--y1:55%">
         <button type="button" class="cx-open" data-full="/alexstudio/clubs/football-1200.webp" data-k="2" data-i18n-aria="clubExOpen2" aria-label="Nagyítás: Labdarúgás">
           <span class="cx-frame"><span class="cx-bar" aria-hidden="true"><i></i><i></i><i></i></span>
-          <span class="cx-shot"><img src="/alexstudio/clubs/football-800.webp" srcset="/alexstudio/clubs/football-480.webp 480w,/alexstudio/clubs/football-800.webp 800w,/alexstudio/clubs/football-1200.webp 1200w" sizes="(max-width:640px) 82vw,(max-width:1150px) 46vw,540px" width="1205" height="1305" loading="lazy" decoding="async" data-i18n-alt="clubExAlt2" alt="Labdarúgás – példa sportklub weboldal"><span class="cx-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4M11 8v6M8 11h6"/></svg><span data-i18n="clubExZoom">Nagyítás</span></span></span></span>
+          <span class="cx-shot"><img src="/alexstudio/clubs/football-800.webp" srcset="/alexstudio/clubs/football-480.webp 480w,/alexstudio/clubs/football-800.webp 800w,/alexstudio/clubs/football-1200.webp 1200w" sizes="(max-width:640px) 92vw,(max-width:1150px) 46vw,540px" width="1205" height="1305" loading="lazy" decoding="async" data-i18n-alt="clubExAlt2" alt="Labdarúgás – példa sportklub weboldal"><span class="cx-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4M11 8v6M8 11h6"/></svg><span data-i18n="clubExZoom">Nagyítás</span></span></span></span>
         </button>
         <div class="cx-cap"><span class="cx-sport" data-i18n="clubEx2Sport">Labdarúgás</span><span class="cx-pal" data-i18n="clubEx2Color">fekete és piros</span></div>
       </li>
       <li class="cx-card" style="--acc:#e0172b;--y0:0%;--y1:45%">
         <button type="button" class="cx-open" data-full="/alexstudio/clubs/mma-1200.webp" data-k="3" data-i18n-aria="clubExOpen3" aria-label="Nagyítás: MMA">
           <span class="cx-frame"><span class="cx-bar" aria-hidden="true"><i></i><i></i><i></i></span>
-          <span class="cx-shot"><img src="/alexstudio/clubs/mma-800.webp" srcset="/alexstudio/clubs/mma-480.webp 480w,/alexstudio/clubs/mma-800.webp 800w,/alexstudio/clubs/mma-1200.webp 1200w" sizes="(max-width:640px) 82vw,(max-width:1150px) 46vw,540px" width="1200" height="1254" loading="lazy" decoding="async" data-i18n-alt="clubExAlt3" alt="MMA – példa sportklub weboldal"><span class="cx-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4M11 8v6M8 11h6"/></svg><span data-i18n="clubExZoom">Nagyítás</span></span></span></span>
+          <span class="cx-shot"><img src="/alexstudio/clubs/mma-800.webp" srcset="/alexstudio/clubs/mma-480.webp 480w,/alexstudio/clubs/mma-800.webp 800w,/alexstudio/clubs/mma-1200.webp 1200w" sizes="(max-width:640px) 92vw,(max-width:1150px) 46vw,540px" width="1200" height="1254" loading="lazy" decoding="async" data-i18n-alt="clubExAlt3" alt="MMA – példa sportklub weboldal"><span class="cx-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4M11 8v6M8 11h6"/></svg><span data-i18n="clubExZoom">Nagyítás</span></span></span></span>
         </button>
         <div class="cx-cap"><span class="cx-sport" data-i18n="clubEx3Sport">MMA</span><span class="cx-pal" data-i18n="clubEx3Color">fekete és piros</span></div>
       </li>
       <li class="cx-card" style="--acc:#38bdf8;--y0:0%;--y1:45%">
         <button type="button" class="cx-open" data-full="/alexstudio/clubs/waterpolo-1200.webp" data-k="4" data-i18n-aria="clubExOpen4" aria-label="Nagyítás: Vízilabda">
           <span class="cx-frame"><span class="cx-bar" aria-hidden="true"><i></i><i></i><i></i></span>
-          <span class="cx-shot"><img src="/alexstudio/clubs/waterpolo-800.webp" srcset="/alexstudio/clubs/waterpolo-480.webp 480w,/alexstudio/clubs/waterpolo-800.webp 800w,/alexstudio/clubs/waterpolo-1200.webp 1200w" sizes="(max-width:640px) 82vw,(max-width:1150px) 46vw,540px" width="1254" height="1254" loading="lazy" decoding="async" data-i18n-alt="clubExAlt4" alt="Vízilabda – példa sportklub weboldal"><span class="cx-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4M11 8v6M8 11h6"/></svg><span data-i18n="clubExZoom">Nagyítás</span></span></span></span>
+          <span class="cx-shot"><img src="/alexstudio/clubs/waterpolo-800.webp" srcset="/alexstudio/clubs/waterpolo-480.webp 480w,/alexstudio/clubs/waterpolo-800.webp 800w,/alexstudio/clubs/waterpolo-1200.webp 1200w" sizes="(max-width:640px) 92vw,(max-width:1150px) 46vw,540px" width="1254" height="1254" loading="lazy" decoding="async" data-i18n-alt="clubExAlt4" alt="Vízilabda – példa sportklub weboldal"><span class="cx-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4M11 8v6M8 11h6"/></svg><span data-i18n="clubExZoom">Nagyítás</span></span></span></span>
         </button>
         <div class="cx-cap"><span class="cx-sport" data-i18n="clubEx4Sport">Vízilabda</span><span class="cx-pal" data-i18n="clubEx4Color">neonkék</span></div>
       </li>
