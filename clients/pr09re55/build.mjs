@@ -57,6 +57,7 @@ for (const h of HL.shop) { img(h.image); if (!slugs.has(h.product)) throw new Er
 for (const h of HL.drinks) { img(h.image); menuItem(h.menu); }
 for (const f of [...(HL.shopFeatures || []), ...(HL.drinksFeatures || [])]) { img(f.image + '.webp'); img(f.image + '-640.webp'); }
 for (const c of COCKTAILS.classics) menuItem(c);
+for (const c of COCKTAILS.pageItems) { menuItem(c.menu); img(c.image + '.webp'); img(c.image + '-640.webp'); }
 
 
 /* ---------------- Routes: one path per page and language ---------------- */
@@ -523,7 +524,7 @@ function product(p, l) {
 function cocktailsPage(l) {
   const t = UI[l], path = ROUTES.cocktails[l];
   const groups = ['koktelok', 'long-drinks', 'nyari'].map(slug => { const pg = MENU.pages.find(x => x.slug === slug); return { title: tx(pg.title, l), items: pg.sections[0].items }; });
-  const featured = COCKTAILS.classics.map((ref, i) => ({ ...menuItem(ref).it, image: COCKTAILS.items[i].image }));
+  const featured = COCKTAILS.pageItems.map(c => ({ ...menuItem(c.menu).it, image: c.image, alt: HL.drinksFeatures.find(f => f.image === c.image)?.alt }));
   const card = (it, n) => `<li class="cg-card cg-${n % 4}"><h3>${esc(tx(it.name, l))}</h3>${it.desc ? `<p>${esc(tx(it.desc, l))}</p>` : ''}<p class="cg-price">${menuNum(it.prices[0])} Ft</p></li>`;
   const body = `
 <section class="page-head wrap">
@@ -533,7 +534,7 @@ function cocktailsPage(l) {
 </section>
 <section class="ck-spreads wrap">
   ${featured.map((c, i) => `<article class="spread ${i % 2 ? 'spread-r' : ''}">
-    <figure class="reveal-img"><img src="${asset(path, 'img/' + c.image)}" alt="${esc(tx(c.name, l))}" loading="lazy"></figure>
+    <figure class="reveal-img"><img src="${asset(path, 'img/' + c.image + '.webp')}" srcset="${asset(path, 'img/' + c.image + '-640.webp')} 800w, ${asset(path, 'img/' + c.image + '.webp')} 1620w" sizes="(min-width:821px) 46vw, 92vw" width="1620" height="2025" alt="${esc(c.alt ? tx(c.alt, l) : tx(c.name, l))}" loading="lazy" decoding="async"></figure>
     <div><p class="ck-n">N° ${i + 1}</p><h2>${esc(tx(c.name, l))}</h2>${c.desc ? `<p class="label">${esc(t.ingredients)}</p><p class="lede">${esc(tx(c.desc, l))}</p>` : ''}<p class="ck-price">${menuNum(c.prices[0])} Ft</p></div>
   </article>`).join('')}
 </section>

@@ -12,6 +12,12 @@
       "image": "ck-french-75.webp"
     }
   ],
+  "_pageInfo": "A Koktélok oldal 3 nagy fotója: a Bar highlight fotói (highlights.json > drinksFeatures, a kép neve alapján). A név, az összetevők és az ár a menu.json-ból jön.",
+  "pageItems": [
+    { "image": "hl-manhattan", "menu": ["koktelok", "Manhattan"] },
+    { "image": "hl-negroni", "menu": ["koktelok", "Negroni"] },
+    { "image": "hl-espresso", "menu": ["koktelok", "Espresso Martini"] }
+  ],
   "_classicsInfo": "A főoldal 3 klasszikusa: [itallap-oldal slugja, koktél neve a menu.json szerint]. Az ügyféllel megerősítendő (2026-10-31).",
   "classics": [
     [
