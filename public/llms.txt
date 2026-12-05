@@ -1,6 +1,6 @@
 # AiStudioBudapest
 
-> Web design agency in Budapest, Hungary, run by two founders (Alex and Theo). Builds custom websites in fixed-scope tiers (plus a dedicated offer for sports clubs) — Esszencia, Presztízs, Prémium — each shown as a live, interactive prototype rather than a screenshot. Primary site language is Hungarian; the site also offers English, French, Spanish and German via a language switcher.
+> Web design agency in Budapest, Hungary, run by two founders (Alex and Theo). Builds custom websites in fixed-scope tiers (plus a dedicated offer for sports clubs) — Esszencia, Presztízs, Prémium — each shown as a live, interactive prototype rather than a screenshot. Primary site language is Hungarian; the site also offers English, French, Spanish, German and Russian via a language switcher.
 
 ## Services and pricing (Hungarian forint, VAT/tax status not implied by this file)
 
