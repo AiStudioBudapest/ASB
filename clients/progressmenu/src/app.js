@@ -3,6 +3,13 @@
   var reduce = matchMedia('(prefers-reduced-motion:reduce)').matches
   var fine = matchMedia('(hover:hover) and (pointer:fine)').matches
 
+  // toujours ouvrir tout en haut (pas de restauration du défilement du navigateur)
+  try { history.scrollRestoration = 'manual' } catch (e) {}
+  function toTop() { scrollTo(0, 0) }
+  toTop()
+  addEventListener('load', function () { toTop(); setTimeout(toTop, 120) })
+  addEventListener('pageshow', function (e) { if (e.persisted) toTop() })
+
   // langue
   var btns = [].slice.call(d.querySelectorAll('[data-set-l]'))
   var siteBtn = d.querySelector('[data-site-btn]'), SITE = { hu: 'https://pr09re55.com/', en: 'https://pr09re55.com/en/', fr: 'https://pr09re55.com/fr/' }
