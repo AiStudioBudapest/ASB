@@ -772,6 +772,65 @@ section.band .about p{padding:calc(26*var(--u)) calc(32*var(--u));border:1px sol
   .pricing-club{padding:calc(20*var(--u)) calc(16*var(--u));}
 }
 
+/* Club website examples (Club tab, under the Bajnok band). Illustrative mock-ups, 2 x 2 grid; swipeable row on phones. */
+.cx{max-width:calc(1100*var(--u));margin:calc(46*var(--u)) auto 0;}
+.cx-head{text-align:center;margin:0 auto calc(28*var(--u));max-width:62ch;}
+.cx-tag{display:inline-block;font-size:calc(11.5*var(--u));font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#34d399;}
+.cx-head h3{font-family:var(--serif);font-weight:400;font-size:calc(30*var(--u));margin:calc(8*var(--u)) 0 calc(8*var(--u));color:#fff;overflow-wrap:anywhere;}
+.cx-head p{margin:0;color:var(--muted);font-size:calc(15*var(--u));line-height:1.6;}
+.cx-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(24*var(--u));}
+.cx-card{--acc:#34d399;margin:0;min-width:0;transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1);}
+.cx-ready .cx-card:not(.is-in){opacity:0;transform:translateY(28px);}
+.cx-ready .cx-card:nth-child(2){transition-delay:.08s}.cx-ready .cx-card:nth-child(3){transition-delay:.16s}.cx-ready .cx-card:nth-child(4){transition-delay:.24s}
+.cx-open{display:block;width:100%;padding:0;margin:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:zoom-in;-webkit-tap-highlight-color:transparent;border-radius:calc(14*var(--u));}
+.cx-open:focus-visible{outline:2px solid var(--acc);outline-offset:4px;}
+.cx-frame{display:block;position:relative;border-radius:calc(14*var(--u));overflow:hidden;background:#0a0c14;border:1px solid rgba(255,255,255,.14);
+  box-shadow:0 18px 50px -18px rgba(0,0,0,.8),0 0 0 1px color-mix(in srgb,var(--acc) 0%,transparent);transition:box-shadow .35s ease,border-color .35s ease,transform .35s ease;}
+.cx-bar{display:flex;align-items:center;gap:6px;height:clamp(22px,calc(28*var(--u)),30px);padding:0 12px;background:rgba(255,255,255,.07);border-bottom:1px solid rgba(255,255,255,.1);}
+.cx-bar i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.28);}
+.cx-bar i:first-child{background:var(--acc);}
+.cx-shot{display:block;position:relative;aspect-ratio:16/10;overflow:hidden;}
+.cx-shot img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% var(--y0,0%);transition:object-position 5s cubic-bezier(.3,.1,.2,1);}
+.cx-shot::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 60%,rgba(5,1,14,.55));pointer-events:none;}
+.cx-zoom{position:absolute;right:12px;bottom:12px;z-index:2;display:flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;font-size:12.5px;font-weight:600;color:#fff;background:rgba(5,1,14,.7);border:1px solid color-mix(in srgb,var(--acc) 70%,transparent);opacity:.95;}
+.cx-zoom svg{width:14px;height:14px;}
+.cx-cap{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:calc(14*var(--u));padding:0 4px;}
+.cx-sport{font-family:var(--serif);font-size:calc(21*var(--u));color:#fff;line-height:1.2;}
+.cx-pal{display:inline-flex;align-items:center;gap:8px;font-size:calc(13.5*var(--u));color:var(--muted);}
+.cx-pal::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--acc);box-shadow:0 0 12px var(--acc);}
+.cx-foot{text-align:center;margin-top:calc(28*var(--u));}
+.cx-note{margin:calc(14*var(--u)) auto 0;max-width:70ch;color:#aab3c0;font-size:calc(12.5*var(--u));line-height:1.6;}
+.cx-dots{display:none;}
+@media (hover:hover){
+  .cx-open:hover .cx-frame{transform:translateY(-6px);border-color:var(--acc);box-shadow:0 26px 60px -16px rgba(0,0,0,.9),0 0 36px -6px var(--acc);}
+  .cx-open:hover .cx-shot img{object-position:50% var(--y1,100%);}
+  .cx-zoom{opacity:0;transition:opacity .25s;}
+  .cx-open:hover .cx-zoom,.cx-open:focus-visible .cx-zoom{opacity:1;}
+}
+@media (max-width:640px){
+  .cx{margin-top:calc(36*var(--u));}
+  .cx-grid{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;padding:4px 2px 12px;scrollbar-width:none;}
+  .cx-grid::-webkit-scrollbar{display:none;}
+  .cx-card{flex:0 0 82%;scroll-snap-align:center;}
+  .cx-shot{aspect-ratio:4/3.4;}
+  .cx-head h3{font-size:clamp(22px,6.4vw,28px);}
+  .cx-sport{font-size:19px;}
+  .cx-dots{display:flex;justify-content:center;gap:8px;margin-top:6px;}
+  .cx-dots button{width:8px;height:8px;padding:0;border:0;border-radius:99px;background:rgba(255,255,255,.28);transition:width .25s,background .25s;position:relative;}
+  .cx-dots button::after{content:"";position:absolute;inset:-18px -6px;}
+  .cx-dots button.on{width:22px;background:#34d399;}
+}
+@media (prefers-reduced-motion:reduce){.cx-card,.cx-frame,.cx-shot img{transition:none!important;}.cx-ready .cx-card:not(.is-in){opacity:1;transform:none;}}
+/* lightbox */
+.cx-lb{position:fixed;inset:0;z-index:2000;display:flex;align-items:center;justify-content:center;padding:max(12px,env(safe-area-inset-top)) 12px max(12px,env(safe-area-inset-bottom));background:rgba(3,2,10,.9);opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s;}
+.cx-lb.open{opacity:1;visibility:visible;}
+.cx-lb-card{position:relative;width:min(1100px,100%);max-height:100%;display:flex;flex-direction:column;border-radius:14px;overflow:hidden;background:#0a0c14;border:1px solid rgba(255,255,255,.18);}
+.cx-lb-top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px 10px 16px;border-bottom:1px solid rgba(255,255,255,.1);color:#fff;font-size:14px;}
+.cx-lb-top button{flex:none;width:44px;height:44px;border:0;border-radius:50%;background:rgba(255,255,255,.1);color:#fff;font-size:22px;line-height:1;cursor:pointer;}
+.cx-lb-scroll{overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;}
+.cx-lb-scroll img{display:block;width:100%;height:auto;}
+.cx-lb-note{margin:0;padding:10px 16px;font-size:12px;color:#aab3c0;border-top:1px solid rgba(255,255,255,.1);}
+
 /* Optional add-on (professional photographer), shown under the three tiers:
    dashed border + camera icon so it reads as "extra, on top of any tier". */
 .pricing-addon{max-width:calc(1100*var(--u));margin:calc(20*var(--u)) auto 0;display:flex;align-items:center;gap:calc(26*var(--u));
@@ -1098,6 +1157,11 @@ html.soft-gl *,html.soft-gl *::before,html.soft-gl *::after{backdrop-filter:none
 <div class="grain" aria-hidden="true"></div>
 <div class="particles" aria-hidden="true" id="particles"></div>
 <div id="warp" aria-hidden="true"></div>
+<div class="cx-lb" id="cxLb" role="dialog" aria-modal="true" aria-labelledby="cxLbTitle" aria-hidden="true">
+  <div class="cx-lb-card"><div class="cx-lb-top"><strong id="cxLbTitle"></strong><button type="button" id="cxLbClose" data-i18n-aria="clubExClose" aria-label="Bezárás">×</button></div>
+    <div class="cx-lb-scroll"><img id="cxLbImg" alt=""></div>
+    <p class="cx-lb-note" data-i18n="clubExNote">Illusztratív koncepciók.</p></div>
+</div>
 <div class="pm" id="projectModal" hidden>
   <div class="pm-backdrop" data-pm-close></div>
   <div class="pm-card" role="dialog" aria-modal="true" aria-labelledby="pmTitle" tabindex="-1">
@@ -1369,6 +1433,46 @@ html.soft-gl *,html.soft-gl *::before,html.soft-gl *::after{backdrop-filter:none
       <a class="btn-secondary" href="#contact" data-i18n="clubCta">Ajánlatkérés</a>
     </div>
   </div>
+  <section class="cx" id="clubExamples" aria-labelledby="cxTitle">
+    <div class="cx-head">
+      <span class="cx-tag" data-i18n="clubExTag">Stílusminták</span>
+      <h3 id="cxTitle" data-i18n="clubExTitle">Így nézhet ki a klubod weboldala</h3>
+      <p data-i18n="clubExSub">Négy példa különböző sportágakra és színvilágokra. A klubod színeire, logójára és fotóira szabjuk.</p>
+    </div>
+    <ul class="cx-grid" id="cxGrid">
+      <li class="cx-card" style="--acc:#fbbf24;--y0:0%;--y1:30%">
+        <button type="button" class="cx-open" data-full="/alexstudio/clubs/hockey-1200.webp" data-k="1" data-i18n-aria="clubExOpen1" aria-label="Nagyítás: Jégkorong">
+          <span class="cx-frame"><span class="cx-bar" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="cx-shot"><img src="/alexstudio/clubs/hockey-800.webp" srcset="/alexstudio/clubs/hockey-480.webp 480w,/alexstudio/clubs/hockey-800.webp 800w,/alexstudio/clubs/hockey-1200.webp 1200w" sizes="(max-width:640px) 82vw,(max-width:1150px) 46vw,540px" width="1448" height="1086" loading="lazy" decoding="async" data-i18n-alt="clubExAlt1" alt="Jégkorong – példa sportklub weboldal"><span class="cx-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4M11 8v6M8 11h6"/></svg><span data-i18n="clubExZoom">Nagyítás</span></span></span></span>
+        </button>
+        <div class="cx-cap"><span class="cx-sport" data-i18n="clubEx1Sport">Jégkorong</span><span class="cx-pal" data-i18n="clubEx1Color">fekete és sárga</span></div>
+      </li>
+      <li class="cx-card" style="--acc:#ef4444;--y0:0%;--y1:55%">
+        <button type="button" class="cx-open" data-full="/alexstudio/clubs/football-1200.webp" data-k="2" data-i18n-aria="clubExOpen2" aria-label="Nagyítás: Labdarúgás">
+          <span class="cx-frame"><span class="cx-bar" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="cx-shot"><img src="/alexstudio/clubs/football-800.webp" srcset="/alexstudio/clubs/football-480.webp 480w,/alexstudio/clubs/football-800.webp 800w,/alexstudio/clubs/football-1200.webp 1200w" sizes="(max-width:640px) 82vw,(max-width:1150px) 46vw,540px" width="1205" height="1305" loading="lazy" decoding="async" data-i18n-alt="clubExAlt2" alt="Labdarúgás – példa sportklub weboldal"><span class="cx-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4M11 8v6M8 11h6"/></svg><span data-i18n="clubExZoom">Nagyítás</span></span></span></span>
+        </button>
+        <div class="cx-cap"><span class="cx-sport" data-i18n="clubEx2Sport">Labdarúgás</span><span class="cx-pal" data-i18n="clubEx2Color">fekete és piros</span></div>
+      </li>
+      <li class="cx-card" style="--acc:#d4a64a;--y0:0%;--y1:45%">
+        <button type="button" class="cx-open" data-full="/alexstudio/clubs/mma-1200.webp" data-k="3" data-i18n-aria="clubExOpen3" aria-label="Nagyítás: MMA">
+          <span class="cx-frame"><span class="cx-bar" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="cx-shot"><img src="/alexstudio/clubs/mma-800.webp" srcset="/alexstudio/clubs/mma-480.webp 480w,/alexstudio/clubs/mma-800.webp 800w,/alexstudio/clubs/mma-1200.webp 1200w" sizes="(max-width:640px) 82vw,(max-width:1150px) 46vw,540px" width="1254" height="1254" loading="lazy" decoding="async" data-i18n-alt="clubExAlt3" alt="MMA – példa sportklub weboldal"><span class="cx-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4M11 8v6M8 11h6"/></svg><span data-i18n="clubExZoom">Nagyítás</span></span></span></span>
+        </button>
+        <div class="cx-cap"><span class="cx-sport" data-i18n="clubEx3Sport">MMA</span><span class="cx-pal" data-i18n="clubEx3Color">fekete és arany</span></div>
+      </li>
+      <li class="cx-card" style="--acc:#38bdf8;--y0:0%;--y1:45%">
+        <button type="button" class="cx-open" data-full="/alexstudio/clubs/waterpolo-1200.webp" data-k="4" data-i18n-aria="clubExOpen4" aria-label="Nagyítás: Vízilabda">
+          <span class="cx-frame"><span class="cx-bar" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="cx-shot"><img src="/alexstudio/clubs/waterpolo-800.webp" srcset="/alexstudio/clubs/waterpolo-480.webp 480w,/alexstudio/clubs/waterpolo-800.webp 800w,/alexstudio/clubs/waterpolo-1200.webp 1200w" sizes="(max-width:640px) 82vw,(max-width:1150px) 46vw,540px" width="1254" height="1254" loading="lazy" decoding="async" data-i18n-alt="clubExAlt4" alt="Vízilabda – példa sportklub weboldal"><span class="cx-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4M11 8v6M8 11h6"/></svg><span data-i18n="clubExZoom">Nagyítás</span></span></span></span>
+        </button>
+        <div class="cx-cap"><span class="cx-sport" data-i18n="clubEx4Sport">Vízilabda</span><span class="cx-pal" data-i18n="clubEx4Color">neonkék</span></div>
+      </li>
+    </ul>
+    <div class="cx-dots" id="cxDots" aria-hidden="true"><button type="button" tabindex="-1"></button><button type="button" tabindex="-1"></button><button type="button" tabindex="-1"></button><button type="button" tabindex="-1"></button></div>
+    <div class="cx-foot"><a class="btn-secondary" href="#contact" data-i18n="clubExCta">Ilyen oldalt szeretnék</a>
+      <p class="cx-note" data-i18n="clubExNote">Illusztratív koncepciók, nem valódi ügyfelek munkái. A képeken látható nevek és jelzések a jogtulajdonosaik tulajdonai, kizárólag a stílus szemléltetésére szolgálnak.</p></div>
+  </section>
   </div>
   <div class="pricing-addon band-reveal" id="pricingAddon">
     <span class="addon-icon" aria-hidden="true">
@@ -1642,6 +1746,12 @@ hu:{
   pricingUltraFeatures:["Minden, ami a Prémiumban","Valós idejű 3D jelenetek és termékmegjelenítés","Filmszerű, előre renderelt 3D animációk","Fejlett görgetés- és mozgóanimációk","Videók és videós hátterek","Webshop integráció","Többnyelvű weboldal","Fejlett SEO és sebességoptimalizálás","Egyedi funkciók az igényeid szerint","Elsőbbségi támogatás"],
   pricingUltraMaint:{rate:"+\u00a069\u00a0990\u00a0Ft/hó karbantartás", note:"az indulástól"},
   chooseQ:"Ki vagy te?", chooseHint:"Kattints az egyikre az ajánlatok megtekintéséhez", tabBiz:"Vállalkozás / Egyéni vállalkozó", tabBizSub:"Üzlet, szolgáltatás, szabadúszó", tabClubs:"Sportklub", tabClubsSub:"Egyesület, csapat, edzőterem", tabsAria:"Csomagtípus",
+  clubExTag:"Stílusminták", clubExTitle:"Így nézhet ki a klubod weboldala", clubExSub:"Négy példa különböző sportágakra és színvilágokra. A klubod színeire, logójára és fotóira szabjuk.", clubExCta:"Ilyen oldalt szeretnék", clubExZoom:"Nagyítás", clubExClose:"Bezárás",
+  clubExNote:"Illusztratív koncepciók, nem valódi ügyfelek munkái. A képeken látható nevek és jelzések a jogtulajdonosaik tulajdonai, kizárólag a stílus szemléltetésére szolgálnak.",
+  clubEx1Sport:"Jégkorong", clubEx1Color:"fekete és sárga", clubExOpen1:"Nagyítás: Jégkorong", clubExAlt1:"Jégkorong – példa sportklub weboldal",
+  clubEx2Sport:"Labdarúgás", clubEx2Color:"fekete és piros", clubExOpen2:"Nagyítás: Labdarúgás", clubExAlt2:"Labdarúgás – példa sportklub weboldal",
+  clubEx3Sport:"MMA", clubEx3Color:"fekete és arany", clubExOpen3:"Nagyítás: MMA", clubExAlt3:"MMA – példa sportklub weboldal",
+  clubEx4Sport:"Vízilabda", clubEx4Color:"neonkék", clubExOpen4:"Nagyítás: Vízilabda", clubExAlt4:"Vízilabda – példa sportklub weboldal",
   clubBadge:"Kizárólag sportklubok számára", clubTitle:"Bajnok ajánlat", clubSub:"Sportklubok ajánlata",
   planEss:"Esszencia", planPreszt:"Presztízs", planPrem:"Prémium",
   clubDesc:"A Prémium színvonalú, nagyon igényes weboldal, kifejezetten sportklubok (MMA, kézilabda, foci és más sportágak) számára összeállítva.",
@@ -1754,6 +1864,12 @@ en:{
   pricingUltraFeatures:["Everything in Premium","Real-time 3D scenes and 3D product display","Cinematic pre-rendered 3D animations","Advanced scroll and motion animations","Videos and video backgrounds","Online shop integration","Multilingual website","Advanced SEO and speed optimisation","Custom features tailored to your needs","Priority support"],
   pricingUltraMaint:{rate:"+\u00a069,990\u00a0Ft/month maintenance", note:"from launch"},
   chooseQ:"Who are you?", chooseHint:"Tap one of the two to see the offers", tabBiz:"Business / Self-employed", tabBizSub:"Shop, service, freelancer", tabClubs:"Sports club", tabClubsSub:"Club, team, gym", tabsAria:"Plan type",
+  clubExTag:"Style examples", clubExTitle:"What your club's website could look like", clubExSub:"Four examples for different sports and colour palettes. We tailor everything to your club's colours, logo and photos.", clubExCta:"I want a site like this", clubExZoom:"Enlarge", clubExClose:"Close",
+  clubExNote:"Illustrative concepts, not the work of real clients. Names and marks shown in the images belong to their respective owners and only serve to illustrate a style.",
+  clubEx1Sport:"Ice hockey", clubEx1Color:"black and yellow", clubExOpen1:"Enlarge: Ice hockey", clubExAlt1:"Ice hockey – example sports club website",
+  clubEx2Sport:"Football", clubEx2Color:"black and red", clubExOpen2:"Enlarge: Football", clubExAlt2:"Football – example sports club website",
+  clubEx3Sport:"MMA", clubEx3Color:"black and gold", clubExOpen3:"Enlarge: MMA", clubExAlt3:"MMA – example sports club website",
+  clubEx4Sport:"Water polo", clubEx4Color:"neon blue", clubExOpen4:"Enlarge: Water polo", clubExAlt4:"Water polo – example sports club website",
   clubBadge:"Sports clubs only", clubTitle:"Champion offer", clubSub:"Offer for sports clubs",
   planEss:"Essence", planPreszt:"Prestige", planPrem:"Premium",
   clubDesc:"A Premium-grade, highly polished website put together specifically for sports clubs (MMA, handball, football and other sports).",
@@ -1866,6 +1982,12 @@ fr:{
   pricingUltraFeatures:["Tout ce qu'il y a dans Premium","Scènes 3D en temps réel et produits en 3D","Animations 3D cinématiques pré-calculées","Animations avancées au défilement et en mouvement","Vidéos et arrière-plans vidéo","Boutique en ligne intégrée","Site multilingue","SEO avancé et optimisation de la vitesse","Fonctionnalités sur mesure selon vos besoins","Support prioritaire"],
   pricingUltraMaint:{rate:"+\u00a069\u00a0990\u00a0Ft/mois d'entretien", note:"dès le lancement"},
   chooseQ:"Vous êtes…", chooseHint:"Cliquez sur l’un des deux pour voir les offres", tabBiz:"Entreprise / Indépendant", tabBizSub:"Commerce, service, freelance", tabClubs:"Club sportif", tabClubsSub:"Club, équipe, salle de sport", tabsAria:"Type de formule",
+  clubExTag:"Exemples de style", clubExTitle:"À quoi peut ressembler le site de votre club", clubExSub:"Quatre exemples pour différents sports et palettes de couleurs. Nous adaptons tout aux couleurs, au logo et aux photos de votre club.", clubExCta:"Je veux un site comme ça", clubExZoom:"Agrandir", clubExClose:"Fermer",
+  clubExNote:"Concepts illustratifs, pas des réalisations de vrais clients. Les noms et marques visibles sur les images appartiennent à leurs propriétaires et ne servent qu'à illustrer un style.",
+  clubEx1Sport:"Hockey sur glace", clubEx1Color:"noir et jaune", clubExOpen1:"Agrandir: Hockey sur glace", clubExAlt1:"Hockey sur glace – exemple de site de club sportif",
+  clubEx2Sport:"Football", clubEx2Color:"noir et rouge", clubExOpen2:"Agrandir: Football", clubExAlt2:"Football – exemple de site de club sportif",
+  clubEx3Sport:"MMA", clubEx3Color:"noir et or", clubExOpen3:"Agrandir: MMA", clubExAlt3:"MMA – exemple de site de club sportif",
+  clubEx4Sport:"Water-polo", clubEx4Color:"bleu néon", clubExOpen4:"Agrandir: Water-polo", clubExAlt4:"Water-polo – exemple de site de club sportif",
   clubBadge:"Réservé aux clubs sportifs", clubTitle:"Offre Champion", clubSub:"Offre clubs sportifs",
   planEss:"Essentiel", planPreszt:"Prestige", planPrem:"Premium",
   clubDesc:"Un site de niveau Premium, très soigné, conçu spécialement pour les clubs sportifs (MMA, handball, football et autres sports).",
@@ -1978,6 +2100,12 @@ es:{
   pricingUltraFeatures:["Todo lo de Premium","Escenas 3D en tiempo real y productos en 3D","Animaciones 3D cinematográficas prerrenderizadas","Animaciones avanzadas de scroll y movimiento","Vídeos y fondos de vídeo","Tienda en línea integrada","Sitio web multilingüe","SEO avanzado y optimización de la velocidad","Funciones a medida según tus necesidades","Soporte prioritario"],
   pricingUltraMaint:{rate:"+\u00a069\u00a0990\u00a0Ft/mes de mantenimiento", note:"desde el lanzamiento"},
   chooseQ:"¿Quién eres?", chooseHint:"Pulsa una de las dos opciones para ver las ofertas", tabBiz:"Empresa / Autónomo", tabBizSub:"Negocio, servicio, freelance", tabClubs:"Club deportivo", tabClubsSub:"Club, equipo, gimnasio", tabsAria:"Tipo de plan",
+  clubExTag:"Ejemplos de estilo", clubExTitle:"Así podría verse la web de tu club", clubExSub:"Cuatro ejemplos para distintos deportes y paletas de color. Adaptamos todo a los colores, el logo y las fotos de tu club.", clubExCta:"Quiero una web así", clubExZoom:"Ampliar", clubExClose:"Cerrar",
+  clubExNote:"Conceptos ilustrativos, no trabajos de clientes reales. Los nombres y marcas que aparecen en las imágenes pertenecen a sus propietarios y solo sirven para ilustrar un estilo.",
+  clubEx1Sport:"Hockey sobre hielo", clubEx1Color:"negro y amarillo", clubExOpen1:"Ampliar: Hockey sobre hielo", clubExAlt1:"Hockey sobre hielo – ejemplo de web de club deportivo",
+  clubEx2Sport:"Fútbol", clubEx2Color:"negro y rojo", clubExOpen2:"Ampliar: Fútbol", clubExAlt2:"Fútbol – ejemplo de web de club deportivo",
+  clubEx3Sport:"MMA", clubEx3Color:"negro y oro", clubExOpen3:"Ampliar: MMA", clubExAlt3:"MMA – ejemplo de web de club deportivo",
+  clubEx4Sport:"Waterpolo", clubEx4Color:"azul neón", clubExOpen4:"Ampliar: Waterpolo", clubExAlt4:"Waterpolo – ejemplo de web de club deportivo",
   clubBadge:"Solo para clubes deportivos", clubTitle:"Oferta Campeón", clubSub:"Oferta para clubes deportivos",
   planEss:"Esencia", planPreszt:"Prestigio", planPrem:"Premium",
   clubDesc:"Un sitio de nivel Premium, muy cuidado, creado especialmente para clubes deportivos (MMA, balonmano, fútbol y otros deportes).",
@@ -2090,6 +2218,12 @@ de:{
   pricingUltraFeatures:["Alles aus Premium","Echtzeit-3D-Szenen und 3D-Produktdarstellung","Filmreife, vorgerenderte 3D-Animationen","Fortgeschrittene Scroll- und Bewegungsanimationen","Videos und Videohintergründe","Integrierter Onlineshop","Mehrsprachige Website","Fortgeschrittenes SEO und Geschwindigkeitsoptimierung","Individuelle Funktionen nach deinem Bedarf","Priorisierter Support"],
   pricingUltraMaint:{rate:"+\u00a069.990\u00a0Ft/Monat Wartung", note:"ab dem Start"},
   chooseQ:"Wer sind Sie?", chooseHint:"Tippen Sie auf eine der beiden Optionen, um die Angebote zu sehen", tabBiz:"Unternehmen / Selbstständig", tabBizSub:"Geschäft, Dienstleistung, Freiberufler", tabClubs:"Sportverein", tabClubsSub:"Verein, Team, Fitnessstudio", tabsAria:"Pakettyp",
+  clubExTag:"Stilbeispiele", clubExTitle:"So könnte die Website Ihres Vereins aussehen", clubExSub:"Vier Beispiele für verschiedene Sportarten und Farbwelten. Wir passen alles an Farben, Logo und Fotos Ihres Vereins an.", clubExCta:"Ich möchte so eine Seite", clubExZoom:"Vergrößern", clubExClose:"Schließen",
+  clubExNote:"Illustrative Konzepte, keine Arbeiten echter Kunden. Die auf den Bildern gezeigten Namen und Zeichen gehören ihren jeweiligen Inhabern und dienen nur zur Veranschaulichung eines Stils.",
+  clubEx1Sport:"Eishockey", clubEx1Color:"Schwarz und Gelb", clubExOpen1:"Vergrößern: Eishockey", clubExAlt1:"Eishockey – Beispiel einer Sportverein-Website",
+  clubEx2Sport:"Fußball", clubEx2Color:"Schwarz und Rot", clubExOpen2:"Vergrößern: Fußball", clubExAlt2:"Fußball – Beispiel einer Sportverein-Website",
+  clubEx3Sport:"MMA", clubEx3Color:"Schwarz und Gold", clubExOpen3:"Vergrößern: MMA", clubExAlt3:"MMA – Beispiel einer Sportverein-Website",
+  clubEx4Sport:"Wasserball", clubEx4Color:"Neonblau", clubExOpen4:"Vergrößern: Wasserball", clubExAlt4:"Wasserball – Beispiel einer Sportverein-Website",
   clubBadge:"Nur für Sportvereine", clubTitle:"Champion-Angebot", clubSub:"Angebot für Sportvereine",
   planEss:"Essenz", planPreszt:"Prestige", planPrem:"Premium",
   clubDesc:"Eine hochwertige Website auf Premium-Niveau, speziell für Sportvereine (MMA, Handball, Fußball und andere Sportarten) zusammengestellt.",
@@ -2203,6 +2337,12 @@ ru:{
   pricingUltraFeatures:["Всё из «Премиума»","3D-сцены в реальном времени и 3D-показ товаров","Кинематографичные предрассчитанные 3D-анимации","Продвинутые анимации прокрутки и движения","Видео и видеофоны","Встроенный интернет-магазин","Многоязычный сайт","Продвинутое SEO и оптимизация скорости","Индивидуальные функции под ваши задачи","Приоритетная поддержка"],
   pricingUltraMaint:{rate:"+ 69 990 Ft/мес. поддержка", note:"с момента запуска"},
   chooseQ:"Кто вы?", chooseHint:"Нажмите на один из вариантов, чтобы увидеть предложения", tabBiz:"Компания / ИП", tabBizSub:"Магазин, услуги, фрилансер", tabClubs:"Спортивный клуб", tabClubsSub:"Клуб, команда, спортзал", tabsAria:"Тип пакета",
+  clubExTag:"Примеры стиля", clubExTitle:"Как может выглядеть сайт вашего клуба", clubExSub:"Четыре примера для разных видов спорта и цветовых решений. Мы адаптируем всё под цвета, логотип и фото вашего клуба.", clubExCta:"Хочу такой сайт", clubExZoom:"Увеличить", clubExClose:"Закрыть",
+  clubExNote:"Иллюстративные концепции, а не работы реальных клиентов. Названия и знаки на изображениях принадлежат их владельцам и служат только для демонстрации стиля.",
+  clubEx1Sport:"Хоккей", clubEx1Color:"чёрный и жёлтый", clubExOpen1:"Увеличить: Хоккей", clubExAlt1:"Хоккей – пример сайта спортивного клуба",
+  clubEx2Sport:"Футбол", clubEx2Color:"чёрный и красный", clubExOpen2:"Увеличить: Футбол", clubExAlt2:"Футбол – пример сайта спортивного клуба",
+  clubEx3Sport:"ММА", clubEx3Color:"чёрный и золотой", clubExOpen3:"Увеличить: ММА", clubExAlt3:"ММА – пример сайта спортивного клуба",
+  clubEx4Sport:"Водное поло", clubEx4Color:"неоновый синий", clubExOpen4:"Увеличить: Водное поло", clubExAlt4:"Водное поло – пример сайта спортивного клуба",
   clubBadge:"Только для спортивных клубов", clubTitle:"Предложение «Чемпион»", clubSub:"Предложение для спортивных клубов",
   clubDesc:"Качественный сайт премиального уровня, специально собранный для спортивных клубов (ММА, гандбол, футбол и другие виды спорта).",
   clubFeatures:["Всё из «Премиума» (кроме интернет-магазина)", "Календарь матчей и результаты", "Представление команды и игроков", "Фото- и видеогалерея", "Страница спонсоров", "Контакты и запись новых участников"],
@@ -2809,6 +2949,10 @@ function applyLang(lang){
   document.querySelectorAll('[data-i18n-placeholder]').forEach(function(el){
     var v = T[lang][el.getAttribute('data-i18n-placeholder')];
     if(typeof v === 'string') el.setAttribute('placeholder', v);
+  });
+  document.querySelectorAll('[data-i18n-alt]').forEach(function(el){
+    var v = T[lang][el.getAttribute('data-i18n-alt')];
+    if(typeof v === 'string') el.setAttribute('alt', v);
   });
   document.querySelectorAll('[data-i18n-aria]').forEach(function(el){
     var v = T[lang][el.getAttribute('data-i18n-aria')];
@@ -3494,6 +3638,49 @@ if(contactForm){
    actual analytics/marketing script gated behind aistudioHasConsent() (or
    inside the accept handler below) — everything else (the banner, the
    stored choice, the reject path) already works. */
+/* Club examples: reveal on scroll, phone dots, lightbox */
+(function(){
+  var grid = document.getElementById('cxGrid'); if(!grid) return;
+  var cards = [].slice.call(grid.querySelectorAll('.cx-card'));
+  var root = document.documentElement;
+  if('IntersectionObserver' in window){
+    root.classList.add('cx-ready');
+    var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('is-in'); io.unobserve(e.target); } }); }, {threshold:.12});
+    cards.forEach(function(c){ io.observe(c); });
+  }
+  var dots = [].slice.call(document.querySelectorAll('#cxDots button'));
+  function onScroll(){
+    if(!grid.scrollWidth || grid.scrollWidth <= grid.clientWidth + 2) return;
+    var i = Math.round(grid.scrollLeft / ((grid.scrollWidth - grid.clientWidth) / (cards.length - 1)));
+    dots.forEach(function(d, n){ d.classList.toggle('on', n === i); });
+  }
+  grid.addEventListener('scroll', onScroll, {passive:true});
+  dots.forEach(function(d, n){ d.addEventListener('click', function(){ cards[n].scrollIntoView({behavior:'smooth', inline:'center', block:'nearest'}); }); });
+  onScroll();
+  if(dots[0]) dots[0].classList.add('on');
+
+  var lb = document.getElementById('cxLb'), lbImg = document.getElementById('cxLbImg'), lbT = document.getElementById('cxLbTitle'), lbX = document.getElementById('cxLbClose'), last = null;
+  function closeLb(){
+    if(!lb.classList.contains('open')) return;
+    lb.classList.remove('open'); lb.setAttribute('aria-hidden','true'); root.style.overflow = '';
+    if(last) last.focus({preventScroll:true});
+  }
+  grid.addEventListener('click', function(e){
+    var b = e.target.closest('.cx-open'); if(!b) return;
+    last = b;
+    var k = b.getAttribute('data-k');
+    lbImg.src = b.getAttribute('data-full');
+    lbImg.alt = T[currentLang]['clubExAlt' + k] || '';
+    lbT.textContent = (T[currentLang]['clubEx' + k + 'Sport'] || '') + ' · ' + (T[currentLang]['clubEx' + k + 'Color'] || '');
+    lb.scrollTop = 0; lb.querySelector('.cx-lb-scroll').scrollTop = 0;
+    lb.classList.add('open'); lb.setAttribute('aria-hidden','false'); root.style.overflow = 'hidden';
+    lbX.focus({preventScroll:true});
+  });
+  lbX.addEventListener('click', closeLb);
+  lb.addEventListener('click', function(e){ if(e.target === lb) closeLb(); });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') closeLb(); });
+})();
+
 var ANALYTICS_ENABLED = false;
 var COOKIE_CONSENT_KEY = 'aistudio_cookie_consent';
 function aistudioHasConsent(){
