@@ -5,7 +5,7 @@
 
   // langue
   var btns = [].slice.call(d.querySelectorAll('[data-set-l]'))
-  var siteBtn = d.querySelector('[data-site-btn]'), SITE = { hu: 'https://pr09re55.vercel.app/', en: 'https://pr09re55.vercel.app/en/', fr: 'https://pr09re55.vercel.app/fr/' }
+  var siteBtn = d.querySelector('[data-site-btn]'), SITE = { hu: 'https://pr09re55.com/', en: 'https://pr09re55.com/en/', fr: 'https://pr09re55.com/fr/' }
   function mark() {
     if (siteBtn) siteBtn.href = SITE[de.getAttribute('data-l')] || SITE.hu
  btns.forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-set-l') === de.getAttribute('data-l'))) }) }
