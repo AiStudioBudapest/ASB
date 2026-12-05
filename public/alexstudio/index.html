@@ -1235,7 +1235,7 @@ html.soft-gl *,html.soft-gl *::before,html.soft-gl *::after{backdrop-filter:none
   <div class="pricing-panel" id="pricingBiz" role="tabpanel" aria-labelledby="tabBiz">
   <div class="pricing-grid">
     <div class="pricing-card band-reveal">
-      <h3>Esszencia</h3>
+      <h3 id="planEssName" data-i18n="planEss">Esszencia</h3>
       <div class="price">149&nbsp;900&nbsp;Ft</div>
       <p class="maint" id="pricingEsszMaint"><span class="maint-rate">+ 14&nbsp;990&nbsp;Ft/hó karbantartás</span><span class="maint-note">az indulástól</span></p>
       <ul id="pricingEsszList">
@@ -1245,7 +1245,7 @@ html.soft-gl *,html.soft-gl *::before,html.soft-gl *::after{backdrop-filter:none
       </ul>
     </div>
     <div class="pricing-card band-reveal">
-      <h3>Presztízs</h3>
+      <h3 id="planPresztName" data-i18n="planPreszt">Presztízs</h3>
       <div class="price">199&nbsp;900&nbsp;Ft</div>
       <p class="maint" id="pricingPresztMaint"><span class="maint-rate">+ 19&nbsp;990&nbsp;Ft/hó karbantartás</span><span class="maint-note">(1 hét ingyenes)</span></p>
       <ul id="pricingPresztList">
@@ -1257,7 +1257,7 @@ html.soft-gl *,html.soft-gl *::before,html.soft-gl *::after{backdrop-filter:none
       </ul>
     </div>
     <div class="pricing-card band-reveal featured">
-      <h3>Prémium</h3>
+      <h3 id="planPremName" data-i18n="planPrem">Prémium</h3>
       <div class="price">349&nbsp;900&nbsp;Ft</div>
       <p class="maint" id="pricingPremMaint"><span class="maint-rate">+ 34&nbsp;990&nbsp;Ft/hó karbantartás</span><span class="maint-note">(2 hét ingyenes)</span></p>
       <ul id="pricingPremList">
@@ -1518,6 +1518,8 @@ html.soft-gl *,html.soft-gl *::before,html.soft-gl *::after{backdrop-filter:none
    below (see projectText()).
 ---------------------------------------------------------- */
 var ORDER = ['esszencia','presztizs','premium'];
+var PLANKEY = {esszencia:'planEss', presztizs:'planPreszt', premium:'planPrem'};
+function pname(key){ return (T[currentLang][PLANKEY[key]] || PROJECTS[key].name).toUpperCase(); }
 var PROJECTS = {
   esszencia:{ name:'ESSZENCIA', index:1, url:'/esszencia/index.html' },
   presztizs:{ name:'PRESZTÍZS', index:2, url:'/presztizs/index.html' },
@@ -1592,6 +1594,7 @@ hu:{
   pricingUltraMaint:{rate:"+\u00a069\u00a0990\u00a0Ft/hó karbantartás", note:"az indulástól"},
   tabBiz:"Vállalkozásoknak", tabClubs:"Sportklubok", tabsAria:"Csomagtípus",
   clubBadge:"Kizárólag sportklubok számára", clubTitle:"Bajnok ajánlat", clubSub:"Sportklubok ajánlata",
+  planEss:"Esszencia", planPreszt:"Presztízs", planPrem:"Prémium",
   clubDesc:"A Prémium színvonalú, nagyon igényes weboldal, kifejezetten sportklubok (MMA, kézilabda, foci és más sportágak) számára összeállítva.",
   clubFeatures:["Minden, ami a Prémiumban (a webshop kivételével)", "Mérkőzésnaptár és eredmények", "Csapat és játékosok bemutatása", "Fotó- és videógaléria", "Szponzorok oldala", "Kapcsolat és új tagok jelentkezése"],
   clubNoShop:"Webshop nem tartozik az ajánlathoz.", clubCta:"Ajánlatkérés",
@@ -1677,7 +1680,7 @@ hu:{
 },
 en:{
   metaTitle:'AiStudioBudapest — Premium Web Design Portfolio',
-  metaDesc:'AiStudioBudapest — I design and build premium websites. Explore three live prototypes: Esszencia, Presztízs, Prémium.',
+  metaDesc:'AiStudioBudapest — I design and build premium websites. Explore three live prototypes: Essence, Prestige, Premium.',
   navAriaPrimary:'Primary', navProjects:'Projects', navPricing:'Pricing', navServices:'Services',
   navAbout:'About', navFaq:'FAQ', navContact:'Contact', navCta:'Start a project',
   burgerOpen:'Open menu', burgerClose:'Close menu', langAria:'Choose language',
@@ -1693,8 +1696,8 @@ en:{
   pricingEyebrow:'Formulas & pricing', pricingH2:'Three tiers, one price each',
   pricingP:'Pick the level that fits the business — each one is a fixed scope, not a starting-from price.',
   pricingEsszFeatures:['1-page website','Introduction and contact details','Opening hours and photos'],
-  pricingPresztFeatures:['Everything in Esszencia','2-page website','Online appointment booking','Photo gallery','Contact form'],
-  pricingPremFeatures:['Everything in Presztízs','5 or more pages','Multiple services presented','Blog','Guest reviews','Custom design and animations'],
+  pricingPresztFeatures:['Everything in Essence','2-page website','Online appointment booking','Photo gallery','Contact form'],
+  pricingPremFeatures:['Everything in Prestige','5 or more pages','Multiple services presented','Blog','Guest reviews','Custom design and animations'],
   pricingEsszMaint:{rate:'+\u00a014,990\u00a0Ft/month maintenance', note:'from launch'},
   pricingPresztMaint:{rate:'+\u00a019,990\u00a0Ft/month maintenance', note:'(1 week free)'},
   pricingPremMaint:{rate:'+\u00a034,990\u00a0Ft/month maintenance', note:'(2 weeks free)'},
@@ -1702,7 +1705,8 @@ en:{
   pricingUltraFeatures:["Everything in Premium","Real-time 3D scenes and 3D product display","Cinematic pre-rendered 3D animations","Advanced scroll and motion animations","Videos and video backgrounds","Online shop integration","Multilingual website","Advanced SEO and speed optimisation","Custom features tailored to your needs","Priority support"],
   pricingUltraMaint:{rate:"+\u00a069,990\u00a0Ft/month maintenance", note:"from launch"},
   tabBiz:"Businesses", tabClubs:"Sports clubs", tabsAria:"Plan type",
-  clubBadge:"Sports clubs only", clubTitle:"Bajnok offer", clubSub:"Offer for sports clubs",
+  clubBadge:"Sports clubs only", clubTitle:"Champion offer", clubSub:"Offer for sports clubs",
+  planEss:"Essence", planPreszt:"Prestige", planPrem:"Premium",
   clubDesc:"A Premium-grade, highly polished website put together specifically for sports clubs (MMA, handball, football and other sports).",
   clubFeatures:["Everything in Premium (except the online shop)", "Match calendar and results", "Team and players presentation", "Photo and video gallery", "Sponsors page", "Contact and sign-up for new members"],
   clubNoShop:"The online shop is not included in this offer.", clubCta:"Request a quote",
@@ -1729,9 +1733,9 @@ en:{
   faqEyebrow:'FAQ', faqH2:'Questions, answered',
   faqP:"Still unsure about something? Here's what people usually ask before starting a project.",
   faqItems:[
-    {q:'How long does a project take?', a:'Esszencia typically ships in 3–4 days, Presztízs in 4–7 days, and Prémium in 7–12 days — it depends on how quickly content and feedback come back to us.'},
+    {q:'How long does a project take?', a:'Essence typically ships in 3–4 days, Prestige in 4–7 days, and Premium in 7–12 days — it depends on how quickly content and feedback come back to us.'},
     {q:"What's included in the price?", a:'Design, development, and the first round of content using the text, photos and contact details you provide. Changes after launch are covered by an optional monthly maintenance plan.'},
-    {q:'Can I update the content myself after launch?', a:"For Esszencia and Presztízs, small text or photo changes can be requested anytime. Prémium's fully custom build usually goes through us so the design stays intact."},
+    {q:'Can I update the content myself after launch?', a:"For Essence and Prestige, small text or photo changes can be requested anytime. Premium's fully custom build usually goes through us so the design stays intact."},
     {q:'Do you handle hosting and the domain name?', a:'Yes — we can set up hosting and a domain name for you from scratch, or work with a domain you already own.'},
     {q:'What if I need more pages or features later?', a:'Every tier can grow. Once we know what you need — an extra page, a new section, a feature — we quote it separately rather than locking you into the original scope.'},
     {q:'Do you offer ongoing maintenance?', a:"Yes — you'll find the exact monthly rates next to the prices above. It covers hosting, the domain name, updates, backups and small fixes."},
@@ -1746,7 +1750,7 @@ en:{
   why1Title:"Custom code, not a template",
   why1Desc:"Every site is built from scratch — no ready-made template, no page builder — so your website looks exactly the way you picture your brand.",
   why2Title:"Fast turnaround",
-  why2Desc:"Esszencia is ready in 3–4 days, Presztízs in 4–7, Prémium in 7–12 — depending on how quickly content and feedback come back.",
+  why2Desc:"Essence is ready in 3–4 days, Prestige in 4–7, Premium in 7–12 — depending on how quickly content and feedback come back.",
   why3Title:"Built for every device",
   why3Desc:"Flawless on phones, tablets and desktops: readable text, comfortable tap targets and no sideways scrolling.",
   why4Title:"Transparent pricing",
@@ -1778,7 +1782,7 @@ en:{
   detailClose:"Close",
   detailOption:"Option",
   contactEyebrow:'Contact', contactH2:"Let's build something unique", contactH2Accent:'unique',
-  contactP:"Tell us about your business and we'll recommend the right tier — Esszencia, Presztízs, or Prémium.",
+  contactP:"Tell us about your business and we'll recommend the right tier — Essence, Prestige, or Premium.",
   formDivider:"Your project starts here.", formName:'Your name', formEmail:'Your email',
   formMessage:'Tell us about your project or question…', formMessageLabel:'Your message', legalImpressum:'Legal notice', legalPrivacy:'Privacy notice', legalTerms:'Terms', legalCookies:'Cookie notice', formSubmit:'Send message', formSending:'Sending…',
   formSuccess:"Thanks — we'll get back to you soon.", formError:'Something went wrong — please email us directly instead.',
@@ -1788,7 +1792,7 @@ en:{
 },
 fr:{
   metaTitle:'AiStudioBudapest — Portfolio Webdesign Premium',
-  metaDesc:'AiStudioBudapest — je conçois et développe des sites web premium. Découvrez trois prototypes en direct : Esszencia, Presztízs, Prémium.',
+  metaDesc:'AiStudioBudapest — je conçois et développe des sites web premium. Découvrez trois prototypes en direct : Essentiel, Prestige, Premium.',
   navAriaPrimary:'Navigation principale', navProjects:'Projets', navPricing:'Tarifs', navServices:'Services',
   navAbout:'À propos', navFaq:'FAQ', navContact:'Contact', navCta:'Démarrer un projet',
   burgerOpen:'Ouvrir le menu', burgerClose:'Fermer le menu', langAria:'Choisir la langue',
@@ -1804,18 +1808,19 @@ fr:{
   pricingEyebrow:'Formules et tarifs', pricingH2:'Trois niveaux, un tarif clair chacun',
   pricingP:"Choisissez le niveau adapté à l'entreprise — chacun a un contenu fixe, pas un tarif « à partir de ».",
   pricingEsszFeatures:['Site web 1 page','Présentation et coordonnées','Horaires et photos'],
-  pricingPresztFeatures:["Tout ce qu'il y a dans Esszencia",'Site web 2 pages','Prise de rendez-vous en ligne','Galerie photo','Formulaire de contact'],
-  pricingPremFeatures:["Tout ce qu'il y a dans Presztízs",'5 pages ou plus','Présentation de plusieurs services','Blog','Avis clients','Design et animations sur mesure'],
+  pricingPresztFeatures:["Tout ce qu'il y a dans Essentiel",'Site web 2 pages','Prise de rendez-vous en ligne','Galerie photo','Formulaire de contact'],
+  pricingPremFeatures:["Tout ce qu'il y a dans Prestige",'5 pages ou plus','Présentation de plusieurs services','Blog','Avis clients','Design et animations sur mesure'],
   pricingEsszMaint:{rate:'+\u00a014\u00a0990\u00a0Ft/mois d\'entretien', note:'dès le lancement'},
   pricingPresztMaint:{rate:'+\u00a019\u00a0990\u00a0Ft/mois d\'entretien', note:'(1 semaine offerte)'},
   pricingPremMaint:{rate:'+\u00a034\u00a0990\u00a0Ft/mois d\'entretien', note:'(2 semaines offertes)'},
   ultraSoon:"Bientôt disponible",
-  pricingUltraFeatures:["Tout ce qu'il y a dans Prémium","Scènes 3D en temps réel et produits en 3D","Animations 3D cinématiques pré-calculées","Animations avancées au défilement et en mouvement","Vidéos et arrière-plans vidéo","Boutique en ligne intégrée","Site multilingue","SEO avancé et optimisation de la vitesse","Fonctionnalités sur mesure selon vos besoins","Support prioritaire"],
+  pricingUltraFeatures:["Tout ce qu'il y a dans Premium","Scènes 3D en temps réel et produits en 3D","Animations 3D cinématiques pré-calculées","Animations avancées au défilement et en mouvement","Vidéos et arrière-plans vidéo","Boutique en ligne intégrée","Site multilingue","SEO avancé et optimisation de la vitesse","Fonctionnalités sur mesure selon vos besoins","Support prioritaire"],
   pricingUltraMaint:{rate:"+\u00a069\u00a0990\u00a0Ft/mois d'entretien", note:"dès le lancement"},
   tabBiz:"Entreprises", tabClubs:"Clubs sportifs", tabsAria:"Type de formule",
-  clubBadge:"Réservé aux clubs sportifs", clubTitle:"Bajnok", clubSub:"Offre clubs sportifs",
-  clubDesc:"Un site de niveau Prémium, très soigné, conçu spécialement pour les clubs sportifs (MMA, handball, football et autres sports).",
-  clubFeatures:["Tout ce qu'il y a dans Prémium (sauf la boutique en ligne)", "Calendrier des matchs et résultats", "Présentation de l'équipe et des joueurs", "Galerie photo et vidéo", "Page des sponsors", "Contact et inscription des nouveaux membres"],
+  clubBadge:"Réservé aux clubs sportifs", clubTitle:"Offre Champion", clubSub:"Offre clubs sportifs",
+  planEss:"Essentiel", planPreszt:"Prestige", planPrem:"Premium",
+  clubDesc:"Un site de niveau Premium, très soigné, conçu spécialement pour les clubs sportifs (MMA, handball, football et autres sports).",
+  clubFeatures:["Tout ce qu'il y a dans Premium (sauf la boutique en ligne)", "Calendrier des matchs et résultats", "Présentation de l'équipe et des joueurs", "Galerie photo et vidéo", "Page des sponsors", "Contact et inscription des nouveaux membres"],
   clubNoShop:"La boutique en ligne n'est pas incluse dans cette offre.", clubCta:"Demander un devis",
   clubMaint:'+\u00a014\u00a0900\u00a0Ft/mois d\'entretien',
   pricingMaintNote:"L'entretien mensuel couvre l'hébergement, le nom de domaine, les mises à jour, les sauvegardes et les petites corrections.",
@@ -1840,9 +1845,9 @@ fr:{
   faqEyebrow:'FAQ', faqH2:'Questions fréquentes',
   faqP:"Encore une hésitation ? Voici ce qu'on nous demande le plus souvent avant de démarrer un projet.",
   faqItems:[
-    {q:'Combien de temps prend un projet ?', a:"L'Esszencia est généralement livré en 3 à 4 jours, le Presztízs en 4 à 7 jours, et le Prémium en 7 à 12 jours — selon la rapidité à laquelle le contenu et les retours nous parviennent."},
+    {q:'Combien de temps prend un projet ?', a:"L'Essentiel est généralement livré en 3 à 4 jours, le Prestige en 4 à 7 jours, et le Premium en 7 à 12 jours — selon la rapidité à laquelle le contenu et les retours nous parviennent."},
     {q:"Qu'est-ce qui est inclus dans le prix ?", a:'La conception, le développement et la première mise en place du contenu à partir du texte, des photos et des coordonnées fournis. Les modifications après le lancement sont couvertes par un forfait de maintenance mensuel optionnel.'},
-    {q:'Puis-je modifier le contenu moi-même après le lancement ?', a:"Pour l'Esszencia et le Presztízs, de petites modifications de texte ou de photos peuvent être demandées à tout moment. Pour le Prémium, entièrement sur mesure, les modifications passent généralement par nous afin de préserver le design."},
+    {q:'Puis-je modifier le contenu moi-même après le lancement ?', a:"Pour l'Essentiel et le Prestige, de petites modifications de texte ou de photos peuvent être demandées à tout moment. Pour le Premium, entièrement sur mesure, les modifications passent généralement par nous afin de préserver le design."},
     {q:'Vous occupez-vous de l’hébergement et du nom de domaine ?', a:"Oui — nous pouvons configurer l'hébergement et un nom de domaine de A à Z, ou travailler avec un domaine que vous possédez déjà."},
     {q:"Et si j'ai besoin de plus de pages ou de fonctionnalités plus tard ?", a:'Chaque formule peut évoluer. Une fois que nous savons ce dont vous avez besoin — une page en plus, une nouvelle section, une fonctionnalité — nous la chiffrons séparément, sans vous enfermer dans le périmètre initial.'},
     {q:'Proposez-vous une maintenance continue ?', a:"Oui — vous trouverez les tarifs mensuels exacts à côté des prix plus haut. Cela couvre l'hébergement, le nom de domaine, les mises à jour, les sauvegardes et les petites corrections."},
@@ -1857,7 +1862,7 @@ fr:{
   why1Title:"Du code sur mesure, pas un modèle",
   why1Desc:"Chaque site est créé de zéro — ni modèle prêt à l'emploi, ni constructeur de pages — pour que votre site ressemble exactement à l'image que vous vous faites de votre marque.",
   why2Title:"Livraison rapide",
-  why2Desc:"Esszencia est prêt en 3 à 4 jours, Presztízs en 4 à 7, Prémium en 7 à 12 — selon la rapidité avec laquelle le contenu et vos retours nous parviennent.",
+  why2Desc:"Essentiel est prêt en 3 à 4 jours, Prestige en 4 à 7, Premium en 7 à 12 — selon la rapidité avec laquelle le contenu et vos retours nous parviennent.",
   why3Title:"Pensé pour tous les écrans",
   why3Desc:"Impeccable sur téléphone, tablette et ordinateur : textes lisibles, boutons faciles à toucher, aucun défilement horizontal.",
   why4Title:"Des prix transparents",
@@ -1889,7 +1894,7 @@ fr:{
   detailClose:"Fermer",
   detailOption:"Option",
   contactEyebrow:'Contact', contactH2:"Construisons quelque chose d'unique", contactH2Accent:"d'unique",
-  contactP:"Parlez-nous de votre entreprise, et on vous recommandera la formule adaptée — Esszencia, Presztízs ou Prémium.",
+  contactP:"Parlez-nous de votre entreprise, et on vous recommandera la formule adaptée — Essentiel, Prestige ou Premium.",
   formDivider:"Votre projet commence ici.", formName:'Votre nom', formEmail:'Votre e-mail',
   formMessage:'Parlez-nous de votre projet ou de votre question…', formMessageLabel:'Votre message', legalImpressum:'Mentions légales', legalPrivacy:'Confidentialité', legalTerms:'Conditions générales', legalCookies:'Cookies', formSubmit:'Envoyer le message', formSending:'Envoi…',
   formSuccess:'Merci — nous revenons vers vous bientôt.', formError:'Une erreur est survenue — écrivez-nous directement par e-mail.',
@@ -1898,8 +1903,8 @@ fr:{
   cookieAccept:'Accepter', cookieReject:'Refuser'
 },
 es:{
-  metaTitle:'AiStudioBudapest — Portafolio de Diseño Web Prémium',
-  metaDesc:'AiStudioBudapest — diseño y desarrollo sitios web prémium. Descubre los tres prototipos en vivo: Esszencia, Presztízs, Prémium.',
+  metaTitle:'AiStudioBudapest — Portafolio de Diseño Web Premium',
+  metaDesc:'AiStudioBudapest — diseño y desarrollo sitios web prémium. Descubre los tres prototipos en vivo: Esencia, Prestigio, Premium.',
   navAriaPrimary:'Navegación principal', navProjects:'Proyectos', navPricing:'Precios', navServices:'Servicios',
   navAbout:'Nosotros', navFaq:'Preguntas', navContact:'Contacto', navCta:'Iniciar un proyecto',
   burgerOpen:'Abrir menú', burgerClose:'Cerrar menú', langAria:'Elegir idioma',
@@ -1915,18 +1920,19 @@ es:{
   pricingEyebrow:'Planes y precios', pricingH2:'Tres niveles, un precio claro cada uno',
   pricingP:'Elige el nivel adecuado para tu negocio — cada uno con un alcance fijo, no un precio "desde".',
   pricingEsszFeatures:['Sitio web de 1 página','Presentación y datos de contacto','Horario y fotos'],
-  pricingPresztFeatures:['Todo lo de Esszencia','Sitio web de 2 páginas','Reserva de citas en línea','Galería de fotos','Formulario de contacto'],
-  pricingPremFeatures:['Todo lo de Presztízs','5 páginas o más','Presentación de varios servicios','Blog','Reseñas de clientes','Diseño y animaciones a medida'],
+  pricingPresztFeatures:['Todo lo de Esencia','Sitio web de 2 páginas','Reserva de citas en línea','Galería de fotos','Formulario de contacto'],
+  pricingPremFeatures:['Todo lo de Prestigio','5 páginas o más','Presentación de varios servicios','Blog','Reseñas de clientes','Diseño y animaciones a medida'],
   pricingEsszMaint:{rate:'+\u00a014\u00a0990\u00a0Ft/mes de mantenimiento', note:'desde el lanzamiento'},
   pricingPresztMaint:{rate:'+\u00a019\u00a0990\u00a0Ft/mes de mantenimiento', note:'(1 semana gratis)'},
   pricingPremMaint:{rate:'+\u00a034\u00a0990\u00a0Ft/mes de mantenimiento', note:'(2 semanas gratis)'},
   ultraSoon:"Próximamente",
-  pricingUltraFeatures:["Todo lo de Prémium","Escenas 3D en tiempo real y productos en 3D","Animaciones 3D cinematográficas prerrenderizadas","Animaciones avanzadas de scroll y movimiento","Vídeos y fondos de vídeo","Tienda en línea integrada","Sitio web multilingüe","SEO avanzado y optimización de la velocidad","Funciones a medida según tus necesidades","Soporte prioritario"],
+  pricingUltraFeatures:["Todo lo de Premium","Escenas 3D en tiempo real y productos en 3D","Animaciones 3D cinematográficas prerrenderizadas","Animaciones avanzadas de scroll y movimiento","Vídeos y fondos de vídeo","Tienda en línea integrada","Sitio web multilingüe","SEO avanzado y optimización de la velocidad","Funciones a medida según tus necesidades","Soporte prioritario"],
   pricingUltraMaint:{rate:"+\u00a069\u00a0990\u00a0Ft/mes de mantenimiento", note:"desde el lanzamiento"},
   tabBiz:"Empresas", tabClubs:"Clubes deportivos", tabsAria:"Tipo de plan",
-  clubBadge:"Solo para clubes deportivos", clubTitle:"Bajnok", clubSub:"Oferta para clubes deportivos",
-  clubDesc:"Un sitio de nivel Prémium, muy cuidado, creado especialmente para clubes deportivos (MMA, balonmano, fútbol y otros deportes).",
-  clubFeatures:["Todo lo de Prémium (excepto la tienda en línea)", "Calendario de partidos y resultados", "Presentación del equipo y los jugadores", "Galería de fotos y vídeos", "Página de patrocinadores", "Contacto e inscripción de nuevos miembros"],
+  clubBadge:"Solo para clubes deportivos", clubTitle:"Oferta Campeón", clubSub:"Oferta para clubes deportivos",
+  planEss:"Esencia", planPreszt:"Prestigio", planPrem:"Premium",
+  clubDesc:"Un sitio de nivel Premium, muy cuidado, creado especialmente para clubes deportivos (MMA, balonmano, fútbol y otros deportes).",
+  clubFeatures:["Todo lo de Premium (excepto la tienda en línea)", "Calendario de partidos y resultados", "Presentación del equipo y los jugadores", "Galería de fotos y vídeos", "Página de patrocinadores", "Contacto e inscripción de nuevos miembros"],
   clubNoShop:"La tienda en línea no está incluida en esta oferta.", clubCta:"Pedir presupuesto",
   clubMaint:'+\u00a014\u00a0900\u00a0Ft/mes de mantenimiento',
   pricingMaintNote:'El mantenimiento mensual cubre el hosting, el nombre de dominio, las actualizaciones, las copias de seguridad y los pequeños ajustes.',
@@ -1951,9 +1957,9 @@ es:{
   faqEyebrow:'Preguntas frecuentes', faqH2:'Preguntas y respuestas',
   faqP:'¿Aún tienes dudas? Esto es lo que la gente suele preguntar antes de empezar un proyecto.',
   faqItems:[
-    {q:'¿Cuánto tiempo lleva un proyecto?', a:'Esszencia normalmente se entrega en 3 a 4 días, Presztízs en 4 a 7 días, y Prémium en 7 a 12 días — depende de la rapidez con la que recibamos el contenido y los comentarios.'},
+    {q:'¿Cuánto tiempo lleva un proyecto?', a:'Esencia normalmente se entrega en 3 a 4 días, Prestigio en 4 a 7 días, y Premium en 7 a 12 días — depende de la rapidez con la que recibamos el contenido y los comentarios.'},
     {q:'¿Qué incluye el precio?', a:'El diseño, el desarrollo y la primera carga de contenido con el texto, las fotos y los datos de contacto que nos proporciones. Los cambios después del lanzamiento se cubren con un plan de mantenimiento mensual opcional.'},
-    {q:'¿Puedo actualizar el contenido yo mismo después del lanzamiento?', a:'En Esszencia y Presztízs se pueden pedir pequeños cambios de texto o fotos en cualquier momento. Al ser Prémium totalmente a medida, los cambios normalmente pasan por nosotros para que el diseño se mantenga intacto.'},
+    {q:'¿Puedo actualizar el contenido yo mismo después del lanzamiento?', a:'En Esencia y Prestigio se pueden pedir pequeños cambios de texto o fotos en cualquier momento. Al ser Premium totalmente a medida, los cambios normalmente pasan por nosotros para que el diseño se mantenga intacto.'},
     {q:'¿Se encargan del hosting y del dominio?', a:'Sí — podemos configurar el hosting y un dominio desde cero, o trabajar con uno que ya tengas.'},
     {q:'¿Y si más adelante necesito más páginas o funciones?', a:'Cada nivel puede crecer. En cuanto sepamos qué necesitas — una página extra, una nueva sección, una función — lo presupuestamos aparte, sin atarte al alcance original.'},
     {q:'¿Ofrecen mantenimiento continuo?', a:'Sí — encontrarás las tarifas mensuales exactas junto a los precios más arriba. Esto cubre el hosting, el nombre de dominio, las actualizaciones, las copias de seguridad y los pequeños ajustes.'},
@@ -1968,7 +1974,7 @@ es:{
   why1Title:"Código a medida, no plantillas",
   why1Desc:"Cada sitio se crea desde cero — sin plantillas prefabricadas ni constructores de páginas — para que tu web se vea exactamente como imaginas tu marca.",
   why2Title:"Entrega rápida",
-  why2Desc:"Esszencia está lista en 3–4 días, Presztízs en 4–7 y Prémium en 7–12 — según la rapidez con la que lleguen el contenido y tus comentarios.",
+  why2Desc:"Esencia está lista en 3–4 días, Prestigio en 4–7 y Premium en 7–12 — según la rapidez con la que lleguen el contenido y tus comentarios.",
   why3Title:"Pensado para todos los dispositivos",
   why3Desc:"Impecable en móviles, tabletas y ordenadores: textos legibles, botones cómodos de pulsar y sin desplazamiento horizontal.",
   why4Title:"Precios transparentes",
@@ -2000,7 +2006,7 @@ es:{
   detailClose:"Cerrar",
   detailOption:"Opción",
   contactEyebrow:'Contacto', contactH2:'Construyamos algo único', contactH2Accent:'único',
-  contactP:'Cuéntanos sobre tu negocio y te recomendaremos el nivel adecuado — Esszencia, Presztízs o Prémium.',
+  contactP:'Cuéntanos sobre tu negocio y te recomendaremos el nivel adecuado — Esencia, Prestigio o Premium.',
   formDivider:"Tu proyecto empieza aquí.", formName:'Tu nombre', formEmail:'Tu correo electrónico',
   formMessage:'Cuéntanos sobre tu proyecto o tu pregunta…', formMessageLabel:'Tu mensaje', legalImpressum:'Aviso legal', legalPrivacy:'Privacidad', legalTerms:'Condiciones', legalCookies:'Cookies', formSubmit:'Enviar mensaje', formSending:'Enviando…',
   formSuccess:'Gracias — te responderemos pronto.', formError:'Algo salió mal — escríbenos directamente por correo, por favor.',
@@ -2010,7 +2016,7 @@ es:{
 },
 de:{
   metaTitle:'AiStudioBudapest — Premium-Webdesign-Portfolio',
-  metaDesc:'AiStudioBudapest — ich gestalte und entwickle Premium-Websites. Entdecke drei Live-Prototypen: Esszencia, Presztízs, Prémium.',
+  metaDesc:'AiStudioBudapest — ich gestalte und entwickle Premium-Websites. Entdecke drei Live-Prototypen: Essenz, Prestige, Premium.',
   navAriaPrimary:'Hauptnavigation', navProjects:'Projekte', navPricing:'Preise', navServices:'Leistungen',
   navAbout:'Über uns', navFaq:'FAQ', navContact:'Kontakt', navCta:'Projekt starten',
   burgerOpen:'Menü öffnen', burgerClose:'Menü schließen', langAria:'Sprache wählen',
@@ -2026,8 +2032,8 @@ de:{
   pricingEyebrow:'Pakete und Preise', pricingH2:'Drei Stufen, jede mit klarem Preis',
   pricingP:'Wähle die Stufe, die zum Unternehmen passt — jede mit festem Leistungsumfang, kein „ab"-Preis.',
   pricingEsszFeatures:['1-seitige Website','Vorstellung und Kontaktdaten','Öffnungszeiten und Fotos'],
-  pricingPresztFeatures:['Alles aus Esszencia','2-seitige Website','Online-Terminbuchung','Fotogalerie','Kontaktformular'],
-  pricingPremFeatures:['Alles aus Presztízs','5 oder mehr Seiten','Vorstellung mehrerer Leistungen','Blog','Kundenbewertungen','Individuelles Design und Animationen'],
+  pricingPresztFeatures:['Alles aus Essenz','2-seitige Website','Online-Terminbuchung','Fotogalerie','Kontaktformular'],
+  pricingPremFeatures:['Alles aus Prestige','5 oder mehr Seiten','Vorstellung mehrerer Leistungen','Blog','Kundenbewertungen','Individuelles Design und Animationen'],
   pricingEsszMaint:{rate:'+\u00a014.990\u00a0Ft/Monat Wartung', note:'ab dem Start'},
   pricingPresztMaint:{rate:'+\u00a019.990\u00a0Ft/Monat Wartung', note:'(1 Woche kostenlos)'},
   pricingPremMaint:{rate:'+\u00a034.990\u00a0Ft/Monat Wartung', note:'(2 Wochen kostenlos)'},
@@ -2035,7 +2041,8 @@ de:{
   pricingUltraFeatures:["Alles aus Premium","Echtzeit-3D-Szenen und 3D-Produktdarstellung","Filmreife, vorgerenderte 3D-Animationen","Fortgeschrittene Scroll- und Bewegungsanimationen","Videos und Videohintergründe","Integrierter Onlineshop","Mehrsprachige Website","Fortgeschrittenes SEO und Geschwindigkeitsoptimierung","Individuelle Funktionen nach deinem Bedarf","Priorisierter Support"],
   pricingUltraMaint:{rate:"+\u00a069.990\u00a0Ft/Monat Wartung", note:"ab dem Start"},
   tabBiz:"Unternehmen", tabClubs:"Sportvereine", tabsAria:"Pakettyp",
-  clubBadge:"Nur für Sportvereine", clubTitle:"Bajnok", clubSub:"Angebot für Sportvereine",
+  clubBadge:"Nur für Sportvereine", clubTitle:"Champion-Angebot", clubSub:"Angebot für Sportvereine",
+  planEss:"Essenz", planPreszt:"Prestige", planPrem:"Premium",
   clubDesc:"Eine hochwertige Website auf Premium-Niveau, speziell für Sportvereine (MMA, Handball, Fußball und andere Sportarten) zusammengestellt.",
   clubFeatures:["Alles aus Premium (außer dem Onlineshop)", "Spielkalender und Ergebnisse", "Vorstellung von Team und Spielern", "Foto- und Videogalerie", "Sponsorenseite", "Kontakt und Anmeldung neuer Mitglieder"],
   clubNoShop:"Der Onlineshop ist in diesem Angebot nicht enthalten.", clubCta:"Angebot anfragen",
@@ -2062,9 +2069,9 @@ de:{
   faqEyebrow:'FAQ', faqH2:'Fragen und Antworten',
   faqP:'Noch unsicher bei etwas? Das wird uns vor Projektbeginn am häufigsten gefragt.',
   faqItems:[
-    {q:'Wie lange dauert ein Projekt?', a:'Esszencia ist meist in 3–4 Tagen fertig, Presztízs in 4–7 Tagen, Prémium in 7–12 Tagen — abhängig davon, wie schnell Inhalte und Feedback bei uns eingehen.'},
+    {q:'Wie lange dauert ein Projekt?', a:'Essenz ist meist in 3–4 Tagen fertig, Prestige in 4–7 Tagen, Premium in 7–12 Tagen — abhängig davon, wie schnell Inhalte und Feedback bei uns eingehen.'},
     {q:'Was ist im Preis enthalten?', a:'Design, Entwicklung und die erste Inhaltsrunde mit den von dir bereitgestellten Texten, Fotos und Kontaktdaten. Änderungen nach dem Launch deckt ein optionales monatliches Wartungspaket ab.'},
-    {q:'Kann ich Inhalte nach dem Launch selbst aktualisieren?', a:'Bei Esszencia und Presztízs können jederzeit kleine Text- oder Fotoänderungen angefragt werden. Bei der vollständig individuellen Prémium-Umsetzung laufen Änderungen meist über uns, damit das Design intakt bleibt.'},
+    {q:'Kann ich Inhalte nach dem Launch selbst aktualisieren?', a:'Bei Essenz und Prestige können jederzeit kleine Text- oder Fotoänderungen angefragt werden. Bei der vollständig individuellen Premium-Umsetzung laufen Änderungen meist über uns, damit das Design intakt bleibt.'},
     {q:'Kümmert ihr euch um Hosting und Domainnamen?', a:'Ja — wir richten Hosting und eine Domain von Grund auf für dich ein, oder arbeiten mit einer bereits vorhandenen Domain.'},
     {q:'Was, wenn ich später mehr Seiten oder Funktionen brauche?', a:'Jede Stufe kann wachsen. Sobald wir wissen, was gebraucht wird — eine zusätzliche Seite, ein neuer Abschnitt, eine Funktion —, kalkulieren wir das separat, ohne dich an den ursprünglichen Umfang zu binden.'},
     {q:'Bietet ihr laufende Wartung an?', a:'Ja — die genauen monatlichen Preise findest du weiter oben neben den Preisen. Das deckt Hosting, den Domainnamen, Updates, Backups und kleine Korrekturen ab.'},
@@ -2079,7 +2086,7 @@ de:{
   why1Title:"Individueller Code statt Vorlage",
   why1Desc:"Jede Seite entsteht von Grund auf — ohne fertige Vorlage und ohne Seitenbaukasten —, damit deine Website genau so aussieht, wie du dir deine Marke vorstellst.",
   why2Title:"Schnelle Umsetzung",
-  why2Desc:"Esszencia ist in 3–4 Tagen fertig, Presztízs in 4–7, Prémium in 7–12 — je nachdem, wie schnell Inhalte und Feedback zurückkommen.",
+  why2Desc:"Essenz ist in 3–4 Tagen fertig, Prestige in 4–7, Premium in 7–12 — je nachdem, wie schnell Inhalte und Feedback zurückkommen.",
   why3Title:"Für jedes Gerät gemacht",
   why3Desc:"Einwandfrei auf Smartphone, Tablet und Desktop: gut lesbare Texte, bequem antippbare Schaltflächen und kein seitliches Scrollen.",
   why4Title:"Transparente Preise",
@@ -2111,7 +2118,7 @@ de:{
   detailClose:"Schließen",
   detailOption:"Option",
   contactEyebrow:'Kontakt', contactH2:'Lass uns etwas Einzigartiges bauen', contactH2Accent:'Einzigartiges',
-  contactP:'Erzähl uns von deinem Unternehmen, und wir empfehlen dir die passende Stufe — Esszencia, Presztízs oder Prémium.',
+  contactP:'Erzähl uns von deinem Unternehmen, und wir empfehlen dir die passende Stufe — Essenz, Prestige oder Premium.',
   formDivider:"Dein Projekt beginnt hier.", formName:'Dein Name', formEmail:'Deine E-Mail',
   formMessage:'Erzähl uns von deinem Projekt oder deiner Frage…', formMessageLabel:'Deine Nachricht', legalImpressum:'Impressum', legalPrivacy:'Datenschutz', legalTerms:'AGB', legalCookies:'Cookies', formSubmit:'Nachricht senden', formSending:'Wird gesendet…',
   formSuccess:'Danke — wir melden uns bald.', formError:'Etwas ist schiefgelaufen — schreib uns bitte direkt per E-Mail.',
@@ -2497,22 +2504,22 @@ function show(next, newLeft, newRight){
 
 function applyContent(next){
   featured = next;
-  headline.innerHTML = headlineMarkup(PROJECTS[next].name);
+  headline.innerHTML = headlineMarkup(pname(next));
   description.textContent = projectText(next).description;
   viewProject.href = PROJECTS[next].url;
-  viewProject.setAttribute('aria-label', T[currentLang].ariaViewProject(PROJECTS[next].name));
+  viewProject.setAttribute('aria-label', T[currentLang].ariaViewProject(pname(next)));
   metaIndex.textContent = String(PROJECTS[next].index).padStart(2,'0') + ' / 03';
   metaCategory.textContent = projectText(next).category;
 }
 
 function applySideMeta(newLeft, newRight){
   sideLeft.setAttribute('data-key', newLeft);
-  sideLeft.setAttribute('aria-label', T[currentLang].ariaView(PROJECTS[newLeft].name));
-  sideLeft.querySelector('.side-label').textContent = PROJECTS[newLeft].name;
+  sideLeft.setAttribute('aria-label', T[currentLang].ariaView(pname(newLeft)));
+  sideLeft.querySelector('.side-label').textContent = pname(newLeft);
 
   sideRight.setAttribute('data-key', newRight);
-  sideRight.setAttribute('aria-label', T[currentLang].ariaView(PROJECTS[newRight].name));
-  sideRight.querySelector('.side-label').textContent = PROJECTS[newRight].name;
+  sideRight.setAttribute('aria-label', T[currentLang].ariaView(pname(newRight)));
+  sideRight.querySelector('.side-label').textContent = pname(newRight);
 }
 
 /* ----------------------------------------------------------
@@ -2924,7 +2931,7 @@ function renderProject(key){
   var maint = [t.pricingEsszMaint, t.pricingPresztMaint, t.pricingPremMaint][i];
   var priceEl = document.querySelectorAll('#pricing .pricing-card .price')[i];
   document.getElementById('pmCat').textContent = info.category;
-  document.getElementById('pmTitle').textContent = PROJECTS[key].name;
+  document.getElementById('pmTitle').textContent = pname(key);
   document.getElementById('pmDesc').textContent = info.description;
   var list = document.getElementById('pmList'); list.textContent = '';
   feats.forEach(function(f){ var li = document.createElement('li'); li.textContent = f; list.appendChild(li); });
