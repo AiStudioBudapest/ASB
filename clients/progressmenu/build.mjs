@@ -346,6 +346,7 @@ const html = `<!doctype html>
 <meta name="theme-color" content="#efefed">
 <link rel="preload" href="assets/fonts/montserrat-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/bebas-neue-latin.woff2" as="font" type="font/woff2" crossorigin>
+<script>try{history.scrollRestoration='manual'}catch(e){}if(location.hash){try{history.replaceState(history.state,'',location.pathname+location.search)}catch(e){}}scrollTo(0,0)</script>
 <script>document.documentElement.setAttribute('data-l','hu');document.documentElement.lang='hu';try{localStorage.removeItem('pm_lang')}catch(e){}</script>
 <style>${css}</style>
 </head>
