@@ -623,7 +623,6 @@ section.band .about p{padding:calc(26*var(--u)) calc(32*var(--u));border:1px sol
 .contact-note{color:var(--muted);font-size:calc(14*var(--u));line-height:1.7;text-align:center;margin:calc(18*var(--u)) auto 0;max-width:calc(440*var(--u));}
 .pricing-grid{max-width:calc(1100*var(--u));margin:0 auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:calc(16*var(--u));align-items:stretch;}
 @media (max-width:1000px){.pricing-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(20*var(--u));}}
-@media (max-width:640px){.pricing-grid{grid-template-columns:minmax(0,1fr);}}
 @media (min-width:1001px){.pricing-card{padding:calc(28*var(--u)) calc(20*var(--u));}}
 .pricing-card{display:flex;flex-direction:column;padding:calc(32*var(--u)) calc(28*var(--u));
   border:1px solid var(--line);border-radius:calc(14*var(--u));background:rgba(255,255,255,.02);
@@ -679,6 +678,57 @@ section.band .about p{padding:calc(26*var(--u)) calc(32*var(--u));border:1px sol
 .pricing-card li::before{content:"";position:absolute;left:0;top:.55em;width:9px;height:9px;border-radius:50%;
   background:var(--cyan-soft);box-shadow:inset 0 0 0 1px rgba(127,233,222,.55);}
 .pricing-note{max-width:calc(560*var(--u));margin:calc(28*var(--u)) auto 0;text-align:center;color:var(--muted);font-size:calc(13*var(--u));}
+
+
+/* Pricing tabs (businesses / sports clubs). On phones the 4 business cards sit 2 x 2 instead of one long column. */
+.pricing-tabs{display:flex;justify-content:center;gap:calc(8*var(--u));margin:0 auto calc(26*var(--u));padding:calc(5*var(--u));width:max-content;max-width:100%;border:1px solid var(--line);border-radius:999px;background:rgba(6,8,16,.6);}
+.pricing-tab{appearance:none;border:0;background:transparent;color:var(--muted);font:inherit;font-weight:600;font-size:calc(14*var(--u));letter-spacing:.04em;padding:calc(11*var(--u)) calc(22*var(--u));min-height:44px;border-radius:999px;cursor:pointer;transition:background .25s var(--ease),color .25s var(--ease);}
+.pricing-tab.is-on{background:var(--cyan);color:#05010e;}
+.pricing-tab:focus-visible{outline:2px solid #fff;outline-offset:2px;}
+.pricing-panel[hidden]{display:none;}
+@media (max-width:640px){
+  .pricing-tabs{width:100%;}
+  .pricing-tab{flex:1 1 0;min-width:0;padding:calc(11*var(--u)) calc(8*var(--u));font-size:calc(13*var(--u));}
+  .pricing-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(10*var(--u));}
+  .pricing-card{padding:calc(16*var(--u)) calc(11*var(--u));}
+  .pricing-card h3{font-size:calc(17*var(--u));overflow-wrap:anywhere;}
+  .pricing-card .price{font-size:calc(21*var(--u));white-space:nowrap;}
+  .pricing-card .maint-rate{font-size:calc(12*var(--u));}
+  .pricing-card .maint-note{font-size:calc(11*var(--u));}
+  .pricing-card ul{gap:calc(8*var(--u));}
+  .pricing-card li{font-size:calc(12.5*var(--u));padding-left:calc(15*var(--u));overflow-wrap:anywhere;}
+  .pricing-card li::before{width:7px;height:7px;}
+  .pricing-card .soon-tag{font-size:calc(9.5*var(--u));letter-spacing:.08em;padding:calc(4*var(--u)) calc(8*var(--u));}
+}
+
+@media (max-width:360px){.pricing-card .price{font-size:calc(17.5*var(--u));}.pricing-card{padding:calc(14*var(--u)) calc(9*var(--u));}}
+
+/* Bajnok: offer reserved for sports clubs. Full-width band under the 4 cards (a 5th card would break the 4-column grid and
+   stretch its neighbours). Green accent on purpose: distinct from gold (shop) and cyan dashed (photographer). */
+.pricing-club{--grn:#34d399;max-width:calc(1100*var(--u));margin:calc(20*var(--u)) auto 0;display:flex;align-items:center;justify-content:space-between;gap:calc(32*var(--u));
+  padding:calc(26*var(--u)) calc(30*var(--u));border-radius:calc(16*var(--u));border:1.5px solid rgba(52,211,153,.8);
+  background:linear-gradient(135deg,rgba(52,211,153,.16),rgba(52,211,153,.05)),rgba(6,8,16,.82);}
+.club-main{flex:1 1 0;min-width:0;}
+.club-badge{display:inline-block;padding:calc(5*var(--u)) calc(12*var(--u));border-radius:999px;font-size:calc(11.5*var(--u));font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#05010e;background:var(--grn);}
+.pricing-club h3{font-family:var(--serif);font-weight:400;font-size:calc(26*var(--u));margin:calc(10*var(--u)) 0 calc(4*var(--u));text-transform:uppercase;letter-spacing:.03em;color:#fff;}
+.club-sub{margin:0 0 calc(10*var(--u));color:var(--grn);font-size:calc(14*var(--u));font-weight:600;}
+.club-desc{margin:0 0 calc(14*var(--u));color:#d3dae4;font-size:calc(15*var(--u));line-height:1.6;max-width:62ch;}
+.club-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(9*var(--u)) calc(24*var(--u));}
+.club-list li{position:relative;padding-left:calc(22*var(--u));color:var(--muted);font-size:calc(14.5*var(--u));line-height:1.5;}
+.club-list li::before{content:"";position:absolute;left:0;top:.55em;width:9px;height:9px;border-radius:50%;background:rgba(52,211,153,.35);box-shadow:inset 0 0 0 1px rgba(52,211,153,.8);}
+.club-noshop{margin:calc(12*var(--u)) 0 0;color:#aab3c0;font-size:calc(13*var(--u));}
+.club-side{flex:none;display:flex;flex-direction:column;align-items:center;gap:calc(8*var(--u));padding-left:calc(28*var(--u));border-left:1px solid rgba(52,211,153,.35);text-align:center;}
+.club-price{font-family:var(--serif);font-size:calc(30*var(--u));color:var(--grn);white-space:nowrap;line-height:1.1;}
+.club-maint{font-size:calc(14*var(--u));color:#e6e9ee;white-space:nowrap;}
+.club-side .btn-secondary{margin-top:calc(6*var(--u));}
+@media (max-width:820px){
+  .pricing-club{flex-direction:column;align-items:stretch;gap:calc(18*var(--u));padding:calc(22*var(--u));}
+  .club-side{padding:calc(16*var(--u)) 0 0;border-left:0;border-top:1px solid rgba(52,211,153,.3);}
+}
+@media (max-width:640px){
+  .club-list{grid-template-columns:minmax(0,1fr);}
+  .pricing-club{padding:calc(20*var(--u)) calc(16*var(--u));}
+}
 
 /* Optional add-on (professional photographer), shown under the three tiers:
    dashed border + camera icon so it reads as "extra, on top of any tier". */
@@ -1178,6 +1228,11 @@ html.soft-gl *,html.soft-gl *::before,html.soft-gl *::after{backdrop-filter:none
     <h2 data-i18n="pricingH2">Három szint, egyértelmű árakkal</h2>
     <p class="pricing-lead" data-i18n="pricingP">Válaszd a vállalkozásodhoz illő szintet — mindegyik rögzített tartalommal, nem induló ártól.</p>
   </div>
+  <div class="pricing-tabs band-reveal" role="tablist" aria-label="Csomagtípus" data-i18n-aria="tabsAria">
+    <button type="button" class="pricing-tab is-on" role="tab" id="tabBiz" aria-selected="true" aria-controls="pricingBiz" data-tab="biz" data-i18n="tabBiz">Vállalkozásoknak</button>
+    <button type="button" class="pricing-tab" role="tab" id="tabClubs" aria-selected="false" aria-controls="clubs" data-tab="clubs" tabindex="-1" data-i18n="tabClubs">Sportklubok</button>
+  </div>
+  <div class="pricing-panel" id="pricingBiz" role="tabpanel" aria-labelledby="tabBiz">
   <div class="pricing-grid">
     <div class="pricing-card band-reveal">
       <h3>Esszencia</h3>
@@ -1243,6 +1298,31 @@ html.soft-gl *,html.soft-gl *::before,html.soft-gl *::after{backdrop-filter:none
       <div class="shop-amount"><strong data-i18n="shopPlusAmt">+&nbsp;49&nbsp;900&nbsp;Ft</strong><span data-i18n="shopPlus">felár a csomag árára</span></div>
       <div class="shop-amount"><strong data-i18n="shopMaintAmt">49&nbsp;990&nbsp;Ft/hó</strong><span data-i18n="shopMaint">karbantartás, 34&nbsp;990 helyett</span></div>
     </div>
+  </div>
+  </div>
+  <div class="pricing-panel" id="clubs" role="tabpanel" aria-labelledby="tabClubs" hidden>
+  <div class="pricing-club band-reveal" id="pricingClub">
+    <div class="club-main">
+      <span class="club-badge" data-i18n="clubBadge">Kizárólag sportklubok számára</span>
+      <h3 data-i18n="clubTitle">Bajnok ajánlat</h3>
+      <p class="club-sub" data-i18n="clubSub">Sportklubok ajánlata</p>
+      <p class="club-desc" data-i18n="clubDesc">A Prémium színvonalú, nagyon igényes weboldal, kifejezetten sportklubok (MMA, kézilabda, foci és más sportágak) számára összeállítva.</p>
+      <ul class="club-list" id="pricingClubList">
+        <li>Minden, ami a Prémiumban (a webshop kivételével)</li>
+        <li>Mérkőzésnaptár és eredmények</li>
+        <li>Csapat és játékosok bemutatása</li>
+        <li>Fotó- és videógaléria</li>
+        <li>Szponzorok oldala</li>
+        <li>Kapcsolat és új tagok jelentkezése</li>
+      </ul>
+      <p class="club-noshop" data-i18n="clubNoShop">Webshop nem tartozik az ajánlathoz.</p>
+    </div>
+    <div class="club-side">
+      <div class="club-price">199&nbsp;900&nbsp;Ft</div>
+      <div class="club-maint" id="pricingClubMaint">+&nbsp;14&nbsp;900&nbsp;Ft/hó karbantartás</div>
+      <a class="btn-secondary" href="#contact" data-i18n="clubCta">Ajánlatkérés</a>
+    </div>
+  </div>
   </div>
   <div class="pricing-addon band-reveal" id="pricingAddon">
     <span class="addon-icon" aria-hidden="true">
@@ -1510,6 +1590,12 @@ hu:{
   ultraSoon:"Hamarosan elérhető",
   pricingUltraFeatures:["Minden, ami a Prémiumban","Valós idejű 3D jelenetek és termékmegjelenítés","Filmszerű, előre renderelt 3D animációk","Fejlett görgetés- és mozgóanimációk","Videók és videós hátterek","Webshop integráció","Többnyelvű weboldal","Fejlett SEO és sebességoptimalizálás","Egyedi funkciók az igényeid szerint","Elsőbbségi támogatás"],
   pricingUltraMaint:{rate:"+\u00a069\u00a0990\u00a0Ft/hó karbantartás", note:"az indulástól"},
+  tabBiz:"Vállalkozásoknak", tabClubs:"Sportklubok", tabsAria:"Csomagtípus",
+  clubBadge:"Kizárólag sportklubok számára", clubTitle:"Bajnok ajánlat", clubSub:"Sportklubok ajánlata",
+  clubDesc:"A Prémium színvonalú, nagyon igényes weboldal, kifejezetten sportklubok (MMA, kézilabda, foci és más sportágak) számára összeállítva.",
+  clubFeatures:["Minden, ami a Prémiumban (a webshop kivételével)", "Mérkőzésnaptár és eredmények", "Csapat és játékosok bemutatása", "Fotó- és videógaléria", "Szponzorok oldala", "Kapcsolat és új tagok jelentkezése"],
+  clubNoShop:"Webshop nem tartozik az ajánlathoz.", clubCta:"Ajánlatkérés",
+  clubMaint:'+\u00a014\u00a0900\u00a0Ft/hó karbantartás',
   pricingMaintNote:'A havi karbantartás fedezi a tárhelyet, a domain nevet, a frissítéseket, a biztonsági mentéseket és a kisebb javításokat.',
   addonTag:'Opció', addonTitle:'Professzionális fotós',
   addonDesc:'Bármelyik csomaghoz kérhető: egy profi fotós elkészíti a vállalkozásod fotóit, így a weboldalad professzionális fotókkal és videókkal jelenik meg.',
@@ -1615,6 +1701,12 @@ en:{
   ultraSoon:"Coming soon",
   pricingUltraFeatures:["Everything in Premium","Real-time 3D scenes and 3D product display","Cinematic pre-rendered 3D animations","Advanced scroll and motion animations","Videos and video backgrounds","Online shop integration","Multilingual website","Advanced SEO and speed optimisation","Custom features tailored to your needs","Priority support"],
   pricingUltraMaint:{rate:"+\u00a069,990\u00a0Ft/month maintenance", note:"from launch"},
+  tabBiz:"Businesses", tabClubs:"Sports clubs", tabsAria:"Plan type",
+  clubBadge:"Sports clubs only", clubTitle:"Bajnok offer", clubSub:"Offer for sports clubs",
+  clubDesc:"A Premium-grade, highly polished website put together specifically for sports clubs (MMA, handball, football and other sports).",
+  clubFeatures:["Everything in Premium (except the online shop)", "Match calendar and results", "Team and players presentation", "Photo and video gallery", "Sponsors page", "Contact and sign-up for new members"],
+  clubNoShop:"The online shop is not included in this offer.", clubCta:"Request a quote",
+  clubMaint:'+\u00a014,900\u00a0Ft/month maintenance',
   pricingMaintNote:'Monthly maintenance covers hosting, the domain name, updates, backups and small fixes.',
   addonTag:'Option', addonTitle:'Professional photographer',
   addonDesc:'Available with any tier: a professional photographer takes photos of your business, so your website launches with professional photos and videos.',
@@ -1720,6 +1812,12 @@ fr:{
   ultraSoon:"Bientôt disponible",
   pricingUltraFeatures:["Tout ce qu'il y a dans Prémium","Scènes 3D en temps réel et produits en 3D","Animations 3D cinématiques pré-calculées","Animations avancées au défilement et en mouvement","Vidéos et arrière-plans vidéo","Boutique en ligne intégrée","Site multilingue","SEO avancé et optimisation de la vitesse","Fonctionnalités sur mesure selon vos besoins","Support prioritaire"],
   pricingUltraMaint:{rate:"+\u00a069\u00a0990\u00a0Ft/mois d'entretien", note:"dès le lancement"},
+  tabBiz:"Entreprises", tabClubs:"Clubs sportifs", tabsAria:"Type de formule",
+  clubBadge:"Réservé aux clubs sportifs", clubTitle:"Bajnok", clubSub:"Offre clubs sportifs",
+  clubDesc:"Un site de niveau Prémium, très soigné, conçu spécialement pour les clubs sportifs (MMA, handball, football et autres sports).",
+  clubFeatures:["Tout ce qu'il y a dans Prémium (sauf la boutique en ligne)", "Calendrier des matchs et résultats", "Présentation de l'équipe et des joueurs", "Galerie photo et vidéo", "Page des sponsors", "Contact et inscription des nouveaux membres"],
+  clubNoShop:"La boutique en ligne n'est pas incluse dans cette offre.", clubCta:"Demander un devis",
+  clubMaint:'+\u00a014\u00a0900\u00a0Ft/mois d\'entretien',
   pricingMaintNote:"L'entretien mensuel couvre l'hébergement, le nom de domaine, les mises à jour, les sauvegardes et les petites corrections.",
   addonTag:'Option', addonTitle:'Photographe professionnel',
   addonDesc:"Disponible avec toutes les formules : un photographe professionnel réalise les photos de votre entreprise, pour que votre site soit mis en ligne avec des photos et vidéos professionnelles.",
@@ -1825,6 +1923,12 @@ es:{
   ultraSoon:"Próximamente",
   pricingUltraFeatures:["Todo lo de Prémium","Escenas 3D en tiempo real y productos en 3D","Animaciones 3D cinematográficas prerrenderizadas","Animaciones avanzadas de scroll y movimiento","Vídeos y fondos de vídeo","Tienda en línea integrada","Sitio web multilingüe","SEO avanzado y optimización de la velocidad","Funciones a medida según tus necesidades","Soporte prioritario"],
   pricingUltraMaint:{rate:"+\u00a069\u00a0990\u00a0Ft/mes de mantenimiento", note:"desde el lanzamiento"},
+  tabBiz:"Empresas", tabClubs:"Clubes deportivos", tabsAria:"Tipo de plan",
+  clubBadge:"Solo para clubes deportivos", clubTitle:"Bajnok", clubSub:"Oferta para clubes deportivos",
+  clubDesc:"Un sitio de nivel Prémium, muy cuidado, creado especialmente para clubes deportivos (MMA, balonmano, fútbol y otros deportes).",
+  clubFeatures:["Todo lo de Prémium (excepto la tienda en línea)", "Calendario de partidos y resultados", "Presentación del equipo y los jugadores", "Galería de fotos y vídeos", "Página de patrocinadores", "Contacto e inscripción de nuevos miembros"],
+  clubNoShop:"La tienda en línea no está incluida en esta oferta.", clubCta:"Pedir presupuesto",
+  clubMaint:'+\u00a014\u00a0900\u00a0Ft/mes de mantenimiento',
   pricingMaintNote:'El mantenimiento mensual cubre el hosting, el nombre de dominio, las actualizaciones, las copias de seguridad y los pequeños ajustes.',
   addonTag:'Opción', addonTitle:'Fotógrafo profesional',
   addonDesc:'Disponible con cualquier plan: un fotógrafo profesional hace las fotos de tu negocio, para que tu web se publique con fotos y vídeos profesionales.',
@@ -1930,6 +2034,12 @@ de:{
   ultraSoon:"Demnächst verfügbar",
   pricingUltraFeatures:["Alles aus Premium","Echtzeit-3D-Szenen und 3D-Produktdarstellung","Filmreife, vorgerenderte 3D-Animationen","Fortgeschrittene Scroll- und Bewegungsanimationen","Videos und Videohintergründe","Integrierter Onlineshop","Mehrsprachige Website","Fortgeschrittenes SEO und Geschwindigkeitsoptimierung","Individuelle Funktionen nach deinem Bedarf","Priorisierter Support"],
   pricingUltraMaint:{rate:"+\u00a069.990\u00a0Ft/Monat Wartung", note:"ab dem Start"},
+  tabBiz:"Unternehmen", tabClubs:"Sportvereine", tabsAria:"Pakettyp",
+  clubBadge:"Nur für Sportvereine", clubTitle:"Bajnok", clubSub:"Angebot für Sportvereine",
+  clubDesc:"Eine hochwertige Website auf Premium-Niveau, speziell für Sportvereine (MMA, Handball, Fußball und andere Sportarten) zusammengestellt.",
+  clubFeatures:["Alles aus Premium (außer dem Onlineshop)", "Spielkalender und Ergebnisse", "Vorstellung von Team und Spielern", "Foto- und Videogalerie", "Sponsorenseite", "Kontakt und Anmeldung neuer Mitglieder"],
+  clubNoShop:"Der Onlineshop ist in diesem Angebot nicht enthalten.", clubCta:"Angebot anfragen",
+  clubMaint:'+\u00a014.900\u00a0Ft/Monat Wartung',
   pricingMaintNote:'Die monatliche Wartung deckt Hosting, den Domainnamen, Updates, Backups und kleine Korrekturen ab.',
   addonTag:'Option', addonTitle:'Professioneller Fotograf',
   addonDesc:'Bei jedem Paket buchbar: Ein professioneller Fotograf erstellt die Fotos deines Unternehmens, damit deine Website mit professionellen Fotos und Videos online geht.',
@@ -2432,6 +2542,8 @@ function renderPricing(){
   renderMaint(document.getElementById('pricingPremMaint'), t.pricingPremMaint);
   renderList(document.getElementById('pricingUltraList'), t.pricingUltraFeatures);
   renderMaint(document.getElementById('pricingUltraMaint'), t.pricingUltraMaint);
+  renderList(document.getElementById('pricingClubList'), t.clubFeatures);
+  var cm = document.getElementById('pricingClubMaint'); if(cm) cm.textContent = t.clubMaint;
 }
 /* Two-line maintenance badge (rate + free-trial/condition note) instead of
    one data-i18n string: letting the rate+note run together as one sentence
@@ -2687,6 +2799,7 @@ if(logoLink){
     if(location.hash) history.replaceState(null, '', cleanUrl);
   }
   function jumpTo(id, smooth){
+    if(id === 'clubs') setPricingTab('clubs');
     var el = id === 'top' ? null : document.getElementById(id);
     if(id !== 'top' && !el) return false;
     /* html{scroll-behavior:smooth} is what makes a plain scroll smooth; an
@@ -2726,6 +2839,30 @@ if(logoLink){
   window.addEventListener('hashchange', function(){
     var id = idFromHash();
     if(id && jumpTo(id, true)) stripHash();
+  });
+})();
+
+/* Pricing tabs: businesses / sports clubs. #clubs is also a direct link (…/#clubs opens the clubs tab). */
+function setPricingTab(which){
+  var biz = which !== 'clubs';
+  var pb = document.getElementById('pricingBiz'), pc = document.getElementById('clubs');
+  if(!pb || !pc) return;
+  pb.hidden = !biz; pc.hidden = biz;
+  document.querySelectorAll('.pricing-tab').forEach(function(b){
+    var on = (b.getAttribute('data-tab') === 'biz') === biz;
+    b.classList.toggle('is-on', on); b.setAttribute('aria-selected', on ? 'true' : 'false'); b.tabIndex = on ? 0 : -1;
+  });
+  window.dispatchEvent(new Event('scroll')); /* recompute the reveal values of the newly shown cards */
+}
+(function(){
+  var tabs = document.querySelectorAll('.pricing-tab');
+  tabs.forEach(function(b, i){
+    b.addEventListener('click', function(){ setPricingTab(b.getAttribute('data-tab')); });
+    b.addEventListener('keydown', function(e){
+      if(e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+      var n = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
+      setPricingTab(n.getAttribute('data-tab')); n.focus(); e.preventDefault();
+    });
   });
 })();
 

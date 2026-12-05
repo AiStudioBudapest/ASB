@@ -1,6 +1,6 @@
 # AiStudioBudapest
 
-> Web design agency in Budapest, Hungary, run by two founders (Alex and Theo). Builds custom websites in three fixed-scope tiers — Esszencia, Presztízs, Prémium — each shown as a live, interactive prototype rather than a screenshot. Primary site language is Hungarian; the site also offers English, French, Spanish and German via a language switcher.
+> Web design agency in Budapest, Hungary, run by two founders (Alex and Theo). Builds custom websites in fixed-scope tiers (plus a dedicated offer for sports clubs) — Esszencia, Presztízs, Prémium — each shown as a live, interactive prototype rather than a screenshot. Primary site language is Hungarian; the site also offers English, French, Spanish and German via a language switcher.
 
 ## Services and pricing (Hungarian forint, VAT/tax status not implied by this file)
 
@@ -8,6 +8,7 @@
 - **Presztízs** — 199 900 Ft. Everything in Esszencia, plus a two-page site, online appointment booking, photo gallery, contact form. Monthly maintenance: first week free, then 19 990 Ft/month.
 - **Prémium** — 349 900 Ft. Everything in Presztízs, plus 5+ pages, multiple services presented, blog, guest reviews, custom design and animations. Monthly maintenance: first two weeks free, then 34 990 Ft/month.
 - **Ultra** — 999 900 Ft, coming soon (not yet available to order). Everything in Prémium, plus real-time 3D scenes and 3D product display, cinematic pre-rendered 3D animations, advanced scroll/motion animations, videos and video backgrounds, shop integration, multilingual site, advanced SEO and speed optimisation, custom features, priority support. Monthly maintenance 69 990 Ft/month.
+- **Bajnok ajánlat (Bajnok offer)** — 199 900 Ft, reserved exclusively for sports clubs (MMA, handball, football, etc.). Premium-grade site without the online shop: match calendar and results, team and players, photo and video gallery, sponsors page, contact and new-member sign-up. Monthly maintenance: 14 900 Ft/month.
 - **Online shop (selling products on the site)** — requires the Prémium tier with a 49 900 Ft surcharge; monthly maintenance is then 49 990 Ft/month instead of 34 990 Ft.
 
 - **Optional add-on: professional photographer** — available with any tier: a professional photographer takes photos (and videos) of the client's business so the website launches with professional photos and videos. Price on request (no fixed price published yet).
