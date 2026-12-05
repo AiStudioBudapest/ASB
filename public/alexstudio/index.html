@@ -79,6 +79,19 @@
 @font-face{font-family:'Prata';font-style:normal;font-weight:400;font-display:swap;
   src:url('/alexstudio/fonts/prata-400-latin-ext.woff2') format('woff2');
   unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;}
+/* Russian (Cyrillic): Hanken Grotesk has no Cyrillic, so --display falls back to Geist for those glyphs. */
+@font-face{font-family:'Geist';font-style:normal;font-weight:100 900;font-display:swap;
+  src:url('/alexstudio/fonts/geist-cyrillic.woff2') format('woff2');
+  unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;}
+@font-face{font-family:'Geist';font-style:normal;font-weight:100 900;font-display:swap;
+  src:url('/alexstudio/fonts/geist-cyrillic-ext.woff2') format('woff2');
+  unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F;}
+@font-face{font-family:'Prata';font-style:normal;font-weight:400;font-display:swap;
+  src:url('/alexstudio/fonts/prata-400-cyrillic.woff2') format('woff2');
+  unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;}
+@font-face{font-family:'Prata';font-style:normal;font-weight:400;font-display:swap;
+  src:url('/alexstudio/fonts/prata-400-cyrillic-ext.woff2') format('woff2');
+  unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F;}
 /* ============================================================
    0. TOKENS — fluid unit system (six responsive tiers)
    ============================================================
@@ -107,7 +120,7 @@
 
   --serif:'Prata', Georgia, serif;
   --sans:'Geist', system-ui, sans-serif;
-  --display:'Hanken Grotesk', system-ui, sans-serif; /* hero headline (General Sans is not self-hostable here) */
+  --display:'Hanken Grotesk', 'Geist', system-ui, sans-serif; /* hero headline (General Sans is not self-hostable here) */
 
   --ease:cubic-bezier(.16,1,.3,1);
   --ease-soft:cubic-bezier(.22,.61,.36,1);
@@ -1532,21 +1545,24 @@ var PROJECT_I18N = {
     en:{ category:'ONE-PAGE WEBSITE', description:'An elegant and conversion-focused one-page experience designed to present a business, its identity and its services with clarity and sophistication.', urlLabel:'esszencia — one-page website' },
     fr:{ category:'SITE UNE PAGE', description:'Une expérience élégante et optimisée pour la conversion, qui présente une entreprise, son identité et ses services avec clarté et raffinement.', urlLabel:'esszencia — site une page' },
     es:{ category:'SITIO DE UNA PÁGINA', description:'Una experiencia elegante y orientada a la conversión, diseñada para presentar un negocio, su identidad y sus servicios con claridad y sofisticación.', urlLabel:'esszencia — sitio de una página' },
-    de:{ category:'ONE-PAGE-WEBSITE', description:'Eine elegante, konversionsorientierte One-Page-Erfahrung, die ein Unternehmen, seine Identität und seine Leistungen klar und anspruchsvoll präsentiert.', urlLabel:'esszencia — one-page-website' }
+    de:{ category:'ONE-PAGE-WEBSITE', description:'Eine elegante, konversionsorientierte One-Page-Erfahrung, die ein Unternehmen, seine Identität und seine Leistungen klar und anspruchsvoll präsentiert.', urlLabel:'esszencia — one-page-website' },
+    ru:{ category:'ОДНОСТРАНИЧНЫЙ САЙТ', description:'Элегантное решение на одной странице, ориентированное на конверсию: ясно и со вкусом представляет бизнес, его стиль и услуги.', urlLabel:'esszencia — одностраничный сайт' }
   },
   presztizs:{
     hu:{ category:'ÜZLETI WEBOLDAL', description:'Igényes, több szekcióból álló weboldal azoknak a vállalkozásoknak, amelyek erősebb online jelenlétet szeretnének — szolgáltatásokkal, galériával, foglalással és kapcsolatfelvétellel.', urlLabel:'presztízs — üzleti weboldal' },
     en:{ category:'BUSINESS WEBSITE', description:'A sophisticated multi-section website designed for businesses that want a stronger digital presence, with services, gallery, booking and contact experiences.', urlLabel:'presztízs — business website' },
     fr:{ category:'SITE PROFESSIONNEL', description:'Un site à plusieurs sections, pensé pour les entreprises qui veulent une présence numérique plus forte — services, galerie, réservation et prise de contact.', urlLabel:'presztízs — site professionnel' },
     es:{ category:'SITIO EMPRESARIAL', description:'Un sitio sofisticado de varias secciones para negocios que buscan una presencia digital más sólida, con servicios, galería, reservas y contacto.', urlLabel:'presztízs — sitio empresarial' },
-    de:{ category:'BUSINESS-WEBSITE', description:'Eine anspruchsvolle, mehrteilige Website für Unternehmen, die eine stärkere digitale Präsenz wollen — mit Leistungen, Galerie, Buchung und Kontakt.', urlLabel:'presztízs — business-website' }
+    de:{ category:'BUSINESS-WEBSITE', description:'Eine anspruchsvolle, mehrteilige Website für Unternehmen, die eine stärkere digitale Präsenz wollen — mit Leistungen, Galerie, Buchung und Kontakt.', urlLabel:'presztízs — business-website' },
+    ru:{ category:'САЙТ ДЛЯ БИЗНЕСА', description:'Продуманный сайт из нескольких разделов для компаний, которым нужно более сильное присутствие в сети: услуги, галерея, запись и контакты.', urlLabel:'presztízs — сайт для бизнеса' }
   },
   premium:{
     hu:{ category:'PRÉMIUM WEBOLDAL', description:'Teljes körű prémium webes élmény, amely több oldalt, magával ragadó vizuális világot, egyedi interakciókat és markáns digitális arculatot egyesít.', urlLabel:'prémium — teljes élmény' },
     en:{ category:'PREMIUM WEBSITE', description:'A complete premium web experience combining multiple pages, immersive visuals, custom interactions and a distinctive digital identity.', urlLabel:'prémium — full experience' },
     fr:{ category:'SITE PRÉMIUM', description:'Une expérience web prémium complète, combinant plusieurs pages, des visuels immersifs, des interactions sur mesure et une identité numérique marquante.', urlLabel:'prémium — expérience complète' },
     es:{ category:'SITIO PRÉMIUM', description:'Una experiencia web prémium completa que combina varias páginas, visuales envolventes, interacciones a medida y una identidad digital distintiva.', urlLabel:'prémium — experiencia completa' },
-    de:{ category:'PREMIUM-WEBSITE', description:'Ein vollständiges Premium-Weberlebnis mit mehreren Seiten, mitreißenden Visuals, individuellen Interaktionen und einer markanten digitalen Identität.', urlLabel:'prémium — komplettes erlebnis' }
+    de:{ category:'PREMIUM-WEBSITE', description:'Ein vollständiges Premium-Weberlebnis mit mehreren Seiten, mitreißenden Visuals, individuellen Interaktionen und einer markanten digitalen Identität.', urlLabel:'prémium — komplettes erlebnis' },
+    ru:{ category:'ПРЕМИАЛЬНЫЙ САЙТ', description:'Полноценный премиальный веб-проект: несколько страниц, захватывающая визуальная подача, индивидуальные интерактивные решения и выразительная цифровая идентичность.', urlLabel:'prémium — полный опыт' }
   }
 };
 function projectText(key){ return PROJECT_I18N[key][currentLang] || PROJECT_I18N[key].hu; }
@@ -1561,8 +1577,8 @@ function projectText(key){ return PROJECT_I18N[key][currentLang] || PROJECT_I18N
    Ft (Hungarian forint) in every language since this is a Hungarian
    business quoting real Hungarian prices, not a currency conversion.
 ---------------------------------------------------------- */
-var LANGS = ['hu','en','fr','es','de'];
-var LANG_NAMES = { hu:'Magyar', en:'English', fr:'Français', es:'Español', de:'Deutsch' };
+var LANGS = ['hu','en','fr','es','de','ru'];
+var LANG_NAMES = { hu:'Magyar', en:'English', fr:'Français', es:'Español', de:'Deutsch', ru:'Русский' };
 var LANG_STORAGE_KEY = 'aistudio_lang';
 
 var T = {
@@ -2125,6 +2141,117 @@ de:{
   formSubject:'Neue Nachricht von der AiStudioBudapest-Website',
   cookieBannerText:'Wir verwenden Cookies, um die Nutzung der Website zu analysieren. Akzeptiere, um dies zuzulassen, oder lehne ab, damit nur die unbedingt erforderliche Speicherung (Spracheinstellung) aktiv bleibt.',
   cookieAccept:'Akzeptieren', cookieReject:'Ablehnen'
+},
+ru:{
+  metaTitle:'AiStudioBudapest — портфолио премиального веб-дизайна',
+  metaDesc:'AiStudioBudapest — мы создаём и разрабатываем премиальные сайты. Откройте три живых прототипа: Esszencia, Presztízs, Prémium.',
+  navAriaPrimary:'Главная навигация', navProjects:'Проекты', navPricing:'Цены', navServices:'Услуги',
+  navAbout:'О нас', navFaq:'Вопросы', navContact:'Контакты', navCta:'Начать проект',
+  burgerOpen:'Открыть меню', burgerClose:'Закрыть меню', langAria:'Выбрать язык',
+  heroEyebrow:'Веб-дизайн',
+  heroTagline:"Совершенство начинается с первого впечатления.",
+  heroAccent:"с первого впечатления",
+  heroSub:"Индивидуальные, быстрые и удобные на телефоне сайты из Будапешта — от одностраничной визитки до полностью авторского премиального проекта. Три уровня, фиксированные цены, живые прототипы: прокрутите вниз и попробуйте их сами.",
+  stackTitle:"Смотреть подробнее", enterHint:"Смотреть подробнее",
+  ctaViewProject:"Подробности и предложение", ctaWorkTogether:'Давайте работать вместе',
+  ariaView:function(name){ return 'Смотреть ' + name; },
+  ariaViewProject:function(name){ return "Подробности и предложение: " + name; },
+  scrollArrowLabel:'Смотреть цены', scrollArrowAria:'Прокрутите вниз, чтобы увидеть цены',
+  pricingEyebrow:'Пакеты и цены', pricingH2:'Три уровня, у каждого своя чёткая цена',
+  pricingP:'Выберите уровень, который подходит вашему бизнесу — у каждого фиксированный состав работ, без цен «от».',
+  pricingEsszFeatures:['Сайт из 1 страницы','Представление и контактные данные','Часы работы и фотографии'],
+  pricingPresztFeatures:['Всё из Esszencia','Сайт из 2 страниц','Онлайн-запись','Фотогалерея','Форма обратной связи'],
+  pricingPremFeatures:['Всё из Presztízs','5 страниц и больше','Описание нескольких услуг','Блог','Отзывы клиентов','Индивидуальный дизайн и анимации'],
+  pricingEsszMaint:{rate:'+ 14 990 Ft/мес. поддержка', note:'с момента запуска'},
+  pricingPresztMaint:{rate:'+ 19 990 Ft/мес. поддержка', note:'(1 неделя бесплатно)'},
+  pricingPremMaint:{rate:'+ 34 990 Ft/мес. поддержка', note:'(2 недели бесплатно)'},
+  ultraSoon:"Скоро в продаже",
+  pricingUltraFeatures:["Всё из Premium","3D-сцены в реальном времени и 3D-показ товаров","Кинематографичные предрассчитанные 3D-анимации","Продвинутые анимации прокрутки и движения","Видео и видеофоны","Встроенный интернет-магазин","Многоязычный сайт","Продвинутое SEO и оптимизация скорости","Индивидуальные функции под ваши задачи","Приоритетная поддержка"],
+  pricingUltraMaint:{rate:"+ 69 990 Ft/мес. поддержка", note:"с момента запуска"},
+  tabBiz:"Для бизнеса", tabClubs:"Спортивные клубы", tabsAria:"Тип пакета",
+  clubBadge:"Только для спортивных клубов", clubTitle:"Bajnok", clubSub:"Предложение для спортивных клубов",
+  clubDesc:"Качественный сайт премиального уровня, специально собранный для спортивных клубов (ММА, гандбол, футбол и другие виды спорта).",
+  clubFeatures:["Всё из Premium (кроме интернет-магазина)", "Календарь матчей и результаты", "Представление команды и игроков", "Фото- и видеогалерея", "Страница спонсоров", "Контакты и запись новых участников"],
+  clubNoShop:"Интернет-магазин в это предложение не входит.", clubCta:"Запросить предложение",
+  clubMaint:'+ 14 990 Ft/мес. поддержка',
+  pricingMaintNote:'Ежемесячная поддержка включает хостинг, доменное имя, обновления, резервные копии и мелкие правки.',
+  addonTag:'Опция', addonTitle:'Профессиональный фотограф',
+  addonDesc:'Можно добавить к любому пакету: профессиональный фотограф снимет ваш бизнес, чтобы сайт запустился с качественными фотографиями и видео.',
+  addonPrice:'Цена по запросу', addonCta:'Запросить предложение',
+  shopTag:'Интернет-магазин',
+  shopQ:'Хотите продавать товары на своём сайте?',
+  shopA:'Для этого нужен пакет Premium:',
+  shopPlusAmt:'+ 49 900 Ft', shopMaintAmt:'49 990 Ft/мес.',
+  shopPlus:'доплата к цене пакета',
+  shopMaint:'поддержка вместо 34 990 Ft',
+  servicesEyebrow:'Что мы создаём', servicesH2:'Три уровня, один стандарт качества',
+  servicesP:'Каждый проект проектируется и программируется с нуля — под амбиции и бюджет бизнеса, который за ним стоит.',
+  service1Title:'Одностраничные сайты', service1Desc:"Собранный, элегантный сайт на одной странице, который ясно показывает, кто вы, что предлагаете и когда с вами можно связаться, — и превращает посетителей в звонки. Идеально для малого бизнеса, которому нужно быстро и по честной цене получить профессиональное присутствие в сети.",
+  service2Title:'Сайты для бизнеса', service2Desc:"Сайт с несколькими разделами и страницами: услуги, фотогалерея, онлайн-запись и, при необходимости, двуязычное содержание. Для компаний, которые хотят не просто быть в интернете, а находить и обслуживать там клиентов.",
+  service3Title:'Премиальные проекты', service3Desc:"Полностью авторский, анимированный многостраничный проект с блогом, отзывами клиентов и движением, созданным под вашу идентичность, — для брендов, которые лидируют в своей категории и хотят впечатлять с первой секунды.",
+  aboutEyebrow:'О нас',
+  aboutText:'Мы — Алекс и Тео, два молодых предпринимателя, увлечённых цифровыми технологиями и веб-дизайном. Мы создаём современные, быстрые сайты с помощью новейших технологий искусственного интеллекта, чтобы помочь компаниям улучшить своё присутствие в интернете и развивать бизнес.',
+  aboutText2:"Мы работаем из Будапешта вдвоём: вы общаетесь напрямую с нами, без посредников и лабиринтов службы поддержки. Мы сами проектируем, программируем и сдаём каждый проект — те же два человека, что сидели с вами за столом на первой встрече.",
+  aboutText3:"Мы считаем, что хороший сайт — это не расход, а инструмент: он вызывает доверие, показывает, на что вы способны, и помогает клиентам легко вас найти и связаться. Поэтому мы делаем каждый сайт так, будто это наш собственный бизнес.",
+  faqEyebrow:'Вопросы', faqH2:'Вопросы и ответы',
+  faqP:'Всё ещё есть сомнения? Вот что у нас чаще всего спрашивают перед началом проекта.',
+  faqItems:[
+    {q:'Сколько занимает проект?', a:'Esszencia обычно готов за 3–4 дня, Presztízs — за 4–7 дней, Prémium — за 7–12 дней, в зависимости от того, как быстро мы получим материалы и ваши отзывы.'},
+    {q:'Что входит в цену?', a:'Дизайн, разработка и первый раунд наполнения на основе предоставленных вами текстов, фотографий и контактных данных. Изменения после запуска покрывает дополнительный пакет ежемесячной поддержки.'},
+    {q:'Могу ли я сам обновлять содержимое после запуска?', a:'В Esszencia и Presztízs можно в любой момент заказать небольшие правки текста или фотографий. В полностью индивидуальном Prémium изменения обычно вносим мы, чтобы сохранить дизайн в целостности.'},
+    {q:'Вы занимаетесь хостингом и доменным именем?', a:'Да — мы настроим хостинг и домен с нуля либо будем работать с уже имеющимся у вас доменом.'},
+    {q:'Что, если позже мне понадобится больше страниц или функций?', a:'Любой уровень можно развивать. Как только станет ясно, что нужно — дополнительная страница, новый раздел, функция, — мы оценим это отдельно, не привязывая вас к первоначальному объёму.'},
+    {q:'Вы предлагаете постоянную поддержку?', a:'Да — точные ежемесячные цены указаны выше, рядом с ценами пакетов. В неё входят хостинг, доменное имя, обновления, резервные копии и мелкие правки.'},
+    {q:"Будет ли мой сайт хорошо выглядеть на телефоне?", a:"Да. Мы проектируем и проверяем каждый сайт на смартфоне, планшете и компьютере: страница подстраивается под размер экрана, текст остаётся читаемым, а кнопки удобно нажимать."},
+    {q:"Какие материалы нужно подготовить?", a:"Достаточно описания вашего бизнеса, контактных данных, часов работы и нескольких фотографий — и логотипа, если он есть. Если качественных фотографий нет, мы можем по желанию организовать профессионального фотографа (цена по запросу)."},
+    {q:"Как устроены договор и оплата?", a:"Договор мы подписываем лично. В нём указаны пакет, срок, размер предоплаты и порядок оплаты, чтобы с самого начала всё было понятно."},
+    {q:"Будет ли мой сайт виден в Google?", a:"Мы пишем быстрый, чистый и удобный на мобильных устройствах код — это надёжная основа для поиска. Но конкретную позицию не может гарантировать никто: поисковые системы учитывают множество факторов, а результаты растут со временем."}
+  ],
+  whyEyebrow:"Почему мы",
+  whyH2:"Почему стоит работать с нами",
+  whyP:"Мы не загружаем шаблоны: каждый сайт создаётся под ваш бизнес — быстро, прозрачно и с нами рядом до самого конца.",
+  why1Title:"Авторский код, а не шаблон",
+  why1Desc:"Каждая страница создаётся с нуля — без готовых шаблонов и конструкторов, — чтобы сайт выглядел именно так, как вы представляете свой бренд.",
+  why2Title:"Быстрая реализация",
+  why2Desc:"Esszencia готов за 3–4 дня, Presztízs — за 4–7, Prémium — за 7–12, в зависимости от того, как быстро возвращаются материалы и отзывы.",
+  why3Title:"Для любого устройства",
+  why3Desc:"Безупречно на смартфоне, планшете и компьютере: читаемый текст, удобные кнопки и никакой горизонтальной прокрутки.",
+  why4Title:"Прозрачные цены",
+  why4Desc:"Пакеты с фиксированным составом и понятными ценами, без скрытых расходов — даже ежемесячную плату за поддержку вы знаете заранее.",
+  why5Title:"Всё в одном месте",
+  why5Desc:"Хостинг, домен, обновления, резервные копии и мелкие правки в одном ежемесячном пакете — вам не нужно заниматься ничем техническим.",
+  why6Title:"Личное общение",
+  why6Desc:"Вы говорите напрямую с нами, двумя основателями, без посредников. Договор мы подписываем лично.",
+  processEyebrow:"Как мы работаем",
+  processH2:"Четыре шага от идеи до запуска",
+  processP:"Простой и прозрачный процесс",
+  processP2:"вы всегда знаете, на каком этапе проект и что будет дальше.",
+  step1Title:"Разговор",
+  step1Desc:"Вы рассказываете о бизнесе и целях; мы советуем подходящий уровень и уточняем, какие материалы нужны.",
+  step2Title:"Договор",
+  step2Desc:"Мы лично подписываем договор: в нём зафиксировано, что вы получаете, за какую цену и к какому сроку, — вместе с предоплатой и порядком оплаты.",
+  step3Title:"Дизайн и разработка",
+  step3Desc:"Мы собираем сайт из ваших текстов, фотографий и контактных данных и показываем его в живом предпросмотре, чтобы вы могли оставить отзыв.",
+  step4Title:"Запуск и сопровождение",
+  step4Desc:"Мы настраиваем хостинг и домен и запускаем сайт — а затем продолжаем заботиться о нём в рамках ежемесячной поддержки.",
+  contactNote:"Пишите или звоните в любое время — первый разговор ни к чему не обязывает. Мы также можем встретиться лично в Будапеште.",
+  detailIncludes:"Что входит",
+  detailOffer:"Наше предложение",
+  detailPriceLabel:"Единовременная цена",
+  detailDelivery:"Срок",
+  detailDeliveryValues:{"esszencia": "3–4 дня", "presztizs": "4–7 дней", "premium": "7–12 дней"},
+  detailOpenDemo:"Открыть живое демо ↗",
+  detailQuote:"Запросить предложение",
+  detailClose:"Закрыть",
+  detailOption:"Опция",
+  contactEyebrow:'Контакты', contactH2:'Создадим что-то уникальное', contactH2Accent:'уникальное',
+  contactP:'Расскажите о своём бизнесе, и мы посоветуем подходящий уровень — Esszencia, Presztízs или Prémium.',
+  formDivider:"Ваш проект начинается здесь.", formName:'Ваше имя', formEmail:'Ваша почта',
+  formMessage:'Расскажите о проекте или задайте вопрос…', formMessageLabel:'Ваше сообщение', legalImpressum:'Impresszum', legalPrivacy:'Конфиденциальность', legalTerms:'Условия', legalCookies:'Cookies', formSubmit:'Отправить сообщение', formSending:'Отправка…',
+  formSuccess:'Спасибо — мы скоро свяжемся с вами.', formError:'Что-то пошло не так — пожалуйста, напишите нам напрямую на почту.',
+  formSubject:'Новое сообщение с сайта AiStudioBudapest',
+  cookieBannerText:'Мы используем файлы cookie для анализа использования сайта. Примите, чтобы разрешить это, или отклоните — тогда останется только необходимое хранение (выбор языка).',
+  cookieAccept:'Принять', cookieReject:'Отклонить'
 }
 };
 
