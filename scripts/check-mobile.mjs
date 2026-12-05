@@ -72,7 +72,7 @@ const base = `http://localhost:${server.address().port}`
 
 const browser = await chromium.launch()
 const failures = []
-const LANGS = ['hu', 'en', 'fr', 'es', 'de']
+const LANGS = ['hu', 'en', 'fr', 'es', 'de', 'ru']
 const RUNS = PAGES.flatMap(p => p === '/alexstudio/index.html' ? LANGS.map(l => ({ page: p, lang: l })) : [{ page: p }])
 for (const { page: basePage, lang } of RUNS) {
   const page = basePage
