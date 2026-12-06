@@ -110,3 +110,32 @@ html.lenis, html.lenis body { height: auto; }
 .step:last-child::before { display: none; }
 .step-dot { position: absolute; left: 0; top: 0; display: grid; place-items: center; width: 36px; height: 36px; border: 1px solid #e1262d; border-radius: 9999px; color: #e1262d; font-size: 12px; font-weight: 600; background: #080606; }
 .quote-panel { background: linear-gradient(160deg, #7d0a12 0%, #4a060b 55%, #2a0306 100%); }
+
+/* ---------- Animation d'arrivée (viseur d'appareil photo + déclic) ---------- */
+.intro { display: none; position: fixed; inset: 0; z-index: 300; overflow: hidden; background: radial-gradient(60% 55% at 50% 50%, #2a0508 0%, #0b0506 55%, #050303 100%); cursor: pointer; }
+html.intro-on, html.intro-on body { overflow: hidden; }
+html.intro-on .intro, .intro.intro-out { display: block; }
+html.intro-on .hero2-in, html.intro-on .hero2-fade { animation-play-state: paused; }
+.intro-vf { position: absolute; left: 50%; top: 50%; width: min(78vw, 640px); aspect-ratio: 3 / 2; transform: translate(-50%, -50%); }
+.vf-c { position: absolute; width: 11%; aspect-ratio: 1; border: 0 solid #f6f1ea; animation: vfIn .75s cubic-bezier(.2, .7, .2, 1) both; }
+.vf-tl { left: 0; top: 0; border-width: 2px 0 0 2px; } .vf-tr { right: 0; top: 0; border-width: 2px 2px 0 0; }
+.vf-bl { left: 0; bottom: 0; border-width: 0 0 2px 2px; } .vf-br { right: 0; bottom: 0; border-width: 0 2px 2px 0; }
+@keyframes vfIn { from { opacity: 0; transform: scale(1.5); } to { opacity: 1; transform: none; } }
+.vf-cross { position: absolute; left: 50%; top: 50%; width: 26px; height: 26px; transform: translate(-50%, -50%); background: linear-gradient(#f6f1ea, #f6f1ea) center / 100% 1px no-repeat, linear-gradient(#f6f1ea, #f6f1ea) center / 1px 100% no-repeat; opacity: 0; animation: vfFade .4s .35s ease forwards; }
+.vf-focus { position: absolute; left: 50%; top: 50%; width: 30%; aspect-ratio: 1; transform: translate(-50%, -50%) scale(1.9); border: 2px solid rgba(225, 38, 45, .0); opacity: 0; animation: vfSeek 1s .25s cubic-bezier(.3, .8, .2, 1) forwards; }
+@keyframes vfSeek { 0% { opacity: 0; transform: translate(-50%, -50%) scale(1.9); } 35% { opacity: 1; border-color: rgba(246, 241, 234, .75); } 60% { transform: translate(-50%, -50%) scale(1.15); } 100% { opacity: 1; transform: translate(-50%, -50%) scale(1); border-color: rgba(246, 241, 234, .75); } }
+.intro-lock .vf-focus, .intro-flash-on .vf-focus { border-color: #e1262d; box-shadow: 0 0 0 1px rgba(225, 38, 45, .35), 0 0 28px rgba(225, 38, 45, .45); transform: translate(-50%, -50%) scale(.9); transition: all .18s ease-out; animation: none; opacity: 1; }
+.intro-flash .vf-focus, .intro-out .vf-focus { border-color: #e1262d; opacity: 1; transform: translate(-50%, -50%) scale(.9); animation: none; }
+.vf-rec { position: absolute; left: 2%; top: -26px; display: flex; align-items: center; gap: 8px; font-size: 11px; letter-spacing: .25em; color: #f6f1ea; opacity: 0; animation: vfFade .4s .5s ease forwards; }
+.vf-rec b { width: 8px; height: 8px; border-radius: 50%; background: #e1262d; animation: vfBlink 1s steps(2, jump-none) infinite; }
+.vf-name { position: absolute; left: 0; right: 0; bottom: -30px; text-align: center; font-size: 11px; letter-spacing: .32em; text-transform: uppercase; color: #a79b95; opacity: 0; animation: vfFade .5s .6s ease forwards; }
+@keyframes vfFade { to { opacity: 1; } }
+@keyframes vfBlink { 50% { opacity: .15; } }
+.intro-flash { position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; transition: opacity .06s linear; }
+.intro-flash .intro-flash, .intro-out .intro-flash { opacity: 1; }
+.intro-out { opacity: 0; pointer-events: none; transition: opacity .75s ease; }
+.intro-out .intro-vf { transform: translate(-50%, -50%) scale(1.12); transition: transform .75s ease; }
+.intro-skip { position: absolute; right: clamp(16px, 3vw, 40px); bottom: clamp(16px, 4vh, 36px); min-height: 44px; padding: 0 16px; font-size: 11px; letter-spacing: .22em; text-transform: uppercase; color: #a79b95; background: none; border: 1px solid rgba(246, 241, 234, .2); cursor: pointer; }
+@media (hover: hover) { .intro-skip:hover { color: #f6f1ea; border-color: rgba(246, 241, 234, .5); } }
+@media (max-width: 640px) { .intro-vf { width: 84vw; } }
+@media (prefers-reduced-motion: reduce) { .intro { display: none !important; } }
