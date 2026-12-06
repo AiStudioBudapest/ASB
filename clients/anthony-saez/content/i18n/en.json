@@ -346,5 +346,60 @@
     "title": "Page not found",
     "text": "This page does not exist.",
     "link": "Back to the homepage"
+  },
+  "home": {
+    "bigWord": "STUDIO",
+    "hello": "Hello, I'm",
+    "role": "Photographer, filmmaker & property stylist",
+    "blurb": "Independent photographer and filmmaker in Budapest, with around thirty years behind the camera. I prepare spaces, then I photograph and film them.",
+    "available": "Available across Hungary & Europe",
+    "stats": [
+      {
+        "n": "~30",
+        "l": "Years in photography & video"
+      },
+      {
+        "n": "4",
+        "l": "Areas of work"
+      },
+      {
+        "n": "3",
+        "l": "Languages: EN · FR · HU"
+      }
+    ],
+    "areasTitle": "What I do",
+    "projectsTitle": "Selected projects",
+    "viewAll": "View all projects",
+    "skillsTitle": "Experience & skills",
+    "experienceLabel": "Experience",
+    "skillsLabel": "Skills",
+    "experience": [
+      {
+        "t": "Photography & video production",
+        "s": "Around 30 years"
+      },
+      {
+        "t": "Property buying, renovation, styling & resale",
+        "s": "Hands-on experience"
+      }
+    ],
+    "skills": [
+      "Photography",
+      "Video production",
+      "Camera & lighting",
+      "Composition & storytelling",
+      "Editing & post-production",
+      "Interior photography",
+      "Interior styling",
+      "Home staging",
+      "Renovation"
+    ],
+    "processTitle": "Work process",
+    "quoteSign": "Anthony",
+    "contactTitle": "Let’s work together",
+    "contactText": "I’m open to new projects and collaborations. Tell me about your property, your portrait or your business.",
+    "contactLocation": "Location",
+    "contactForm": "Contact form",
+    "openForm": "Write to me"
   }
 }

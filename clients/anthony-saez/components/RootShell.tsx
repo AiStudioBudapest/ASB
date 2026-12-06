@@ -3,6 +3,7 @@ import type { ReactNode } from 'react'
 import '@/app/globals.css'
 import Header from './Header'
 import Footer from './Footer'
+import SmoothScroll from './SmoothScroll'
 import { getDict, href, type Lang } from '@/lib/i18n'
 import { site } from '@/lib/content'
 
@@ -34,6 +35,7 @@ export default function RootShell({ lang, children }: { lang: Lang; children: Re
       </head>
       <body>
         <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[200] focus:bg-bone focus:px-4 focus:py-3 focus:text-ink">{d.nav.skip}</a>
+        <SmoothScroll />
         <Header lang={lang} nav={d.nav} />
         <main id="main">{children}</main>
         <Footer lang={lang} d={d} />

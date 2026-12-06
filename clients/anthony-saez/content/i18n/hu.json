@@ -346,5 +346,60 @@
     "title": "Az oldal nem található",
     "text": "Ez az oldal nem létezik.",
     "link": "Vissza a főoldalra"
+  },
+  "home": {
+    "bigWord": "STUDIO",
+    "hello": "Üdv, a nevem",
+    "role": "Fotós, filmes és ingatlan-stylist",
+    "blurb": "Független fotós és filmes Budapesten, nagyjából harminc év tapasztalattal a kamera mögött. Először előkészítem a tereket, aztán lefotózom és lefilmezem őket.",
+    "available": "Elérhető Magyarországon és Európában",
+    "stats": [
+      {
+        "n": "~30",
+        "l": "Év fotó és videó"
+      },
+      {
+        "n": "4",
+        "l": "Szakterület"
+      },
+      {
+        "n": "3",
+        "l": "Nyelv: EN · FR · HU"
+      }
+    ],
+    "areasTitle": "Amit csinálok",
+    "projectsTitle": "Válogatott projektek",
+    "viewAll": "Összes projekt",
+    "skillsTitle": "Tapasztalat és készségek",
+    "experienceLabel": "Tapasztalat",
+    "skillsLabel": "Készségek",
+    "experience": [
+      {
+        "t": "Fotózás és videóprodukció",
+        "s": "Nagyjából 30 év"
+      },
+      {
+        "t": "Ingatlanvásárlás, felújítás, berendezés és újraértékesítés",
+        "s": "Gyakorlati tapasztalat"
+      }
+    ],
+    "skills": [
+      "Fotózás",
+      "Videóprodukció",
+      "Kamerakezelés és világítás",
+      "Kompozíció és történetmesélés",
+      "Vágás és utómunka",
+      "Belsőépítészeti fotózás",
+      "Belső terek stylingja",
+      "Home staging",
+      "Felújítás"
+    ],
+    "processTitle": "Munkafolyamat",
+    "quoteSign": "Anthony",
+    "contactTitle": "Dolgozzunk együtt",
+    "contactText": "Nyitott vagyok új projektekre és együttműködésre. Meséljen az ingatlanáról, a portréjáról vagy a vállalkozásáról.",
+    "contactLocation": "Helyszín",
+    "contactForm": "Kapcsolatfelvételi űrlap",
+    "openForm": "Írjon nekem"
   }
 }
