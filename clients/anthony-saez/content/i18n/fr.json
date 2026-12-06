@@ -346,5 +346,60 @@
     "title": "Page introuvable",
     "text": "Cette page n’existe pas.",
     "link": "Retour à l’accueil"
+  },
+  "home": {
+    "bigWord": "PORTFOLIO",
+    "hello": "Bonjour, je suis",
+    "role": "Photographe, réalisateur & property stylist",
+    "blurb": "Photographe et réalisateur indépendant à Budapest, avec environ trente ans derrière l’objectif. Je prépare les espaces, puis je les photographie et les filme.",
+    "available": "Disponible en Hongrie et en Europe",
+    "stats": [
+      {
+        "n": "~30",
+        "l": "Ans de photo et de vidéo"
+      },
+      {
+        "n": "4",
+        "l": "Domaines d’activité"
+      },
+      {
+        "n": "3",
+        "l": "Langues : EN · FR · HU"
+      }
+    ],
+    "areasTitle": "Ce que je fais",
+    "projectsTitle": "Projets sélectionnés",
+    "viewAll": "Voir tous les projets",
+    "skillsTitle": "Expérience et compétences",
+    "experienceLabel": "Expérience",
+    "skillsLabel": "Compétences",
+    "experience": [
+      {
+        "t": "Photographie et production vidéo",
+        "s": "Environ 30 ans"
+      },
+      {
+        "t": "Achat, rénovation, décoration et revente de biens",
+        "s": "Expérience de terrain"
+      }
+    ],
+    "skills": [
+      "Photographie",
+      "Production vidéo",
+      "Prise de vue & lumière",
+      "Composition & narration",
+      "Montage & post-production",
+      "Photo d’intérieur",
+      "Décoration d’intérieur",
+      "Home staging",
+      "Rénovation"
+    ],
+    "processTitle": "Méthode de travail",
+    "quoteSign": "Anthony",
+    "contactTitle": "Travaillons ensemble",
+    "contactText": "Je suis ouvert à de nouveaux projets et collaborations. Parlez-moi de votre bien, de votre portrait ou de votre activité.",
+    "contactLocation": "Lieu",
+    "contactForm": "Formulaire de contact",
+    "openForm": "Écrivez-moi"
   }
 }

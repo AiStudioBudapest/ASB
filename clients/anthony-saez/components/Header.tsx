@@ -53,7 +53,7 @@ export default function Header({ lang, nav }: { lang: Lang; nav: Dict['nav'] }) 
           <span aria-hidden className="relative block h-3 w-6"><span className={`absolute left-0 top-0 h-px w-full bg-bone transition-transform ${open ? 'translate-y-[6px] rotate-45' : ''}`} /><span className={`absolute bottom-0 left-0 h-px w-full bg-bone transition-transform ${open ? '-translate-y-[5px] -rotate-45' : ''}`} /></span>
         </button>
       </div>
-      <div id="mobile-menu" hidden={!open} className="fixed inset-x-0 bottom-0 top-[72px] overflow-y-auto bg-ink lg:hidden">
+      <div id="mobile-menu" data-lenis-prevent hidden={!open} className="fixed inset-x-0 bottom-0 top-[72px] overflow-y-auto bg-ink lg:hidden">
         <nav aria-label={nav.primary} className="wrap flex min-h-full flex-col justify-between py-10">
           <ul className="space-y-1">
             {ITEMS.map(([p, k]) => (

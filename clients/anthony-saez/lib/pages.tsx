@@ -4,7 +4,7 @@ import { notFound } from 'next/navigation'
 import { getDict, href, loc, LANGS, OG_LOCALE, DEFAULT_LANG, type Lang } from './i18n'
 import { site, getProjects, getProject, allPaths, AREAS, AREA_IMAGE, SERVICE_ONLY, type Area, type Img } from './content'
 import Reveal from '@/components/Reveal'
-import ParticleHero from '@/components/ParticleHero'
+import HeroFx from '@/components/HeroFx'
 import Gallery from '@/components/Lightbox'
 import BeforeAfter from '@/components/BeforeAfter'
 import VideoBlock from '@/components/VideoBlock'
@@ -69,108 +69,156 @@ export function NotFoundView({ lang }: { lang: Lang }) {
 
 /* ---------- accueil ---------- */
 function Home({ lang }: { lang: Lang }) {
-  const d = getDict(lang)
-  const featured = getProjects().filter(p => p.featured).slice(0, 4)
-  const layout = ['lg:col-span-7', 'lg:col-span-5', 'lg:col-span-5', 'lg:col-span-7']
+  const d = getDict(lang); const h = d.home
+  const featured = getProjects().filter(p => p.featured).slice(0, 3)
+  const cards = featured.length ? featured : getProjects().slice(0, 3)
+  const cover = cards[0]?.cover
   return (
     <>
-      <section className="hero-particles relative bg-ink">
-        <div className="hero-stage relative overflow-hidden">
-          <div className="pointer-events-none absolute inset-0" style={{ background: 'radial-gradient(60% 55% at 50% 78%, rgba(216,176,74,0.16), transparent 70%), radial-gradient(70% 60% at 50% 45%, rgba(143,184,224,0.07), transparent 70%)' }} />
-          <div className="hero-title absolute inset-x-0 top-[17svh] z-0 px-5 text-center sm:top-[10svh]">
-            <h1 className="font-display text-[clamp(2.6rem,9.2vw,9.5rem)] leading-[0.95] tracking-tight text-bone/70">{d.hero.headline}</h1>
-          </div>
-          <ParticleHero mask="/images/site/anthony-particles.png" alt={d.about.portraitAlt} />
-          <div className="hero-fade pointer-events-none absolute inset-x-0 bottom-0 z-[6] h-[46%] bg-gradient-to-t from-ink via-ink/85 to-transparent" />
-          <div className="hero-cards absolute inset-x-5 bottom-[6svh] z-10 grid grid-cols-2 gap-3 lg:inset-x-0 lg:bottom-auto lg:top-[24svh] lg:block" aria-hidden="true">
-            {d.areas.items.map((it, i) => (
-              <div key={it.slug} className={`glass p-4 lg:absolute lg:w-[min(24vw,340px)] lg:p-6 ${i % 2 ? 'lg:right-[6vw]' : 'lg:left-[6vw]'}`} data-i={i}>
-                <p className="text-[10px] uppercase tracking-[0.22em] text-amber">0{i + 1}</p>
-                <p className="mt-2 font-display text-lg leading-tight text-bone lg:text-2xl">{it.title}</p>
-                <p className="mt-3 hidden text-sm leading-relaxed text-sand/80 lg:block">{it.short}</p>
+      <section className="hero2">
+        <div className="hero2-word hero2-fade" aria-hidden="true">{h.bigWord}</div>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img className="hero2-photo hero2-fade" src="/images/site/anthony-cutout.webp" alt={d.about.portraitAlt} width={1100} height={1100} fetchPriority="high" style={{ animationDelay: '.15s' }} />
+        <div className="hero2-shade" />
+        <div className="wrap hero2-body">
+          <div className="grid items-end gap-10 lg:grid-cols-12">
+            <div className="hero2-in lg:col-span-5" style={{ animationDelay: '.3s' }}>
+              <p className="font-display text-[clamp(1.5rem,2.6vw,2.4rem)] italic leading-none text-bone/90">{h.hello}</p>
+              <h1 className="hero2-name mt-3">Anthony<br />Saez</h1>
+              <p className="mt-5 text-[clamp(.8rem,1.1vw,1rem)] font-semibold uppercase tracking-[0.08em] text-crimson">{h.role}</p>
+              <p className="mt-4 max-w-[27rem] text-[15px] leading-relaxed text-sand/90 [text-shadow:0_1px_12px_rgba(0,0,0,.9)]">{h.blurb}</p>
+              <div className="mt-7 flex flex-col gap-3 sm:flex-row">
+                <Link href={href(lang, '/portfolio')} className="btn btn-solid">{d.hero.cta}</Link>
+                <Link href={href(lang, '/contact')} className="btn">{d.hero.cta2}</Link>
               </div>
-            ))}
-          </div>
-          <div className="hero-statement pointer-events-none absolute inset-x-0 top-[32svh] z-10 px-6 text-center" aria-hidden="true">
-            <p className="mx-auto max-w-4xl font-display text-[clamp(2rem,5.4vw,5rem)] leading-[1.05] text-bone">{d.hero.sub}</p>
-            <p className="mt-6 text-[11px] uppercase tracking-[0.26em] text-beige">{d.brand.location}</p>
-          </div>
-          <div className="wrap relative z-10 flex min-h-[100svh] flex-col justify-end pb-12 pt-32 sm:pb-16">
-            <div className="hero-copy flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
-              <div>
-                <p className="eyebrow">{d.brand.tagline}</p>
-                <p className="lead mt-5 max-w-xl">{d.hero.sub}</p>
-                <p className="mt-5 text-[11px] uppercase tracking-[0.26em] text-beige">{d.brand.location}</p>
-                <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-                  <Link href={href(lang, '/portfolio')} className="btn btn-solid">{d.hero.cta}</Link>
-                  <Link href={href(lang, '/contact')} className="btn">{d.hero.cta2}</Link>
-                </div>
-              </div>
-              <div className="hidden items-center gap-4 text-[11px] uppercase tracking-[0.26em] text-stone lg:flex" aria-hidden>
-                {d.hero.scroll}<span className="scrollcue block h-14 w-px bg-bone/60" />
+              <p className="mt-6 flex items-center gap-3 text-[11px] uppercase tracking-[0.2em] text-sand/70"><span aria-hidden className="inline-block h-2 w-2 rounded-full bg-crimson" />{h.available}</p>
+            </div>
+            <div className="hero2-in hidden lg:col-span-3 lg:col-start-10 lg:block" style={{ animationDelay: '.45s' }}>
+              <p className="mb-8 flex items-start gap-3 text-[13px] leading-snug text-sand/85"><span aria-hidden className="mt-0.5 text-crimson">✦</span>{d.hero.sub}</p>
+              <div className="hero2-stats">
+                {h.stats.map(st => <div key={st.l} className="hero2-stat"><b>{st.n}</b><span>{st.l}</span></div>)}
               </div>
             </div>
           </div>
+          <dl className="mt-10 grid grid-cols-3 gap-4 border-t hair pt-6 lg:hidden">
+            {h.stats.map(st => <div key={st.l}><dt className="font-impact text-3xl leading-none text-crimson">{st.n}</dt><dd className="mt-2 text-[10px] uppercase leading-snug tracking-[0.14em] text-stone">{st.l}</dd></div>)}
+          </dl>
         </div>
+        <HeroFx />
       </section>
 
-      <section className="section">
-        <div className="wrap grid gap-12 lg:grid-cols-12">
-          <Reveal className="lg:col-span-5">
-            <p className="eyebrow">{d.intro.eyebrow}</p>
-            <h2 className="h-lg mt-5">{d.intro.title}</h2>
-          </Reveal>
-          <Reveal className="lg:col-span-6 lg:col-start-7" delay={120}>
-            <p className="lead">{d.intro.p1}</p>
-            <p className="lead mt-6">{d.intro.p2}</p>
-            <div className="mt-12 flex items-end gap-5 border-t border-bone/15 pt-8">
-              <span className="font-display text-7xl leading-none sm:text-8xl">30</span>
-              <p className="pb-2 text-[11px] uppercase tracking-[0.22em] text-stone"><span className="text-beige">{d.intro.approx}</span><br />{d.intro.years}</p>
-            </div>
-          </Reveal>
-        </div>
-      </section>
-
-      <section className="pb-20 sm:pb-28 lg:pb-36">
+      <section className="border-y hair py-14 sm:py-20">
         <div className="wrap">
-          <Reveal><p className="eyebrow">{d.areas.eyebrow}</p><h2 className="h-lg mt-5">{d.areas.title}</h2></Reveal>
-          <div className="mt-12 grid gap-4 lg:grid-cols-12 lg:gap-5">
-            {AREAS.map((area, i) => (
-              <Reveal key={area} className={layout[i]} delay={i % 2 ? 120 : 0}><AreaCard area={area} lang={lang} d={d} index={i} ratio={i === 0 ? 'aspect-[4/3] lg:aspect-[7/5]' : i === 1 ? 'aspect-[4/5] lg:aspect-[5/5]' : i === 2 ? 'aspect-[4/3] lg:aspect-[5/4]' : 'aspect-[4/3] lg:aspect-[7/4]'} /></Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {featured.length > 0 && (
-        <section className="section border-t border-bone/10 bg-coal">
-          <div className="wrap">
-            <Reveal className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
-              <div><p className="eyebrow">{d.selected.eyebrow}</p><h2 className="h-lg mt-5">{d.selected.title}</h2></div>
-              <Link href={href(lang, '/portfolio')} className="btn self-start">{d.selected.all}</Link>
-            </Reveal>
-            <div className="mt-14 grid gap-12 md:grid-cols-2 md:gap-x-8">
-              {featured.map((p, i) => <Reveal key={p.slug} className={i % 2 ? 'md:mt-24' : ''}><ProjectCard p={p} lang={lang} d={d} tall={i % 2 === 1} /></Reveal>)}
-            </div>
-          </div>
-        </section>
-      )}
-
-      <section className="light section">
-        <div className="wrap">
-          <Reveal><p className="eyebrow">{d.approach.eyebrow}</p><h2 className="h-lg mt-5 max-w-[20ch]">{d.approach.title}</h2></Reveal>
-          <ol className="mt-16 grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
-            {d.approach.items.map((it, i) => (
-              <Reveal as="li" key={it.t} delay={i * 100} className="border-t border-ink/25 pt-6">
-                <span className="text-[11px] tracking-[0.24em] text-graphite">0{i + 1}</span>
-                <h3 className="h-md mt-4">{it.t}</h3>
-                <p className="mt-4 text-[15px] leading-relaxed text-graphite">{it.d}</p>
+          <Reveal className="flex items-center gap-6"><h2 className="h-cap whitespace-nowrap">{h.projectsTitle}</h2><span className="h-px flex-1 bg-bone/15" /><Link href={href(lang, '/portfolio')} className="hidden whitespace-nowrap text-[11px] font-medium uppercase tracking-[0.2em] text-sand hover:text-crimson sm:inline">{h.viewAll} →</Link></Reveal>
+          <div className="mt-10 grid gap-10 md:grid-cols-3 md:gap-6">
+            {cards.map((p, i) => (
+              <Reveal key={p.slug} delay={i * 100}>
+                <Link href={href(lang, `/portfolio/${p.slug}`)} className="proj-card group block">
+                  <div className="relative aspect-[16/10] overflow-hidden border border-bone/15 bg-anthracite">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={p.cover} alt={loc(p.coverAlt, lang) || ''} loading="lazy" decoding="async" className="proj-img h-full w-full object-cover" />
+                    {p.placeholder && <span className="badge absolute left-3 top-3">{d.portfolio.placeholder}</span>}
+                  </div>
+                  <div className="mt-5 flex items-start gap-4">
+                    <span className="num-red text-[2.4rem]">0{i + 1}</span>
+                    <div className="min-w-0 flex-1 pt-1"><h3 className="text-[13px] font-semibold uppercase tracking-[0.08em]">{loc(p.title, lang)}</h3><p className="mt-1 text-xs text-stone">{d.portfolio.cat[p.category]}</p></div>
+                    <span aria-hidden className="proj-arrow pt-1 text-xl text-sand">→</span>
+                  </div>
+                </Link>
               </Reveal>
             ))}
-          </ol>
+            {cards.length < 3 && (
+              <Reveal delay={cards.length * 100}>
+                <Link href={href(lang, '/portfolio')} className="proj-card group flex h-full min-h-[220px] flex-col justify-between border border-dashed border-bone/25 p-6">
+                  <span className="num-red text-[2.4rem]">0{cards.length + 1}</span>
+                  <p className="text-[13px] font-semibold uppercase tracking-[0.08em]">{d.portfolio.emptyCat}</p>
+                  <span aria-hidden className="proj-arrow text-xl text-sand">→</span>
+                </Link>
+              </Reveal>
+            )}
+          </div>
         </div>
       </section>
-      <CtaBand lang={lang} d={d} />
+
+      <section className="py-14 sm:py-20">
+        <div className="wrap">
+          <Reveal className="flex items-center gap-6"><h2 className="h-cap whitespace-nowrap">{h.areasTitle}</h2><span className="h-px flex-1 bg-bone/15" /></Reveal>
+          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {AREAS.map((area, i) => {
+              const it = d.areas.items.find(x => x.slug === area)!
+              return (
+                <Reveal key={area} delay={i * 80}>
+                  <Link href={href(lang, `/services/${area}`)} className="proj-card group flex h-full min-h-[240px] flex-col justify-between border border-bone/10 p-6 sm:p-7">
+                    <div className="flex items-start justify-between"><span className="num-red text-[2.4rem]">0{i + 1}</span>{SERVICE_ONLY.includes(area) && <span className="badge">{d.services.inDevelopment}</span>}</div>
+                    <div><h3 className="font-display text-[1.6rem] leading-tight">{it.title}</h3><p className="mt-3 text-sm leading-relaxed text-stone">{it.short}</p><span className="proj-arrow mt-5 inline-block text-[11px] font-medium uppercase tracking-[0.2em] text-sand">{d.areas.explore} →</span></div>
+                  </Link>
+                </Reveal>
+              )
+            })}
+          </div>
+        </div>
+      </section>
+
+      <section className="border-y hair">
+        <div className="wrap grid lg:grid-cols-12 [&>*]:py-12 sm:[&>*]:py-16">
+          <Reveal className="lg:col-span-4 lg:border-r hair lg:pr-10">
+            <h2 className="h-cap">{h.skillsTitle}</h2>
+            <p className="eyebrow mt-8">{h.experienceLabel}</p>
+            <ul className="mt-4 divide-y divide-bone/10">
+              {h.experience.map(e => <li key={e.t} className="flex items-baseline justify-between gap-4 py-3"><span className="text-sm text-bone">{e.t}</span><span className="whitespace-nowrap text-xs text-crimson">{e.s}</span></li>)}
+            </ul>
+            <p className="eyebrow mt-9">{h.skillsLabel}</p>
+            <ul className="mt-4 flex flex-wrap gap-2">{h.skills.map(sk => <li key={sk} className="chip">{sk}</li>)}</ul>
+          </Reveal>
+          <Reveal className="lg:col-span-4 lg:border-r hair lg:px-10" delay={100}>
+            <h2 className="h-cap">{h.processTitle}</h2>
+            <ol className="mt-8">
+              {d.approach.items.map((it, i) => (
+                <li key={it.t} className="step"><span className="step-dot">0{i + 1}</span><h3 className="text-[12px] font-semibold uppercase tracking-[0.16em] text-crimson">{it.t}</h3><p className="mt-2 text-sm leading-relaxed text-stone">{it.d}</p></li>
+              ))}
+            </ol>
+          </Reveal>
+          <Reveal className="quote-panel lg:col-span-4 lg:my-0 lg:py-0" delay={200}>
+            <div className="flex h-full flex-col justify-between gap-12 p-8 sm:p-10 lg:px-10 lg:py-16">
+              <div>
+                <span aria-hidden className="font-display text-6xl leading-none text-bone/90">“</span>
+                <p className="mt-2 font-display text-[clamp(1.8rem,3vw,2.6rem)] leading-[1.08]">{d.hero.headline}</p>
+                <p className="mt-5 text-sm leading-relaxed text-bone/80">{d.hero.sub}</p>
+                <p className="mt-8 font-display text-3xl italic text-bone/90">{h.quoteSign}</p>
+              </div>
+              <p className="text-[11px] uppercase tracking-[0.22em] text-bone/80">{d.cta.title}</p>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
+      <section className="py-16 sm:py-24">
+        <div className="wrap grid items-center gap-12 lg:grid-cols-12">
+          <Reveal className="lg:col-span-4">
+            <h2 className="font-impact text-[clamp(2.4rem,5vw,4.2rem)] uppercase leading-[.95] text-bone">{h.contactTitle}<span className="ml-3 text-crimson">✦</span></h2>
+            <p className="mt-6 max-w-sm text-[15px] leading-relaxed text-sand/85">{h.contactText}</p>
+            <Link href={href(lang, '/contact')} className="mt-8 inline-flex min-h-[48px] items-center gap-4 border border-crimson px-6 text-[12px] font-medium uppercase tracking-[0.2em] text-crimson transition-colors hover:bg-crimson hover:text-white">{h.openForm} <span aria-hidden>→</span></Link>
+          </Reveal>
+          <Reveal className="lg:col-span-4" delay={100}>
+            <ul className="divide-y divide-bone/10 border-y border-bone/10">
+              <li className="py-4"><p className="eyebrow">{h.contactLocation}</p><p className="mt-1 text-sm text-bone">{d.brand.location}</p></li>
+              {site.email && <li className="py-4"><p className="eyebrow">Email</p><a className="mt-1 inline-block text-sm text-bone hover:text-crimson" href={`mailto:${site.email}`}>{site.email}</a></li>}
+              {site.phone && <li className="py-4"><p className="eyebrow">Tel</p><a className="mt-1 inline-block text-sm text-bone hover:text-crimson" href={`tel:${site.phone.replace(/\s/g, '')}`}>{site.phone}</a></li>}
+              {site.instagram && <li className="py-4"><p className="eyebrow">Instagram</p><a className="mt-1 inline-block text-sm text-bone hover:text-crimson" href={site.instagram} rel="noopener noreferrer" target="_blank">Instagram</a></li>}
+              <li className="py-4"><p className="eyebrow">{h.contactForm}</p><Link className="mt-1 inline-block text-sm text-bone hover:text-crimson" href={href(lang, '/contact')}>{d.nav.contact} →</Link></li>
+            </ul>
+          </Reveal>
+          {cover && (
+            <Reveal className="lg:col-span-4" delay={200}>
+              <div className="relative aspect-[4/3] overflow-hidden border border-bone/15">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={cover} alt="" loading="lazy" decoding="async" className="h-full w-full object-cover" />
+                <div className="absolute inset-0 bg-gradient-to-t from-wine/70 via-ink/10 to-transparent" />
+              </div>
+            </Reveal>
+          )}
+        </div>
+      </section>
     </>
   )
 }
@@ -380,9 +428,9 @@ function About({ lang }: { lang: Lang }) {
       <section className="section">
         <div className="wrap grid gap-14 lg:grid-cols-12">
           <Reveal className="lg:col-span-5">
-            <div className="relative aspect-[4/5] overflow-hidden bg-anthracite">
+            <div className="relative aspect-[4/5] overflow-hidden bg-[radial-gradient(90%_70%_at_50%_30%,#7d0a12_0%,#2a0306_70%,#080606_100%)]">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/images/site/anthony-portrait.jpg" alt={a.portraitAlt} width={1000} height={1250} loading="lazy" className="h-full w-full object-cover" />
+              <img src="/images/site/anthony-cutout.webp" alt={a.portraitAlt} width={1100} height={1100} loading="lazy" className="absolute bottom-0 left-1/2 w-[135%] max-w-none -translate-x-1/2" />
             </div>
           </Reveal>
           <Reveal className="lg:col-span-7" delay={100}>

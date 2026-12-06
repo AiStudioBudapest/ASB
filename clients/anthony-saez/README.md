@@ -17,8 +17,7 @@ Les photos des domaines Portraits et Intérieurs sont de vraies photos (fournies
 
 | Fichier | Où il apparaît |
 |---|---|
-| `public/images/site/anthony-particles.png` (240×240) | masque du portrait en particules de l’accueil (alpha = silhouette, rouge = luminosité, bleu = reflet doré). Pour changer de photo, regénérer ce masque |
-| `public/images/site/anthony-portrait.jpg` (1000×1250) | portrait de la page « À propos » |
+| `public/images/site/anthony-cutout.webp` (1100×1100, fond transparent) | portrait détouré d’Anthony : accueil (devant le grand mot « PORTFOLIO ») et page « À propos ». Pour changer de photo : détourer la nouvelle (fond transparent), la déposer sous ce nom |
 | `public/images/site/og.jpg` (1200×630) | aperçu sur WhatsApp, Facebook, LinkedIn |
 | `public/images/areas/real-estate.jpg`, `portraits.jpg`, `business.jpg`, `hospitality.jpg` | les 4 grands blocs (accueil, services) |
 
