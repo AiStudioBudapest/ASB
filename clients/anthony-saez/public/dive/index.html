@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#080606">
+<title>Anthony Saez — Photographer, filmmaker &amp; property stylist (preview)</title>
+<style>
+@font-face{font-family:"Inter Tight";font-weight:100 900;font-display:swap;src:url(fonts/inter-tight-latin-ext-wght-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Inter Tight";font-weight:100 900;font-display:swap;src:url(fonts/inter-tight-latin-wght-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Anton";font-weight:400;font-display:swap;src:url(fonts/anton-latin-ext-400-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Anton";font-weight:400;font-display:swap;src:url(fonts/anton-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Instrument Serif";font-style:italic;font-weight:400;font-display:swap;src:url(fonts/instrument-serif-latin-ext-400-italic.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Instrument Serif";font-style:italic;font-weight:400;font-display:swap;src:url(fonts/instrument-serif-latin-400-italic.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+
+:root{
+  /* palette du site d'Anthony : noir encre, vin, rouge, os/sable */
+  --ink:#080606; --wine:#5a070c; --crimson:#e1262d; --bone:#f1ede6; --sand:#d8cfc0;
+  --stage-900:#080606; --stage-800:#5a070c;
+  --nav-ink:#f1ede6; --hint-ink:#f1ede6; --desc-ink:#f1ede6; --logo-ink:#f1ede6;
+  --sans:"Inter Tight",system-ui,sans-serif; --impact:"Anton",Impact,"Arial Narrow",sans-serif; --serif:"Instrument Serif",Georgia,serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:var(--stage-900);overscroll-behavior:none;touch-action:none}
+body{font-family:var(--sans);color:var(--bone);-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--sand);outline-offset:3px}
+
+.stage{position:fixed;inset:0;overflow:hidden;
+  background:linear-gradient(180deg,#080606 0%,#1d0508 24%,#5a070c 48%,#8e2326 70%,#b9695a 88%,#d8b9a3 100%)}
+.stage::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(120% 90% at 50% 45%,transparent 55%,rgba(8,6,6,.55) 100%)}
+
+/* ---- la scène 1440×810 ---- */
+.frame{position:absolute;left:0;top:0;width:1440px;height:810px;transform-origin:0 0;will-change:transform}
+.layer{position:absolute;left:0;top:0;width:1440px;height:810px}
+#heroLayer{transform-origin:860px 735px}
+.wm{position:absolute;left:0;top:0;width:1440px;height:260px;overflow:visible;z-index:3}
+.wm text{font-family:var(--sans);font-weight:900;letter-spacing:-6px}
+.wm-m{display:none}
+.cut{position:absolute;left:320px;top:40px;width:800px;height:800px;z-index:4;user-select:none;-webkit-user-drag:none;
+  filter:drop-shadow(0 30px 40px rgba(0,0,0,.45))}
+.script{position:absolute;left:40px;top:160px;z-index:6;font-family:var(--serif);font-style:italic;font-size:96px;line-height:1;color:#fff;
+  letter-spacing:-.5px;rotate:-8deg;transform-origin:0 50%;text-shadow:0 2px 14px rgba(0,0,0,.35);white-space:nowrap}
+.flare{position:absolute;left:710px;top:585px;width:300px;height:300px;z-index:7;border-radius:50%;opacity:0;pointer-events:none;
+  background:radial-gradient(circle,rgba(255,244,230,.95) 0%,rgba(225,38,45,.45) 38%,transparent 70%);mix-blend-mode:screen}
+
+/* badge (lanyard) */
+.badge{position:absolute;left:1128px;top:-20px;width:190px;height:470px;z-index:5;transform-origin:50% 0;rotate:0deg}
+.badge svg{position:absolute;left:0;top:0;width:190px;height:190px;overflow:visible}
+.card{position:absolute;left:18px;top:178px;width:154px;height:226px;border-radius:12px;
+  background:linear-gradient(160deg,rgba(255,255,255,.55),rgba(255,255,255,.2));border:1.5px solid rgba(255,255,255,.7);
+  box-shadow:0 18px 30px rgba(0,0,0,.35);padding:9px}
+.card .ci{height:100%;border-radius:6px;background:var(--bone);color:var(--ink);padding:14px 12px;display:flex;flex-direction:column}
+.card .rb{width:34px;height:5px;background:var(--crimson);margin-bottom:12px}
+.card b{font-weight:800;font-size:20px;line-height:1;letter-spacing:-.4px;text-transform:uppercase}
+.card i{font-style:normal;font-weight:700;font-size:10px;letter-spacing:.16em;text-transform:uppercase;margin-top:auto;line-height:1.5;color:#3a2a2a}
+.card em{font-style:normal;font-weight:600;font-size:9px;letter-spacing:.2em;text-transform:uppercase;margin-top:8px;color:var(--crimson)}
+
+/* ---- scène « cas » : ordinateur dessiné ---- */
+#caseLayer{opacity:0;transform-origin:720px 405px}
+.shadow{position:absolute;left:120px;top:748px;width:1200px;height:70px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.5),transparent)}
+.lid{position:absolute;left:252px;top:82px;width:936px;height:646px;border-radius:18px;
+  background:linear-gradient(160deg,#d6d6d9,#8b8b90 60%,#b9b9bd);box-shadow:0 30px 60px rgba(0,0,0,.4)}
+.lid::before{content:"";position:absolute;inset:8px;border-radius:11px;background:#050505}
+.base{position:absolute;left:150px;top:726px;width:1140px;height:34px;border-radius:2px 2px 26px 26px;
+  background:linear-gradient(180deg,#e2e2e5,#9d9da2 70%,#7d7d82);box-shadow:0 14px 30px rgba(0,0,0,.4)}
+.base::after{content:"";position:absolute;left:50%;top:0;width:170px;height:9px;margin-left:-85px;border-radius:0 0 10px 10px;background:linear-gradient(#8a8a8f,#b3b3b8)}
+.screen{position:absolute;left:272.8px;top:102.7px;width:894.4px;height:604.7px;border-radius:3px;background:#000;overflow:hidden}
+.screen::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;background:linear-gradient(115deg,rgba(255,255,255,.07) 0%,rgba(255,255,255,0) 38%)}
+.case{position:absolute;inset:0;opacity:0;transition:opacity .55s ease;background:#000}
+.case.on{opacity:1}
+.slide{position:absolute;inset:0;display:flex;opacity:0;transition:opacity .9s ease}
+.slide.on{opacity:1}
+.slide img{flex:1 1 0;min-width:0;height:100%;object-fit:cover;display:block}
+.slide.on img{animation:kb 6s ease-out both}
+.slide img+img{border-left:2px solid #000}
+@keyframes kb{from{transform:scale(1.08)}to{transform:scale(1)}}
+.contact{display:flex;align-items:center;justify-content:space-between;padding:0 6%;
+  background:radial-gradient(90% 120% at 25% 0%,#5a070c 0%,#080606 70%)}
+.contact .t{font-family:var(--impact);font-size:84px;line-height:.98;text-transform:uppercase;letter-spacing:.01em;max-width:55%}
+.contact .t span{display:block;color:var(--crimson)}
+.contact img{height:92%;width:auto;align-self:flex-end;flex:none}
+.screen-hit{position:absolute;left:272.8px;top:102.7px;width:894.4px;height:604.7px;cursor:pointer;display:none;z-index:9}
+.flash{position:fixed;inset:0;background:var(--bone);opacity:0;pointer-events:none;z-index:30}
+
+/* ---- interface ---- */
+.ui{position:fixed;z-index:20;pointer-events:none}
+.ui > *{pointer-events:auto}
+.nav{left:0;right:0;top:0;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:calc(18px + env(safe-area-inset-top)) clamp(16px,3.2vw,44px) 0}
+.logo{font-family:var(--impact);text-transform:uppercase;letter-spacing:.06em;font-size:20px;color:var(--logo-ink);text-decoration:none;white-space:nowrap}
+.tags{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.tag{font-weight:650;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--nav-ink);border:1px solid rgba(241,237,230,.35);padding:8px 14px;border-radius:99px;
+  background:rgba(8,6,6,.25);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.right{display:flex;align-items:center;gap:14px}
+.lang{display:flex;gap:2px}
+.lang button{min-width:44px;min-height:44px;font-weight:650;font-size:11px;letter-spacing:.16em;color:rgba(241,237,230,.6)}
+.lang button[aria-pressed=true]{color:var(--bone);text-decoration:underline;text-underline-offset:6px;text-decoration-color:var(--crimson)}
+.portfolio{font-weight:650;font-size:11px;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;color:var(--bone);display:inline-flex;align-items:center;min-height:44px;white-space:nowrap}
+.portfolio:hover{color:var(--sand)}
+.hint{left:50%;bottom:calc(14px + env(safe-area-inset-bottom));translate:-50% 0;display:flex;flex-direction:column;align-items:center;gap:8px;
+  font-weight:650;font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--hint-ink);min-height:44px;padding:6px 18px;text-shadow:0 1px 8px rgba(0,0,0,.6)}
+.drip{width:1px;height:42px;background:linear-gradient(var(--hint-ink),transparent);transform-origin:50% 0;animation:drip 2s ease-in-out infinite}
+@keyframes drip{0%{transform:scaleY(0)}55%{transform:scaleY(1);opacity:1}100%{transform:scaleY(1);opacity:0}}
+
+#caseUI{left:0;top:0;width:100%;height:100%;opacity:0;visibility:hidden}
+.back{position:fixed;left:50%;top:calc(12px + env(safe-area-inset-top));translate:-50% 0;display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 6px;
+  font-family:var(--impact);letter-spacing:.08em;text-transform:uppercase;font-size:18px;color:var(--logo-ink)}
+.back span{font-family:var(--sans);font-weight:650;font-size:11px;letter-spacing:.2em;border-bottom:1px solid var(--crimson);padding-bottom:2px}
+.ticket{position:fixed;left:clamp(14px,3.4vw,56px);top:50%;width:clamp(150px,16vw,250px);rotate:-4deg;color:var(--ink);
+  filter:drop-shadow(0 16px 22px rgba(0,0,0,.45));pointer-events:none}
+.ticket .paper{position:relative;background:var(--bone);padding:16px 16px 14px 30px;
+  -webkit-mask:radial-gradient(circle 8px at 0 28%,#0000 98%,#000) 0 0/100% 100%,radial-gradient(circle 8px at 100% 28%,#0000 98%,#000);
+  -webkit-mask-composite:source-in;mask-composite:intersect;
+  mask:radial-gradient(circle 8px at 0 28%,#0000 98%,#000),radial-gradient(circle 8px at 100% 28%,#0000 98%,#000);mask-composite:intersect}
+.ticket .paper::before{content:"";position:absolute;left:11px;top:14px;bottom:14px;width:7px;
+  background:radial-gradient(circle 3.2px,var(--stage-800) 98%,#0000) 50% 0/7px 16px repeat-y}
+.ticket .paper::after{content:"";position:absolute;left:23px;top:8px;bottom:8px;border-left:1.5px dashed rgba(8,6,6,.35)}
+.ticket h2{font-family:var(--impact);font-weight:400;font-size:clamp(26px,2.6vw,40px);line-height:1;text-transform:uppercase;letter-spacing:.01em;overflow-wrap:anywhere}
+.ticket ul{list-style:none;margin-top:12px;border-top:2px solid var(--ink);padding-top:8px}
+.ticket li{font-weight:700;font-size:clamp(9px,.82vw,12px);letter-spacing:.16em;text-transform:uppercase;line-height:1.7}
+.ticket li:first-child{color:var(--crimson)}
+.ticket.swap .paper{animation:swap .6s cubic-bezier(.2,.8,.2,1)}
+@keyframes swap{from{translate:-14px 0;opacity:0}to{translate:0 0;opacity:1}}
+.bar{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));translate:-50% 0;width:min(780px,calc(100vw - 24px));display:flex;align-items:center;gap:14px;
+  padding:10px;border-radius:99px;background:rgba(8,6,6,.58);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(241,237,230,.14)}
+.circ{flex:none;width:56px;height:56px;border-radius:50%;border:1.5px solid var(--bone);display:grid;place-items:center;transition:background .35s,color .35s,border-color .35s}
+.circ svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.circ.next{background:var(--bone);color:var(--ink)}
+@media (hover:hover){.circ:hover{background:var(--crimson);border-color:var(--crimson);color:#fff}}
+.desc{flex:1;min-width:0;text-align:center;font-weight:700;font-size:clamp(13px,1.15vw,17px);line-height:1.4;color:var(--desc-ink);padding:0 4px;transition:opacity .35s}
+.desc a{font-weight:500;color:var(--sand);text-underline-offset:3px;overflow-wrap:anywhere}
+.counter{position:fixed;right:clamp(14px,3.4vw,56px);top:50%;font-weight:650;font-size:11px;letter-spacing:.22em;color:var(--sand);writing-mode:vertical-rl}
+
+/* entrée animée */
+body:not(.in) .wm,body:not(.in) .cut,body:not(.in) .script,body:not(.in) .badge{opacity:0}
+body:not(.in) .nav,body:not(.in) .hint{opacity:0}
+.in .wm{animation:inDown 1.1s cubic-bezier(.2,.8,.2,1) both}
+.in .cut{animation:inUp 1.2s .15s cubic-bezier(.2,.8,.2,1) both}
+.in .script{animation:write 1.1s .9s cubic-bezier(.5,0,.2,1) both}
+.in .badge{animation:swing 1.8s .6s cubic-bezier(.2,.7,.2,1) both}
+.in .nav,.in .hint{animation:fade .9s 1.2s ease both}
+@keyframes inDown{from{opacity:0;translate:0 -40px}to{opacity:1;translate:0 0}}
+@keyframes inUp{from{opacity:0;translate:0 60px}to{opacity:1;translate:0 0}}
+@keyframes write{from{opacity:1;clip-path:inset(-10% 100% -10% 0)}to{opacity:1;clip-path:inset(-10% -5% -10% 0)}}
+@keyframes swing{0%{opacity:0;rotate:16deg}20%{opacity:1}55%{rotate:-5deg}78%{rotate:2deg}100%{opacity:1;rotate:0deg}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.in .badge{animation-fill-mode:both}
+
+/* portrait (téléphone) : mot en deux lignes, composition resserrée */
+.pt .wm-d{display:none}
+.pt .wm-m{display:block;left:410px;top:-30px;width:620px;height:300px}
+.pt .script{left:420px;top:520px;font-size:58px}
+.pt .badge{left:870px;top:-20px;scale:.78;transform-origin:50% 0}
+.pt .logo{font-size:17px}
+.pt .tags{display:none}
+.pt .nav{align-items:flex-start}
+.pt .ticket{left:50%;top:56%;width:min(300px,78vw);translate:-50% 0;rotate:-2deg}
+.pt .ticket .paper{padding:12px 14px 10px 28px}
+.pt .ticket h2{font-size:30px}
+.pt .ticket ul{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px;padding-top:6px}
+.pt .ticket li{font-size:10px;line-height:1.4}
+.pt .counter{display:none}
+.pt .circ{width:48px;height:48px}
+.pt .bar{gap:8px;padding:8px}
+.pt .desc{font-size:12.5px}
+.pt .back span{display:none}
+.pt .portfolio{font-size:10px}
+@media (max-width:430px){.lang button{min-width:36px}.right{gap:2px}}
+
+@media (prefers-reduced-motion:reduce){
+  .drip,.in .wm,.in .cut,.in .script,.in .badge,.in .nav,.in .hint,.slide.on img{animation:none!important}
+  .in .script{clip-path:none}
+}
+</style>
+</head>
+<body>
+<noscript><p style="padding:24px"><a href="/">Anthony Saez — portfolio</a></p></noscript>
+
+<div class="stage" id="stage">
+  <div class="frame" id="frame">
+    <div class="layer" id="heroLayer">
+      <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="wg" x1="0" y1="0" x2="0" y2="1" gradientUnits="objectBoundingBox">
+          <stop offset="0" stop-color="#f1ede6" stop-opacity="1"/><stop offset=".5" stop-color="#e6d9cc" stop-opacity=".9"/><stop offset="1" stop-color="#c98f7c" stop-opacity=".28"/></linearGradient></defs></svg>
+      <svg class="wm wm-d" id="wmD" viewBox="0 0 1440 260" preserveAspectRatio="none" aria-hidden="true">
+        <text x="14" y="214" textLength="1412" lengthAdjust="spacingAndGlyphs" font-size="268" fill="url(#wg)">ANTHONY SAEZ</text>
+      </svg>
+      <svg class="wm wm-m" id="wmM" viewBox="0 0 620 300" preserveAspectRatio="none" aria-hidden="true">
+        <text x="8" y="132" textLength="604" lengthAdjust="spacingAndGlyphs" font-size="150" fill="url(#wg)">ANTHONY</text>
+        <text x="100" y="278" textLength="420" lengthAdjust="spacingAndGlyphs" font-size="150" fill="url(#wg)">SAEZ</text>
+      </svg>
+      <img class="cut" id="cut" src="/images/site/anthony-cutout.webp" alt="Anthony Saez, camera in hand" width="1100" height="1100" decoding="async" fetchpriority="high">
+      <div class="badge" aria-hidden="true">
+        <svg viewBox="0 0 190 190"><path d="M52 -80 L88 168 L102 168 L70 -80Z" fill="#e1262d"/><path d="M118 -80 L100 168 L112 168 L136 -80Z" fill="#b81e24"/>
+          <rect x="82" y="160" width="40" height="34" rx="7" fill="#c9c9cd"/><rect x="90" y="176" width="24" height="12" rx="3" fill="#8a8a8f"/></svg>
+        <div class="card"><div class="ci"><div class="rb"></div><b id="bName">Anthony Saez</b><i id="bRole">Photographer<br>Filmmaker<br>Property stylist</i><em id="bCity">Budapest</em></div></div>
+      </div>
+      <div class="script" id="script">photo · film · styling</div>
+      <div class="flare" id="flare"></div>
+    </div>
+
+    <div class="layer" id="caseLayer">
+      <div class="shadow"></div>
+      <div class="lid"></div>
+      <div class="base"></div>
+      <div class="screen" id="screen"></div>
+      <div class="screen-hit" id="screenHit" role="button" tabindex="-1" aria-label="Next"></div>
+    </div>
+  </div>
+</div>
+<div class="flash" id="flash"></div>
+
+<header class="ui nav" id="nav">
+  <a class="logo" href="/">Anthony Saez</a>
+  <div class="tags" id="tags"><span class="tag" data-k="t1">Photography</span><span class="tag" data-k="t2">Film</span><span class="tag" data-k="t3">Property styling</span></div>
+  <div class="right">
+    <a class="portfolio" id="toSite" href="/">Portfolio →</a>
+    <div class="lang" id="lang" role="group" aria-label="Language"><button data-l="en">EN</button><button data-l="fr">FR</button><button data-l="hu">HU</button></div>
+  </div>
+</header>
+<button class="ui hint" id="hint" type="button"><span id="hintTxt">Scroll to dive in</span><span class="drip"></span></button>
+
+<div class="ui" id="caseUI">
+  <button class="back" id="back" type="button"><span id="backTxt">my studio</span></button>
+  <div class="ticket" id="ticket" aria-hidden="true"><div class="paper"><h2 id="tTitle"></h2><ul id="tRows"></ul></div></div>
+  <div class="counter" id="counter" aria-hidden="true"></div>
+  <div class="bar">
+    <button class="circ prev" id="prev" type="button" aria-label="Previous"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <p class="desc" id="desc" aria-live="polite"></p>
+    <button class="circ next" id="next" type="button" aria-label="Next"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+  </div>
+</div>
+
+<script>
+(function(){
+'use strict';
+var EMAIL='anthonybudapest@gmail.com';
+var T={
+ en:{doc:'Anthony Saez — Photographer, filmmaker & property stylist (preview)',t1:'Photography',t2:'Film',t3:'Property styling',script:'photo · film · styling',
+   hint:'Scroll to dive in',back:'my studio',site:'Portfolio →',prev:'Previous',next:'Next',role:'Photographer<br>Filmmaker<br>Property stylist',
+   cases:[
+    {title:'PORTRAITS',rows:['ANTHONY SAEZ','PHOTOGRAPHY','7 PHOTOS'],desc:'— a selection of portraits, in colour and in black and white.'},
+    {title:'INTERIORS',rows:['ANTHONY SAEZ','PHOTOGRAPHY','5 PHOTOS'],desc:'— a selection of interior photographs of apartments and homes.'},
+    {title:'CONTACT',rows:['ANTHONY SAEZ','BUDAPEST','EN · FR · HU'],desc:'— tell me about your project: ',screen:['Start a','project']}]},
+ fr:{doc:'Anthony Saez — Photographe, réalisateur & property stylist (aperçu)',t1:'Photographie',t2:'Film',t3:'Property styling',script:'photo · film · styling',
+   hint:'Défiler pour plonger',back:'mon studio',site:'Portfolio →',prev:'Précédent',next:'Suivant',role:'Photographe<br>Réalisateur<br>Property stylist',
+   cases:[
+    {title:'PORTRAITS',rows:['ANTHONY SAEZ','PHOTOGRAPHIE','7 PHOTOS'],desc:'— une sélection de portraits, en couleur et en noir et blanc.'},
+    {title:'INTÉRIEURS',rows:['ANTHONY SAEZ','PHOTOGRAPHIE','5 PHOTOS'],desc:'— une sélection de photographies d’intérieurs : appartements et maisons.'},
+    {title:'CONTACT',rows:['ANTHONY SAEZ','BUDAPEST','EN · FR · HU'],desc:'— parlez-moi de votre projet : ',screen:['Lancer un','projet']}]},
+ hu:{doc:'Anthony Saez — fotós, filmes és property stylist (előnézet)',t1:'Fotó',t2:'Film',t3:'Ingatlan-styling',script:'fotó · film · styling',
+   hint:'Görgessen a belépéshez',back:'műtermem',site:'Portfólió →',prev:'Előző',next:'Következő',role:'Fotós<br>Filmes<br>Ingatlan-stylist',
+   cases:[
+    {title:'PORTRÉK',rows:['ANTHONY SAEZ','FOTÓ','7 KÉP'],desc:'— válogatás portrékból, színesben és fekete-fehérben.'},
+    {title:'BELSŐ TEREK',rows:['ANTHONY SAEZ','FOTÓ','5 KÉP'],desc:'— válogatás lakások és házak belső tereiről készült fotókból.'},
+    {title:'KAPCSOLAT',rows:['ANTHONY SAEZ','BUDAPEST','EN · FR · HU'],desc:'— meséljen a projektjéről: ',screen:['Projekt','indítása']}]}
+};
+var P=function(n){return '/images/projects/'+n+'.jpg'};
+var CASES=[
+ {kind:'pairs',slides:[['portraits-1','portraits-2'],['portraits-3','portraits-4'],['portraits-5','portraits-6'],['portraits-7','portraits-1']]},
+ {kind:'single',slides:[['interiors-1'],['interiors-2'],['interiors-3'],['interiors-4'],['interiors-5']]},
+ {kind:'contact',slides:[]}
+];
+
+/* ---------- références DOM (toutes AVANT toute utilisation) ---------- */
+var $=function(id){return document.getElementById(id)};
+var root=document.documentElement, frame=$('frame'), heroLayer=$('heroLayer'), caseLayer=$('caseLayer'), flare=$('flare'), flash=$('flash'),
+    wmD=$('wmD'), wmM=$('wmM'), cut=$('cut'), nav=$('nav'), hint=$('hint'), caseUI=$('caseUI'), screen=$('screen'), screenHit=$('screenHit'),
+    ticket=$('ticket'), tTitle=$('tTitle'), tRows=$('tRows'), desc=$('desc'), counter=$('counter');
+var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var lang='en', idx=0, state='hero', Pn=0, vw=0, vh=0, portrait=false, anim=null, lastNav=0, timer=null, loaded=false;
+var ZOOM=reduce?1:9;
+
+/* ---------- utilitaires ---------- */
+function clamp(x,a,b){return Math.max(a,Math.min(b,x))}
+function lerp(a,b,t){return a+(b-a)*t}
+function sm(x){x=clamp(x,0,1);return x*x*(3-2*x)}
+function ease(x){x=clamp(x,0,1);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2}
+
+/* ---------- ajustement de la scène ---------- */
+function fit(){
+  vw=window.innerWidth; vh=window.innerHeight; portrait=vw/vh<1;
+  root.classList.toggle('pt',portrait);
+  var h,c;
+  if(portrait){
+    var s=vw/600; h={s:s,x:vw/2-720*s,y:vh-810*s};
+    var sc=Math.min(vw*.96/1170, (vh*.46)/760); c={s:sc,x:vw/2-720*sc,y:vh*.33-405*sc};
+  }else{
+    var s2=Math.min(vw/1440,vh/810); h={s:s2,x:vw/2-720*s2,y:vh-810*s2};
+    var sc2=s2*.82; c={s:sc2,x:vw/2-720*sc2,y:Math.max(vh*.02,(vh-96)/2-405*sc2)};
+  }
+  fit.h=h; fit.c=c; apply(Pn);
+}
+
+/* ---------- état animé 0 (héros) → 1 (cas) ---------- */
+function apply(p){
+  Pn=p;
+  var h=fit.h,c=fit.c,m=sm((p-.6)/.4);
+  var s=lerp(h.s,c.s,m), x=lerp(h.x,c.x,m), y=lerp(h.y,c.y,m);
+  frame.style.transform='translate('+x.toFixed(2)+'px,'+y.toFixed(2)+'px) scale('+s.toFixed(4)+')';
+  var z=Math.exp(Math.log(ZOOM)*ease(p/.78));
+  var hv=1-sm((p-.5)/.3);
+  heroLayer.style.transform='scale('+z.toFixed(4)+')';
+  heroLayer.style.opacity=hv.toFixed(3);
+  heroLayer.style.visibility=hv<=0?'hidden':'visible';
+  heroLayer.style.filter=(!reduce&&p>.05&&p<.9)?'blur('+(7*sm(p/.75)).toFixed(2)+'px)':'none';
+  wmD.style.transform=wmM.style.transform='translateY('+(-60*ease(p/.7)).toFixed(1)+'px)';
+  flare.style.opacity=(sm((p-.25)/.3)*(1-sm((p-.6)/.1))).toFixed(3);
+  var cv=sm((p-.58)/.34);
+  caseLayer.style.opacity=cv.toFixed(3);
+  caseLayer.style.transform='scale('+(.62+.38*sm((p-.5)/.5)).toFixed(4)+')';
+  flash.style.opacity=(Math.max(0,1-Math.abs(p-.6)/.1)*.85).toFixed(3);
+  var hu=1-sm(p/.22);
+  nav.style.opacity=hu.toFixed(3); hint.style.opacity=hu.toFixed(3);
+  nav.style.visibility=hint.style.visibility=hu<=0?'hidden':'visible';
+  var cu=sm((p-.86)/.14);
+  caseUI.style.opacity=cu.toFixed(3);
+  caseUI.style.visibility=cu<=0?'hidden':'visible';
+}
+function run(to,dur,done){
+  if(anim)cancelAnimationFrame(anim);
+  var from=Pn,t0=performance.now();
+  if(reduce)dur=Math.min(dur,350);
+  (function step(now){
+    var k=clamp((now-t0)/dur,0,1);
+    apply(lerp(from,to,reduce?k:(to>from?k:k)));
+    if(k<1)anim=requestAnimationFrame(step);else{anim=null;done&&done()}
+  })(t0);
+}
+function dive(){
+  if(state!=='hero')return; state='diving'; preload();
+  run(1,reduce?350:1750,function(){state='case';screenHit.style.display='block';startCycle()});
+}
+function surface(){
+  if(state!=='case')return; state='surfacing'; screenHit.style.display='none'; stopCycle();
+  run(0,reduce?350:1500,function(){state='hero'});
+}
+
+/* ---------- cas sur l'écran ---------- */
+var caseEls=[], slideIdx=[0,0,0], imgsMade=false;
+function buildScreen(){
+  CASES.forEach(function(cs,i){
+    var d=document.createElement('div'); d.className='case'+(cs.kind==='contact'?' contact':''); d.dataset.i=i;
+    if(cs.kind==='contact'){
+      d.innerHTML='<div class="t"><b style="font-weight:400" data-a></b><span data-b></span></div><img src="/images/site/anthony-cutout.webp" alt="" decoding="async">';
+    }else cs.slides.forEach(function(pair,k){
+      var s=document.createElement('div'); s.className='slide'+(k===0?' on':'');
+      pair.forEach(function(n){var im=new Image(); im.alt=''; im.decoding='async'; im.dataset.src=P(n); s.appendChild(im)});
+      d.appendChild(s);
+    });
+    screen.appendChild(d); caseEls.push(d);
+  });
+}
+function preload(){
+  if(imgsMade)return; imgsMade=true;
+  screen.querySelectorAll('img[data-src]').forEach(function(im){im.src=im.dataset.src});
+}
+function startCycle(){
+  stopCycle(); if(reduce)return;
+  timer=setInterval(function(){
+    if(document.hidden)return;
+    var cs=CASES[idx]; if(!cs.slides.length)return;
+    var sl=caseEls[idx].querySelectorAll('.slide'); var cur=slideIdx[idx];
+    sl[cur].classList.remove('on'); cur=(cur+1)%sl.length; slideIdx[idx]=cur; sl[cur].classList.add('on');
+  },2800);
+}
+function stopCycle(){clearInterval(timer);timer=null}
+function showCase(i,animate){
+  idx=i;
+  caseEls.forEach(function(el,k){el.classList.toggle('on',k===i)});
+  var t=T[lang].cases[i];
+  tTitle.textContent=t.title;
+  tRows.innerHTML=''; t.rows.forEach(function(r){var li=document.createElement('li'); li.textContent=r; tRows.appendChild(li)});
+  desc.textContent=t.desc;
+  if(CASES[i].kind==='contact'){
+    var a=document.createElement('a'); a.href='mailto:'+EMAIL; a.textContent=EMAIL; desc.appendChild(a);
+    var cEl=caseEls[i]; cEl.querySelector('[data-a]').textContent=t.screen[0]; cEl.querySelector('[data-b]').textContent=t.screen[1];
+  }
+  counter.textContent=(i+1)+' / '+CASES.length;
+  if(animate&&!reduce){ticket.classList.remove('swap');void ticket.offsetWidth;ticket.classList.add('swap')}
+}
+function go(d){
+  if(state!=='case')return;
+  var now=performance.now(); if(now-lastNav<520)return; lastNav=now;
+  showCase((idx+d+CASES.length)%CASES.length,true); startCycle();
+}
+
+/* ---------- langue ---------- */
+function setLang(l){
+  lang=l; var t=T[l]; root.lang=l; document.title=t.doc;
+  document.querySelectorAll('[data-k]').forEach(function(e){e.textContent=t[e.dataset.k]});
+  $('script').textContent=t.script; $('hintTxt').textContent=t.hint; $('backTxt').textContent=t.back; $('toSite').textContent=t.site;
+  $('prev').setAttribute('aria-label',t.prev); $('next').setAttribute('aria-label',t.next); screenHit.setAttribute('aria-label',t.next);
+  $('bRole').innerHTML=t.role;
+  document.querySelectorAll('#lang button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.l===l)});
+  showCase(idx,false);
+}
+
+/* ---------- entrées : tout est capté, la page ne défile jamais ---------- */
+window.addEventListener('wheel',function(e){
+  e.preventDefault();
+  if(Math.abs(e.deltaY)<8&&Math.abs(e.deltaX)<8)return;
+  if(state==='hero'){if(e.deltaY>0)dive()}
+  else if(state==='case'){var d=(Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY); go(d>0?1:-1)}
+},{passive:false});
+var ty0=null,tx0=null;
+window.addEventListener('touchstart',function(e){var t=e.touches[0];ty0=t.clientY;tx0=t.clientX},{passive:true});
+window.addEventListener('touchmove',function(e){e.preventDefault()},{passive:false});
+window.addEventListener('touchend',function(e){
+  if(ty0===null)return; var t=e.changedTouches[0],dy=t.clientY-ty0,dx=t.clientX-tx0; ty0=null;
+  if(state==='hero'){if(dy<-40)dive()}
+  else if(state==='case'){
+    if(Math.abs(dx)>Math.abs(dy)&&Math.abs(dx)>40)go(dx<0?1:-1);
+    else if(dy>70)surface();
+  }
+},{passive:true});
+window.addEventListener('keydown',function(e){
+  var k=e.key;
+  if(k==='Tab'||e.metaKey||e.ctrlKey||e.altKey)return;
+  if(state==='hero'&&(k==='ArrowDown'||k==='PageDown'||k===' '||k==='Enter'&&document.activeElement===document.body)){e.preventDefault();dive()}
+  else if(state==='case'){
+    if(k==='ArrowRight'||k==='ArrowDown'||k==='PageDown'){e.preventDefault();go(1)}
+    else if(k==='ArrowLeft'||k==='PageUp'){e.preventDefault();go(-1)}
+    else if(k==='ArrowUp'||k==='Escape'||k==='Home'){e.preventDefault();surface()}
+  }
+});
+hint.addEventListener('click',dive);
+$('back').addEventListener('click',surface);
+$('prev').addEventListener('click',function(){go(-1)});
+$('next').addEventListener('click',function(){go(1)});
+screenHit.addEventListener('click',function(){go(1)});
+cut.addEventListener('click',function(){if(state==='hero')dive()});
+document.querySelectorAll('#lang button').forEach(function(b){b.addEventListener('click',function(){setLang(b.dataset.l)})});
+window.addEventListener('scroll',function(){window.scrollTo(0,0)});
+var rw=0;
+window.addEventListener('resize',function(){if(Math.abs(innerWidth-rw)>0||true){rw=innerWidth;fit()}});
+document.addEventListener('visibilitychange',function(){if(document.hidden)stopCycle();else if(state==='case')startCycle()});
+
+/* ---------- démarrage ---------- */
+buildScreen(); setLang('en'); fit();
+function enter(){if(loaded)return;loaded=true;document.body.classList.add('in')}
+if(cut.complete)enter();else cut.addEventListener('load',enter);
+setTimeout(enter,1800);
+if('requestIdleCallback' in window)requestIdleCallback(preload,{timeout:3500});else setTimeout(preload,2500);
+})();
+</script>
+</body>
+</html>

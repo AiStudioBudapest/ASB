@@ -74,3 +74,7 @@ Titres et descriptions par page et par langue, liens `hreflang`, `canonical`, Op
 npm run build && node ../../scripts/check-mobile.mjs --dir out
 ```
 Le même contrôle tourne automatiquement sur chaque PR (`.github/workflows/mobile-check.yml`). Toute grille doit rester une colonne sur mobile (règle de base dans `app/globals.css`) ; ne pas retirer.
+
+## Page d'essai « Laptop Dive » (déc. 2026)
+
+`public/dive/index.html` (URL `/dive/`, `noindex`) : version d'essai de l'accueil, une seule page HTML autonome qui ne défile jamais. Hero avec le portrait détouré d'Anthony et un grand mot « ANTHONY SAEZ » derrière lui, plongée vers l'appareil photo, puis un ordinateur dessiné dont l'écran montre 3 cas (portraits, intérieurs, contact) avec ticket perforé. Tout est approximé en CSS/JS (pas de vidéo IA). Le site actuel (`/`) n'est pas modifié.
