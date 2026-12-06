@@ -12,8 +12,8 @@
         "description": "Ingatlan- és enteriőrfotózás, property styling és home staging, portrék, vállalati és vendéglátóipari fotó és film Budapesten és Európában."
       },
       "about": {
-        "title": "Anthony Saez — 30 év fotó és film",
-        "description": "Független fotós és filmes Budapesten, mintegy 30 év tapasztalattal, valamint saját ingatlanfelújítási, stylingolási és értékesítési gyakorlattal."
+        "title": "Anthony Saez — Több mint 30 év fotó és film",
+        "description": "Független fotós és filmes Budapesten, több mint 30 év tapasztalattal, valamint saját ingatlanfelújítási, stylingolási és értékesítési gyakorlattal."
       },
       "contact": {
         "title": "Kapcsolat — fotós Budapesten",
@@ -47,7 +47,7 @@
   "intro": {
     "eyebrow": "Bemutatkozás",
     "title": "Képalkotás, a bemutatott terek ismeretével.",
-    "p1": "Független fotós és filmes vagyok Budapesten, mintegy harminc év kameramögötti tapasztalattal. Tudom, hogyan kell egy szobát megvilágítani, egy arcot kadrírozni, és egy filmet úgy megvágni, hogy egységes legyen.",
+    "p1": "Független fotós és filmes vagyok Budapesten, több mint harminc év kameramögötti tapasztalattal. Tudom, hogyan kell egy szobát megvilágítani, egy arcot kadrírozni, és egy filmet úgy megvágni, hogy egységes legyen.",
     "p2": "Azt is ismerem, ami a fényképezés előtt történik: ingatlanok vásárlását, felújítását, berendezését és bemutatását. Ezért nemcsak lefényképezni tudok egy teret, hanem elő is tudom készíteni.",
     "years": "év fotó- és videós tapasztalat",
     "approx": "kb."
@@ -271,15 +271,15 @@
   "about": {
     "eyebrow": "Rólam",
     "title": "Közvetlen, tapasztalt, visszafogott.",
-    "lead": "Nagyjából harminc éve készítek fényképeket és filmeket. Ma függetlenként dolgozom Budapestről, ingatlantulajdonosoknak, magánszemélyeknek és vállalkozásoknak.",
-    "p1": "Három évtized alatt a szakmát tövéről hegyére megtanultam: a kamerakezelést, a megvilágítást, a kompozíciót, a képekkel való történetmesélést, majd a vágást és az utómunkát.",
-    "p2": "A fotó és a film mellett kézzel fogható ingatlanos tapasztalatom is van: ingatlanokat vásároltam, újítottam fel, rendeztem be, díszítettem és adtam el. Ez megváltoztatta, hogyan fényképezem a belső tereket. Egy szobát egyszerre látok lakóhelyként és bemutatandó térként.",
-    "p3": "A kezdeti beszélgetéstől az átadásig velem tárgyal közvetlenül. Ha egy projekt több kezet kíván, megbízható asszisztenseket és munkatársakat vonok be.",
+    "lead": "Franciaként már sok éve Budapesten élek, és több mint 30 éve dolgozom a képalkotás területén.",
+    "p1": "Pályám során szilárd tapasztalatot szereztem a fényképezésben és a videókészítésben, különös figyelmet fordítva az esztétikára, a fényre, a kompozícióra és a részletekre.",
+    "p2": "Az évek során valódi érzékenységet alakítottam ki az ingatlanok és a lakberendezés világa iránt. A felújítástól a berendezésig, az anyagok, színek, bútorok és dekorációk megválasztásán át szeretek harmonikus tereket elképzelni és megalkotni, feltárva bennük a teljes lehetőséget.",
+    "p3": "Ma ezeket a különböző készségeket egyetlen szemlélet köré gyűjtöm: a helyeket, az embereket és a projekteket esztétikus, kreatív és szakmai szemmel mutatom be.",
     "factsTitle": "Röviden",
     "facts": [
       {
         "k": "Tapasztalat",
-        "v": "Mintegy 30 év fotó és videó"
+        "v": "Több mint 30 év fotó és videó"
       },
       {
         "k": "Székhely",
@@ -351,11 +351,11 @@
     "bigWord": "STUDIO",
     "hello": "Üdv, a nevem",
     "role": "Fotós, filmes és ingatlan-stylist",
-    "blurb": "Független fotós és filmes Budapesten, nagyjából harminc év tapasztalattal a kamera mögött. Először előkészítem a tereket, aztán lefotózom és lefilmezem őket.",
+    "blurb": "Független fotós és filmes Budapesten, több mint harminc év tapasztalattal a kamera mögött. Először előkészítem a tereket, aztán lefotózom és lefilmezem őket.",
     "available": "Elérhető Magyarországon és Európában",
     "stats": [
       {
-        "n": "~30",
+        "n": "30+",
         "l": "Év fotó és videó"
       },
       {
@@ -376,7 +376,7 @@
     "experience": [
       {
         "t": "Fotózás és videóprodukció",
-        "s": "Nagyjából 30 év"
+        "s": "Több mint 30 év"
       },
       {
         "t": "Ingatlanvásárlás, felújítás, berendezés és újraértékesítés",
