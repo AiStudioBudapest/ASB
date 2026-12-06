@@ -2,10 +2,10 @@
   "_aide": "Réglages généraux du site. Voir le README pour le mode d'emploi.",
   "name": "Anthony Saez",
   "baseUrl": "https://anthonysaez.com",
-  "email": "",
+  "email": "anthonybudapest@gmail.com",
   "phone": "",
   "instagram": "",
-  "formEndpoint": "",
+  "formEndpoint": "https://formsubmit.co/ajax/anthonybudapest@gmail.com",
   "analytics": {
     "googleAnalyticsId": "",
     "googleSearchConsoleToken": ""

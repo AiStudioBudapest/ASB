@@ -12,8 +12,8 @@
         "description": "Real estate and interior photography, property styling and home staging, portraits, corporate and hospitality photography and film in Budapest and across Europe."
       },
       "about": {
-        "title": "About Anthony Saez — 30 Years of Photography & Film",
-        "description": "An independent photographer and filmmaker in Budapest with around 30 years of experience, and first-hand experience renovating, styling and presenting properties."
+        "title": "About Anthony Saez — Over 30 Years of Photography & Film",
+        "description": "An independent photographer and filmmaker in Budapest with over 30 years of experience, and first-hand experience renovating, styling and presenting properties."
       },
       "contact": {
         "title": "Contact — Photographer in Budapest",
@@ -47,7 +47,7 @@
   "intro": {
     "eyebrow": "Introduction",
     "title": "Image-making, with a feel for the spaces behind it.",
-    "p1": "I am an independent photographer and filmmaker based in Budapest, with around thirty years of experience behind the camera. I know how to light a room, frame a face and cut a film that holds together.",
+    "p1": "I am an independent photographer and filmmaker based in Budapest, with over thirty years of experience behind the camera. I know how to light a room, frame a face and cut a film that holds together.",
     "p2": "I also know what happens before the photograph: buying, renovating, furnishing and presenting a property. That is why I can help you prepare a space, not only record it.",
     "years": "years of photography and video",
     "approx": "approx."
@@ -271,15 +271,15 @@
   "about": {
     "eyebrow": "About",
     "title": "Direct, experienced, understated.",
-    "lead": "I have been making photographs and films for around thirty years. Today I work independently from Budapest, for property owners, individuals and businesses.",
-    "p1": "Over three decades I have learned the craft from the ground up: operating a camera, lighting a scene, composing an image, telling a story with pictures, and finishing it in editing and post-production.",
-    "p2": "Alongside photography and film, I have worked hands-on with real estate: buying, renovating, furnishing, decorating and reselling properties. That experience changed how I photograph interiors. I see a room as both a place to live and a space to present.",
-    "p3": "You deal with me directly, from the first conversation to delivery. When a project needs more hands, I bring in trusted assistants and collaborators.",
+    "lead": "A Frenchman settled in Budapest for many years, I have been an image professional for more than 30 years.",
+    "p1": "My career has given me solid experience in photography and video production, with particular attention to aesthetics, light, composition and detail.",
+    "p2": "Over the years I have also developed a genuine sensitivity to the worlds of real estate and interior decoration. From renovation to fitting out, including the choice of materials, colours, furniture and decor, I enjoy imagining and creating harmonious spaces, revealing their full potential.",
+    "p3": "Today I bring these different skills together in a single approach: showcasing places, people and projects through an aesthetic, creative and professional eye.",
     "factsTitle": "In brief",
     "facts": [
       {
         "k": "Experience",
-        "v": "Around 30 years in photography and video"
+        "v": "Over 30 years in photography and video"
       },
       {
         "k": "Based in",
@@ -351,11 +351,11 @@
     "bigWord": "STUDIO",
     "hello": "Hello, I'm",
     "role": "Photographer, filmmaker & property stylist",
-    "blurb": "Independent photographer and filmmaker in Budapest, with around thirty years behind the camera. I prepare spaces, then I photograph and film them.",
+    "blurb": "Independent photographer and filmmaker in Budapest, with over thirty years behind the camera. I prepare spaces, then I photograph and film them.",
     "available": "Available across Hungary & Europe",
     "stats": [
       {
-        "n": "~30",
+        "n": "30+",
         "l": "Years in photography & video"
       },
       {
@@ -376,7 +376,7 @@
     "experience": [
       {
         "t": "Photography & video production",
-        "s": "Around 30 years"
+        "s": "Over 30 years"
       },
       {
         "t": "Property buying, renovation, styling & resale",

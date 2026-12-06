@@ -12,8 +12,8 @@
         "description": "Photographie immobilière et d’intérieur, property styling et home staging, portraits, photographie et film pour entreprises, restaurants et hôtels, à Budapest et en Europe."
       },
       "about": {
-        "title": "À propos d’Anthony Saez — 30 ans de photographie et de film",
-        "description": "Photographe et réalisateur indépendant à Budapest, avec environ 30 ans d’expérience et une pratique concrète de la rénovation, du stylisme et de la mise en valeur de biens immobiliers."
+        "title": "À propos d’Anthony Saez — Plus de 30 ans de photographie et de film",
+        "description": "Photographe et réalisateur indépendant à Budapest, avec plus de 30 ans d’expérience et une pratique concrète de la rénovation, du stylisme et de la mise en valeur de biens immobiliers."
       },
       "contact": {
         "title": "Contact — Photographe à Budapest",
@@ -271,15 +271,15 @@
   "about": {
     "eyebrow": "À propos",
     "title": "Direct, expérimenté, discret.",
-    "lead": "Je fais des photographies et des films depuis une trentaine d’années. Aujourd’hui, je travaille en indépendant depuis Budapest, pour des propriétaires, des particuliers et des entreprises.",
-    "p1": "En trois décennies, j’ai appris le métier de bout en bout : manier une caméra, éclairer une scène, composer une image, raconter une histoire en images, puis la finaliser au montage et en post-production.",
-    "p2": "En parallèle de la photographie et du film, j’ai pratiqué l’immobilier de terrain : acheter, rénover, meubler, décorer et revendre des biens. Cette expérience a changé ma façon de photographier les intérieurs. Je vois une pièce à la fois comme un lieu de vie et comme un espace à présenter.",
-    "p3": "Vous traitez directement avec moi, du premier échange à la livraison. Quand un projet demande plus de bras, je fais appel à des assistants et collaborateurs de confiance.",
+    "lead": "Français installé à Budapest depuis de nombreuses années, je suis professionnel de l’image depuis plus de 30 ans.",
+    "p1": "Mon parcours m’a permis de développer une solide expérience dans la photographie et la réalisation vidéo, avec une attention particulière portée à l’esthétique, à la lumière, à la composition et aux détails.",
+    "p2": "Au fil des années, j’ai également développé une véritable sensibilité pour l’univers de l’immobilier et de la décoration intérieure. De la rénovation à l’aménagement, en passant par le choix des matériaux, des couleurs, du mobilier et de la décoration, j’aime imaginer et créer des espaces harmonieux, en révélant tout leur potentiel.",
+    "p3": "Aujourd’hui, je réunis ces différentes compétences autour d’une même approche : mettre en valeur les lieux, les personnes et les projets à travers un regard esthétique, créatif et professionnel.",
     "factsTitle": "En bref",
     "facts": [
       {
         "k": "Expérience",
-        "v": "Environ 30 ans de photographie et de vidéo"
+        "v": "Plus de 30 ans de photographie et de vidéo"
       },
       {
         "k": "Basé à",
@@ -351,11 +351,11 @@
     "bigWord": "STUDIO",
     "hello": "Bonjour, je suis",
     "role": "Photographe, réalisateur & property stylist",
-    "blurb": "Photographe et réalisateur indépendant à Budapest, avec environ trente ans derrière l’objectif. Je prépare les espaces, puis je les photographie et les filme.",
+    "blurb": "Photographe et réalisateur indépendant à Budapest, avec plus de trente ans derrière l’objectif. Je prépare les espaces, puis je les photographie et les filme.",
     "available": "Disponible en Hongrie et en Europe",
     "stats": [
       {
-        "n": "~30",
+        "n": "30+",
         "l": "Ans de photo et de vidéo"
       },
       {
@@ -376,7 +376,7 @@
     "experience": [
       {
         "t": "Photographie et production vidéo",
-        "s": "Environ 30 ans"
+        "s": "Plus de 30 ans"
       },
       {
         "t": "Achat, rénovation, décoration et revente de biens",
