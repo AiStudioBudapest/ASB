@@ -78,7 +78,7 @@ function Home({ lang }: { lang: Lang }) {
       <section className="hero2">
         <div className="hero2-word hero2-fade" aria-hidden="true">{h.bigWord}</div>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img className="hero2-photo hero2-fade" src="/images/site/anthony-cutout.webp" alt={d.about.portraitAlt} width={1100} height={1100} fetchPriority="high" style={{ animationDelay: '.15s' }} />
+        <img className="hero2-photo hero2-fade" src="/images/site/anthony-cutout.webp" alt={d.about.portraitAlt} width={1880} height={1880} fetchPriority="high" style={{ animationDelay: '.15s' }} />
         <div className="hero2-shade" />
         <div className="wrap hero2-body">
           <div className="grid items-end gap-10 lg:grid-cols-12">
@@ -430,7 +430,7 @@ function About({ lang }: { lang: Lang }) {
           <Reveal className="lg:col-span-5">
             <div className="relative aspect-[4/5] overflow-hidden bg-[radial-gradient(90%_70%_at_50%_30%,#7d0a12_0%,#2a0306_70%,#080606_100%)]">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/images/site/anthony-cutout.webp" alt={a.portraitAlt} width={1100} height={1100} loading="lazy" className="absolute bottom-0 left-1/2 w-[135%] max-w-none -translate-x-1/2" />
+              <img src="/images/site/anthony-cutout.webp" alt={a.portraitAlt} width={1880} height={1880} loading="lazy" className="absolute bottom-0 left-1/2 w-[135%] max-w-none -translate-x-1/2" />
             </div>
           </Reveal>
           <Reveal className="lg:col-span-7" delay={100}>
