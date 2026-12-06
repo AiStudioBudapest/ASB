@@ -1,9 +1,21 @@
 {
+  "ignoreCommand": "git diff --quiet HEAD^ HEAD -- . ':(exclude)clients' ':(exclude)docs' ':(exclude)render' ':(exclude).github' ':(exclude)*.md'",
   "redirects": [
-    { "source": "/index.html", "destination": "/premium/", "permanent": false },
-    { "source": "/alexstudio/index.html", "destination": "/", "permanent": false }
+    {
+      "source": "/index.html",
+      "destination": "/premium/",
+      "permanent": false
+    },
+    {
+      "source": "/alexstudio/index.html",
+      "destination": "/",
+      "permanent": false
+    }
   ],
   "rewrites": [
-    { "source": "/", "destination": "/alexstudio/index.html" }
+    {
+      "source": "/",
+      "destination": "/alexstudio/index.html"
+    }
   ]
 }
