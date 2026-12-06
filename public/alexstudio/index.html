@@ -156,6 +156,8 @@ html,body{margin:0;padding:0;}
 h1,h2,h3,.faq-q,.pricing-card li,.mail{overflow-wrap:anywhere;}
 /* text-size-adjust: stops iOS/Android from inflating text on rotation,
    which read as a random "zoom" on phones. */
+html.lenis,html.lenis body{height:auto;}
+html.lenis{scroll-behavior:auto!important;}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%;}
 body{
   background:var(--ink); color:var(--text); font-family:var(--sans);
@@ -1671,6 +1673,7 @@ html.soft-gl *,html.soft-gl *::before,html.soft-gl *::after{backdrop-filter:none
   </div>
 </footer>
 
+<script src="/alexstudio/lenis.min.js"></script>
 <script>
 (function(){
 "use strict";
@@ -3102,7 +3105,7 @@ if(logoLink){
   logoLink.addEventListener('click', function(e){
     if(e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     e.preventDefault();
-    window.scrollTo({top:0, behavior: reduceMotion ? 'auto' : 'smooth'});
+    aisScrollTo(0);
   });
 }
 
@@ -3135,9 +3138,9 @@ if(logoLink){
     var instant = !smooth || reduceMotion;
     if(instant) root.style.scrollBehavior = 'auto';
     if(id === 'top'){
-      window.scrollTo({top:0, behavior: instant ? 'auto' : 'smooth'});
+      if(instant) window.scrollTo({top:0, behavior:'auto'}); else aisScrollTo(0);
     } else {
-      el.scrollIntoView({block:'start', behavior: instant ? 'auto' : 'smooth'});
+      if(instant) el.scrollIntoView({block:'start', behavior:'auto'}); else aisScrollTo(el);
       /* a native anchor also moves the keyboard/screen-reader position to the
          target — keep that, since we cancel the native behaviour. */
       if(!el.hasAttribute('tabindex')) el.setAttribute('tabindex', '-1');
@@ -3191,7 +3194,7 @@ function setPricingTab(which){
     b.addEventListener('click', function(){
       setPricingTab(b.getAttribute('data-tab'));
       var ch = document.getElementById('pricingChoose');
-      if(ch) ch.scrollIntoView({block:'start', behavior: reduceMotion ? 'auto' : 'smooth'});
+      if(ch) aisScrollTo(ch);
     });
   });
 })();
@@ -3537,48 +3540,32 @@ if(!reduceMotion){
 }
 
 
-/* ---------------- smooth mouse-wheel (desktop) ----------------
-   A mouse wheel moves the page in big jumps (3 lines per notch) with nothing in between, which looks like "frame by frame".
-   Here each notch only sets a target and the page glides to it (exponential easing, one scrollTo per frame).
-   Not used for: touch/trackpad (they are already smooth), reduced motion, zoom (ctrl), scrollable boxes (modal, lightbox,
-   textarea), keyboard and scrollbar (stay native). */
+/* ---------------- smooth mouse-wheel (desktop): Lenis, same settings as the Premium demo ----------------
+   The Premium demo scrolls like one continuous page (Lenis, 1.1 s ease-out). The same library (self-hosted, lenis.min.js) is used
+   here for the mouse wheel; touch screens and trackpads keep their native scrolling. */
+var aisLenis = null;
+function aisScrollTo(target){          /* target: 0, a pixel offset, or an element */
+  if(aisLenis){
+    var off = (typeof target === 'number') ? 0 : -(parseFloat(getComputedStyle(target).scrollMarginTop) || 0);
+    aisLenis.scrollTo(target, {offset:off, duration:1.1, easing:function(t){ return 1 - Math.pow(1 - t, 3); }});
+  }
+  else if(typeof target === 'number') window.scrollTo({top:target, behavior: reduceMotion ? 'auto' : 'smooth'});
+  else target.scrollIntoView({block:'start', behavior: reduceMotion ? 'auto' : 'smooth'});
+}
 (function(){
-  if(reduceMotion || !window.matchMedia('(hover:hover) and (pointer:fine)').matches) return;
-  var target = 0, cur = 0, raf = null, last = 0;
-  function maxY(){ return Math.max(0, document.documentElement.scrollHeight - window.innerHeight); }
-  function inScrollable(el){
-    while(el && el !== document.body && el !== document.documentElement){
-      if(el.nodeType === 1){
-        if(el.tagName === 'TEXTAREA' || el.tagName === 'IFRAME') return true;
-        var cs = getComputedStyle(el), oy = cs.overflowY;
-        if((oy === 'auto' || oy === 'scroll') && el.scrollHeight > el.clientHeight + 1) return true;
-      }
-      el = el.parentNode;
+  if(reduceMotion || typeof Lenis !== 'function' || !window.matchMedia('(hover:hover) and (pointer:fine)').matches) return;
+  aisLenis = new Lenis({
+    duration:1.1,
+    easing:function(t){ return 1 - Math.pow(1 - t, 3); },
+    smoothWheel:true,
+    autoRaf:true,
+    /* scrollable boxes (modal, lightbox, textarea) and a locked page keep native wheel behaviour */
+    prevent:function(node){
+      var h = document.documentElement;
+      if(h.classList.contains('pm-open') || h.style.overflow === 'hidden') return true;
+      return !!(node.closest && node.closest('.pm-card,.cx-lb-scroll,textarea'));
     }
-    return false;
-  }
-  function step(t){
-    var dt = Math.min(48, t - last); last = t;
-    var k = 1 - Math.pow(0.0015, dt/1000);           /* ~ 150 ms to cover most of the distance, frame-rate independent */
-    var d = target - cur;
-    if(Math.abs(d) < 0.4){ cur = target; raf = null; } else { cur += d * k; raf = requestAnimationFrame(step); }
-    window.scrollTo({top:cur, behavior:'instant'});
-  }
-  window.addEventListener('wheel', function(e){
-    if(e.ctrlKey || e.defaultPrevented || e.deltaX && Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
-    if(document.documentElement.classList.contains('pm-open') || document.documentElement.style.overflow === 'hidden') return; /* modal open */
-    if(inScrollable(e.target)) return;
-    /* trackpads send many small deltas: leave them native; a wheel notch is a big, round value (or line mode) */
-    var dy = e.deltaMode === 1 ? e.deltaY * 40 : (e.deltaMode === 2 ? e.deltaY * window.innerHeight : e.deltaY);
-    if(e.deltaMode === 0 && Math.abs(dy) < 50 && Math.abs(dy) % 1 !== 0) return;
-    if(e.deltaMode === 0 && Math.abs(dy) < 30) return;
-    e.preventDefault();
-    if(raf === null){ cur = window.scrollY; target = cur; last = performance.now(); }
-    target = Math.min(maxY(), Math.max(0, target + dy));
-    if(raf === null) raf = requestAnimationFrame(step);
-  }, {passive:false});
-  /* keep in sync when the page is moved some other way (keyboard, scrollbar, anchor) */
-  window.addEventListener('scroll', function(){ if(raf === null){ cur = target = window.scrollY; } }, {passive:true});
+  });
 })();
 
 /* ---------------- hero entrance: fades in immediately on load ---------------- */
