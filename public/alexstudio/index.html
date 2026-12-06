@@ -824,7 +824,11 @@ section.band .about p{padding:calc(26*var(--u)) calc(32*var(--u));border:1px sol
   /* Téléphone : la maquette entière est visible (rien n'est coupé), les 4 ont des proportions proches (1 à 1,11) */
   .cx-shot{aspect-ratio:1/1.1;background:#05010e;}
   .cx-shot img{object-fit:contain;object-position:50% 0%;}
-  .cx-zoom{right:6px;bottom:6px;padding:6px;}
+  /* la loupe passe dans la barre du haut : elle ne cache plus le bas de la maquette */
+  .cx-zoom{right:5px;top:-17px;bottom:auto;padding:3px;z-index:3;background:transparent;border:0;}
+  .cx-zoom svg{width:12px;height:12px;}
+  .cx-shot{overflow:visible;}
+  .cx-shot img{border-radius:0 0 10px 10px;}
   .cx-zoom span{display:none;}
   .cx-cap{margin-top:10px;padding:0 4px;flex-direction:column;align-items:flex-start;gap:4px;}
   .cx-head h3{font-size:clamp(22px,6.4vw,28px);}
