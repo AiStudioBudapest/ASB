@@ -20,8 +20,8 @@ export default function Footer({ lang, d }: { lang: Lang; d: Dict }) {
           <p className="eyebrow mb-4">{d.footer.contactTitle}</p>
           <ul className="space-y-1 text-sm text-sand">
             <li className="py-2">{d.brand.location}</li>
-            {site.email && <li><a className="inline-flex min-h-[40px] items-center hover:text-bone" href={`mailto:${site.email}`}>{site.email}</a></li>}
-            {site.phone && <li><a className="inline-flex min-h-[40px] items-center hover:text-bone" href={`tel:${site.phone.replace(/\s/g, '')}`}>{site.phone}</a></li>}
+            {site.email && <li><a className="inline-flex min-h-[40px] max-w-full items-center break-all hover:text-bone" href={`mailto:${site.email}`}>{site.email}</a></li>}
+            {site.phone && <li><a className="inline-flex min-h-[40px] max-w-full items-center break-all hover:text-bone" href={`tel:${site.phone.replace(/\s/g, '')}`}>{site.phone}</a></li>}
             {site.instagram && <li><a className="inline-flex min-h-[40px] items-center hover:text-bone" href={site.instagram} rel="noopener noreferrer" target="_blank">Instagram</a></li>}
           </ul>
         </div>
