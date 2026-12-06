@@ -203,7 +203,7 @@ html.is-loading{overflow:hidden;}
   transition:opacity .4s var(--ease);
 }
 body.mouse-active .spotlight{opacity:1;}
-.grain{position:fixed;inset:0;z-index:2;pointer-events:none;opacity:.05;mix-blend-mode:overlay;
+.grain{position:fixed;inset:0;z-index:2;pointer-events:none;opacity:.035;/* plain alpha (no mix-blend: a full-screen blend layer is recomputed on every scroll frame) */
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   background-size:160px 160px;
 }
@@ -3337,9 +3337,10 @@ window.addEventListener('pageshow', function(){
 /* ---------------- mouse effects: center tilt, whole-scene parallax,
    background spotlight ---------------- */
 if(!reduceMotion){
-  var rafId = null, tx = 0, ty = 0;
+  var rafId = null, tx = 0, ty = 0, spotX = '', spotY = '', spotEl = document.querySelector('.spotlight');
   function applyTilt(){
     tilt.style.transform = 'rotateX('+ty+'deg) rotateY('+tx+'deg)';
+    if(spotEl && spotX){ spotEl.style.setProperty('--mx', spotX); spotEl.style.setProperty('--my', spotY); }
     composition.style.transform = 'rotateX('+(-ty*0.35)+'deg) rotateY('+(tx*0.35)+'deg)';
     rafId = null;
   }
@@ -3348,8 +3349,9 @@ if(!reduceMotion){
     var cx = window.innerWidth/2, cy = window.innerHeight/2;
     tx = ((e.clientX - cx) / cx) * 4;   /* max ~4deg */
     ty = -((e.clientY - cy) / cy) * 3;  /* max ~3deg */
-    document.documentElement.style.setProperty('--mx', ((e.clientX/window.innerWidth)*100).toFixed(2)+'%');
-    document.documentElement.style.setProperty('--my', ((e.clientY/window.innerHeight)*100).toFixed(2)+'%');
+    /* variables set on the spotlight layer only (not <html>): a change on the root re-styles the whole page on every mouse move,
+       which is what made scrolling with the mouse stutter. */
+    spotX = ((e.clientX/window.innerWidth)*100).toFixed(2)+'%'; spotY = ((e.clientY/window.innerHeight)*100).toFixed(2)+'%';
     document.body.classList.add('mouse-active');
     if(rafId === null) rafId = requestAnimationFrame(applyTilt);
   }, {passive:true});
@@ -3529,6 +3531,51 @@ if(!reduceMotion){
   window.addEventListener('resize', requestScrollFrame);
   requestScrollFrame();
 }
+
+
+/* ---------------- smooth mouse-wheel (desktop) ----------------
+   A mouse wheel moves the page in big jumps (3 lines per notch) with nothing in between, which looks like "frame by frame".
+   Here each notch only sets a target and the page glides to it (exponential easing, one scrollTo per frame).
+   Not used for: touch/trackpad (they are already smooth), reduced motion, zoom (ctrl), scrollable boxes (modal, lightbox,
+   textarea), keyboard and scrollbar (stay native). */
+(function(){
+  if(reduceMotion || !window.matchMedia('(hover:hover) and (pointer:fine)').matches) return;
+  var target = 0, cur = 0, raf = null, last = 0;
+  function maxY(){ return Math.max(0, document.documentElement.scrollHeight - window.innerHeight); }
+  function inScrollable(el){
+    while(el && el !== document.body && el !== document.documentElement){
+      if(el.nodeType === 1){
+        if(el.tagName === 'TEXTAREA' || el.tagName === 'IFRAME') return true;
+        var cs = getComputedStyle(el), oy = cs.overflowY;
+        if((oy === 'auto' || oy === 'scroll') && el.scrollHeight > el.clientHeight + 1) return true;
+      }
+      el = el.parentNode;
+    }
+    return false;
+  }
+  function step(t){
+    var dt = Math.min(48, t - last); last = t;
+    var k = 1 - Math.pow(0.0015, dt/1000);           /* ~ 150 ms to cover most of the distance, frame-rate independent */
+    var d = target - cur;
+    if(Math.abs(d) < 0.4){ cur = target; raf = null; } else { cur += d * k; raf = requestAnimationFrame(step); }
+    window.scrollTo({top:cur, behavior:'instant'});
+  }
+  window.addEventListener('wheel', function(e){
+    if(e.ctrlKey || e.defaultPrevented || e.deltaX && Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+    if(document.documentElement.classList.contains('pm-open') || document.documentElement.style.overflow === 'hidden') return; /* modal open */
+    if(inScrollable(e.target)) return;
+    /* trackpads send many small deltas: leave them native; a wheel notch is a big, round value (or line mode) */
+    var dy = e.deltaMode === 1 ? e.deltaY * 40 : (e.deltaMode === 2 ? e.deltaY * window.innerHeight : e.deltaY);
+    if(e.deltaMode === 0 && Math.abs(dy) < 50 && Math.abs(dy) % 1 !== 0) return;
+    if(e.deltaMode === 0 && Math.abs(dy) < 30) return;
+    e.preventDefault();
+    if(raf === null){ cur = window.scrollY; target = cur; last = performance.now(); }
+    target = Math.min(maxY(), Math.max(0, target + dy));
+    if(raf === null) raf = requestAnimationFrame(step);
+  }, {passive:false});
+  /* keep in sync when the page is moved some other way (keyboard, scrollbar, anchor) */
+  window.addEventListener('scroll', function(){ if(raf === null){ cur = target = window.scrollY; } }, {passive:true});
+})();
 
 /* ---------------- hero entrance: fades in immediately on load ---------------- */
 var heroEntered = false;
