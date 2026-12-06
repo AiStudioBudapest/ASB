@@ -821,8 +821,9 @@ section.band .about p{padding:calc(26*var(--u)) calc(32*var(--u));border:1px sol
   .cx-frame{border-radius:11px;}
   .cx-bar{height:18px;padding:0 8px;gap:4px;}
   .cx-bar i{width:5px;height:5px;}
-  .cx-shot{aspect-ratio:3/4.1;}
-  .cx-shot img{object-position:0% 0%;}
+  /* Téléphone : la maquette entière est visible (rien n'est coupé), les 4 ont des proportions proches (1 à 1,11) */
+  .cx-shot{aspect-ratio:1/1.1;background:#05010e;}
+  .cx-shot img{object-fit:contain;object-position:50% 0%;}
   .cx-zoom{right:6px;bottom:6px;padding:6px;}
   .cx-zoom span{display:none;}
   .cx-cap{margin-top:10px;padding:0 4px;flex-direction:column;align-items:flex-start;gap:4px;}
@@ -1450,10 +1451,10 @@ html.soft-gl *,html.soft-gl *::before,html.soft-gl *::after{backdrop-filter:none
       <p data-i18n="clubExSub">Négy példa különböző sportágakra és színvilágokra. A klubod színeire, logójára és fotóira szabjuk.</p>
     </div>
     <ul class="cx-grid" id="cxGrid">
-      <li class="cx-card" style="--acc:#fbbf24;--y0:0%;--y1:30%">
+      <li class="cx-card" style="--acc:#fbbf24;--y0:0%;--y1:50%">
         <button type="button" class="cx-open" data-full="/alexstudio/clubs/hockey-1200.webp" data-k="1" data-i18n-aria="clubExOpen1" aria-label="Nagyítás: Jégkorong">
           <span class="cx-frame"><span class="cx-bar" aria-hidden="true"><i></i><i></i><i></i></span>
-          <span class="cx-shot"><img src="/alexstudio/clubs/hockey-800.webp" srcset="/alexstudio/clubs/hockey-480.webp 480w,/alexstudio/clubs/hockey-800.webp 800w,/alexstudio/clubs/hockey-1200.webp 1200w" sizes="(max-width:640px) 46vw,(max-width:1150px) 46vw,540px" width="1448" height="1086" loading="lazy" decoding="async" data-i18n-alt="clubExAlt1" alt="Jégkorong – példa sportklub weboldal"><span class="cx-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4M11 8v6M8 11h6"/></svg><span data-i18n="clubExZoom">Nagyítás</span></span></span></span>
+          <span class="cx-shot"><img src="/alexstudio/clubs/hockey-800.webp" srcset="/alexstudio/clubs/hockey-480.webp 480w,/alexstudio/clubs/hockey-800.webp 800w,/alexstudio/clubs/hockey-1200.webp 1200w" sizes="(max-width:640px) 46vw,(max-width:1150px) 46vw,540px" width="1200" height="1330" loading="lazy" decoding="async" data-i18n-alt="clubExAlt1" alt="Jégkorong – példa sportklub weboldal"><span class="cx-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4M11 8v6M8 11h6"/></svg><span data-i18n="clubExZoom">Nagyítás</span></span></span></span>
         </button>
         <div class="cx-cap"><span class="cx-sport" data-i18n="clubEx1Sport">Jégkorong</span><span class="cx-pal" data-i18n="clubEx1Color">fekete és sárga</span></div>
       </li>
