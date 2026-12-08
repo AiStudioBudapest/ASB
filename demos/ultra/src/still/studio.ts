@@ -46,6 +46,20 @@ async function main() {
   const spec: StillSpec = build(scene)
   renderer.toneMappingExposure = spec.exposure ?? 1
   scene.environmentIntensity = spec.envIntensity ?? 0.15
+  if (spec.env) scene.environment = pmrem.fromScene(spec.env, 0.02).texture
+  // Verre, métal : reflets plus forts que l'éclairage d'ambiance de la scène.
+  scene.traverse((o) => {
+    const mats = (o as THREE.Mesh).material
+    for (const m of Array.isArray(mats) ? mats : mats ? [mats] : []) {
+      const boost = (m as THREE.MeshStandardMaterial).userData?.envBoost
+      if (typeof boost === 'number') {
+        const sm = m as THREE.MeshStandardMaterial
+        sm.envMap = scene.environment
+        sm.envMapIntensity = boost
+        sm.needsUpdate = true
+      }
+    }
+  })
   camera.fov = spec.camera.fov
   camera.updateProjectionMatrix()
 

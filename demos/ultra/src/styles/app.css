@@ -588,6 +588,107 @@ html[data-tier='static'] .pasta-ticks { display: none; }
   .carta-status:empty { display: none; }
 }
 
+/* ---------- Natura morta : la galerie, mur sombre déplaçable ---------- */
+.galleria {
+  position: relative; z-index: 2;
+  background: var(--bitume);
+  color: var(--biacca);
+  padding: clamp(112px, 17vh, 196px) 0 clamp(88px, 13vh, 150px);
+  overflow-x: clip;
+}
+/* Même grille que les autres en-têtes, mais la section n'a pas de marge latérale (le mur
+   va d'un bord à l'autre) : la marge est portée par l'en-tête et le pied. */
+.gal-head { box-sizing: content-box; padding-inline: var(--gutter); margin-bottom: clamp(36px, 6vh, 64px); }
+.galleria .ed-lead { color: var(--biacca-70); }
+.gal-wall { position: relative; }
+.gal-track {
+  position: relative;
+  overflow-x: auto; overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  padding: 3vh max(var(--gutter), calc((100vw - 1320px) / 2)) 5vh;
+  cursor: grab;
+  outline-offset: -6px;
+}
+.gal-track::-webkit-scrollbar { display: none; }
+.gal-track.is-dragging { cursor: grabbing; }
+/* Ordinateur : les tableaux s'effacent dans l'ombre avant de passer sous le rail des chapitres
+   (le premier tableau, au repos, reste entier). Le masque cacherait le bord gauche de
+   l'anneau de focus : il passe donc sur le mur. */
+@media (min-width: 1100px) {
+  .gal-track {
+    -webkit-mask-image: linear-gradient(90deg, transparent 44px, #000 min(120px, max(var(--gutter), calc((100vw - 1320px) / 2))));
+    mask-image: linear-gradient(90deg, transparent 44px, #000 min(120px, max(var(--gutter), calc((100vw - 1320px) / 2))));
+  }
+  .gal-track:focus-visible { outline: none; }
+  .gal-wall:has(.gal-track:focus-visible) { outline: 2px solid var(--biacca); outline-offset: -6px; }
+}
+.gal-list { display: flex; align-items: flex-start; gap: clamp(48px, 7vw, 128px); width: max-content; }
+.opera figure { margin: 0; }
+.opera-canvas {
+  background: #0a0705;
+  box-shadow: 0 46px 80px -34px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(242, 234, 219, 0.07);
+}
+.opera-land .opera-canvas { height: clamp(250px, 47vh, 540px); aspect-ratio: 7 / 5; }
+.opera-port .opera-canvas { height: clamp(300px, 58vh, 670px); aspect-ratio: 4 / 5; }
+.opera-canvas img { width: 100%; height: 100%; object-fit: cover; user-select: none; -webkit-user-drag: none; }
+/* Accrochage « salon » : hauteurs décalées, jamais alignées sur une même ligne. */
+.opera:nth-child(1) { margin-top: 7vh; }
+.opera:nth-child(3) { margin-top: 13vh; }
+.opera:nth-child(4) { margin-top: 3vh; }
+.opera:nth-child(5) { margin-top: 9vh; }
+.cartello { display: grid; gap: 3px; margin-top: 18px; max-width: 32ch; }
+.cartello-title { font-family: var(--serif); font-style: italic; font-size: 1.25rem; line-height: 1.25; }
+.cartello-medium { font-size: var(--fs-small); color: var(--biacca-70); }
+/* La lumière qui suit la souris : le mur reste dans la pénombre autour d'elle. */
+.lume {
+  position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(circle 560px at var(--lx, 50%) var(--ly, 50%), rgba(18, 13, 10, 0) 0%, rgba(18, 13, 10, 0) 32%, rgba(18, 13, 10, 0.5) 100%);
+  opacity: 0; transition: opacity 0.7s var(--ease-out);
+}
+.lume.on { opacity: 1; }
+.gal-foot {
+  box-sizing: content-box; max-width: 1320px; padding-inline: var(--gutter); margin: clamp(20px, 3vh, 36px) auto 0;
+  display: flex; align-items: center; gap: clamp(16px, 3vw, 40px);
+}
+.gal-hint { font-size: var(--fs-small); color: var(--biacca-70); }
+.hint-touch { display: none; }
+.gal-progress { flex: 1 1 auto; height: 1px; background: rgba(242, 234, 219, 0.16); position: relative; overflow: hidden; }
+.gal-progress span { position: absolute; inset: 0; background: var(--brace); transform-origin: left center; transform: scaleX(0.08); }
+.gal-nav { display: flex; gap: 10px; }
+.gal-btn {
+  width: 48px; height: 48px; border-radius: 50%;
+  display: grid; place-items: center;
+  border: 1px solid rgba(242, 234, 219, 0.32); color: var(--biacca);
+  transition: border-color var(--t-ui), opacity var(--t-ui);
+}
+.gal-btn svg { fill: none; stroke: currentColor; stroke-width: 1.4; }
+.gal-btn:disabled { opacity: 0.3; cursor: default; }
+@media (hover: hover) and (pointer: fine) {
+  .gal-btn:not(:disabled):hover { border-color: var(--biacca); }
+}
+@media (hover: none), (pointer: coarse) {
+  .hint-fine { display: none; }
+  .hint-touch { display: inline; }
+  .gal-track { cursor: auto; scroll-snap-type: x mandatory; }
+  .opera { scroll-snap-align: center; }
+}
+@media (max-width: 760px) {
+  .gal-track { padding: 2vh var(--gutter) 4vh; }
+  .gal-list { gap: 28px; }
+  .opera-land .opera-canvas { height: auto; width: 84vw; }
+  .opera-port .opera-canvas { height: auto; width: 64vw; }
+  .opera:nth-child(n) { margin-top: 0; }
+  .opera:nth-child(2n) { margin-top: 5vw; }
+  .gal-progress { display: none; }
+  .gal-foot { justify-content: space-between; }
+}
+@media (max-height: 520px) and (orientation: landscape) {
+  .opera-land .opera-canvas { height: 62vh; }
+  .opera-port .opera-canvas { height: 70vh; }
+  .opera:nth-child(n) { margin-top: 0; }
+}
+
 /* ---------- Asztalfoglalás ---------- */
 .booking {
   position: relative; z-index: 2;

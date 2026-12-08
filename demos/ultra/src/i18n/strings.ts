@@ -60,6 +60,19 @@ type Strings = {
     traces: string
     sample: string
   }
+  galleria: {
+    num: string
+    name: string
+    title: string[]
+    lead: string
+    hintFine: string
+    hintTouch: string
+    prev: string
+    next: string
+    medium: string
+    regionLabel: string
+    works: { key: string; title: string; alt: string }[]
+  }
   ingredients: Ingredient[]
   booking: {
     num: string
@@ -198,6 +211,25 @@ const hu: Strings = {
     traces: 'A konyhában liszttel dolgozunk: bármely fogás tartalmazhat nyomokban glutént. Kérdezd a felszolgálót.',
     sample: 'Bemutató étlap: a Forno Nero fiktív étterem, az árak csak példák.',
   },
+  galleria: {
+    num: 'VII',
+    name: 'Natura morta',
+    title: ['Öt csendélet,', 'egyetlen fény.'],
+    lead: 'Az alapanyagaink úgy, ahogy egy barokk festő látta volna őket: kőpárkányon, sötét fal előtt, egyetlen meleg fényben.',
+    hintFine: 'Húzd oldalra a falat. A fény követi az egeret.',
+    hintTouch: 'Lapozz oldalra a képek között.',
+    prev: 'Előző kép',
+    next: 'Következő kép',
+    medium: 'kódból renderelt 3D-jelenet',
+    regionLabel: 'Csendéletek, oldalra görgethető',
+    works: [
+      { key: 'pomodori', title: 'Pomodori San Marzano', alt: 'Hosszúkás San Marzano paradicsomok egy kupacban, kőpárkányon, sötét fal előtt, balról érkező meleg fényben.' },
+      { key: 'vino', title: 'Vino rosso della casa', alt: 'Sötét üveg vörösbor Forno Nero címkével, mellette egy harmadáig töltött borospohár és egy borfoltos parafadugó a kőpárkányon.' },
+      { key: 'limoni', title: 'Limoni di Amalfi', alt: 'Két egész citrom és egy félbevágott citrom a kőpárkányon, mögöttük fényes citromlevelek.' },
+      { key: 'olio', title: 'Olio nuovo', alt: 'Aranyzöld olívaolaj parafával lezárt üvegben, mellette zöld és fekete olajbogyó egy tálkában és egy rozmaringág.' },
+      { key: 'formaggio', title: 'Parmigiano e pera', alt: 'Egy ék Parmigiano Reggiano, mellette egy körte, mandula alakú sajtkés és sajtmorzsák a kőpárkányon.' },
+    ],
+  },
   ingredients: [
     { key: 'dough', name: 'Impasto', note: 'tipo 00 liszt, 48 órás érlelés' },
     { key: 'sauce', name: 'Pomodoro San Marzano', note: 'a Vezúv lábának vulkáni talajáról' },
@@ -208,7 +240,7 @@ const hu: Strings = {
     { key: 'salt', name: 'Sale di Trapani', note: 'kézzel gyűjtött tengeri só' },
   ],
   booking: {
-    num: 'VII',
+    num: 'VIII',
     name: 'Il tavolo',
     title: ['Egy asztal', 'a kemence mellett.'],
     lead: 'Keddtől vasárnapig, 12 és 23 óra között várunk. Válassz napot, időpontot és létszámot.',
@@ -239,7 +271,7 @@ const hu: Strings = {
   footer: {
     notice: 'A Forno Nero fiktív étterem: az AiStudioBudapest Ultra csomagjának bemutatója. Az oldal minden képe és 3D-jelenete kódból készült.',
     agency: 'Ilyen weboldalt szeretnék',
-    wip: 'Készülő bemutató: a nyitó 3D jelenet, a történet, a friss tészták, az étlap és az asztalfoglalás már elkészült; a galéria és a kapcsolat a következő lépésekben érkezik.',
+    wip: 'Készülő bemutató: a nyitó 3D jelenet, a történet, a friss tészták, az étlap, a galéria és az asztalfoglalás már elkészült; a kapcsolat a következő lépésben érkezik.',
     rights: 'Tervezés és fejlesztés: AiStudioBudapest',
   },
 }
@@ -353,6 +385,25 @@ const en: Strings = {
     traces: 'Our kitchen works with flour all day: any dish may contain traces of gluten. Please ask your server.',
     sample: 'Sample menu: Forno Nero is a fictional restaurant and the prices are examples.',
   },
+  galleria: {
+    num: 'VII',
+    name: 'Natura morta',
+    title: ['Five still lifes,', 'one light.'],
+    lead: 'Our ingredients as a Baroque painter would have seen them: on a stone ledge, against a dark wall, in a single warm light.',
+    hintFine: 'Drag the wall sideways. The light follows your mouse.',
+    hintTouch: 'Swipe sideways through the pictures.',
+    prev: 'Previous picture',
+    next: 'Next picture',
+    medium: '3D scene rendered in code',
+    regionLabel: 'Still lifes, scrolls sideways',
+    works: [
+      { key: 'pomodori', title: 'Pomodori San Marzano', alt: 'Long San Marzano tomatoes in a heap on a stone ledge, against a dark wall, in warm light from the left.' },
+      { key: 'vino', title: 'Vino rosso della casa', alt: 'A dark bottle of red wine with a Forno Nero label, a glass filled a third of the way and a wine-stained cork on the stone ledge.' },
+      { key: 'limoni', title: 'Limoni di Amalfi', alt: 'Two whole lemons and a halved lemon on the stone ledge, glossy lemon leaves behind them.' },
+      { key: 'olio', title: 'Olio nuovo', alt: 'Golden-green olive oil in a corked glass bottle, a small bowl of green and black olives and a sprig of rosemary.' },
+      { key: 'formaggio', title: 'Parmigiano e pera', alt: 'A wedge of Parmigiano Reggiano with a pear, an almond-shaped cheese knife and a few crumbs on the stone ledge.' },
+    ],
+  },
   ingredients: [
     { key: 'dough', name: 'Impasto', note: 'tipo 00 flour, rested 48 hours' },
     { key: 'sauce', name: 'Pomodoro San Marzano', note: 'from the volcanic soil below Vesuvius' },
@@ -363,7 +414,7 @@ const en: Strings = {
     { key: 'salt', name: 'Sale di Trapani', note: 'hand-harvested sea salt' },
   ],
   booking: {
-    num: 'VII',
+    num: 'VIII',
     name: 'Il tavolo',
     title: ['A table', 'by the oven.'],
     lead: 'Tuesday to Sunday, from noon to 11 pm. Choose a day, a time and how many of you are coming.',
@@ -394,7 +445,7 @@ const en: Strings = {
   footer: {
     notice: 'Forno Nero is a fictional restaurant: a showcase of the AiStudioBudapest Ultra package. Every image and 3D scene on this page is made in code.',
     agency: 'I want a website like this',
-    wip: 'Work in progress: the opening 3D scene, the story, the fresh pasta, the menu and table booking are done; the gallery and contact arrive in the next steps.',
+    wip: 'Work in progress: the opening 3D scene, the story, the fresh pasta, the menu, the gallery and table booking are done; contact arrives in the next step.',
     rights: 'Design and development: AiStudioBudapest',
   },
 }

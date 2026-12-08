@@ -2,8 +2,8 @@
 
 > **À lire en premier à chaque reprise.** Le site n'est **pas terminé** : sont faits la
 > séquence d'accueil 3D (pizza), l'histoire et la cheffe, le chapitre des pâtes 3D, la carte
-> (menu filtrable) et la réservation. Restent la galerie et le contact. Mis à jour le
-> 8 décembre 2026.
+> (menu filtrable), la galerie de natures mortes et la réservation. Reste le contact, puis
+> l'optimisation et les tests sur vrais appareils. Mis à jour le 8 décembre 2026.
 
 ## Objectif
 
@@ -42,7 +42,7 @@ Détail complet : [`docs/direction-artistique.md`](docs/direction-artistique.md)
   variable) + **Jost** (texte). Aucune requête vers Google Fonts.
 - Lumière « Caravage » : clé chaude en haut à gauche, braise rasante, ombres douces.
 - Chapitres numérotés en chiffres romains (I Il fuoco, II La tavola anatomica, III Il
-  capolavoro, IV La storia, V La pasta, VI La carta, VII Il tavolo) : c'est une vraie
+  capolavoro, IV La storia, V La pasta, VI La carta, VII Natura morta, VIII Il tavolo) : c'est une vraie
   séquence, d'où la numérotation et le rail. Numéros centralisés dans `CH` (`src/lib/chapters.ts`) : en ajoutant un chapitre,
   changer `CH`, le rail (`Nav.tsx`) et les chiffres romains des textes (`strings.ts`).
 
@@ -53,8 +53,10 @@ GSAP 3.15 + ScrollTrigger (+ @gsap/react), Lenis 1.3 (souris uniquement),
 @fontsource-variable (Bodoni Moda, Jost). Aucune photo : la pizza et les quatre pâtes sont
 générées en code (géométries et textures procédurales, bruit de Perlin). Les seules images
 (`public/stills/`) sont des rendus de cette même scène, pour les machines sans carte graphique ;
-celles de l'histoire (`public/storia/`) sont rendues depuis de petites scènes 3D écrites en
-code (`still.html` + `src/still/`, outil de développement : `scripts/render-studio.mjs`).
+celles de l'histoire (`public/storia/`) et de la galerie (`public/galleria/`) sont rendues
+depuis de petites scènes 3D écrites en code (`still.html` + `src/still/`, outil de
+développement : `scripts/render-studio.mjs`). Aucune banque de photos n'est joignable depuis
+l'environnement de travail : rien n'est téléchargé ni inventé.
 
 ## Architecture
 
@@ -64,9 +66,11 @@ demos/ultra/
   vercel.json                projet Vercel séparé (noindex, cache des assets)
   scripts/shoot.mjs          captures de contrôle à chaque étape (voir « Reprendre »)
   scripts/render-stills.mjs  rend les images du niveau static depuis la vraie scène (?capture)
-  scripts/render-studio.mjs  rend les 3 images de l'histoire (dev : npx vite --port 5180)
-  still.html, src/still/     « studio » : scènes 3D des images de l'histoire (four, farine,
-                             pâtons), rendu moyenné (flou de profondeur, ombres douces, grain) ;
+  scripts/render-studio.mjs  rend les images de l'histoire et de la galerie
+                             (dev : npx vite --port 5180, voir « Reprendre »)
+  still.html, src/still/     « studio » : scènes 3D des images (scenes.ts : four, farine,
+                             pâtons ; galleria.ts : les 5 natures mortes ; kit.ts : outils
+                             communs), rendu moyenné (flou de profondeur, ombres douces, grain) ;
                              hors build
   docs/                      analyse de la référence, direction artistique
   src/
@@ -83,7 +87,8 @@ demos/ultra/
     sections/Pasta.tsx       chapitre V : les 4 pâtes (défilement horizontal épinglé)
     sections/Carta.tsx       chapitre VI : la carte (16 plats, filtre allergènes / végétarien)
     data/menu.ts             la carte : plats, prix d'exemple, allergènes (numéros UE)
-    sections/Booking.tsx     chapitre VII : réservation (formulaire réel, récapitulatif honnête)
+    sections/Galleria.tsx    chapitre VII : 5 natures mortes sur un mur à faire glisser
+    sections/Booking.tsx     chapitre VIII : réservation (formulaire réel, récapitulatif honnête)
     three/GLStage.tsx        canvas fixe transparent, lumières, environnement, qualité
     three/Pizza.tsx          la pizza : 7 couches, éclatement, tourbillon, pelle, lumières
     three/pizzaGeometry.ts   géométries (pâte, sauce, mozzarella, basilic, pelle…)
@@ -130,11 +135,22 @@ plan au bord de sa section (`three/clip.ts`) pour ne jamais déborder sur la sec
   (« Tartalmaz: tej »), le nombre de plats possibles est annoncé aux lecteurs d'écran,
   « Szűrés törlése » remet tout (le focus revient au premier filtre). Mention sous la carte :
   restaurant fictif, prix d'exemple, traces de gluten possibles.
-- Réservation (chapitre VII) : date (aujourd'hui → +60 jours, fermé le lundi), créneaux (pas
+- La galerie (chapitre VII « Natura morta », fond sombre) : cinq natures mortes à la manière
+  baroque (tomates San Marzano, vin de la maison, citrons d'Amalfi, huile nouvelle, parmesan
+  et poire), rendues depuis des scènes 3D écrites en code (`src/still/galleria.ts`) et
+  accrochées à hauteurs décalées sur un mur qui défile à l'horizontale. Souris : on fait
+  glisser le mur (avec élan au lâcher), une lumière chaude suit le pointeur et laisse le
+  reste dans la pénombre ; boutons précédent / suivant qui centrent le tableau, barre
+  d'avancement ; à droite du rail, les tableaux s'effacent dans l'ombre au lieu de passer
+  sous les chiffres. Doigt et pavé tactile : défilement natif (aimanté au doigt). Clavier :
+  le mur prend le focus et défile aux flèches. Chaque image a un texte alternatif et un
+  cartel (titre + « 3D-jelenet rendue en code », honnête). Images WebP de 50 à 60 Ko
+  (8 à 11 Ko en petite taille), chargées seulement à l'approche.
+- Réservation (chapitre VIII) : date (aujourd'hui → +60 jours, fermé le lundi), créneaux (pas
   de créneau passé aujourd'hui), 1 à 8 couverts, nom, e-mail, erreurs claires,
   récapitulatif ; **dit honnêtement que c'est une démo et que rien n'a été envoyé**. Aucun
   faux bouton.
-- Barre du haut (logo, HU/EN, « Asztalfoglalás »), rail des chapitres I–VII cliquable, lien
+- Barre du haut (logo, HU/EN, « Asztalfoglalás »), rail des chapitres I–VIII cliquable, lien
   d'évitement, focus visible, pied de page (mention « restaurant fictif », lien vers
   l'agence).
 - Préchargement réel (polices → code 3D → première image rendue), minimum 1,1 s, filet de
@@ -163,13 +179,17 @@ plan au bord de sa section (`three/clip.ts`) pour ne jamais déborder sur la sec
 6. Les pâtes : la rangée défile à l'horizontale pendant que la page est épinglée, chaque pâte
    fait un demi-tour en arrivant au centre, la lumière chaude monte à l'entrée de la section ;
    compteur « 1 / 4 » et repères en bas.
+7. La galerie : mur glissé à la souris avec inertie, lumière qui suit le pointeur (souris
+   uniquement, jamais en mouvement réduit).
 
 ## Reste à faire (dans l'ordre prévu)
 
 1. **Aperçu Vercel** : créer le projet séparé (Root Directory `demos/ultra`, framework Vite,
    sans domaine personnalisé), envoyer le lien à l'utilisateur (voir « Prochaine tâche »).
-2. **Galerie** (déplaçable à l'inertie), **Contact** (adresse fictive « Forno köz 1., 1061
-   Budapest », horaires, carte stylisée en SVG, pas de Google Maps intégré, pas de téléphone).
+2. **Contact** (chapitre IX « Dove siamo ») : adresse fictive « Forno köz 1., 1061
+   Budapest », horaires identiques à la réservation (mardi–dimanche 12 h–23 h, fermé le
+   lundi), plan stylisé du quartier en SVG, pas de Google Maps intégré, pas de téléphone,
+   pas de faux lien vers une carte (l'adresse n'existe pas : le dire).
 3. Optimisation : le fichier 3D fait ~1 Mo (non compressé), surtout drei `Environment` →
    n'importer que le nécessaire ; tests sur vrais navigateurs (Chrome, Firefox, Safari, vrai
    téléphone).
@@ -192,6 +212,8 @@ plan au bord de sa section (`three/clip.ts`) pour ne jamais déborder sur la sec
   (SwiftShader seulement).
 - La pizza est entièrement procédurale : rendu crédible mais pas photoréaliste ; à juger sur
   un vrai écran.
+- Galerie : les tomates ont un reflet un peu « plastique » ; si une scène change, relancer
+  le rendu (commandes dans « Reprendre ») — environ 20 s par image.
 
 ## Prochaine tâche précise
 
@@ -202,9 +224,10 @@ projet Vercel « forno-nero-ultra », Root Directory `demos/ultra`, comme pour p
 donne le droit au connecteur et Claude crée le projet depuis la branche ; (3) plus tard.
 Ne pas contourner ce refus (pas d'autre outil, pas de navigateur).
 
-En attendant : la galerie (images rendues avec le studio `src/still/`, déplaçable à
-l'inertie), puis le contact. En ajoutant ces chapitres, mettre à jour `CH`, le rail et les
-chiffres romains (`strings.ts`).
+En attendant : le contact (chapitre IX « Dove siamo », voir « Reste à faire »). En ajoutant
+ce chapitre, mettre à jour `CH`, le rail et les chiffres romains (`strings.ts`) ; les
+horaires et l'adresse sont aujourd'hui dans le bloc de la réservation (`booking.hours`,
+`booking.address`) : éviter de les afficher deux fois.
 
 ## Reprendre le travail
 
@@ -217,6 +240,11 @@ npm run check:mobile         # contrôle mobile/tablette du dossier dist (script
 npx vite preview --port 4180 --strictPort &
 node scripts/shoot.mjs 1440 900 full d1440   # captures dans .shots/
 node scripts/shoot.mjs 390 844 full m390
+# images rendues en 3D (histoire, galerie) : serveur de dev sur 5180 d'abord
+npx vite --port 5180 --strictPort &
+node scripts/render-studio.mjs tempo farina brace
+node scripts/render-studio.mjs pomodori limoni formaggio --w 1400 --h 1000 --small 700 --out public/galleria
+node scripts/render-studio.mjs vino olio --w 1000 --h 1250 --small 600 --out public/galleria
 ```
 
 - Sans carte graphique (tests automatiques), la détection choisit `static` : forcer

@@ -1,42 +1,14 @@
 import * as THREE from 'three'
 import { fbm3, makeNoise3D, mulberry32, smoothstep, clamp01 } from '../three/noise'
 import { buildPizza } from '../three/Pizza'
+import { canvas, hex, lerp3, tex, type RGB, type StillSpec } from './kit'
+import { GALLERIA } from './galleria'
 
 // Les trois natures mortes de « La storia » : La brace (le four), La farina (la fontaine de
 // farine et les jaunes d'œufs), Il tempo (les pâtons qui lèvent). Unité : 1 = 10 cm.
 // Chaque fonction construit la scène et renvoie caméra, lumières et réglages de rendu.
 
-export type StillSpec = {
-  camera: { fov: number; pos: [number, number, number]; target: [number, number, number]; aperture: number }
-  lights: { light: THREE.Light; jitter: number }[]
-  background: string
-  exposure?: number
-  envIntensity?: number
-  vignette?: number
-  grain?: number
-  onFrame?: (i: number, n: number) => void
-}
-
-type RGB = [number, number, number]
-const hex = (h: string): RGB => {
-  const n = parseInt(h.slice(1), 16)
-  return [(n >> 16) & 255, (n >> 8) & 255, n & 255]
-}
-const lerp3 = (a: RGB, b: RGB, t: number): RGB => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t]
-
-function canvas(w: number, h: number) {
-  const c = document.createElement('canvas')
-  c.width = w
-  c.height = h
-  return c
-}
-function tex(c: HTMLCanvasElement, color: boolean, repeat = false) {
-  const t = new THREE.CanvasTexture(c)
-  t.colorSpace = color ? THREE.SRGBColorSpace : THREE.NoColorSpace
-  t.anisotropy = 8
-  if (repeat) t.wrapS = t.wrapT = THREE.RepeatWrapping
-  return t
-}
+export type { StillSpec } from './kit'
 
 // ---------------------------------------------------------------------------------------
 // Planche en bois sombre, farinée par endroits (taches en coordonnées du monde, plan XZ).
@@ -719,4 +691,5 @@ export const SCENES: Record<string, (scene: THREE.Scene) => StillSpec> = {
   tempo: scenePanetti,
   farina: sceneFontana,
   brace: sceneBrace,
+  ...GALLERIA,
 }

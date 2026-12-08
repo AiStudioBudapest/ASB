@@ -107,8 +107,9 @@ vraie planche : les numéros renvoient à la légende).
    été envoyé.
 
 Autour : curseur personnalisé discret (souris uniquement), défilement lissé (Lenis, souris
-uniquement), galerie déplaçable à l'inertie, carte stylisée de Budapest en SVG (lien externe
-vers Google Maps / Plans, aucune carte Google intégrée).
+uniquement), galerie de natures mortes « baroques » rendues en 3D (mur glissé à l'inertie,
+lumière chaude qui suit la souris), plan stylisé du quartier en SVG. L'adresse étant fictive,
+pas de lien vers une carte en ligne (il mènerait nulle part) et aucune carte Google intégrée.
 
 ## Règles d'animation
 
