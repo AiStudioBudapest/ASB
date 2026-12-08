@@ -3,7 +3,8 @@
 > **À lire en premier à chaque reprise.** Le site n'est **pas terminé** : sont faits la
 > séquence d'accueil 3D (pizza), l'histoire et la cheffe, le chapitre des pâtes 3D, la carte
 > (menu filtrable), la galerie de natures mortes, la réservation et le contact (plan gravé).
-> Restent l'optimisation, les tests sur vrais appareils et l'aperçu en ligne. Mis à jour le
+> Première passe d'optimisation et tests automatiques faits. Restent l'aperçu en ligne (en
+> attente du choix de l'utilisateur) et les tests sur vrais appareils. Mis à jour le
 > 8 décembre 2026.
 
 ## Objectif
@@ -93,7 +94,8 @@ demos/ultra/
     sections/Booking.tsx     chapitre VIII : réservation (formulaire réel, récapitulatif honnête)
     sections/Dove.tsx        chapitre IX : contact (adresse fictive, horaires, accès)
     sections/DoveMap.tsx     plan gravé du quartier en SVG (géométrie en mètres, voir en tête)
-    three/GLStage.tsx        canvas fixe transparent, lumières, environnement, qualité
+    three/GLStage.tsx        canvas fixe transparent, lumières, qualité
+    three/StudioEnv.tsx      environnement d'éclairage (3 panneaux lumineux → carte PMREM)
     three/Pizza.tsx          la pizza : 7 couches, éclatement, tourbillon, pelle, lumières
     three/pizzaGeometry.ts   géométries (pâte, sauce, mozzarella, basilic, pelle…)
     three/Pasta.tsx          les 4 pâtes : présentation, rotation, lumières, entrée/sortie
@@ -204,9 +206,8 @@ plan au bord de sa section (`three/clip.ts`) pour ne jamais déborder sur la sec
 
 1. **Aperçu Vercel** : créer le projet séparé (Root Directory `demos/ultra`, framework Vite,
    sans domaine personnalisé), envoyer le lien à l'utilisateur (voir « Prochaine tâche »).
-2. Optimisation : le fichier 3D fait ~1 Mo (non compressé), surtout drei `Environment` →
-   n'importer que le nécessaire ; tests sur vrais navigateurs (Chrome, Firefox, Safari, vrai
-   téléphone).
+2. Tests sur vrais navigateurs et appareils (Chrome, Firefox, Safari, vrai téléphone,
+   machine sans carte graphique) une fois l'aperçu en ligne.
 3. Intégration dans la vitrine de l'agence (carte Ultra) : **seulement avec l'accord de
    l'utilisateur**.
 
@@ -228,6 +229,16 @@ plan au bord de sa section (`three/clip.ts`) pour ne jamais déborder sur la sec
   un vrai écran.
 - Galerie : les tomates ont un reflet un peu « plastique » ; si une scène change, relancer
   le rendu (commandes dans « Reprendre ») — environ 20 s par image.
+- Poids : le fichier 3D (`GLStage`, chargé seulement s'il y a une carte graphique) fait
+  ~934 Ko non compressé, ~257 Ko compressé. drei `Environment` a été remplacé par
+  `StudioEnv` (−20 Ko compressés, rendu identique, vérifié par captures avant/après) ; le
+  reste est surtout three.js, que React Three Fiber inclut en entier (`extend(THREE)`) :
+  impossible à réduire sans modifier la bibliothèque. Premier chargement : ~550 Ko
+  compressés avec la 3D, ~350 Ko sans (images de repli à la place).
+- Tests automatiques du 8/12 : 7 tailles (1440×900 à 320×640, paysage 740×360) × HU/EN en
+  niveau static, plus full (1440), lite (390, EN) et mouvement réduit : page parcourue de
+  haut en bas, aucun défilement horizontal, aucune erreur JS, dernier chapitre atteint.
+  Parcours au clavier (Tab) dans un ordre logique, focus visible partout.
 - Plan du contact : positions approximatives (de mémoire, recoupées par quelques
   coordonnées connues ; OpenStreetMap n'est pas joignable depuis l'environnement de travail).
   Schématique et assumé comme tel, mais à faire relire par quelqu'un qui connaît le quartier.
@@ -241,11 +252,9 @@ projet Vercel « forno-nero-ultra », Root Directory `demos/ultra`, comme pour p
 donne le droit au connecteur et Claude crée le projet depuis la branche ; (3) plus tard.
 Ne pas contourner ce refus (pas d'autre outil, pas de navigateur).
 
-En attendant : l'optimisation (le fichier 3D `GLStage` fait ~1 Mo, surtout drei
-`Environment` → n'importer que le nécessaire, vérifier que rien d'inutile n'est chargé sans
-carte graphique), puis une passe de tests complète (5 tailles, HU/EN, niveaux full / lite /
-static, mouvement réduit, clavier). Pour ajouter un chapitre plus tard : `CH`, le rail
-(`Nav.tsx`) et les chiffres romains (`strings.ts`).
+En attendant : petites finitions possibles (reflet des tomates de la galerie, nid de
+tagliatelle), sans toucher à ce qui est validé. Pour ajouter un chapitre plus tard : `CH`, le
+rail (`Nav.tsx`) et les chiffres romains (`strings.ts`).
 
 ## Reprendre le travail
 

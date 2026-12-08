@@ -1,12 +1,13 @@
 import { useEffect, useRef, useState } from 'react'
 import { Canvas, useFrame } from '@react-three/fiber'
-import { Environment, Lightformer, PerformanceMonitor } from '@react-three/drei'
+import { PerformanceMonitor } from '@react-three/drei'
 import * as THREE from 'three'
 import { EVT_GL_READY } from '../lib/seq'
 import { captureMode, type Tier } from '../lib/tier'
 import { CAMERA } from './layout'
 import { Pasta } from './Pasta'
 import { Pizza } from './Pizza'
+import { StudioEnv } from './StudioEnv'
 
 // Toile 3D fixe derrière le texte de la séquence d'ouverture. Chargée à part (import
 // dynamique) pour que le texte s'affiche sans attendre three.js.
@@ -66,11 +67,7 @@ export default function GLStage({ tier, reduced }: Props) {
             onFallback={() => setDpr(1)}
           />
         )}
-        <Environment frames={1} resolution={full ? 256 : 128} environmentIntensity={0.55}>
-          <Lightformer form="rect" intensity={2.4} color="#ffd2a1" position={[-4, 5, 3]} scale={[5, 2.5, 1]} target={[0, 0, 0]} />
-          <Lightformer form="rect" intensity={1.2} color="#ff7a33" position={[4.5, 0.5, -3]} scale={[3, 2, 1]} target={[0, 0, 0]} />
-          <Lightformer form="circle" intensity={0.6} color="#fff3e0" position={[0, 6, 0]} scale={3} target={[0, 0, 0]} />
-        </Environment>
+        <StudioEnv resolution={full ? 256 : 128} intensity={0.55} />
         <Pizza tier={tier} reduced={reduced} />
         <Pasta tier={tier} reduced={reduced} />
         <ReadySignal />
