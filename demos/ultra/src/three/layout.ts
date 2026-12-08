@@ -8,7 +8,7 @@ import { smoothstep } from './noise'
 export const CAMERA = { fov: 30, z: 7.8, y: 0.3 }
 
 export type Pose = { x: number; y: number; s: number; tilt: number }
-export type Layout = { ch1: Pose; ch2: Pose; ch3: Pose; W: number; H: number; landscape: number }
+export type Layout = { ch1: Pose; ch2: Pose; ch3: Pose; W: number; H: number; landscape: number; peelYaw: number }
 
 const D = 2 * PIZZA_RADIUS
 // Hauteur totale de la vue éclatée (de la pâte au sel, disques inclinés compris).
@@ -59,5 +59,8 @@ export function computeLayout(aspect: number, heightPx: number, band?: HeroBand)
     W,
     H,
     landscape,
+    // Orientation de la pelle : sur ordinateur le manche part en bas à gauche ; en hauteur
+    // (téléphone), il sort par le bord droit pour ne pas passer derrière le texte.
+    peelYaw: mixN(1.25, -0.45, landscape),
   }
 }

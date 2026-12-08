@@ -314,6 +314,7 @@ export function Pizza({ tier, reduced }: Props) {
     // La pelle monte de sous l'écran à l'arrivée du chapitre III.
     const pl = easeOut(clamp01((s.land - 0.05) / 0.6))
     peel.current.visible = s.land > 0.002
+    peel.current.rotation.y = CAPTURE ? -0.45 : layout.peelYaw
     peel.current.position.set(0, -2.6 * (1 - pl), 1.6 * (1 - pl))
 
     // Lumière : un seul projecteur chaud en haut à gauche (clair-obscur), plus doux et plus
@@ -382,7 +383,7 @@ export function Pizza({ tier, reduced }: Props) {
       <group ref={root}>
         {!CAPTURE && <Embers count={tier === 'full' ? 170 : 80} opacity={emberOpacity} reduced={reduced} />}
         <group ref={tilt}>
-          <group ref={peel} visible={false} rotation={[0, -0.45, 0]}>
+          <group ref={peel} visible={false}>
             <mesh geometry={built.peelGeo} material={built.peelMat} receiveShadow={shadows} />
           </group>
           <group ref={spinAll}>

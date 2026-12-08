@@ -144,7 +144,7 @@ curseur (z 200). La 3D ne tourne que quand la séquence est à l'écran (Interse
   toujours une carte graphique).
 - Si la pizza change, relancer `node scripts/render-stills.mjs` (images du niveau static) et
   reporter les dimensions affichées dans `sections/Sequence.tsx`.
-- Téléphone 320 px, chapitre III : le manche de la pelle passe près du texte (mineur).
+- Chapitre III : en hauteur (téléphone, tablette), le manche de la pelle sort par le bord droit (`peelYaw` dans `layout.ts`) ; les images du niveau static gardent l’angle ordinateur.
 - Tests faits uniquement dans Chromium sans écran (rendu logiciel SwiftShader forcé avec
   `?tier=full`) : à refaire sur de vrais appareils.
 - Avertissements console sans gravité : `THREE.Clock` obsolète (vient de R3F), « GPU stall »
