@@ -1,5 +1,5 @@
 {
-  "ignoreCommand": "git diff --quiet HEAD^ HEAD -- . ':(exclude)clients' ':(exclude)docs' ':(exclude)render' ':(exclude).github' ':(exclude)*.md'",
+  "ignoreCommand": "git diff --quiet HEAD^ HEAD -- . ':(exclude)clients' ':(exclude)docs' ':(exclude)render' ':(exclude)demos' ':(exclude).github' ':(exclude)*.md'",
   "redirects": [
     {
       "source": "/index.html",

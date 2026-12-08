@@ -1,0 +1,455 @@
+/* Forno Nero — mise en page. Ordre des plans : fonds des panneaux (flux normal) → toile 3D
+   fixe (z 1) → textes épinglés (z 2) → étiquettes (z 3) → barre du haut (z 10).
+   Les panneaux ne doivent donc créer AUCUN contexte d'empilement (pas de z-index, transform
+   ni opacity sur .sequence / .panel), sinon leur texte passerait sous la pizza. */
+
+/* ---------- Toile 3D et étiquettes ---------- */
+.gl-stage {
+  position: fixed; left: 0; top: 0; z-index: 1;
+  width: 100%; height: 100lvh;
+  pointer-events: none;
+}
+.gl-stage canvas { width: 100% !important; height: 100% !important; }
+
+.labels {
+  position: fixed; left: 0; top: 0; z-index: 3;
+  width: 100%; height: 100lvh;
+  pointer-events: none;
+  color: var(--inchiostro);
+  overflow: clip;
+}
+.labels-svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.label-line { fill: none; stroke: var(--inchiostro-60); stroke-width: 1; opacity: 0; }
+.label-dot { fill: var(--inchiostro); opacity: 0; }
+.label { position: absolute; left: 0; top: 0; opacity: 0; will-change: transform, opacity; }
+.label-name {
+  position: absolute; left: 0; bottom: 5px;
+  white-space: nowrap;
+  font-family: var(--serif); font-style: italic; font-weight: 400;
+  font-size: clamp(1.05rem, 0.75rem + 0.6vw, 1.45rem); line-height: 1.1;
+}
+.label-note {
+  position: absolute; left: 0; top: 7px;
+  white-space: nowrap;
+  font-size: 0.8125rem; line-height: 1.3; color: var(--inchiostro-60);
+}
+.label.is-left .label-name, .label.is-left .label-note { left: auto; right: 0; text-align: right; }
+.marker {
+  position: absolute; left: 0; top: 0;
+  width: 26px; height: 26px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: var(--inchiostro); color: var(--carta);
+  font-size: 0.75rem; font-weight: 500; line-height: 1;
+  opacity: 0;
+  box-shadow: 0 0 0 3px rgba(236, 226, 207, 0.85);
+}
+
+/* ---------- Barre du haut ---------- */
+.nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 10;
+  height: var(--nav-h);
+  padding: 0 var(--gutter);
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  color: var(--biacca);
+  transition: color 0.45s var(--ease-out), opacity 0.9s var(--ease-out) 0.2s;
+  opacity: 0;
+}
+html.is-ready .nav { opacity: 1; }
+html[data-nav='dark'] .nav { color: var(--inchiostro); }
+/* Hors séquence épinglée (réservation, pied de page, ou page sans 3D), le contenu défile sous
+   la barre : elle prend alors un fond. */
+html[data-chapter='4'] .nav,
+html[data-tier='static'] .nav {
+  background: rgba(18, 13, 10, 0.86);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+}
+html[data-tier='static'][data-nav='dark'] .nav { background: rgba(236, 226, 207, 0.9); }
+.brand { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; }
+.brand-mark { width: 24px; height: auto; overflow: visible; }
+.brand-word {
+  font-family: var(--serif); font-size: 1.3rem; font-weight: 500;
+  letter-spacing: 0.01em; white-space: nowrap;
+}
+.nav-right { display: flex; align-items: center; gap: clamp(8px, 2vw, 20px); }
+.lang { display: flex; }
+.lang button {
+  min-width: 44px; min-height: 44px; padding: 0 6px;
+  font-size: 0.8125rem; font-weight: 500; letter-spacing: 0.04em;
+  opacity: 0.55;
+  transition: opacity var(--t-ui) var(--ease-out);
+}
+.lang button[aria-pressed='true'] { opacity: 1; text-decoration: underline; text-underline-offset: 6px; }
+.btn-nav { min-height: 44px; padding: 0 18px; font-size: 0.875rem; background: transparent; }
+@media (hover: hover) and (pointer: fine) {
+  .lang button:hover { opacity: 1; }
+  .btn-nav:hover { background: var(--biacca); border-color: var(--biacca); color: var(--bitume); }
+  html[data-nav='dark'] .btn-nav:hover { background: var(--inchiostro); border-color: var(--inchiostro); color: var(--carta); }
+}
+@media (max-width: 420px) {
+  .brand-word { font-size: 1.1rem; }
+  .btn-nav { padding: 0 12px; font-size: 0.8125rem; }
+}
+@media (max-width: 359px) {
+  .brand-word { display: none; }
+}
+
+/* Logo et chargement : l'arche du four */
+.arch-line { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; }
+.arch-fire { fill: var(--brace); }
+.arch-base { fill: none; stroke: currentColor; stroke-width: 1.2; opacity: 0.6; }
+
+/* ---------- Rail des chapitres (ordinateur) ---------- */
+.rail {
+  position: fixed; z-index: 9;
+  left: max(14px, calc(var(--gutter) / 2 - 16px)); top: 50%;
+  transform: translateY(-50%);
+  color: var(--biacca);
+  opacity: 0;
+  transition: color 0.45s var(--ease-out), opacity 0.9s var(--ease-out) 0.4s;
+}
+html.is-ready .rail { opacity: 1; }
+html[data-nav='dark'] .rail { color: var(--inchiostro); }
+.rail ol { display: grid; gap: 6px; }
+.rail a {
+  position: relative;
+  display: flex; align-items: center; gap: 12px;
+  min-height: 36px; min-width: 36px;
+  font-family: var(--serif);
+}
+.rail-num { width: 30px; text-align: center; font-size: 0.95rem; opacity: 0.5; transition: opacity var(--t-ui); }
+.rail-name {
+  font-style: italic; font-size: 0.95rem; white-space: nowrap;
+  opacity: 0; transform: translateX(-6px);
+  transition: opacity var(--t-ui) var(--ease-out), transform var(--t-ui) var(--ease-out);
+}
+.rail a::before {
+  content: ''; position: absolute; left: 4px; right: auto; bottom: 4px;
+  width: 22px; height: 1px; background: currentColor;
+  transform: scaleX(0); transform-origin: left;
+  transition: transform 0.4s var(--ease-out);
+}
+html[data-chapter='1'] .rail li[data-n='1'] .rail-num,
+html[data-chapter='2'] .rail li[data-n='2'] .rail-num,
+html[data-chapter='3'] .rail li[data-n='3'] .rail-num,
+html[data-chapter='4'] .rail li[data-n='4'] .rail-num { opacity: 1; }
+html[data-chapter='1'] .rail li[data-n='1'] a::before,
+html[data-chapter='2'] .rail li[data-n='2'] a::before,
+html[data-chapter='3'] .rail li[data-n='3'] a::before,
+html[data-chapter='4'] .rail li[data-n='4'] a::before { transform: scaleX(1); }
+.rail a:focus-visible .rail-name { opacity: 1; transform: none; }
+@media (hover: hover) and (pointer: fine) {
+  .rail a:hover .rail-num { opacity: 1; }
+  .rail a:hover .rail-name { opacity: 1; transform: none; }
+}
+@media (max-width: 1099px) { .rail { display: none; } }
+
+/* ---------- Typographie commune ---------- */
+.display {
+  font-family: var(--serif); font-weight: 400; font-optical-sizing: auto;
+  line-height: 0.94; letter-spacing: -0.012em;
+}
+.h2 {
+  font-family: var(--serif); font-weight: 400; font-optical-sizing: auto;
+  font-size: clamp(2rem, 1.1rem + 2.4vw, 3.25rem); line-height: 1.04; letter-spacing: -0.005em;
+}
+/* Masque d'une ligne de titre : agrandi par le padding (accents, jambages) sans changer
+   l'interlignage visible. */
+.line { display: block; overflow: clip; padding: 0.14em 0.04em 0.16em 0; margin: -0.14em 0 -0.16em; }
+.line-inner { display: block; }
+.lead {
+  font-size: clamp(1.0625rem, 0.96rem + 0.3vw, 1.25rem); line-height: 1.6;
+  max-width: var(--measure); color: var(--biacca-70);
+}
+.chapter-mark {
+  display: flex; align-items: center; gap: 14px;
+  margin-bottom: clamp(14px, 2.4vh, 28px);
+  font-family: var(--serif); font-size: 1.05rem;
+}
+.chapter-num { font-weight: 500; letter-spacing: 0.04em; display: inline-flex; align-items: center; gap: 14px; }
+.chapter-num::after { content: ''; width: 34px; height: 1px; background: currentColor; opacity: 0.45; }
+.chapter-name { font-style: italic; opacity: 0.75; }
+
+.btn-light { background: var(--biacca); border-color: var(--biacca); color: var(--cinabro); }
+@media (hover: hover) and (pointer: fine) {
+  .btn-ghost:hover { background: var(--biacca); border-color: var(--biacca); color: var(--bitume); }
+  .btn-light:hover { background: transparent; color: var(--biacca); }
+}
+
+/* ---------- Séquence d'ouverture ---------- */
+.p1 {
+  height: 150svh;
+  background:
+    radial-gradient(56vmax 46vmax at 72% 56%, rgba(229, 138, 58, 0.14), rgba(229, 138, 58, 0) 70%),
+    var(--bitume);
+}
+.p2 {
+  height: 300svh;
+  color: var(--inchiostro);
+  background-color: var(--carta);
+  /* Grain du papier de la planche (bruit SVG, une seule tuile). */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.16 0 0 0 0 0.12 0 0 0 0 0.1 0 0 0 0.55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.16'/%3E%3C/svg%3E");
+  background-size: 220px 220px;
+}
+.p3 {
+  height: 200svh;
+  background:
+    radial-gradient(70vmax 60vmax at 50% 72%, rgba(255, 140, 80, 0.16), rgba(255, 140, 80, 0) 65%),
+    var(--cinabro);
+}
+
+.panel-pin {
+  position: sticky; top: 0; z-index: 2;
+  height: 100svh;
+  padding: calc(var(--nav-h) + 20px) var(--gutter) clamp(24px, 5vh, 48px);
+  display: grid;
+}
+
+/* Chapitre I */
+.p1 .panel-pin { align-items: center; }
+.ch1-copy { max-width: min(46vw, 660px); }
+.ch1-title { font-size: min(var(--fs-display), 16.5svh); margin-bottom: clamp(18px, 3vh, 34px); }
+.ch1-title .line:nth-child(2) { padding-left: 0.9em; }
+.ch1-title .line:nth-child(3) { padding-left: 1.8em; }
+.ch1-lead { margin-bottom: clamp(22px, 3.6vh, 36px); max-width: 30rem; }
+/* Entrée après le chargement : les lignes montent derrière leur masque, puis le reste. */
+.ch1-title .line-inner {
+  transform: translateY(112%);
+  transition: transform 1.3s var(--ease-lievito);
+  transition-delay: calc(0.2s + var(--i) * 0.11s);
+}
+.ch1-copy .chapter-mark, .ch1-lead, .ch1-cta {
+  opacity: 0; transform: translateY(14px);
+  transition: opacity 0.9s var(--ease-out), transform 0.9s var(--ease-out);
+}
+html.is-ready .ch1-title .line-inner { transform: none; }
+html.is-ready .ch1-copy .chapter-mark { opacity: 1; transform: none; transition-delay: 0.1s; }
+html.is-ready .ch1-lead { opacity: 1; transform: none; transition-delay: 0.75s; }
+html.is-ready .ch1-cta { opacity: 1; transform: none; transition-delay: 0.9s; }
+
+/* Chapitre II : planche anatomique */
+.p2 .panel-pin { grid-template-rows: auto 1fr auto; }
+.plate-frame {
+  position: absolute; inset: calc(var(--nav-h) + 6px) clamp(10px, 1.6vw, 24px) clamp(10px, 1.6vw, 24px);
+  border: 1px solid rgba(42, 31, 26, 0.32);
+  outline: 1px solid rgba(42, 31, 26, 0.16); outline-offset: 5px;
+  pointer-events: none;
+}
+.ch2-head { max-width: min(34vw, 30rem); padding-top: clamp(4px, 2vh, 24px); }
+.ch2-foot { grid-row: 3; display: grid; gap: 14px; justify-items: start; }
+.plate-caption { font-family: var(--serif); font-style: italic; font-size: 1.05rem; color: var(--inchiostro-60); }
+.legend-title { font-family: var(--serif); font-style: italic; color: var(--inchiostro-60); margin-bottom: 8px; }
+.legend ol { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 18px; }
+.legend li { display: grid; grid-template-columns: 22px minmax(0, 1fr); column-gap: 8px; align-items: baseline; }
+.legend-num {
+  grid-row: span 2;
+  width: 20px; height: 20px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: var(--inchiostro); color: var(--carta);
+  font-size: 0.6875rem; font-weight: 500; line-height: 1;
+}
+.legend-name { font-family: var(--serif); font-style: italic; font-size: 1rem; line-height: 1.2; }
+.legend-note { font-size: 0.8125rem; line-height: 1.3; color: var(--inchiostro-60); }
+/* Avec la 3D, sur un écran assez large : les étiquettes remplacent la légende à l'écran
+   (elle reste lue par les lecteurs d'écran). */
+@media (min-width: 760px) and (orientation: landscape) and (min-height: 520px), (min-width: 1024px) and (min-height: 520px) {
+  html:not([data-tier='static']) .legend {
+    position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+  }
+}
+
+/* Chapitre III : titre en haut à gauche, pizza posée en bas à droite du centre, réservation
+   en bas à gauche */
+.p3 .panel-pin { grid-template-rows: auto 1fr auto; }
+.ch3-head { grid-row: 1; padding-top: clamp(4px, 1.5vh, 16px); }
+.ch3-title { font-size: min(clamp(3rem, 1rem + 6vw, 8rem), 12.5svh); }
+.ch3-title .line:nth-child(2) { padding-left: 1.2em; }
+.ch3-foot { grid-row: 3; justify-self: start; display: grid; gap: 18px; justify-items: start; max-width: 23rem; }
+.p3 .lead { color: rgba(242, 234, 219, 0.88); }
+
+/* Écran en hauteur (téléphone, tablette verticale) : la pizza en haut, le texte en bas. */
+@media (orientation: portrait) and (max-width: 1023px), (max-width: 759px) {
+  .p1 {
+    background:
+      radial-gradient(70vmax 50vmax at 50% 30%, rgba(229, 138, 58, 0.16), rgba(229, 138, 58, 0) 70%),
+      var(--bitume);
+  }
+  .p1 .panel-pin { align-items: end; }
+  .ch1-copy { max-width: 36rem; }
+  .ch1-title { font-size: min(clamp(3rem, 1.6rem + 6vw, 6rem), 11svh); }
+  .ch2-head { max-width: none; }
+  .ch2-foot { width: 100%; }
+  .ch3-title { font-size: min(clamp(2.75rem, 1.4rem + 6vw, 6rem), 10svh); }
+  .ch3-foot { justify-self: start; max-width: 30rem; }
+}
+/* Petit téléphone : la légende ne garde que les noms à l'écran (les notes restent lues par
+   les lecteurs d'écran), pour laisser la place à la pizza éclatée. */
+@media (max-width: 430px) {
+  .legend ol { gap: 6px 12px; }
+  .legend li { align-items: center; }
+  .legend-num { grid-row: auto; }
+  .legend-note {
+    position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+  }
+}
+
+/* Téléphone tenu en largeur (peu de hauteur) : texte resserré, légende en colonne à gauche
+   (la pizza éclatée est décalée à droite), réservation à gauche de la pizza. */
+@media (orientation: landscape) and (max-height: 519px) {
+  .panel-pin { padding-top: calc(var(--nav-h) + 4px); padding-bottom: 12px; }
+  .ch1-copy .chapter-mark { display: none; }
+  .ch1-title { font-size: 12svh; margin-bottom: 10px; }
+  .ch1-lead { font-size: 0.9375rem; line-height: 1.45; margin-bottom: 14px; }
+  .ch2-head { max-width: 40vw; }
+  /* grid-row: auto, sinon le bloc se place dans la dernière rangée de la grille au lieu de
+     toute la hauteur de l'écran. */
+  .ch2-foot {
+    grid-row: auto; position: absolute; left: var(--gutter); top: calc(var(--nav-h) + 6px); bottom: 12px;
+    width: 38vw; align-content: center;
+  }
+  .legend ol { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  .legend li { align-items: center; }
+  .legend-num { grid-row: auto; }
+  .legend-note {
+    position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+  }
+  .ch3-title { font-size: 12.5svh; }
+  .ch3-foot { max-width: 40vw; gap: 10px; }
+  .ch3-lead { font-size: 0.9375rem; line-height: 1.45; }
+}
+
+/* Sans 3D (machine sans carte graphique) : panneaux à hauteur de contenu, légende visible. */
+html[data-tier='static'] .p1,
+html[data-tier='static'] .p2,
+html[data-tier='static'] .p3 { height: auto; }
+html[data-tier='static'] .panel-pin { position: relative; height: auto; min-height: 100svh; }
+
+/* ---------- Asztalfoglalás ---------- */
+.booking {
+  position: relative; z-index: 2;
+  background: var(--fuliggine);
+  color-scheme: dark;
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(36px, 6vw, 110px);
+  padding: clamp(96px, 14vh, 168px) var(--gutter) clamp(80px, 12vh, 140px);
+}
+.booking-title { font-size: clamp(2.75rem, 1rem + 5.4vw, 6.25rem); margin-bottom: clamp(20px, 3vh, 32px); }
+.booking-title .line:nth-child(2) { padding-left: 0.7em; }
+.booking-facts {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px;
+  margin: clamp(32px, 5vh, 56px) 0 0; max-width: 34rem;
+}
+.booking-facts dt { font-family: var(--serif); font-style: italic; color: var(--biacca-70); margin-bottom: 6px; }
+.booking-facts dd { margin: 0; }
+.booking-card {
+  align-self: start;
+  background: var(--bitume);
+  border: 1px solid rgba(242, 234, 219, 0.12);
+  padding: clamp(22px, 3.6vw, 48px);
+}
+.field { display: grid; gap: 6px; margin: 0 0 22px; padding: 0; border: 0; min-width: 0; }
+.field > label, .field > legend { font-size: 0.875rem; color: var(--biacca-70); padding: 0; margin-bottom: 4px; }
+.field input:not([type='radio']), .field select {
+  width: 100%; min-height: 48px;
+  font-size: 1rem;
+  padding: 10px 0;
+  background: transparent; color: var(--biacca);
+  border: 0; border-bottom: 1px solid rgba(242, 234, 219, 0.36); border-radius: 0;
+  appearance: none;
+  transition: border-color var(--t-ui) var(--ease-out);
+}
+.field select {
+  padding-right: 28px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23f2eadb' stroke-width='1.4'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 4px center;
+}
+.field select option { background: var(--bitume); color: var(--biacca); }
+.field input:not([type='radio']):focus-visible, .field select:focus-visible {
+  outline: none; border-bottom-color: var(--brace); box-shadow: 0 1px 0 0 var(--brace);
+}
+.field [aria-invalid='true'] { border-bottom-color: #f2a38c; }
+.field-error { font-size: 0.875rem; color: #f2a38c; }
+.field-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; }
+.guest-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+.guest-pill { position: relative; display: block; }
+.guest-pill input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.guest-pill > span[aria-hidden] {
+  display: grid; place-items: center;
+  width: 46px; height: 46px;
+  border: 1px solid rgba(242, 234, 219, 0.3);
+  font-variant-numeric: lining-nums;
+  transition: background-color var(--t-ui), color var(--t-ui), border-color var(--t-ui);
+}
+.guest-pill input:checked + span { background: var(--biacca); border-color: var(--biacca); color: var(--bitume); }
+.guest-pill input:focus-visible + span { outline: 2px solid var(--biacca); outline-offset: 3px; }
+@media (hover: hover) and (pointer: fine) {
+  .guest-pill:hover > span[aria-hidden] { border-color: var(--biacca); }
+}
+.booking-submit { width: 100%; justify-content: center; margin-top: 6px; }
+.booking-summary h3 { font-family: var(--serif); font-weight: 400; font-size: var(--fs-h3); margin-bottom: 18px; }
+.booking-summary h3:focus { outline: none; }
+.booking-summary dl { display: grid; gap: 14px; margin: 0 0 24px; }
+.booking-summary dt { font-size: 0.875rem; color: var(--biacca-70); }
+.booking-summary dd { margin: 2px 0 0; overflow-wrap: anywhere; }
+.demo-notice {
+  border-left: 2px solid var(--brace);
+  padding: 4px 0 4px 16px; margin-bottom: 24px;
+  font-size: 0.95rem; color: var(--biacca);
+}
+@media (max-width: 900px) {
+  .booking { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 480px) {
+  .field-row { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .booking-facts { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* ---------- Pied de page ---------- */
+.footer {
+  position: relative; z-index: 2;
+  background: var(--bitume);
+  border-top: 1px solid rgba(242, 234, 219, 0.1);
+  padding: clamp(48px, 8vh, 80px) var(--gutter) 36px;
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 28px 48px;
+}
+.footer-brand { display: flex; align-items: center; gap: 12px; align-self: start; }
+.footer-mark { width: 28px; height: auto; overflow: visible; }
+.footer-body { display: grid; gap: 16px; justify-items: start; max-width: 40rem; }
+.footer-notice { font-family: var(--serif); font-size: 1.15rem; line-height: 1.45; }
+.footer-wip { font-size: 0.9375rem; color: var(--biacca-70); }
+.footer-rights { grid-column: 1 / -1; font-size: 0.8125rem; color: var(--biacca-70); }
+@media (max-width: 700px) { .footer { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---------- Écran de chargement ---------- */
+.preloader {
+  position: fixed; inset: 0; z-index: 100;
+  display: grid; place-content: center; justify-items: center; gap: 22px;
+  background: var(--bitume); color: var(--biacca);
+  transition: opacity 0.85s var(--ease-out), visibility 0.85s;
+}
+.preloader.is-leaving { opacity: 0; visibility: hidden; }
+.preloader-arch { width: 58px; height: auto; overflow: visible; }
+.preloader-arch .arch-line { transition: stroke-dashoffset 0.7s var(--ease-out); }
+.preloader-arch .arch-fire { transition: opacity 0.6s var(--ease-out); }
+.preloader-text { font-family: var(--serif); font-style: italic; font-size: 1.05rem; color: var(--biacca-70); }
+
+/* ---------- Curseur (souris) ---------- */
+.cursor {
+  position: fixed; left: 0; top: 0; z-index: 200;
+  width: 0; height: 0;
+  pointer-events: none;
+  color: var(--biacca);
+  opacity: 0;
+  transition: opacity 0.3s var(--ease-out), color 0.45s var(--ease-out);
+}
+.cursor.is-visible { opacity: 1; }
+html[data-nav='dark'] .cursor { color: var(--inchiostro); }
+.cursor-ring {
+  position: absolute; left: -17px; top: -17px;
+  width: 34px; height: 34px; border-radius: 50%;
+  border: 1px solid currentColor; opacity: 0.6;
+  transition: transform 0.35s var(--ease-out), opacity 0.35s var(--ease-out), background-color 0.35s;
+}
+.cursor.is-active .cursor-ring { transform: scale(1.75); opacity: 0.9; background: rgba(229, 138, 58, 0.12); }
