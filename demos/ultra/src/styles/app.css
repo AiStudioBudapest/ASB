@@ -351,15 +351,16 @@ html[data-tier='static'] .ch1-copy { grid-row: 1; max-width: none; }
   background-size: 220px 220px;
   padding: clamp(112px, 17vh, 196px) var(--gutter) clamp(104px, 16vh, 184px);
 }
-.storia-head {
+/* En-tête éditorial des chapitres sur papier (histoire, carte) : titre à gauche, texte à droite. */
+.ed-head {
   display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
   column-gap: clamp(24px, 4vw, 72px); align-items: end;
   max-width: 1320px; margin: 0 auto clamp(64px, 11vh, 128px);
 }
-.storia-head .chapter-mark { grid-column: 1 / -1; }
-.storia-title { font-size: clamp(3rem, 0.9rem + 6.2vw, 7.75rem); }
-.storia-title .line:nth-child(2) { padding-left: 0.9em; }
-.storia-lead {
+.ed-head .chapter-mark { grid-column: 1 / -1; }
+.ed-title { font-size: clamp(3rem, 0.9rem + 6.2vw, 7.75rem); }
+.ed-title .line:nth-child(2) { padding-left: 0.9em; }
+.ed-lead {
   font-size: clamp(1.0625rem, 0.96rem + 0.3vw, 1.25rem); line-height: 1.6;
   color: var(--inchiostro-60); max-width: 30rem; padding-bottom: 0.5em;
 }
@@ -419,8 +420,8 @@ html[data-tier='static'] .ch1-copy { grid-row: 1; max-width: none; }
 
 /* Jusqu'à la tablette : titre sur toute la largeur, texte d'introduction dessous. */
 @media (max-width: 1023px) {
-  .storia-head { grid-template-columns: minmax(0, 1fr); }
-  .storia-lead { margin-top: 22px; }
+  .ed-head { grid-template-columns: minmax(0, 1fr); }
+  .ed-lead { margin-top: 22px; }
 }
 /* Écran étroit : une colonne, arches de largeur limitée, alignées en quinconce. */
 @media (max-width: 699px) {
@@ -513,6 +514,78 @@ html[data-tier='static'] .pasta-ticks { display: none; }
   html[data-tier='static'] .pasta-slide { grid-template-columns: minmax(0, 1fr); }
   html[data-tier='static'] .pasta-copy { grid-row: 2; }
   .pasta-still { grid-column: 1; grid-row: 1; width: min(80%, 360px); margin-bottom: 12px; }
+}
+
+/* ---------- La carta : l'étlap, sur papier, filtrable ---------- */
+.carta {
+  position: relative; z-index: 2;
+  color: var(--inchiostro);
+  background-color: var(--carta);
+  background-image: var(--paper-grain);
+  background-size: 220px 220px;
+  padding: clamp(112px, 17vh, 196px) var(--gutter) clamp(96px, 14vh, 160px);
+}
+.carta .ed-head { margin-bottom: clamp(40px, 7vh, 80px); }
+.carta-filter {
+  max-width: 1320px; margin: 0 auto clamp(48px, 8vh, 88px);
+  display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px;
+}
+.carta-filter-label { font-family: var(--serif); font-style: italic; font-size: 1.1875rem; }
+.carta-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip {
+  display: inline-flex; align-items: center; gap: 9px;
+  min-height: 44px; padding: 0 16px 0 14px;
+  border: 1px solid rgba(42, 31, 26, 0.34); border-radius: 999px;
+  color: var(--inchiostro); font-size: 0.9375rem;
+  transition: background-color var(--t-ui), color var(--t-ui), border-color var(--t-ui);
+}
+.chip::before {
+  content: ''; width: 9px; height: 9px; border-radius: 50%;
+  border: 1px solid currentColor; transition: background-color var(--t-ui);
+}
+.chip[aria-pressed='true'] { background: var(--inchiostro); border-color: var(--inchiostro); color: var(--carta); }
+.chip[aria-pressed='true']::before { background: currentColor; }
+@media (hover: hover) and (pointer: fine) {
+  .chip:hover { border-color: var(--inchiostro); }
+  .carta-clear:hover { color: var(--cinabro); }
+}
+.carta-status { display: flex; align-items: center; gap: 16px; margin-left: auto; min-height: 44px; }
+.carta-count { font-size: var(--fs-small); color: var(--inchiostro-60); }
+.carta-clear {
+  min-height: 44px; font-size: var(--fs-small); color: var(--inchiostro);
+  text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px;
+}
+.carta-grid {
+  max-width: 1320px; margin: 0 auto;
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(64px, 9vh, 104px) clamp(40px, 7vw, 120px);
+}
+.carta-cat-name {
+  font-family: var(--serif); font-style: italic; font-weight: 500;
+  font-size: clamp(2.25rem, 1.3rem + 2.4vw, 3.75rem); line-height: 1; letter-spacing: -0.015em;
+}
+.carta-cat-note { color: var(--inchiostro-60); font-size: var(--fs-small); margin: 10px 0 clamp(22px, 3.2vh, 34px); }
+.dishes { display: grid; gap: clamp(22px, 2.8vh, 30px); }
+/* Un plat écarté par le filtre s'estompe, mais la raison reste lisible en pleine encre. */
+.dish-line, .dish-desc { transition: opacity 0.4s var(--ease-out); }
+.dish[data-dim] .dish-line, .dish[data-dim] .dish-desc { opacity: 0.42; }
+.dish-line { display: flex; align-items: baseline; gap: 10px; }
+.dish-name { font-family: var(--serif); font-weight: 500; font-size: 1.3125rem; line-height: 1.22; min-width: 0; }
+.dish-leader { flex: 1 1 24px; min-width: 24px; border-bottom: 1px dotted rgba(42, 31, 26, 0.42); transform: translateY(-5px); }
+.dish-price { font-family: var(--serif); font-size: 1.1875rem; font-variant-numeric: lining-nums tabular-nums; white-space: nowrap; }
+.dish-desc { color: var(--inchiostro-60); font-size: 0.9375rem; line-height: 1.55; margin-top: 4px; max-width: 34rem; }
+.dish-meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 14px; margin-top: 6px; font-size: 0.8125rem; color: var(--inchiostro-60); }
+.dish-tags { font-family: var(--serif); font-style: italic; font-size: 0.9375rem; color: var(--cinabro); }
+.dish-why { color: var(--inchiostro); font-weight: 500; }
+.carta-notes {
+  max-width: 1320px; margin: clamp(64px, 9vh, 96px) auto 0;
+  display: grid; gap: 6px; font-size: var(--fs-small); color: var(--inchiostro-60);
+}
+.carta-notes p { max-width: 46rem; }
+@media (max-width: 860px) {
+  .carta-grid { grid-template-columns: minmax(0, 1fr); }
+  .carta-status { margin-left: 0; width: 100%; }
+  .carta-status:empty { display: none; }
 }
 
 /* ---------- Asztalfoglalás ---------- */

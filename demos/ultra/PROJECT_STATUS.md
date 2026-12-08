@@ -1,8 +1,9 @@
 # Forno Nero — démo de la formule Ultra : état du projet
 
 > **À lire en premier à chaque reprise.** Le site n'est **pas terminé** : sont faits la
-> séquence d'accueil 3D (pizza), l'histoire et la cheffe, le chapitre des pâtes 3D et la
-> réservation. Restent le menu, la galerie et le contact. Mis à jour le 8 décembre 2026.
+> séquence d'accueil 3D (pizza), l'histoire et la cheffe, le chapitre des pâtes 3D, la carte
+> (menu filtrable) et la réservation. Restent la galerie et le contact. Mis à jour le
+> 8 décembre 2026.
 
 ## Objectif
 
@@ -41,8 +42,8 @@ Détail complet : [`docs/direction-artistique.md`](docs/direction-artistique.md)
   variable) + **Jost** (texte). Aucune requête vers Google Fonts.
 - Lumière « Caravage » : clé chaude en haut à gauche, braise rasante, ombres douces.
 - Chapitres numérotés en chiffres romains (I Il fuoco, II La tavola anatomica, III Il
-  capolavoro, IV La storia, V La pasta, VI Il tavolo) : c'est une vraie séquence, d'où la numérotation et
-  le rail. Numéros centralisés dans `CH` (`src/lib/chapters.ts`) : en ajoutant un chapitre,
+  capolavoro, IV La storia, V La pasta, VI La carta, VII Il tavolo) : c'est une vraie
+  séquence, d'où la numérotation et le rail. Numéros centralisés dans `CH` (`src/lib/chapters.ts`) : en ajoutant un chapitre,
   changer `CH`, le rail (`Nav.tsx`) et les chiffres romains des textes (`strings.ts`).
 
 ## Technologies
@@ -80,7 +81,9 @@ demos/ultra/
     sections/Sequence.tsx    chapitres I à III + tous les ScrollTrigger de la séquence
     sections/Storia.tsx      chapitre IV : triptyque en arches + la cheffe (sur papier)
     sections/Pasta.tsx       chapitre V : les 4 pâtes (défilement horizontal épinglé)
-    sections/Booking.tsx     chapitre VI : réservation (formulaire réel, récapitulatif honnête)
+    sections/Carta.tsx       chapitre VI : la carte (16 plats, filtre allergènes / végétarien)
+    data/menu.ts             la carte : plats, prix d'exemple, allergènes (numéros UE)
+    sections/Booking.tsx     chapitre VII : réservation (formulaire réel, récapitulatif honnête)
     three/GLStage.tsx        canvas fixe transparent, lumières, environnement, qualité
     three/Pizza.tsx          la pizza : 7 couches, éclatement, tourbillon, pelle, lumières
     three/pizzaGeometry.ts   géométries (pâte, sauce, mozzarella, basilic, pelle…)
@@ -119,11 +122,19 @@ plan au bord de sa section (`three/clip.ts`) pour ne jamais déborder sur la sec
   cannelés), chacune avec sa région et le plat de la carte où on la retrouve ; elles tournent
   en entrant, suivent la souris, la lumière s'allume en entrant dans la section. Téléphone : la
   pâte au-dessus du texte ; téléphone en paysage : texte compact à gauche.
-- Réservation (chapitre VI) : date (aujourd'hui → +60 jours, fermé le lundi), créneaux (pas
+- La carte (chapitre VI, fond papier) : 16 plats en 4 catégories (Antipasti, Pizze, Pasta
+  fresca, Dolci), noms en italien, descriptions HU/EN, prix d'exemple en forints, allergènes
+  (numérotation UE : gluten, œuf, poisson, lait, fruits à coque, céleri), mentions végétarien /
+  végan / épicé. Les 4 plats du chapitre des pâtes y sont. Filtre : on coche ce qu'on évite
+  (6 allergènes + « seulement végétarien ») ; les plats écartés s'estompent et disent pourquoi
+  (« Tartalmaz: tej »), le nombre de plats possibles est annoncé aux lecteurs d'écran,
+  « Szűrés törlése » remet tout (le focus revient au premier filtre). Mention sous la carte :
+  restaurant fictif, prix d'exemple, traces de gluten possibles.
+- Réservation (chapitre VII) : date (aujourd'hui → +60 jours, fermé le lundi), créneaux (pas
   de créneau passé aujourd'hui), 1 à 8 couverts, nom, e-mail, erreurs claires,
   récapitulatif ; **dit honnêtement que c'est une démo et que rien n'a été envoyé**. Aucun
   faux bouton.
-- Barre du haut (logo, HU/EN, « Asztalfoglalás »), rail des chapitres I–VI cliquable, lien
+- Barre du haut (logo, HU/EN, « Asztalfoglalás »), rail des chapitres I–VII cliquable, lien
   d'évitement, focus visible, pied de page (mention « restaurant fictif », lien vers
   l'agence).
 - Préchargement réel (polices → code 3D → première image rendue), minimum 1,1 s, filet de
@@ -157,14 +168,12 @@ plan au bord de sa section (`three/clip.ts`) pour ne jamais déborder sur la sec
 
 1. **Aperçu Vercel** : créer le projet séparé (Root Directory `demos/ultra`, framework Vite,
    sans domaine personnalisé), envoyer le lien à l'utilisateur (voir « Prochaine tâche »).
-2. **La carta viva** : menu fonctionnel (pizzas, pâtes, antipasti, desserts ; prix et
-   allergènes de ce restaurant fictif). Les plats cités au chapitre des pâtes doivent y être.
-3. **Galerie** (déplaçable à l'inertie), **Contact** (adresse fictive « Forno köz 1., 1061
+2. **Galerie** (déplaçable à l'inertie), **Contact** (adresse fictive « Forno köz 1., 1061
    Budapest », horaires, carte stylisée en SVG, pas de Google Maps intégré, pas de téléphone).
-4. Optimisation : le fichier 3D fait ~1 Mo (non compressé), surtout drei `Environment` →
+3. Optimisation : le fichier 3D fait ~1 Mo (non compressé), surtout drei `Environment` →
    n'importer que le nécessaire ; tests sur vrais navigateurs (Chrome, Firefox, Safari, vrai
    téléphone).
-5. Intégration dans la vitrine de l'agence (carte Ultra) : **seulement avec l'accord de
+4. Intégration dans la vitrine de l'agence (carte Ultra) : **seulement avec l'accord de
    l'utilisateur**.
 
 ## Bugs et limites connus
@@ -193,9 +202,9 @@ projet Vercel « forno-nero-ultra », Root Directory `demos/ultra`, comme pour p
 donne le droit au connecteur et Claude crée le projet depuis la branche ; (3) plus tard.
 Ne pas contourner ce refus (pas d'autre outil, pas de navigateur).
 
-En attendant : « La carta viva » (menu fonctionnel : pizzas, pâtes, antipasti, desserts, prix
-et allergènes du restaurant fictif ; les plats cités au chapitre des pâtes doivent y être), puis
-galerie (images rendues avec le studio `src/still/`) et contact.
+En attendant : la galerie (images rendues avec le studio `src/still/`, déplaçable à
+l'inertie), puis le contact. En ajoutant ces chapitres, mettre à jour `CH`, le rail et les
+chiffres romains (`strings.ts`).
 
 ## Reprendre le travail
 

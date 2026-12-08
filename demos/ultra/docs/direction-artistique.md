@@ -97,8 +97,11 @@ vraie planche : les numéros renvoient à la légende).
 3. **Le forme della pasta** — défilement horizontal épinglé : 4 pâtes fraîches en 3D
    (tagliatelle, ravioli, orecchiette, rigatoni) qui tournent avec le scroll et suivent la
    souris, avec leur région d'origine.
-4. **La carta viva** — un vrai menu : catégories, plats, prix, allergènes ; au survol, la photo
-   du plat suit le curseur (sur mobile : le plat s'ouvre au toucher).
+4. **La carta viva** — un vrai menu : catégories, plats, prix, allergènes. Le visiteur coche
+   ce qu'il évite (allergènes, viande) : les plats qui ne lui conviennent pas s'estompent en
+   disant pourquoi, le nombre de plats possibles est annoncé. (Changement du 8/12 : l'idée
+   d'une photo du plat qui suit le curseur est abandonnée, faute de photos et parce que l'effet
+   est devenu banal ; le filtre rend un vrai service.)
 5. **Il tavolo** — réservation en étapes (date sur calendrier, créneau, couverts,
    coordonnées, récapitulatif) qui dit honnêtement à la fin que c'est une démo et que rien n'a
    été envoyé.

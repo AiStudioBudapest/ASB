@@ -12,6 +12,7 @@ import { EVT_GL_CHUNK, EVT_INTRO, seq } from './lib/seq'
 import { initSmoothScroll, stopScroll } from './lib/smoothScroll'
 import { detectTier, finePointer, prefersReducedMotion } from './lib/tier'
 import { Booking } from './sections/Booking'
+import { Carta } from './sections/Carta'
 import { Pasta } from './sections/Pasta'
 import { Sequence } from './sections/Sequence'
 import { Storia } from './sections/Storia'
@@ -87,6 +88,7 @@ function Shell() {
         <Sequence tier={tier} reduced={reduced} />
         <Storia tier={tier} reduced={reduced} />
         <Pasta tier={tier} reduced={reduced} />
+        <Carta />
         <Booking />
       </main>
       <Footer />

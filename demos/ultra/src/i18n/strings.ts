@@ -43,6 +43,23 @@ type Strings = {
     onMenu: string
     items: { key: string; name: string; region: string; desc: string; dish: string; alt: string }[]
   }
+  carta: {
+    num: string
+    name: string
+    title: string[]
+    lead: string
+    filterLabel: string
+    vegOnly: string
+    clear: string
+    count: (n: number, total: number) => string
+    allergensLabel: string
+    noAllergens: string
+    contains: (list: string) => string
+    notVeg: string
+    tags: { veg: string; vegan: string; spicy: string }
+    traces: string
+    sample: string
+  }
   ingredients: Ingredient[]
   booking: {
     num: string
@@ -164,6 +181,23 @@ const hu: Strings = {
       },
     ],
   },
+  carta: {
+    num: 'VI',
+    name: 'La carta',
+    title: ['Tizenhat fogás.', 'Mindet fejből tudjuk.'],
+    lead: 'Az étlap évszakonként változik, a Margherita sosem. Jelöld be, mit kerülsz, és kiemeljük a neked való fogásokat.',
+    filterLabel: 'Mire figyeljünk?',
+    vegOnly: 'Csak vegetáriánus',
+    clear: 'Szűrés törlése',
+    count: (n, total) => (n === 0 ? 'Egyik fogás sem felel meg. Kérdezd a felszolgálót.' : `${total} fogásból ${n} felel meg.`),
+    allergensLabel: 'Allergének:',
+    noAllergens: 'Nincs jelölt allergén',
+    contains: (list) => `Tartalmaz: ${list}`,
+    notVeg: 'Nem vegetáriánus',
+    tags: { veg: 'vegetáriánus', vegan: 'vegán', spicy: 'csípős' },
+    traces: 'A konyhában liszttel dolgozunk: bármely fogás tartalmazhat nyomokban glutént. Kérdezd a felszolgálót.',
+    sample: 'Bemutató étlap: a Forno Nero fiktív étterem, az árak csak példák.',
+  },
   ingredients: [
     { key: 'dough', name: 'Impasto', note: 'tipo 00 liszt, 48 órás érlelés' },
     { key: 'sauce', name: 'Pomodoro San Marzano', note: 'a Vezúv lábának vulkáni talajáról' },
@@ -174,7 +208,7 @@ const hu: Strings = {
     { key: 'salt', name: 'Sale di Trapani', note: 'kézzel gyűjtött tengeri só' },
   ],
   booking: {
-    num: 'VI',
+    num: 'VII',
     name: 'Il tavolo',
     title: ['Egy asztal', 'a kemence mellett.'],
     lead: 'Keddtől vasárnapig, 12 és 23 óra között várunk. Válassz napot, időpontot és létszámot.',
@@ -205,7 +239,7 @@ const hu: Strings = {
   footer: {
     notice: 'A Forno Nero fiktív étterem: az AiStudioBudapest Ultra csomagjának bemutatója. Az oldal minden képe és 3D-jelenete kódból készült.',
     agency: 'Ilyen weboldalt szeretnék',
-    wip: 'Készülő bemutató: a nyitó 3D jelenet, a történet, a friss tészták és az asztalfoglalás már elkészült; az étlap, a galéria és a kapcsolat a következő lépésekben érkezik.',
+    wip: 'Készülő bemutató: a nyitó 3D jelenet, a történet, a friss tészták, az étlap és az asztalfoglalás már elkészült; a galéria és a kapcsolat a következő lépésekben érkezik.',
     rights: 'Tervezés és fejlesztés: AiStudioBudapest',
   },
 }
@@ -302,6 +336,23 @@ const en: Strings = {
       },
     ],
   },
+  carta: {
+    num: 'VI',
+    name: 'La carta',
+    title: ['Sixteen dishes.', 'We know them all by heart.'],
+    lead: 'The menu changes with the seasons; the Margherita never does. Tick what you avoid and we will highlight the dishes that suit you.',
+    filterLabel: 'Anything to avoid?',
+    vegOnly: 'Vegetarian only',
+    clear: 'Clear filters',
+    count: (n, total) => (n === 0 ? 'No dish fits these choices. Please ask your server.' : `${n} of ${total} dishes ${n === 1 ? 'suits' : 'suit'} you.`),
+    allergensLabel: 'Allergens:',
+    noAllergens: 'No listed allergens',
+    contains: (list) => `Contains: ${list}`,
+    notVeg: 'Not vegetarian',
+    tags: { veg: 'vegetarian', vegan: 'vegan', spicy: 'spicy' },
+    traces: 'Our kitchen works with flour all day: any dish may contain traces of gluten. Please ask your server.',
+    sample: 'Sample menu: Forno Nero is a fictional restaurant and the prices are examples.',
+  },
   ingredients: [
     { key: 'dough', name: 'Impasto', note: 'tipo 00 flour, rested 48 hours' },
     { key: 'sauce', name: 'Pomodoro San Marzano', note: 'from the volcanic soil below Vesuvius' },
@@ -312,7 +363,7 @@ const en: Strings = {
     { key: 'salt', name: 'Sale di Trapani', note: 'hand-harvested sea salt' },
   ],
   booking: {
-    num: 'VI',
+    num: 'VII',
     name: 'Il tavolo',
     title: ['A table', 'by the oven.'],
     lead: 'Tuesday to Sunday, from noon to 11 pm. Choose a day, a time and how many of you are coming.',
@@ -343,7 +394,7 @@ const en: Strings = {
   footer: {
     notice: 'Forno Nero is a fictional restaurant: a showcase of the AiStudioBudapest Ultra package. Every image and 3D scene on this page is made in code.',
     agency: 'I want a website like this',
-    wip: 'Work in progress: the opening 3D scene, the story, the fresh pasta and table booking are done; the menu, gallery and contact arrive in the next steps.',
+    wip: 'Work in progress: the opening 3D scene, the story, the fresh pasta, the menu and table booking are done; the gallery and contact arrive in the next steps.',
     rights: 'Design and development: AiStudioBudapest',
   },
 }

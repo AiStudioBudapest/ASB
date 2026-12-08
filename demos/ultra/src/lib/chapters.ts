@@ -1,7 +1,7 @@
 import { scrollToTarget } from './smoothScroll'
 
 /** Numéros des chapitres (rail, barre du haut, cibles de navigation). */
-export const CH = { fuoco: 1, tavola: 2, capolavoro: 3, storia: 4, pasta: 5, tavolo: 6 } as const
+export const CH = { fuoco: 1, tavola: 2, capolavoro: 3, storia: 4, pasta: 5, carta: 6, tavolo: 7 } as const
 
 // Où atterrir quand on choisit un chapitre (rail, boutons) : la séquence enregistre ici des
 // positions de défilement calculées (par ex. « étiquettes entièrement affichées »).

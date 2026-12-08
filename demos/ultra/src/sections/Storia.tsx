@@ -56,12 +56,12 @@ export function Storia({ tier, reduced }: Props) {
   const s = t.storia
   return (
     <section id="storia" className="storia" data-chapter={CH.storia} data-nav="dark" data-nav-solid="" aria-labelledby="storia-title" ref={root}>
-      <header className="storia-head">
+      <header className="ed-head">
         <ChapterMark num={s.num} name={s.name} />
-        <h2 id="storia-title" className="storia-title display">
+        <h2 id="storia-title" className="ed-title display">
           <Lines lines={s.title} />
         </h2>
-        <p className="storia-lead">{s.lead}</p>
+        <p className="ed-lead">{s.lead}</p>
       </header>
 
       <div className="trittico">
