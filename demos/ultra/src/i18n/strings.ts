@@ -93,10 +93,28 @@ type Strings = {
     summaryWhen: (date: string, time: string) => string
     demoNotice: string
     edit: string
-    hoursTitle: string
-    hours: string[]
+  }
+  dove: {
+    num: string
+    name: string
+    title: string[]
+    lead: string
     addressTitle: string
     address: string
+    hoursTitle: string
+    hours: string[]
+    transitTitle: string
+    transit: string[]
+    note: string
+    map: {
+      title: string
+      desc: string
+      opera: string
+      area: string
+      district: string
+      scale: string
+      north: string
+    }
   }
   footer: { notice: string; agency: string; wip: string; rights: string }
 }
@@ -263,15 +281,33 @@ const hu: Strings = {
     summaryWhen: (date, time) => `${date}, ${time}`,
     demoNotice: 'Ez egy bemutató oldal: a foglalás nem lett elküldve, és senki nem kapott értesítést. Egy valódi étteremnél ezen a ponton rögzülne a foglalás, és visszaigazoló e-mail érkezne.',
     edit: 'Módosítás',
-    hoursTitle: 'Nyitvatartás',
-    hours: ['Kedd–vasárnap: 12:00–23:00', 'Hétfő: zárva'],
+  },
+  dove: {
+    num: 'IX',
+    name: 'Dove siamo',
+    title: ['Két lépés', 'az Andrássy úttól.'],
+    lead: 'Egy szűk közben, amely a Liszt Ferenc térről nyílik, az Opera és az Oktogon között. Esténként a kemence fénye kiszűrődik az utcára: arról ismersz ránk.',
     addressTitle: 'Cím',
-    address: 'Forno köz 1., 1061 Budapest',
+    address: 'Forno köz 1., 1061\u00a0Budapest',
+    hoursTitle: 'Nyitvatartás',
+    hours: ['Kedd–vasárnap: 12:00\u2060–\u206023:00', 'Hétfő: zárva'],
+    transitTitle: 'Megközelítés',
+    transit: ['M1 (kisföldalatti): Opera vagy Oktogon megálló, néhány perc séta', '4-es és 6-os villamos: Oktogon'],
+    note: 'A Forno Nero kitalált étterem, és a Forno köz sem létezik, ezért nincs útvonaltervező link. A térkép a valódi utcákat mutatja, egyszerűsítve.',
+    map: {
+      title: 'A Forno Nero környéke',
+      desc: 'Egyszerűsített térkép. Az Andrássy út vízszintesen halad át rajta, alatta vele párhuzamosan a Király utca. A kettőt a Liszt Ferenc tér köti össze; ennek az Opera felőli oldaláról nyílik a kitalált Forno köz, a végén az étterem jelével. Balra az Operaház, jobbra az Oktogon, ahol a Teréz körút keresztezi az Andrássy utat; mindkettőnél M1-es megálló van.',
+      opera: 'Operaház',
+      area: 'Terézváros',
+      district: 'Budapest, VI. kerület',
+      scale: '100 m',
+      north: 'É',
+    },
   },
   footer: {
     notice: 'A Forno Nero fiktív étterem: az AiStudioBudapest Ultra csomagjának bemutatója. Az oldal minden képe és 3D-jelenete kódból készült.',
     agency: 'Ilyen weboldalt szeretnék',
-    wip: 'Készülő bemutató: a nyitó 3D jelenet, a történet, a friss tészták, az étlap, a galéria és az asztalfoglalás már elkészült; a kapcsolat a következő lépésben érkezik.',
+    wip: 'Készülő bemutató: minden fejezet elkészült, most a finomhangolás és a valódi eszközökön végzett tesztek következnek.',
     rights: 'Tervezés és fejlesztés: AiStudioBudapest',
   },
 }
@@ -437,15 +473,33 @@ const en: Strings = {
     summaryWhen: (date, time) => `${date}, ${time}`,
     demoNotice: 'This is a demo site: the booking was not sent and nobody was notified. On a real restaurant site, this is where the booking would be recorded and a confirmation email sent.',
     edit: 'Edit',
-    hoursTitle: 'Opening hours',
-    hours: ['Tuesday to Sunday: 12:00–23:00', 'Monday: closed'],
+  },
+  dove: {
+    num: 'IX',
+    name: 'Dove siamo',
+    title: ['Two steps', 'off Andrássy út.'],
+    lead: 'In a narrow alley off Liszt Ferenc tér, between the Opera and Oktogon. In the evening the glow of the oven spills onto the street: that is how you will find us.',
     addressTitle: 'Address',
-    address: 'Forno köz 1., 1061 Budapest',
+    address: 'Forno köz 1., 1061\u00a0Budapest',
+    hoursTitle: 'Opening hours',
+    hours: ['Tuesday to Sunday: 12:00\u2060–\u206023:00', 'Monday: closed'],
+    transitTitle: 'Getting here',
+    transit: ['M1 metro (the Millennium Underground): Opera or Oktogon, a few minutes on foot', 'Trams 4 and 6: Oktogon'],
+    note: 'Forno Nero is a fictional restaurant and Forno köz does not exist, so there is no route planner link. The map shows the real streets, simplified.',
+    map: {
+      title: 'Around Forno Nero',
+      desc: 'Simplified map. Andrássy út runs across it horizontally, with Király utca below it, parallel. Liszt Ferenc tér links the two; the fictional Forno köz opens from its Opera side, with the restaurant\'s sign at its end. On the left is the Opera House, on the right Oktogon, where Teréz körút crosses Andrássy út; both have an M1 metro stop.',
+      opera: 'Opera House',
+      area: 'Terézváros',
+      district: 'Budapest, District VI',
+      scale: '100 m',
+      north: 'N',
+    },
   },
   footer: {
     notice: 'Forno Nero is a fictional restaurant: a showcase of the AiStudioBudapest Ultra package. Every image and 3D scene on this page is made in code.',
     agency: 'I want a website like this',
-    wip: 'Work in progress: the opening 3D scene, the story, the fresh pasta, the menu, the gallery and table booking are done; contact arrives in the next step.',
+    wip: 'Work in progress: every chapter is in place; fine-tuning and tests on real devices come next.',
     rights: 'Design and development: AiStudioBudapest',
   },
 }

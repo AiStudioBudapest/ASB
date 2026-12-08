@@ -6,7 +6,7 @@ import { ArchMark } from './ArchMark'
 export function Footer() {
   const { t } = useLang()
   return (
-    <footer className="footer" data-chapter={CH.tavolo} data-nav="light" data-nav-solid="">
+    <footer className="footer" data-chapter={CH.dove} data-nav="light" data-nav-solid="">
       <div className="footer-brand">
         <ArchMark className="footer-mark" />
         <span className="brand-word">Forno Nero</span>

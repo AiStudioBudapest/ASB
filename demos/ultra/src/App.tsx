@@ -14,6 +14,7 @@ import { detectTier, finePointer, prefersReducedMotion } from './lib/tier'
 import { Booking } from './sections/Booking'
 import { Carta } from './sections/Carta'
 import { Galleria } from './sections/Galleria'
+import { Dove } from './sections/Dove'
 import { Pasta } from './sections/Pasta'
 import { Sequence } from './sections/Sequence'
 import { Storia } from './sections/Storia'
@@ -92,6 +93,7 @@ function Shell() {
         <Carta />
         <Galleria reduced={reduced} />
         <Booking />
+        <Dove reduced={reduced} />
       </main>
       <Footer />
       {fine && !reduced && <Cursor />}

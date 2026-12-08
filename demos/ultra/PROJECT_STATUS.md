@@ -2,8 +2,9 @@
 
 > **À lire en premier à chaque reprise.** Le site n'est **pas terminé** : sont faits la
 > séquence d'accueil 3D (pizza), l'histoire et la cheffe, le chapitre des pâtes 3D, la carte
-> (menu filtrable), la galerie de natures mortes et la réservation. Reste le contact, puis
-> l'optimisation et les tests sur vrais appareils. Mis à jour le 8 décembre 2026.
+> (menu filtrable), la galerie de natures mortes, la réservation et le contact (plan gravé).
+> Restent l'optimisation, les tests sur vrais appareils et l'aperçu en ligne. Mis à jour le
+> 8 décembre 2026.
 
 ## Objectif
 
@@ -42,7 +43,8 @@ Détail complet : [`docs/direction-artistique.md`](docs/direction-artistique.md)
   variable) + **Jost** (texte). Aucune requête vers Google Fonts.
 - Lumière « Caravage » : clé chaude en haut à gauche, braise rasante, ombres douces.
 - Chapitres numérotés en chiffres romains (I Il fuoco, II La tavola anatomica, III Il
-  capolavoro, IV La storia, V La pasta, VI La carta, VII Natura morta, VIII Il tavolo) : c'est une vraie
+  capolavoro, IV La storia, V La pasta, VI La carta, VII Natura morta, VIII Il tavolo, IX Dove
+  siamo) : c'est une vraie
   séquence, d'où la numérotation et le rail. Numéros centralisés dans `CH` (`src/lib/chapters.ts`) : en ajoutant un chapitre,
   changer `CH`, le rail (`Nav.tsx`) et les chiffres romains des textes (`strings.ts`).
 
@@ -89,6 +91,8 @@ demos/ultra/
     data/menu.ts             la carte : plats, prix d'exemple, allergènes (numéros UE)
     sections/Galleria.tsx    chapitre VII : 5 natures mortes sur un mur à faire glisser
     sections/Booking.tsx     chapitre VIII : réservation (formulaire réel, récapitulatif honnête)
+    sections/Dove.tsx        chapitre IX : contact (adresse fictive, horaires, accès)
+    sections/DoveMap.tsx     plan gravé du quartier en SVG (géométrie en mètres, voir en tête)
     three/GLStage.tsx        canvas fixe transparent, lumières, environnement, qualité
     three/Pizza.tsx          la pizza : 7 couches, éclatement, tourbillon, pelle, lumières
     three/pizzaGeometry.ts   géométries (pâte, sauce, mozzarella, basilic, pelle…)
@@ -150,7 +154,18 @@ plan au bord de sa section (`three/clip.ts`) pour ne jamais déborder sur la sec
   de créneau passé aujourd'hui), 1 à 8 couverts, nom, e-mail, erreurs claires,
   récapitulatif ; **dit honnêtement que c'est une démo et que rien n'a été envoyé**. Aucun
   faux bouton.
-- Barre du haut (logo, HU/EN, « Asztalfoglalás »), rail des chapitres I–VIII cliquable, lien
+- Contact (chapitre IX « Dove siamo », fond papier) : titre « Két lépés az Andrássy úttól. »,
+  adresse fictive « Forno köz 1., 1061 Budapest », horaires (mardi–dimanche 12 h–23 h, fermé
+  le lundi), accès réels (M1 Opera ou Oktogon, trams 4 et 6 à l'Oktogon), et un plan gravé du
+  quartier de l'Opéra dessiné en SVG : îlots hachurés, rues réelles (Andrássy út, Király utca,
+  Bajcsy-Zsilinszky út, Teréz körút, Liszt Ferenc tér, Oktogon, Operaház, stations M1), la
+  Forno köz inventée et l'enseigne (l'arche du logo, lueur du four), cartouche avec boussole
+  (le plan est tourné : Andrássy horizontale) et échelle. Téléphone : plan recadré autour de
+  la ruelle, textes du plan agrandis. Le texte dit que le restaurant et la ruelle n'existent
+  pas, d'où l'absence de lien d'itinéraire ; aucune carte Google intégrée, aucun téléphone ni
+  e-mail inventé. Les horaires ne sont plus répétés dans la réservation (déjà dans son texte
+  d'introduction).
+- Barre du haut (logo, HU/EN, « Asztalfoglalás »), rail des chapitres I–IX cliquable, lien
   d'évitement, focus visible, pied de page (mention « restaurant fictif », lien vers
   l'agence).
 - Préchargement réel (polices → code 3D → première image rendue), minimum 1,1 s, filet de
@@ -181,19 +196,18 @@ plan au bord de sa section (`three/clip.ts`) pour ne jamais déborder sur la sec
    compteur « 1 / 4 » et repères en bas.
 7. La galerie : mur glissé à la souris avec inertie, lumière qui suit le pointeur (souris
    uniquement, jamais en mouvement réduit).
+8. Le plan du contact se grave au défilement (comme les arches de l'histoire) : îlots, puis
+   rues, places, noms, et enfin la ruelle et l'enseigne qui s'allume. Mouvement réduit : plan
+   entier d'emblée.
 
 ## Reste à faire (dans l'ordre prévu)
 
 1. **Aperçu Vercel** : créer le projet séparé (Root Directory `demos/ultra`, framework Vite,
    sans domaine personnalisé), envoyer le lien à l'utilisateur (voir « Prochaine tâche »).
-2. **Contact** (chapitre IX « Dove siamo ») : adresse fictive « Forno köz 1., 1061
-   Budapest », horaires identiques à la réservation (mardi–dimanche 12 h–23 h, fermé le
-   lundi), plan stylisé du quartier en SVG, pas de Google Maps intégré, pas de téléphone,
-   pas de faux lien vers une carte (l'adresse n'existe pas : le dire).
-3. Optimisation : le fichier 3D fait ~1 Mo (non compressé), surtout drei `Environment` →
+2. Optimisation : le fichier 3D fait ~1 Mo (non compressé), surtout drei `Environment` →
    n'importer que le nécessaire ; tests sur vrais navigateurs (Chrome, Firefox, Safari, vrai
    téléphone).
-4. Intégration dans la vitrine de l'agence (carte Ultra) : **seulement avec l'accord de
+3. Intégration dans la vitrine de l'agence (carte Ultra) : **seulement avec l'accord de
    l'utilisateur**.
 
 ## Bugs et limites connus
@@ -214,6 +228,9 @@ plan au bord de sa section (`three/clip.ts`) pour ne jamais déborder sur la sec
   un vrai écran.
 - Galerie : les tomates ont un reflet un peu « plastique » ; si une scène change, relancer
   le rendu (commandes dans « Reprendre ») — environ 20 s par image.
+- Plan du contact : positions approximatives (de mémoire, recoupées par quelques
+  coordonnées connues ; OpenStreetMap n'est pas joignable depuis l'environnement de travail).
+  Schématique et assumé comme tel, mais à faire relire par quelqu'un qui connaît le quartier.
 
 ## Prochaine tâche précise
 
@@ -224,10 +241,11 @@ projet Vercel « forno-nero-ultra », Root Directory `demos/ultra`, comme pour p
 donne le droit au connecteur et Claude crée le projet depuis la branche ; (3) plus tard.
 Ne pas contourner ce refus (pas d'autre outil, pas de navigateur).
 
-En attendant : le contact (chapitre IX « Dove siamo », voir « Reste à faire »). En ajoutant
-ce chapitre, mettre à jour `CH`, le rail et les chiffres romains (`strings.ts`) ; les
-horaires et l'adresse sont aujourd'hui dans le bloc de la réservation (`booking.hours`,
-`booking.address`) : éviter de les afficher deux fois.
+En attendant : l'optimisation (le fichier 3D `GLStage` fait ~1 Mo, surtout drei
+`Environment` → n'importer que le nécessaire, vérifier que rien d'inutile n'est chargé sans
+carte graphique), puis une passe de tests complète (5 tailles, HU/EN, niveaux full / lite /
+static, mouvement réduit, clavier). Pour ajouter un chapitre plus tard : `CH`, le rail
+(`Nav.tsx`) et les chiffres romains (`strings.ts`).
 
 ## Reprendre le travail
 

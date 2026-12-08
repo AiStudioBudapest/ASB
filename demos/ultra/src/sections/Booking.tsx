@@ -102,16 +102,6 @@ export function Booking() {
         </p>
         <h2 className="display booking-title" id={id('title')}><Lines lines={b.title} /></h2>
         <p className="lead">{b.lead}</p>
-        <dl className="booking-facts">
-          <div>
-            <dt>{b.hoursTitle}</dt>
-            {b.hours.map((h) => <dd key={h}>{h}</dd>)}
-          </div>
-          <div>
-            <dt>{b.addressTitle}</dt>
-            <dd>{b.address}</dd>
-          </div>
-        </dl>
       </div>
 
       <div className="booking-card">

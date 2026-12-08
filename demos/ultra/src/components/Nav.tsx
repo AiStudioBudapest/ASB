@@ -54,6 +54,7 @@ export function Rail() {
     { n: CH.carta, num: t.carta.num, name: t.carta.name, href: '#carta' },
     { n: CH.galleria, num: t.galleria.num, name: t.galleria.name, href: '#galleria' },
     { n: CH.tavolo, num: t.booking.num, name: t.booking.name, href: '#foglalas' },
+    { n: CH.dove, num: t.dove.num, name: t.dove.name, href: '#dove' },
   ]
   return (
     <nav className="rail" aria-label={t.railLabel}>
