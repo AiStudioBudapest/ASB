@@ -22,6 +22,19 @@ type Strings = {
   ch3: { num: string; name: string; title: string[]; lead: string; cta: string }
   /** Images fixes rendues depuis la scène 3D, montrées seulement sans carte graphique. */
   stills: { hero: string; anatomy: string; peel: string }
+  storia: {
+    num: string
+    name: string
+    title: string[]
+    lead: string
+    /** Le triptyque : dans l'ordre de lecture (le panneau central, le feu, d'abord). */
+    panels: { key: 'brace' | 'farina' | 'tempo'; word: string; text: string; alt: string }[]
+    chefLabel: string
+    quote: string[]
+    chefName: string
+    chefRole: string
+    bio: string
+  }
   pasta: {
     num: string
     name: string
@@ -94,8 +107,36 @@ const hu: Strings = {
     anatomy: 'A Margherita pizza hét rétegre bontva',
     peel: 'A kész pizza a fa pizzalapáton',
   },
-  pasta: {
+  storia: {
     num: 'IV',
+    name: 'La storia',
+    title: ['Egy kemence,', 'amely sosem hűl ki.'],
+    lead: 'Matilde Ferraro Nápoly Sanità negyedében, a nagybátyja pizzériájában tanulta meg, hogy a jó pizzához három dolog kell: tűz, liszt és idő. 2016-ban mindhármat elhozta Budapestre.',
+    panels: [
+      {
+        key: 'brace', word: 'La brace',
+        text: 'A kemencét nápolyi mesterek rakták meg kézzel, téglánként; darabokban érkezett, és ugyanazok a kezek építették újra. 2016 októberében gyújtottuk be. Azóta minden este parázs alá takarjuk a tüzet, így reggelre sem hűl ki.',
+        alt: 'A Forno Nero kemencéjének szája: fekete mozaik, aranyozott felirat, bent a tűz és egy sülő pizza',
+      },
+      {
+        key: 'farina', word: 'La farina',
+        text: 'A pizzához olasz tipo 00 lisztet használunk, a friss tésztához tojást és durumbúzadarát. Reggelente a konyhában készül, a vendégtérből is látható pulton.',
+        alt: 'Lisztkráter a deszkán, a közepén négy tojássárgája',
+      },
+      {
+        key: 'tempo', word: 'Il tempo',
+        text: 'A tészta 48 órán át érik hűvös helyen. Ettől lesz könnyű és levegős, és ettől kap a széle a kemencében foltos, sötét pírt.',
+        alt: 'Kelő pizzatészta-gombócok a lisztes deszkán',
+      },
+    ],
+    chefLabel: 'A séf',
+    quote: ['„A pizzát az idő készíti.', 'Én csak vigyázok a tűzre.”'],
+    chefName: 'Matilde Ferraro',
+    chefRole: 'a Forno Nero séfje',
+    bio: '1984-ben született Nápolyban. Tizennégy évesen már a nagybátyja kemencéje mellett állt, később nápolyi és római pizzériákban dolgozott. A Forno Nero az első saját étterme.',
+  },
+  pasta: {
+    num: 'V',
     name: 'La pasta',
     title: ['Négy forma,', 'minden reggel frissen.'],
     lead: 'A tésztát a konyhában, a vendégek szeme láttára készítjük: tojással vagy durumbúzadarával, aszerint, hogy melyik szósz várja.',
@@ -133,7 +174,7 @@ const hu: Strings = {
     { key: 'salt', name: 'Sale di Trapani', note: 'kézzel gyűjtött tengeri só' },
   ],
   booking: {
-    num: 'V',
+    num: 'VI',
     name: 'Il tavolo',
     title: ['Egy asztal', 'a kemence mellett.'],
     lead: 'Keddtől vasárnapig, 12 és 23 óra között várunk. Válassz napot, időpontot és létszámot.',
@@ -162,9 +203,9 @@ const hu: Strings = {
     address: 'Forno köz 1., 1061 Budapest',
   },
   footer: {
-    notice: 'A Forno Nero fiktív étterem: az AiStudioBudapest Ultra csomagjának bemutatója.',
+    notice: 'A Forno Nero fiktív étterem: az AiStudioBudapest Ultra csomagjának bemutatója. Az oldal minden képe és 3D-jelenete kódból készült.',
     agency: 'Ilyen weboldalt szeretnék',
-    wip: 'Készülő bemutató: a nyitó 3D jelenet, a friss tészták és az asztalfoglalás már működik; a történet, az étlap, a galéria és a kapcsolat a következő lépésekben érkezik.',
+    wip: 'Készülő bemutató: a nyitó 3D jelenet, a történet, a friss tészták és az asztalfoglalás már elkészült; az étlap, a galéria és a kapcsolat a következő lépésekben érkezik.',
     rights: 'Tervezés és fejlesztés: AiStudioBudapest',
   },
 }
@@ -204,8 +245,36 @@ const en: Strings = {
     anatomy: 'The Margherita pizza taken apart into its seven layers',
     peel: 'The finished pizza on the wooden peel',
   },
-  pasta: {
+  storia: {
     num: 'IV',
+    name: 'La storia',
+    title: ['An oven', 'that never goes cold.'],
+    lead: 'In her uncle’s pizzeria in the Sanità quarter of Naples, Matilde Ferraro learned that a good pizza needs three things: fire, flour and time. In 2016 she brought all three to Budapest.',
+    panels: [
+      {
+        key: 'brace', word: 'La brace',
+        text: 'Master builders from Naples laid the oven by hand, brick by brick; it arrived in pieces and the same hands rebuilt it. We lit it in October 2016. Every night since, we bank the fire under its embers, so it is still warm by morning.',
+        alt: 'The mouth of the Forno Nero oven: black mosaic, gilded lettering, the fire inside and a pizza baking',
+      },
+      {
+        key: 'farina', word: 'La farina',
+        text: 'Italian tipo 00 flour for the pizza; eggs and durum semolina for the fresh pasta. It is made every morning at a counter you can see from the dining room.',
+        alt: 'A well of flour on the board with four egg yolks in the middle',
+      },
+      {
+        key: 'tempo', word: 'Il tempo',
+        text: 'The dough rests for 48 hours somewhere cool. That is what makes it light and airy, and what gives the crust its dark, spotted char in the oven.',
+        alt: 'Dough balls proving on a floured board',
+      },
+    ],
+    chefLabel: 'The chef',
+    quote: ['“Time makes the pizza.', 'I just look after the fire.”'],
+    chefName: 'Matilde Ferraro',
+    chefRole: 'chef of Forno Nero',
+    bio: 'Born in Naples in 1984. At fourteen she was already working at her uncle’s oven, and later in pizzerias in Naples and Rome. Forno Nero is her first restaurant of her own.',
+  },
+  pasta: {
+    num: 'V',
     name: 'La pasta',
     title: ['Four shapes,', 'made fresh every morning.'],
     lead: 'We make our pasta in the kitchen, in full view of the dining room: with eggs or with durum semolina, depending on the sauce that awaits it.',
@@ -243,7 +312,7 @@ const en: Strings = {
     { key: 'salt', name: 'Sale di Trapani', note: 'hand-harvested sea salt' },
   ],
   booking: {
-    num: 'V',
+    num: 'VI',
     name: 'Il tavolo',
     title: ['A table', 'by the oven.'],
     lead: 'Tuesday to Sunday, from noon to 11 pm. Choose a day, a time and how many of you are coming.',
@@ -272,9 +341,9 @@ const en: Strings = {
     address: 'Forno köz 1., 1061 Budapest',
   },
   footer: {
-    notice: 'Forno Nero is a fictional restaurant: a showcase of the AiStudioBudapest Ultra package.',
+    notice: 'Forno Nero is a fictional restaurant: a showcase of the AiStudioBudapest Ultra package. Every image and 3D scene on this page is made in code.',
     agency: 'I want a website like this',
-    wip: 'Work in progress: the opening 3D scene, the fresh pasta and table booking work today; the story, menu, gallery and contact arrive in the next steps.',
+    wip: 'Work in progress: the opening 3D scene, the story, the fresh pasta and table booking are done; the menu, gallery and contact arrive in the next steps.',
     rights: 'Design and development: AiStudioBudapest',
   },
 }

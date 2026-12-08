@@ -14,6 +14,7 @@ import { detectTier, finePointer, prefersReducedMotion } from './lib/tier'
 import { Booking } from './sections/Booking'
 import { Pasta } from './sections/Pasta'
 import { Sequence } from './sections/Sequence'
+import { Storia } from './sections/Storia'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -84,6 +85,7 @@ function Shell() {
       {withGL && <LabelsOverlay />}
       <main id="main" tabIndex={-1}>
         <Sequence tier={tier} reduced={reduced} />
+        <Storia tier={tier} reduced={reduced} />
         <Pasta tier={tier} reduced={reduced} />
         <Booking />
       </main>

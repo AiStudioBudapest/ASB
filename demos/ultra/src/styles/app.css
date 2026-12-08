@@ -63,6 +63,7 @@ html[data-tier='static'] .nav {
   background: rgba(18, 13, 10, 0.86);
   -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
 }
+html[data-navsolid][data-nav='dark'] .nav,
 html[data-tier='static'][data-nav='dark'] .nav { background: rgba(236, 226, 207, 0.9); }
 .brand { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; }
 .brand-mark { width: 24px; height: auto; overflow: visible; }
@@ -169,6 +170,11 @@ html[data-nav='dark'] .rail { color: var(--inchiostro); }
   .btn-light:hover { background: transparent; color: var(--biacca); }
 }
 
+/* Grain du papier (planche II, histoire) : bruit SVG, une seule tuile. */
+:root {
+  --paper-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.16 0 0 0 0 0.12 0 0 0 0 0.1 0 0 0 0.55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.16'/%3E%3C/svg%3E");
+}
+
 /* ---------- Séquence d'ouverture ---------- */
 .p1 {
   height: 150svh;
@@ -180,8 +186,7 @@ html[data-nav='dark'] .rail { color: var(--inchiostro); }
   height: 300svh;
   color: var(--inchiostro);
   background-color: var(--carta);
-  /* Grain du papier de la planche (bruit SVG, une seule tuile). */
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.16 0 0 0 0 0.12 0 0 0 0 0.1 0 0 0 0.55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.16'/%3E%3C/svg%3E");
+  background-image: var(--paper-grain);
   background-size: 220px 220px;
 }
 .p3 {
@@ -335,6 +340,102 @@ html[data-tier='static'] .ch1-copy { grid-row: 1; max-width: none; }
   html[data-tier='static'] .ch1-copy { grid-row: 2; }
   .still-hero { grid-column: 1; grid-row: 1; width: min(94%, 560px); margin: 0 auto 28px; }
   .still-anatomy, .still-peel { grid-column: 1; grid-row: 2; max-height: 54svh; margin: 24px auto; }
+}
+
+/* ---------- La storia : triptyque en arches, sur papier ---------- */
+.storia {
+  position: relative; z-index: 2; /* papier opaque au-dessus de la toile 3D fixe */
+  color: var(--inchiostro);
+  background-color: var(--carta);
+  background-image: var(--paper-grain);
+  background-size: 220px 220px;
+  padding: clamp(112px, 17vh, 196px) var(--gutter) clamp(104px, 16vh, 184px);
+}
+.storia-head {
+  display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  column-gap: clamp(24px, 4vw, 72px); align-items: end;
+  max-width: 1320px; margin: 0 auto clamp(64px, 11vh, 128px);
+}
+.storia-head .chapter-mark { grid-column: 1 / -1; }
+.storia-title { font-size: clamp(3rem, 0.9rem + 6.2vw, 7.75rem); }
+.storia-title .line:nth-child(2) { padding-left: 0.9em; }
+.storia-lead {
+  font-size: clamp(1.0625rem, 0.96rem + 0.3vw, 1.25rem); line-height: 1.6;
+  color: var(--inchiostro-60); max-width: 30rem; padding-bottom: 0.5em;
+}
+
+.trittico {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.32fr) minmax(0, 1fr);
+  grid-template-rows: auto auto;
+  column-gap: clamp(20px, 3.4vw, 64px);
+  max-width: 1240px; margin: 0 auto;
+}
+.arco { display: grid; grid-row: 1 / span 2; grid-template-rows: subgrid; row-gap: clamp(20px, 2.8vh, 32px); margin: 0; }
+.arco-farina { grid-column: 1; }
+.arco-brace { grid-column: 2; }
+.arco-tempo { grid-column: 3; }
+.arco-frame { position: relative; align-self: end; aspect-ratio: 5 / 7; }
+.arco-window {
+  position: absolute; inset: 0; overflow: hidden;
+  border-radius: 50% 50% 0 0 / 35.714% 35.714% 0 0; /* demi-cercle : rayon = moitié de la largeur */
+  background: #070504;
+}
+.arco-window img { width: 100%; height: 100%; object-fit: cover; transform-origin: 50% 70%; }
+.arco-line {
+  position: absolute; inset: -9px; width: calc(100% + 18px); height: calc(100% + 18px);
+  overflow: visible; pointer-events: none;
+}
+.arco-line path {
+  fill: none; stroke: var(--inchiostro); stroke-opacity: 0.5; stroke-width: 0.3;
+  stroke-dasharray: 1; stroke-dashoffset: 0;
+}
+.arco-caption { align-self: start; max-width: 30rem; }
+.arco-word {
+  font-family: var(--serif); font-style: italic; font-weight: 500;
+  font-size: clamp(1.75rem, 1.15rem + 1.5vw, 2.875rem); line-height: 1; letter-spacing: -0.01em;
+  margin-bottom: 12px;
+}
+.arco-caption p { color: var(--inchiostro-60); line-height: 1.6; }
+
+.chef {
+  display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: clamp(16px, 2vw, 32px);
+  max-width: 1240px; margin: clamp(104px, 17vh, 208px) auto 0;
+}
+.chef-label {
+  grid-column: 2 / span 4; margin-bottom: clamp(14px, 2vh, 22px);
+  font-family: var(--serif); font-style: italic; font-weight: 400; font-size: 1.125rem; color: var(--inchiostro-60);
+}
+.chef-figure { --q: clamp(2.25rem, 0.9rem + 4.4vw, 5.5rem); --indent: calc(var(--q) * 1.4); grid-column: 2 / span 10; margin: 0; }
+.chef-quote {
+  margin: 0; font-family: var(--serif); font-style: italic; font-weight: 400; font-optical-sizing: auto;
+  font-size: var(--q); line-height: 1.04; letter-spacing: -0.015em;
+}
+.chef-quote .line { overflow: visible; }
+.chef-quote .line:nth-child(2) { padding-left: var(--indent); }
+.chef-who { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; margin-top: clamp(20px, 3vh, 32px); padding-left: var(--indent); }
+.chef-name { font-family: var(--serif); font-size: 1.375rem; letter-spacing: 0.01em; }
+.chef-role { font-size: var(--fs-small); color: var(--inchiostro-60); }
+.chef-bio { grid-column: 7 / span 5; margin-top: clamp(28px, 4vh, 44px); color: var(--inchiostro-60); max-width: 30rem; }
+
+/* Jusqu'à la tablette : titre sur toute la largeur, texte d'introduction dessous. */
+@media (max-width: 1023px) {
+  .storia-head { grid-template-columns: minmax(0, 1fr); }
+  .storia-lead { margin-top: 22px; }
+}
+/* Écran étroit : une colonne, arches de largeur limitée, alignées en quinconce. */
+@media (max-width: 699px) {
+  .trittico { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; row-gap: 64px; }
+  .arco { grid-row: auto; grid-column: 1; grid-template-rows: auto auto; }
+  .arco-brace { width: min(100%, 460px); }
+  .arco-farina { width: min(84%, 380px); justify-self: end; }
+  .arco-tempo { width: min(84%, 380px); }
+  .chef { grid-template-columns: minmax(0, 1fr); }
+  .chef-label, .chef-figure, .chef-bio { grid-column: 1; }
+  .chef-figure { --indent: calc(var(--q) * 0.8); }
+}
+/* Tablette en hauteur : le triptyque tient, le texte des panneaux est plus petit. */
+@media (min-width: 700px) and (max-width: 1023px) {
+  .arco-caption p { font-size: 0.9375rem; }
 }
 
 /* ---------- La pasta : diapositives horizontales épinglées ---------- */

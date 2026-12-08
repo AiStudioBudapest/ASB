@@ -49,6 +49,7 @@ export function Rail() {
     { n: CH.fuoco, num: t.ch1.num, name: t.ch1.name, href: '#fuoco' },
     { n: CH.tavola, num: t.ch2.num, name: t.ch2.name, href: '#tavola' },
     { n: CH.capolavoro, num: t.ch3.num, name: t.ch3.name, href: '#capolavoro' },
+    { n: CH.storia, num: t.storia.num, name: t.storia.name, href: '#storia' },
     { n: CH.pasta, num: t.pasta.num, name: t.pasta.name, href: '#pasta' },
     { n: CH.tavolo, num: t.booking.num, name: t.booking.name, href: '#foglalas' },
   ]

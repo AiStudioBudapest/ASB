@@ -66,7 +66,7 @@ function layerPose(i: number, ex: number, vx: number, floor: number, out: LayerP
 
 type Piece = { geo: THREE.BufferGeometry; mat: THREE.Material; cast?: boolean; receive?: boolean }
 
-function buildPizza(tier: Tier) {
+export function buildPizza(tier: Tier) {
   const lite = tier !== 'full'
   const rnd = mulberry32(2026)
   const SAUCE_R = 1.2
