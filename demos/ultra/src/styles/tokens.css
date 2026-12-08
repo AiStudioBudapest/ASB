@@ -1,0 +1,37 @@
+/* Forno Nero — jetons de design. Voir docs/direction-artistique.md. */
+:root {
+  /* Couleurs (contrastes vérifiés : voir la doc) */
+  --bitume: #120d0a;      /* fond : l'obscurité chaude du four */
+  --fuliggine: #1e1714;   /* surfaces surélevées sur fond sombre */
+  --biacca: #f2eadb;      /* texte principal sur sombre (16:1) */
+  --biacca-70: #b9b0a2;   /* texte secondaire sur sombre (9:1) */
+  --carta: #ece2cf;       /* papier : chapitre II, passages « planche » */
+  --inchiostro: #2a1f1a;  /* texte sur papier (12,5:1) */
+  --inchiostro-60: #5e4d42; /* texte secondaire sur papier (6,2:1) */
+  --cinabro: #9e1c17;     /* chapitre III, boutons principaux (texte biacca 6,7:1) */
+  --cinabro-scuro: #6e120f;
+  --brace: #e58a3a;       /* lumière : braises, halos (7,4:1 sur bitume) */
+
+  /* Typographie */
+  --serif: 'Bodoni Moda Variable', 'Bodoni 72', Didot, 'Times New Roman', serif;
+  --sans: 'Jost Variable', Futura, 'Century Gothic', 'Trebuchet MS', sans-serif;
+  --fs-body: 1.0625rem;   /* 17 px */
+  --fs-small: 0.875rem;   /* 14 px */
+  --fs-h3: clamp(1.375rem, 1.1rem + 1vw, 1.75rem);
+  --fs-h2: clamp(2.5rem, 1.2rem + 5vw, 5.5rem);
+  --fs-display: clamp(3.5rem, 1rem + 9.5vw, 11.5rem);
+
+  /* Espace et rythme */
+  --gutter: clamp(20px, 4.5vw, 72px);
+  --nav-h: 72px;
+  --measure: 34rem;
+
+  /* Mouvement */
+  --ease-lievito: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --t-ui: 240ms;
+}
+
+@media (max-width: 760px) {
+  :root { --nav-h: 60px; }
+}
