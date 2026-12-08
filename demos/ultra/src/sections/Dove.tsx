@@ -26,7 +26,9 @@ export function Dove({ reduced }: { reduced: boolean }) {
       const q = gsap.utils.selector(root)
       const map = q('.dove-map')[0]
       if (!map) return
-      gsap.timeline({ scrollTrigger: { trigger: map, start: 'top 84%', end: 'top 24%', scrub: 0.6 } })
+      // Fin : dès que tout le plan est à l'écran, et au plus tard en bas de page (sur un écran
+      // très haut, « top 24% » ne serait jamais atteint et l'enseigne ne s'allumerait pas).
+      gsap.timeline({ scrollTrigger: { trigger: map, start: 'top 84%', end: 'clamp(bottom 82%)', scrub: 0.6 } })
         .fromTo(q('.map-ground'), { opacity: 0 }, { opacity: 1, ease: 'none', duration: 0.3 }, 0)
         .fromTo(q('.map-casings .map-draw'), { strokeDashoffset: 1 }, { strokeDashoffset: 0, ease: 'power1.inOut', duration: 0.4, stagger: 0.07 }, 0.08)
         .fromTo(q('.map-square'), { strokeDashoffset: 1 }, { strokeDashoffset: 0, ease: 'none', duration: 0.2, stagger: 0.05 }, 0.42)
