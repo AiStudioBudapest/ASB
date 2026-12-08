@@ -3,7 +3,7 @@ import { useFrame, useThree } from '@react-three/fiber'
 import * as THREE from 'three'
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js'
 import { anchorBus, labelAnchors, labelFrame, seq } from '../lib/seq'
-import type { Tier } from '../lib/tier'
+import { captureMode, type Tier } from '../lib/tier'
 import { Embers } from './Embers'
 import { computeLayout, mixPose, type Pose } from './layout'
 import { clamp01, mulberry32 } from './noise'
@@ -17,6 +17,8 @@ const TAU = Math.PI * 2
 const easeInOut = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2)
 const easeOut = (t: number) => 1 - Math.pow(1 - t, 3)
 const damp = THREE.MathUtils.damp
+// Mode capture (images du niveau static) : chaque état est atteint en une image, sans amorti.
+const CAPTURE = typeof window !== 'undefined' && captureMode()
 
 // Vue éclatée, de la pâte (en bas) au sel (en haut) : hauteur, décalage (angle a, rayon r :
 // chaque couche penche du côté de son étiquette, en zigzag avant/arrière), inclinaison propre
@@ -265,8 +267,8 @@ export function Pizza({ tier, reduced }: Props) {
     s.time += dt
     // Mouvement réduit : états nets (pas d'interpolation continue de la scène).
     const q = (v: number) => (reduced ? (v > 0.5 ? 1 : 0) : v)
-    const lam = reduced ? 1000 : 7
-    s.intro = damp(s.intro, reduced ? 1 : seq.intro, reduced ? 1000 : 4, dt)
+    const lam = reduced || CAPTURE ? 1000 : 7
+    s.intro = damp(s.intro, reduced ? 1 : seq.intro, reduced || CAPTURE ? 1000 : 4, dt)
     s.toCenter = damp(s.toCenter, q(seq.toCenter), lam, dt)
     s.explode = damp(s.explode, q(seq.explode), lam, dt)
     s.labels = damp(s.labels, q(seq.labels), lam, dt)
@@ -378,7 +380,7 @@ export function Pizza({ tier, reduced }: Props) {
       <pointLight ref={ember} color="#ff6b2a" intensity={0} decay={2} />
 
       <group ref={root}>
-        <Embers count={tier === 'full' ? 170 : 80} opacity={emberOpacity} reduced={reduced} />
+        {!CAPTURE && <Embers count={tier === 'full' ? 170 : 80} opacity={emberOpacity} reduced={reduced} />}
         <group ref={tilt}>
           <group ref={peel} visible={false} rotation={[0, -0.45, 0]}>
             <mesh geometry={built.peelGeo} material={built.peelMat} receiveShadow={shadows} />

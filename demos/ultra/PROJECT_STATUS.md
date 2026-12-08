@@ -101,7 +101,9 @@ curseur (z 200). La 3D ne tourne que quand la séquence est à l'écran (Interse
 - Préchargement réel (polices → code 3D → première image rendue), minimum 1,1 s, filet de
   sécurité à 8 s.
 - Trois niveaux de rendu : full (ombres, braises, DPR 2), lite (téléphone/tablette, allégé),
-  static (sans WebGL ou rendu logiciel : pas de canvas, textes et légende visibles).
+  static (sans WebGL ou rendu logiciel : pas de canvas ; à la place, 3 images fixes rendues
+  depuis cette même scène — `public/stills/`, faites par `scripts/render-stills.mjs` avec
+  `?capture` — chargées seulement dans ce cas ; légende visible).
 - Mouvement réduit respecté (états fixes, pas de texte animé, pas de Lenis ni de curseur).
 - Mise en page vérifiée : ordinateur (1440×900, 1280×720), tablette (768×1024), téléphones
   (390×844, 320×640), téléphone en paysage (740×360, légende en colonne à gauche).
@@ -121,27 +123,27 @@ curseur (z 200). La 3D ne tourne que quand la séquence est à l'écran (Interse
 
 ## Reste à faire (dans l'ordre prévu)
 
-1. **Niveau static** : images fixes rendues depuis notre propre scène 3D (Playwright,
-   fond transparent → WebP dans `public/`), affichées comme images dans les panneaux (repli
-   honnête, ce n'est pas présenté comme de la 3D).
-2. **Aperçu Vercel** : créer le projet séparé (Root Directory `demos/ultra`, framework Vite,
+1. **Aperçu Vercel** : créer le projet séparé (Root Directory `demos/ultra`, framework Vite,
    sans domaine personnalisé), envoyer le lien à l'utilisateur.
-3. **Notre histoire** (La storia) : section éditoriale courte.
-4. **Le forme della pasta** : défilement horizontal épinglé, 4 pâtes fraîches en 3D
+2. **Notre histoire** (La storia) : section éditoriale courte.
+3. **Le forme della pasta** : défilement horizontal épinglé, 4 pâtes fraîches en 3D
    (tagliatelle, ravioli, orecchiette, rigatoni).
-5. **La carta viva** : menu fonctionnel (pizzas, pâtes, antipasti, desserts ; prix et
+4. **La carta viva** : menu fonctionnel (pizzas, pâtes, antipasti, desserts ; prix et
    allergènes de ce restaurant fictif).
-6. **Galerie** (déplaçable à l'inertie), **Le chef**, **Contact** (adresse fictive « Forno köz
+5. **Galerie** (déplaçable à l'inertie), **Le chef**, **Contact** (adresse fictive « Forno köz
    1., 1061 Budapest », horaires, carte stylisée en SVG, pas de Google Maps intégré).
-7. Optimisation : le fichier 3D fait ~1 Mo (non compressé), surtout drei `Environment` →
+6. Optimisation : le fichier 3D fait ~1 Mo (non compressé), surtout drei `Environment` →
    n'importer que le nécessaire ; tests sur vrais navigateurs (Chrome, Firefox, Safari, vrai
    téléphone).
-8. Intégration dans la vitrine de l'agence (carte Ultra) : **seulement avec l'accord de
+7. Intégration dans la vitrine de l'agence (carte Ultra) : **seulement avec l'accord de
    l'utilisateur**.
 
 ## Bugs et limites connus
 
-- Niveau static : pas encore d'image à l'accueil (texte seul) — tâche n° 1 ci-dessus.
+- Niveau static sur téléphone tenu en largeur : images petites (rare : un téléphone a presque
+  toujours une carte graphique).
+- Si la pizza change, relancer `node scripts/render-stills.mjs` (images du niveau static) et
+  reporter les dimensions affichées dans `sections/Sequence.tsx`.
 - Téléphone 320 px, chapitre III : le manche de la pelle passe près du texte (mineur).
 - Tests faits uniquement dans Chromium sans écran (rendu logiciel SwiftShader forcé avec
   `?tier=full`) : à refaire sur de vrais appareils.
@@ -152,9 +154,10 @@ curseur (z 200). La 3D ne tourne que quand la séquence est à l'écran (Interse
 
 ## Prochaine tâche précise
 
-Rendre 3 images fixes de la pizza depuis la scène (accueil, planche éclatée, pizza sur la
-pelle) pour le niveau static, les afficher dans les panneaux en mode static, vérifier
-(`?tier=static`), commit, puis créer l'aperçu Vercel séparé.
+Créer l'aperçu Vercel séparé (projet « forno-nero-ultra », Root Directory `demos/ultra`,
+framework Vite, branche `claude/project-thread-wur9y2`, aucun domaine personnalisé), vérifier
+la page en ligne, envoyer le lien à l'utilisateur. Ensuite : section « La storia » puis
+« Le forme della pasta ».
 
 ## Reprendre le travail
 

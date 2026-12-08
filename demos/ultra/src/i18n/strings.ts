@@ -20,6 +20,8 @@ type Strings = {
   ch1: { num: string; name: string; title: string[]; lead: string; cta: string }
   ch2: { num: string; name: string; title: string[]; plate: string; legend: string }
   ch3: { num: string; name: string; title: string[]; lead: string; cta: string }
+  /** Images fixes rendues depuis la scène 3D, montrées seulement sans carte graphique. */
+  stills: { hero: string; anatomy: string; peel: string }
   ingredients: Ingredient[]
   booking: {
     num: string
@@ -78,6 +80,11 @@ const hu: Strings = {
     title: ['A kemence', 'már ég.'],
     lead: 'Kilencven másodperc a lángok között, és már az asztalodon is van.',
     cta: 'Asztalt foglalok',
+  },
+  stills: {
+    hero: 'Margherita pizza a kemence fényében',
+    anatomy: 'A Margherita pizza hét rétegre bontva',
+    peel: 'A kész pizza a fa pizzalapáton',
   },
   ingredients: [
     { key: 'dough', name: 'Impasto', note: 'tipo 00 liszt, 48 órás érlelés' },
@@ -154,6 +161,11 @@ const en: Strings = {
     title: ['The oven', 'is already lit.'],
     lead: 'Ninety seconds among the flames, then straight to your table.',
     cta: 'Book a table',
+  },
+  stills: {
+    hero: 'A Margherita pizza in the glow of the oven',
+    anatomy: 'The Margherita pizza taken apart into its seven layers',
+    peel: 'The finished pizza on the wooden peel',
   },
   ingredients: [
     { key: 'dough', name: 'Impasto', note: 'tipo 00 flour, rested 48 hours' },

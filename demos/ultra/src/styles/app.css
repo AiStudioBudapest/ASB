@@ -304,7 +304,7 @@ html.is-ready .ch1-cta { opacity: 1; transform: none; transition-delay: 0.9s; }
   .ch2-head { max-width: 40vw; }
   /* grid-row: auto, sinon le bloc se place dans la dernière rangée de la grille au lieu de
      toute la hauteur de l'écran. */
-  .ch2-foot {
+  html:not([data-tier='static']) .ch2-foot {
     grid-row: auto; position: absolute; left: var(--gutter); top: calc(var(--nav-h) + 6px); bottom: 12px;
     width: 38vw; align-content: center;
   }
@@ -325,6 +325,23 @@ html[data-tier='static'] .p1,
 html[data-tier='static'] .p2,
 html[data-tier='static'] .p3 { height: auto; }
 html[data-tier='static'] .panel-pin { position: relative; height: auto; min-height: 100svh; }
+/* Images fixes rendues depuis la scène 3D : texte à gauche, pizza à droite. */
+.still { display: block; height: auto; max-width: 100%; pointer-events: none; user-select: none; }
+html[data-tier='static'] .panel-pin { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--gutter); }
+html[data-tier='static'] :is(.ch1-copy, .ch2-head, .ch2-foot, .ch3-head, .ch3-foot) { grid-column: 1; }
+html[data-tier='static'] .ch1-copy { grid-row: 1; max-width: none; }
+.still-hero { grid-column: 2; grid-row: 1; justify-self: center; width: min(100%, 680px); }
+.still-anatomy, .still-peel {
+  grid-column: 2; grid-row: 1 / span 3; align-self: center; justify-self: center;
+  width: auto; max-height: calc(100svh - var(--nav-h) - 80px);
+}
+@media (orientation: portrait) and (max-width: 1023px), (max-width: 759px) {
+  html[data-tier='static'] .panel-pin { grid-template-columns: minmax(0, 1fr); }
+  html[data-tier='static'] .p1 .panel-pin { align-content: center; }
+  html[data-tier='static'] .ch1-copy { grid-row: 2; }
+  .still-hero { grid-column: 1; grid-row: 1; width: min(94%, 560px); margin: 0 auto 28px; }
+  .still-anatomy, .still-peel { grid-column: 1; grid-row: 2; max-height: 54svh; margin: 24px auto; }
+}
 
 /* ---------- Asztalfoglalás ---------- */
 .booking {

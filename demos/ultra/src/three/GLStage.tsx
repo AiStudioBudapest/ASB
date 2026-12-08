@@ -3,7 +3,7 @@ import { Canvas, useFrame } from '@react-three/fiber'
 import { Environment, Lightformer, PerformanceMonitor } from '@react-three/drei'
 import * as THREE from 'three'
 import { EVT_GL_READY } from '../lib/seq'
-import type { Tier } from '../lib/tier'
+import { captureMode, type Tier } from '../lib/tier'
 import { CAMERA } from './layout'
 import { Pizza } from './Pizza'
 
@@ -22,7 +22,8 @@ type Props = { tier: Tier; reduced: boolean }
 
 export default function GLStage({ tier, reduced }: Props) {
   const full = tier === 'full'
-  const maxDpr = full ? 2 : 1.5
+  const capture = captureMode()
+  const maxDpr = capture ? window.devicePixelRatio || 1 : full ? 2 : 1.5
   const [dpr, setDpr] = useState(() => Math.min(maxDpr, window.devicePixelRatio || 1))
   const [active, setActive] = useState(true)
 
@@ -42,7 +43,7 @@ export default function GLStage({ tier, reduced }: Props) {
         frameloop={active ? 'always' : 'never'}
         dpr={dpr}
         shadows={full ? 'percentage' : false}
-        gl={{ antialias: full, alpha: true, powerPreference: 'high-performance' }}
+        gl={{ antialias: full, alpha: true, powerPreference: 'high-performance', preserveDrawingBuffer: capture }}
         camera={{ fov: CAMERA.fov, position: [0, CAMERA.y, CAMERA.z], near: 0.1, far: 40 }}
         onCreated={({ gl, camera }) => {
           gl.setClearColor(0x000000, 0)
@@ -51,12 +52,14 @@ export default function GLStage({ tier, reduced }: Props) {
           camera.lookAt(0, 0, 0)
         }}
       >
-        <PerformanceMonitor
-          onDecline={() => setDpr((d) => Math.max(1, d - 0.5))}
-          onIncline={() => setDpr((d) => Math.min(maxDpr, d + 0.25))}
-          flipflops={3}
-          onFallback={() => setDpr(1)}
-        />
+        {!capture && (
+          <PerformanceMonitor
+            onDecline={() => setDpr((d) => Math.max(1, d - 0.5))}
+            onIncline={() => setDpr((d) => Math.min(maxDpr, d + 0.25))}
+            flipflops={3}
+            onFallback={() => setDpr(1)}
+          />
+        )}
         <Environment frames={1} resolution={full ? 256 : 128} environmentIntensity={0.55}>
           <Lightformer form="rect" intensity={2.4} color="#ffd2a1" position={[-4, 5, 3]} scale={[5, 2.5, 1]} target={[0, 0, 0]} />
           <Lightformer form="rect" intensity={1.2} color="#ff7a33" position={[4.5, 0.5, -3]} scale={[3, 2, 1]} target={[0, 0, 0]} />

@@ -35,6 +35,10 @@ export function detectTier(): Tier {
   return 'full'
 }
 
+// Outil interne : ?capture rend la toile lisible (preserveDrawingBuffer), à la résolution de
+// l'écran, sans braises, pour fabriquer les images du niveau static (scripts/render-stills.mjs).
+export const captureMode = () => new URLSearchParams(window.location.search).has('capture')
+
 export const prefersReducedMotion = () =>
   window.matchMedia('(prefers-reduced-motion: reduce)').matches
 

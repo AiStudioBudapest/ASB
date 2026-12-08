@@ -36,6 +36,11 @@ function ChapterMark({ num, name }: { num: string; name: string }) {
 
 type Props = { tier: Tier; reduced: boolean }
 
+// Sans carte graphique (niveau static), la toile 3D n'existe pas : on montre à la place des
+// images fixes rendues depuis cette même scène (scripts/render-stills.mjs). Elles ne sont
+// demandées au serveur que dans ce cas.
+const STILLS = `${import.meta.env.BASE_URL}stills/`
+
 // Séquence d'ouverture en trois chapitres. Les panneaux défilent normalement (leur couleur de
 // fond passe derrière la pizza 3D fixe) ; le texte de chaque panneau reste épinglé pendant que
 // le panneau défile. Les ScrollTrigger écrivent l'avancement de chaque phase dans `seq`.
@@ -116,6 +121,9 @@ export function Sequence({ tier, reduced }: Props) {
               {t.ch1.cta}
             </a>
           </div>
+          {tier === 'static' && (
+            <img className="still still-hero" src={`${STILLS}pizza-hero.webp`} width={1400} height={807} alt={t.stills.hero} fetchPriority="high" decoding="async" />
+          )}
         </div>
       </div>
 
@@ -126,6 +134,9 @@ export function Sequence({ tier, reduced }: Props) {
             <ChapterMark num={t.ch2.num} name={t.ch2.name} />
             <h2 className="h2 ch2-title"><Lines lines={t.ch2.title} /></h2>
           </header>
+          {tier === 'static' && (
+            <img className="still still-anatomy" src={`${STILLS}pizza-anatomia.webp`} width={970} height={1033} alt={t.stills.anatomy} loading="lazy" decoding="async" />
+          )}
           <div className="ch2-foot">
             <p className="plate-caption">{t.ch2.plate}</p>
             <div className="legend">
@@ -150,6 +161,9 @@ export function Sequence({ tier, reduced }: Props) {
             <ChapterMark num={t.ch3.num} name={t.ch3.name} />
             <h2 className="display ch3-title"><Lines lines={t.ch3.title} /></h2>
           </div>
+          {tier === 'static' && (
+            <img className="still still-peel" src={`${STILLS}pizza-pala.webp`} width={1263} height={1400} alt={t.stills.peel} loading="lazy" decoding="async" />
+          )}
           <div className="ch3-foot">
             <p className="lead ch3-lead">{t.ch3.lead}</p>
             <a className="btn btn-light ch3-cta" href="#foglalas" onClick={(e) => { e.preventDefault(); goToChapter(4) }}>
