@@ -1,3 +1,4 @@
+import { CH } from '../lib/chapters'
 import { useId, useMemo, useRef, useState, type FormEvent } from 'react'
 import { useLang } from '../i18n/LangContext'
 import { Lines } from './Sequence'
@@ -93,7 +94,7 @@ export function Booking() {
   })
 
   return (
-    <section className="booking" id="foglalas" data-chapter="4" data-nav="light" aria-labelledby={id('title')}>
+    <section className="booking" id="foglalas" data-chapter={CH.tavolo} data-nav="light" data-nav-solid="" aria-labelledby={id('title')}>
       <div className="booking-intro">
         <p className="chapter-mark">
           <span className="chapter-num">{b.num}</span>

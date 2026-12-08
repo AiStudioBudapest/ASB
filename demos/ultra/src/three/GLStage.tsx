@@ -5,6 +5,7 @@ import * as THREE from 'three'
 import { EVT_GL_READY } from '../lib/seq'
 import { captureMode, type Tier } from '../lib/tier'
 import { CAMERA } from './layout'
+import { Pasta } from './Pasta'
 import { Pizza } from './Pizza'
 
 // Toile 3D fixe derrière le texte de la séquence d'ouverture. Chargée à part (import
@@ -27,13 +28,17 @@ export default function GLStage({ tier, reduced }: Props) {
   const [dpr, setDpr] = useState(() => Math.min(maxDpr, window.devicePixelRatio || 1))
   const [active, setActive] = useState(true)
 
-  // On ne dessine que lorsque la séquence est à l'écran (rien ne tourne pendant la lecture
-  // du reste de la page).
+  // On ne dessine que lorsque la séquence ou le chapitre des pâtes est à l'écran (rien ne
+  // tourne pendant la lecture du reste de la page).
   useEffect(() => {
-    const target = document.getElementById('sequence')
-    if (!target) return
-    const io = new IntersectionObserver(([entry]) => setActive(entry.isIntersecting), { rootMargin: '10% 0px 10% 0px' })
-    io.observe(target)
+    const targets = ['sequence', 'pasta'].map((id) => document.getElementById(id)).filter(Boolean) as HTMLElement[]
+    if (!targets.length) return
+    const visible = new Set<Element>()
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => (e.isIntersecting ? visible.add(e.target) : visible.delete(e.target)))
+      setActive(visible.size > 0)
+    }, { rootMargin: '10% 0px 10% 0px' })
+    targets.forEach((t) => io.observe(t))
     return () => io.disconnect()
   }, [])
 
@@ -47,6 +52,7 @@ export default function GLStage({ tier, reduced }: Props) {
         camera={{ fov: CAMERA.fov, position: [0, CAMERA.y, CAMERA.z], near: 0.1, far: 40 }}
         onCreated={({ gl, camera }) => {
           gl.setClearColor(0x000000, 0)
+          gl.localClippingEnabled = true // bords des sections (voir clip.ts)
           gl.toneMapping = THREE.ACESFilmicToneMapping
           gl.toneMappingExposure = 1.05
           camera.lookAt(0, 0, 0)
@@ -66,6 +72,7 @@ export default function GLStage({ tier, reduced }: Props) {
           <Lightformer form="circle" intensity={0.6} color="#fff3e0" position={[0, 6, 0]} scale={3} target={[0, 0, 0]} />
         </Environment>
         <Pizza tier={tier} reduced={reduced} />
+        <Pasta tier={tier} reduced={reduced} />
         <ReadySignal />
       </Canvas>
     </div>

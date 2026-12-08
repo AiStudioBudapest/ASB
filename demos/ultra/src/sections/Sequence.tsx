@@ -3,7 +3,7 @@ import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useGSAP } from '@gsap/react'
 import { useLang } from '../i18n/LangContext'
-import { chapterTargets, goToChapter } from '../lib/chapters'
+import { CH, chapterTargets, goToChapter } from '../lib/chapters'
 import { seq, type SeqKey } from '../lib/seq'
 import type { Tier } from '../lib/tier'
 
@@ -25,7 +25,7 @@ export function Lines({ lines }: { lines: string[] }) {
   )
 }
 
-function ChapterMark({ num, name }: { num: string; name: string }) {
+export function ChapterMark({ num, name }: { num: string; name: string }) {
   return (
     <p className="chapter-mark">
       <span className="chapter-num">{num}</span>
@@ -70,10 +70,10 @@ export function Sequence({ tier, reduced }: Props) {
       bind('exit', p3, 'bottom bottom', 'bottom top')
 
       const staticPage = tier === 'static'
-      chapterTargets[1] = () => 0
-      chapterTargets[2] = () => (staticPage ? '#tavola' : top(p2) + window.innerHeight * 1.25)
-      chapterTargets[3] = () => (staticPage ? '#capolavoro' : top(p3) + window.innerHeight * 0.32)
-      chapterTargets[4] = () => '#foglalas'
+      chapterTargets[CH.fuoco] = () => 0
+      chapterTargets[CH.tavola] = () => (staticPage ? '#tavola' : top(p2) + window.innerHeight * 1.25)
+      chapterTargets[CH.capolavoro] = () => (staticPage ? '#capolavoro' : top(p3) + window.innerHeight * 0.32)
+      chapterTargets[CH.tavolo] = () => '#foglalas'
 
       // Textes liés au défilement (dans les deux sens). Sans 3D ou avec le mouvement réduit,
       // les textes restent simplement affichés.
@@ -111,13 +111,13 @@ export function Sequence({ tier, reduced }: Props) {
 
   return (
     <section id="sequence" className="sequence" ref={root}>
-      <div className="panel p1" id="fuoco" data-chapter="1" data-nav="light">
+      <div className="panel p1" id="fuoco" data-chapter={CH.fuoco} data-nav="light">
         <div className="panel-pin">
           <div className="ch1-copy">
             <ChapterMark num={t.ch1.num} name={t.ch1.name} />
             <h1 className="display ch1-title"><Lines lines={t.ch1.title} /></h1>
             <p className="lead ch1-lead">{t.ch1.lead}</p>
-            <a className="btn btn-primary ch1-cta" href="#tavola" onClick={(e) => { e.preventDefault(); goToChapter(2) }}>
+            <a className="btn btn-primary ch1-cta" href="#tavola" onClick={(e) => { e.preventDefault(); goToChapter(CH.tavola) }}>
               {t.ch1.cta}
             </a>
           </div>
@@ -127,7 +127,7 @@ export function Sequence({ tier, reduced }: Props) {
         </div>
       </div>
 
-      <div className="panel p2" id="tavola" data-chapter="2" data-nav="dark">
+      <div className="panel p2" id="tavola" data-chapter={CH.tavola} data-nav="dark">
         <div className="panel-pin">
           <div className="plate-frame" aria-hidden="true" />
           <header className="ch2-head">
@@ -155,7 +155,7 @@ export function Sequence({ tier, reduced }: Props) {
         </div>
       </div>
 
-      <div className="panel p3" id="capolavoro" data-chapter="3" data-nav="light">
+      <div className="panel p3" id="capolavoro" data-chapter={CH.capolavoro} data-nav="light">
         <div className="panel-pin">
           <div className="ch3-head">
             <ChapterMark num={t.ch3.num} name={t.ch3.name} />
@@ -166,7 +166,7 @@ export function Sequence({ tier, reduced }: Props) {
           )}
           <div className="ch3-foot">
             <p className="lead ch3-lead">{t.ch3.lead}</p>
-            <a className="btn btn-light ch3-cta" href="#foglalas" onClick={(e) => { e.preventDefault(); goToChapter(4) }}>
+            <a className="btn btn-light ch3-cta" href="#foglalas" onClick={(e) => { e.preventDefault(); goToChapter(CH.tavolo) }}>
               {t.ch3.cta}
             </a>
           </div>

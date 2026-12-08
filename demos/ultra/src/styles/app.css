@@ -58,7 +58,7 @@ html.is-ready .nav { opacity: 1; }
 html[data-nav='dark'] .nav { color: var(--inchiostro); }
 /* Hors séquence épinglée (réservation, pied de page, ou page sans 3D), le contenu défile sous
    la barre : elle prend alors un fond. */
-html[data-chapter='4'] .nav,
+html[data-navsolid] .nav,
 html[data-tier='static'] .nav {
   background: rgba(18, 13, 10, 0.86);
   -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
@@ -128,14 +128,8 @@ html[data-nav='dark'] .rail { color: var(--inchiostro); }
   transform: scaleX(0); transform-origin: left;
   transition: transform 0.4s var(--ease-out);
 }
-html[data-chapter='1'] .rail li[data-n='1'] .rail-num,
-html[data-chapter='2'] .rail li[data-n='2'] .rail-num,
-html[data-chapter='3'] .rail li[data-n='3'] .rail-num,
-html[data-chapter='4'] .rail li[data-n='4'] .rail-num { opacity: 1; }
-html[data-chapter='1'] .rail li[data-n='1'] a::before,
-html[data-chapter='2'] .rail li[data-n='2'] a::before,
-html[data-chapter='3'] .rail li[data-n='3'] a::before,
-html[data-chapter='4'] .rail li[data-n='4'] a::before { transform: scaleX(1); }
+.rail li[data-current] .rail-num { opacity: 1; }
+.rail li[data-current] a::before { transform: scaleX(1); }
 .rail a:focus-visible .rail-name { opacity: 1; transform: none; }
 @media (hover: hover) and (pointer: fine) {
   .rail a:hover .rail-num { opacity: 1; }
@@ -341,6 +335,83 @@ html[data-tier='static'] .ch1-copy { grid-row: 1; max-width: none; }
   html[data-tier='static'] .ch1-copy { grid-row: 2; }
   .still-hero { grid-column: 1; grid-row: 1; width: min(94%, 560px); margin: 0 auto 28px; }
   .still-anatomy, .still-peel { grid-column: 1; grid-row: 2; max-height: 54svh; margin: 24px auto; }
+}
+
+/* ---------- La pasta : diapositives horizontales épinglées ---------- */
+.pasta {
+  position: relative;
+  height: calc(var(--pasta-n, 4) * 100svh);
+  overflow-x: clip; /* la piste fait 4 écrans de large : rien ne doit élargir la page */
+  background:
+    radial-gradient(56vmax 46vmax at 71% 54%, rgba(229, 138, 58, 0.13), rgba(229, 138, 58, 0) 70%),
+    var(--bitume);
+}
+.pasta-pin { position: sticky; top: 0; z-index: 2; height: 100svh; overflow: hidden; }
+.pasta-head {
+  position: absolute; z-index: 1; left: var(--gutter); top: calc(var(--nav-h) + 20px);
+  max-width: min(40vw, 34rem);
+}
+.pasta-title { margin-bottom: 14px; }
+.pasta-lead { color: var(--biacca-70); max-width: 30rem; }
+.pasta-track { display: flex; width: calc(var(--pasta-n, 4) * 100vw); height: 100%; will-change: transform; }
+.pasta-slide { position: relative; flex: 0 0 100vw; height: 100%; }
+.pasta-copy {
+  position: absolute; left: var(--gutter); bottom: clamp(32px, 9vh, 96px);
+  max-width: min(38vw, 30rem);
+}
+.pasta-index { font-size: var(--fs-small); color: var(--biacca-70); margin-bottom: 8px; font-variant-numeric: lining-nums; }
+.pasta-name {
+  font-family: var(--serif); font-style: italic; font-weight: 500;
+  font-size: clamp(3rem, 1.4rem + 5vw, 7rem); line-height: 0.95; letter-spacing: -0.02em;
+}
+.pasta-region { font-family: var(--serif); font-style: italic; font-size: 1.125rem; color: var(--brace); margin: 6px 0 14px; }
+.pasta-desc { color: var(--biacca-70); }
+.pasta-dish { margin-top: 12px; font-family: var(--serif); font-style: italic; font-size: 1.125rem; }
+.pasta-dish span { font-family: var(--sans); font-style: normal; font-size: var(--fs-small); color: var(--biacca-70); margin-right: 4px; }
+.pasta-ticks { position: absolute; right: var(--gutter); bottom: clamp(32px, 9vh, 96px); display: flex; gap: 8px; }
+.pasta-ticks li { width: 28px; height: 2px; background: rgba(242, 234, 219, 0.25); transition: background-color var(--t-ui); }
+.pasta-ticks li[data-current] { background: var(--biacca); }
+
+/* Écran en hauteur : titre en haut, pâte au milieu, texte en bas. */
+@media (orientation: portrait) and (max-width: 1023px), (max-width: 759px) {
+  .pasta { background: radial-gradient(70vmax 50vmax at 50% 44%, rgba(229, 138, 58, 0.14), rgba(229, 138, 58, 0) 70%), var(--bitume); }
+  .pasta-head { right: var(--gutter); max-width: none; }
+  .pasta-title { font-size: min(clamp(2.25rem, 1.2rem + 5vw, 4.5rem), 6.4svh); }
+  .pasta-lead { display: none; }
+  .pasta-copy { right: var(--gutter); max-width: 34rem; bottom: clamp(20px, 4svh, 40px); }
+  .pasta-name { font-size: min(clamp(2.5rem, 1.5rem + 6vw, 4.5rem), 7svh); }
+  .pasta-desc { font-size: 0.9375rem; line-height: 1.5; }
+  .pasta-ticks { display: none; }
+}
+/* Téléphone tenu en largeur : tout plus petit, texte à gauche, pâte à droite. */
+@media (orientation: landscape) and (max-height: 519px) {
+  .pasta-head { top: calc(var(--nav-h) + 4px); }
+  /* Le titre reste lu par les lecteurs d'écran ; à l'écran, la place va au texte de la pâte. */
+  .pasta-title > [aria-hidden] { display: none; }
+  .pasta-lead { display: none; }
+  .pasta-copy { bottom: 12px; max-width: 46vw; }
+  .pasta-name { font-size: 11svh; }
+  .pasta-region { margin: 2px 0 6px; font-size: 1rem; }
+  .pasta-desc { font-size: 0.875rem; line-height: 1.4; }
+  .pasta-dish { margin-top: 6px; font-size: 1rem; }
+  .pasta-ticks { bottom: 14px; }
+}
+/* Sans 3D : les 4 pâtes l'une sous l'autre, avec leur image fixe. */
+html[data-tier='static'] .pasta { height: auto; }
+html[data-tier='static'] .pasta-pin { position: relative; height: auto; overflow: visible; padding: calc(var(--nav-h) + 20px) 0 48px; }
+html[data-tier='static'] .pasta-head { position: relative; left: auto; top: auto; right: auto; padding: 0 var(--gutter); margin-bottom: 16px; max-width: 46rem; }
+html[data-tier='static'] .pasta-track { width: auto; flex-direction: column; transform: none !important; }
+html[data-tier='static'] .pasta-slide {
+  flex: none; height: auto; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center; column-gap: var(--gutter); padding: 24px var(--gutter);
+}
+html[data-tier='static'] .pasta-copy { position: static; grid-column: 1; grid-row: 1; max-width: 30rem; }
+.pasta-still { grid-column: 2; grid-row: 1; justify-self: center; width: min(100%, 460px); }
+html[data-tier='static'] .pasta-ticks { display: none; }
+@media (orientation: portrait) and (max-width: 1023px), (max-width: 759px) {
+  html[data-tier='static'] .pasta-slide { grid-template-columns: minmax(0, 1fr); }
+  html[data-tier='static'] .pasta-copy { grid-row: 2; }
+  .pasta-still { grid-column: 1; grid-row: 1; width: min(80%, 360px); margin-bottom: 12px; }
 }
 
 /* ---------- Asztalfoglalás ---------- */

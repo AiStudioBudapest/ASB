@@ -1,5 +1,6 @@
 // Rend les images fixes du niveau « static » (machines sans carte graphique) depuis la vraie
-// scène 3D : accueil, planche éclatée, pizza sur la pelle. Fond transparent, recadrées, WebP.
+// scène 3D : accueil, planche éclatée, pizza sur la pelle, puis les 4 pâtes du chapitre
+// « La pasta ». Fond transparent, recadrées, WebP.
 // Usage (après `npm run build` puis `npx vite preview --port 4180 --strictPort`) :
 //   node scripts/render-stills.mjs [url]
 // Écrit public/stills/*.webp et affiche leurs dimensions (à reporter dans Sequence.tsx).
@@ -27,17 +28,23 @@ await page.waitForTimeout(4000) // entrée de l'accueil (2,6 s)
 const pos = await page.evaluate(() => {
   const top = (s) => document.querySelector(s).getBoundingClientRect().top + window.scrollY
   const vh = window.innerHeight
-  return { hero: 0, anatomy: top('.p2') + vh * 1.25, peel: top('.p3') + vh * 0.32 }
+  const pasta = document.querySelector('#pasta')
+  const travel = pasta.offsetHeight - vh
+  return {
+    hero: 0, anatomy: top('.p2') + vh * 1.25, peel: top('.p3') + vh * 0.32,
+    pasta: [0, 1, 2, 3].map((i) => top('#pasta') + (travel * i) / 3),
+  }
 })
 const states = [
   ['pizza-hero', pos.hero],
   ['pizza-anatomia', pos.anatomy],
   ['pizza-pala', pos.peel],
+  ...['tagliatelle', 'ravioli', 'orecchiette', 'rigatoni'].map((k, i) => [`pasta-${k}`, pos.pasta[i]]),
 ]
 
 for (const [name, y] of states) {
   await page.evaluate((y) => window.scrollTo(0, y), y)
-  await page.waitForTimeout(3000)
+  await page.waitForTimeout(name.startsWith('pasta') ? 3500 : 3000)
   const res = await page.evaluate(async (MAX) => {
     await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)))
     const src = document.querySelector('.gl-stage canvas')

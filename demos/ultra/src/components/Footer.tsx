@@ -1,3 +1,4 @@
+import { CH } from '../lib/chapters'
 import { useLang } from '../i18n/LangContext'
 import { ArchMark } from './ArchMark'
 
@@ -5,7 +6,7 @@ import { ArchMark } from './ArchMark'
 export function Footer() {
   const { t } = useLang()
   return (
-    <footer className="footer" data-chapter="4" data-nav="light">
+    <footer className="footer" data-chapter={CH.tavolo} data-nav="light" data-nav-solid="">
       <div className="footer-brand">
         <ArchMark className="footer-mark" />
         <span className="brand-word">Forno Nero</span>

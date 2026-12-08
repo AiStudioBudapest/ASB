@@ -29,3 +29,13 @@ export const EVT_INTRO = 'fn:intro'       // fin du chargement : lancer l'entré
 // pour que les étiquettes HTML suivent la pizza sans boucle d'animation séparée.
 export const labelFrame = { cx: 0, colL: 0, colR: 0, labels: 0, out: 0, ready: false }
 export const anchorBus: { listener: null | (() => void) } = { listener: null }
+
+// Chapitre « La pasta » : défilement horizontal épinglé de 4 pâtes. Écrit par les
+// ScrollTrigger de la section, lu par la scène 3D (même toile que la pizza).
+export const PASTA_COUNT = 4
+export const pastaSeq = {
+  p: 0,      // avancement horizontal 0 → 1 (pâte 1 → pâte 4)
+  enter: 0,  // la section monte dans l'écran (0 → 1)
+  leave: 0,  // la section quitte l'écran par le haut (0 → 1)
+  light: 0,  // part de la lumière des pâtes (écrit par la scène), la pizza s'éteint d'autant
+}

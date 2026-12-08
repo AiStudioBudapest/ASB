@@ -2,9 +2,10 @@ import { useEffect, useMemo, useRef } from 'react'
 import { useFrame, useThree } from '@react-three/fiber'
 import * as THREE from 'three'
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js'
-import { anchorBus, labelAnchors, labelFrame, seq } from '../lib/seq'
+import { anchorBus, labelAnchors, labelFrame, pastaSeq, seq } from '../lib/seq'
 import { captureMode, type Tier } from '../lib/tier'
 import { Embers } from './Embers'
+import { setScreenRowClip } from './clip'
 import { computeLayout, mixPose, type Pose } from './layout'
 import { clamp01, mulberry32 } from './noise'
 import {
@@ -208,12 +209,18 @@ function buildPizza(tier: Tier) {
   const peelGeo = makePeelGeometry()
   const peelMat = new THREE.MeshStandardMaterial({ map: wood, roughness: 0.74 })
 
+  // Coupe au bas du chapitre III quand il quitte l'écran (sinon le manche de la pelle, qui
+  // dépasse du panneau, resterait visible par-dessus la section suivante).
+  const clip = new THREE.Plane(new THREE.Vector3(0, 1, 0), 1e6)
+  for (const layer of layers) for (const piece of layer) piece.mat.clippingPlanes = [clip]
+  peelMat.clippingPlanes = [clip]
+
   const dispose = () => {
     for (const layer of layers) for (const p of layer) { p.geo.dispose(); p.mat.dispose() }
     peelGeo.dispose(); peelMat.dispose()
     for (const t of [dough.map, dough.bump, sauce.map, sauce.bump, basilTex, wood]) t.dispose()
   }
-  return { layers, anchors, peelGeo, peelMat, dispose }
+  return { layers, anchors, peelGeo, peelMat, clip, dispose }
 }
 
 type Props = { tier: Tier; reduced: boolean }
@@ -314,6 +321,8 @@ export function Pizza({ tier, reduced }: Props) {
     // La pelle monte de sous l'écran à l'arrivée du chapitre III.
     const pl = easeOut(clamp01((s.land - 0.05) / 0.6))
     peel.current.visible = s.land > 0.002
+    // Bas du chapitre III : suit la page exactement (valeur brute du défilement).
+    setScreenRowClip(built.clip, camera, size.height, window.innerHeight * (1 - seq.exit), 'above')
     peel.current.rotation.y = CAPTURE ? -0.45 : layout.peelYaw
     peel.current.position.set(0, -2.6 * (1 - pl), 1.6 * (1 - pl))
 
@@ -322,16 +331,17 @@ export function Pizza({ tier, reduced }: Props) {
     const paper = tc * (1 - ld)
     keyTarget.position.copy(r.position)
     key.current.position.set(r.position.x - 4.5, r.position.y + 6, 3.5)
-    key.current.intensity = it * (2.7 + 0.3 * paper)
+    const lit = it * (1 - pastaSeq.light) // la pizza s'éteint quand les pâtes s'allument
+    key.current.intensity = lit * (2.7 + 0.3 * paper)
     key.current.color.copy(tmp.warm).lerp(tmp.paper, paper).lerp(tmp.red, ld)
     key.current.shadow.intensity = 0.85 - 0.4 * paper
     // Lumière d'ambiance : reflet du four (I), du papier crème (II), du fond rouge (III).
     hemi.current.color.copy(tmp.skyDark).lerp(tmp.skyPaper, paper).lerp(tmp.skyRed, ld)
     hemi.current.groundColor.copy(tmp.groundDark).lerp(tmp.groundPaper, paper).lerp(tmp.groundRed, ld)
-    hemi.current.intensity = it * (0.22 + 1.0 * paper + 0.5 * ld)
+    hemi.current.intensity = lit * (0.22 + 1.0 * paper + 0.5 * ld)
     const flick = reduced ? 1 : 0.85 + 0.15 * Math.sin(s.time * 7.3) * Math.sin(s.time * 3.1 + 1.3)
     ember.current.position.set(r.position.x + 2.8 * P.s, r.position.y + 0.25, -2.2)
-    ember.current.intensity = it * flick * (30 * (1 - paper) + 4)
+    ember.current.intensity = lit * flick * (30 * (1 - paper) + 4)
     emberOpacity.current = it * (1 - tc) + ld * 0.5 * (1 - s.exit)
 
     // Étiquettes : position à l'écran des 7 points visés et des deux colonnes de texte.

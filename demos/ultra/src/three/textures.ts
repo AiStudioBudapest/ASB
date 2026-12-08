@@ -247,3 +247,66 @@ export function makeGlowSprite(size = 64) {
   t.colorSpace = THREE.SRGBColorSpace
   return t
 }
+
+export type PastaKind = 'egg' | 'semolina' | 'ravioli'
+
+/**
+ * Pâte fraîche : couleur (jaune d'œuf ou semoule de blé dur, son, voile de farine) + relief.
+ * Le motif se raccorde dans le sens u (tour d'un tube, longueur d'un ruban). Pour les ravioli,
+ * le relief porte aussi les stries de la roulette sur le bord.
+ */
+export function makePastaTextures(kind: PastaKind, size = 512, seed = 81) {
+  const n3 = makeNoise3D(seed)
+  const rnd = mulberry32(seed * 3 + 7)
+  const colorC = makeCanvas(size, size), bumpC = makeCanvas(size, size)
+  const cctx = colorC.getContext('2d')!, bctx = bumpC.getContext('2d')!
+  const img = cctx.createImageData(size, size), bimg = bctx.createImageData(size, size)
+  const semolina = kind === 'semolina'
+  const c1 = hex(semolina ? '#e9d7a2' : '#ecc673'), c2 = hex(semolina ? '#d8bf84' : '#dcab52')
+  const flour = hex('#fbf3e2')
+  const dust = kind === 'ravioli' ? 0.55 : semolina ? 0.35 : 0.45
+  const rough = semolina ? 1 : 0.6
+  for (let j = 0; j < size; j++) {
+    const v = j / size
+    for (let i = 0; i < size; i++) {
+      const u = i / size
+      const cx = Math.cos(u * Math.PI * 2), sx = Math.sin(u * Math.PI * 2)
+      const low = fbm3(n3, cx * 1.2, sx * 1.2, v * 3, 3) * 0.5 + 0.5
+      let col = lerp3(c1, c2, smoothstep(0.25, 0.85, low))
+      const f = fbm3(n3, cx * 2.2 + 5, sx * 2.2, v * 5 + 3, 4) * 0.5 + 0.5
+      col = lerp3(col, flour, smoothstep(0.52, 0.82, f) * dust)
+      const k = (j * size + i) * 4
+      img.data[k] = col[0]; img.data[k + 1] = col[1]; img.data[k + 2] = col[2]; img.data[k + 3] = 255
+      const fine = fbm3(n3, cx * 9, sx * 9, v * 26, 3)
+      const mid = fbm3(n3, cx * 3.5 + 9, sx * 3.5, v * 9, 2)
+      let b = 0.5 + (fine * 0.22 + mid * 0.12) * rough
+      if (kind === 'ravioli') {
+        // Stries de la roulette, perpendiculaires au bord le plus proche.
+        const au = Math.abs(u * 2 - 1), av = Math.abs(v * 2 - 1)
+        const m = Math.max(au, av)
+        const band = smoothstep(0.8, 0.86, m) * (1 - smoothstep(0.97, 1, m))
+        const s = au > av ? v : u
+        b += band * 0.22 * Math.cos(s * Math.PI * 2 * 30)
+      }
+      const g = Math.max(0, Math.min(255, b * 255))
+      bimg.data[k] = g; bimg.data[k + 1] = g; bimg.data[k + 2] = g; bimg.data[k + 3] = 255
+    }
+  }
+  cctx.putImageData(img, 0, 0)
+  // Points de son (semoule) ou de jaune plus foncé (œuf).
+  const specks = semolina ? 900 : 260
+  for (let s = 0; s < specks; s++) {
+    cctx.fillStyle = semolina ? `rgba(150, 105, 55, ${0.25 + rnd() * 0.35})` : `rgba(200, 140, 40, ${0.2 + rnd() * 0.3})`
+    cctx.beginPath()
+    cctx.ellipse(rnd() * size, rnd() * size, 0.5 + rnd() * 1.2, 0.4 + rnd() * 0.8, rnd() * Math.PI, 0, Math.PI * 2)
+    cctx.fill()
+  }
+  bctx.putImageData(bimg, 0, 0)
+  const map = toTexture(colorC, true)
+  const bump = toTexture(bumpC, false)
+  for (const t of [map, bump]) {
+    t.wrapT = kind === 'ravioli' ? THREE.ClampToEdgeWrapping : THREE.RepeatWrapping
+    if (kind === 'ravioli') t.wrapS = THREE.ClampToEdgeWrapping
+  }
+  return { map, bump }
+}

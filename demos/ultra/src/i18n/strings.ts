@@ -22,6 +22,14 @@ type Strings = {
   ch3: { num: string; name: string; title: string[]; lead: string; cta: string }
   /** Images fixes rendues depuis la scène 3D, montrées seulement sans carte graphique. */
   stills: { hero: string; anatomy: string; peel: string }
+  pasta: {
+    num: string
+    name: string
+    title: string[]
+    lead: string
+    onMenu: string
+    items: { key: string; name: string; region: string; desc: string; dish: string; alt: string }[]
+  }
   ingredients: Ingredient[]
   booking: {
     num: string
@@ -86,6 +94,35 @@ const hu: Strings = {
     anatomy: 'A Margherita pizza hét rétegre bontva',
     peel: 'A kész pizza a fa pizzalapáton',
   },
+  pasta: {
+    num: 'IV',
+    name: 'La pasta',
+    title: ['Négy forma,', 'minden reggel frissen.'],
+    lead: 'A tésztát a konyhában, a vendégek szeme láttára készítjük: tojással vagy durumbúzadarával, aszerint, hogy melyik szósz várja.',
+    onMenu: 'Az étlapon:',
+    items: [
+      {
+        key: 'tagliatelle', name: 'Tagliatelle', region: 'Emilia-Romagna',
+        desc: 'Tojásos tészta, sodrófával nyújtva és késsel vágva, nyolc milliméter széles szalagokra.',
+        dish: 'Tagliatelle al ragù', alt: 'Tagliatelle fészek',
+      },
+      {
+        key: 'ravioli', name: 'Ravioli', region: 'Liguria',
+        desc: 'Két vékony tésztalap között ricotta és spenót; a szélét fogazott vágókerékkel zárjuk le.',
+        dish: 'Ravioli ricotta e spinaci', alt: 'Egy darab ravioli',
+      },
+      {
+        key: 'orecchiette', name: 'Orecchiette', region: 'Puglia',
+        desc: 'Durumbúzadara, víz és só. A kés hegyével húzzuk, a hüvelykujjon formázzuk kis fülekké.',
+        dish: 'Orecchiette alle cime di rapa', alt: 'Egy darab orecchiette',
+      },
+      {
+        key: 'rigatoni', name: 'Rigatoni', region: 'Lazio',
+        desc: 'Bronzformán préseljük, hogy a felülete érdes maradjon, és minden barázdája megtartsa a szószt.',
+        dish: "Rigatoni all'amatriciana", alt: 'Egy darab rigatoni',
+      },
+    ],
+  },
   ingredients: [
     { key: 'dough', name: 'Impasto', note: 'tipo 00 liszt, 48 órás érlelés' },
     { key: 'sauce', name: 'Pomodoro San Marzano', note: 'a Vezúv lábának vulkáni talajáról' },
@@ -96,7 +133,7 @@ const hu: Strings = {
     { key: 'salt', name: 'Sale di Trapani', note: 'kézzel gyűjtött tengeri só' },
   ],
   booking: {
-    num: 'IV',
+    num: 'V',
     name: 'Il tavolo',
     title: ['Egy asztal', 'a kemence mellett.'],
     lead: 'Keddtől vasárnapig, 12 és 23 óra között várunk. Válassz napot, időpontot és létszámot.',
@@ -127,7 +164,7 @@ const hu: Strings = {
   footer: {
     notice: 'A Forno Nero fiktív étterem: az AiStudioBudapest Ultra csomagjának bemutatója.',
     agency: 'Ilyen weboldalt szeretnék',
-    wip: 'Készülő bemutató: a nyitó 3D jelenet és az asztalfoglalás már működik, a többi rész (történet, étlap, galéria, séf, kapcsolat) a következő lépésekben érkezik.',
+    wip: 'Készülő bemutató: a nyitó 3D jelenet, a friss tészták és az asztalfoglalás már működik; a történet, az étlap, a galéria és a kapcsolat a következő lépésekben érkezik.',
     rights: 'Tervezés és fejlesztés: AiStudioBudapest',
   },
 }
@@ -167,6 +204,35 @@ const en: Strings = {
     anatomy: 'The Margherita pizza taken apart into its seven layers',
     peel: 'The finished pizza on the wooden peel',
   },
+  pasta: {
+    num: 'IV',
+    name: 'La pasta',
+    title: ['Four shapes,', 'made fresh every morning.'],
+    lead: 'We make our pasta in the kitchen, in full view of the dining room: with eggs or with durum semolina, depending on the sauce that awaits it.',
+    onMenu: 'On the menu:',
+    items: [
+      {
+        key: 'tagliatelle', name: 'Tagliatelle', region: 'Emilia-Romagna',
+        desc: 'Egg pasta, rolled out with a pin and cut by knife into ribbons eight millimetres wide.',
+        dish: 'Tagliatelle al ragù', alt: 'A nest of tagliatelle',
+      },
+      {
+        key: 'ravioli', name: 'Ravioli', region: 'Liguria',
+        desc: 'Ricotta and spinach between two thin sheets of pasta, sealed and trimmed with a fluted wheel.',
+        dish: 'Ravioli ricotta e spinaci', alt: 'A single raviolo',
+      },
+      {
+        key: 'orecchiette', name: 'Orecchiette', region: 'Puglia',
+        desc: 'Durum semolina, water and salt, dragged with the tip of a knife and shaped over the thumb into little ears.',
+        dish: 'Orecchiette alle cime di rapa', alt: 'A single orecchietta',
+      },
+      {
+        key: 'rigatoni', name: 'Rigatoni', region: 'Lazio',
+        desc: 'Pressed through a bronze die so the surface stays rough and every ridge holds on to the sauce.',
+        dish: "Rigatoni all'amatriciana", alt: 'A single rigatone',
+      },
+    ],
+  },
   ingredients: [
     { key: 'dough', name: 'Impasto', note: 'tipo 00 flour, rested 48 hours' },
     { key: 'sauce', name: 'Pomodoro San Marzano', note: 'from the volcanic soil below Vesuvius' },
@@ -177,7 +243,7 @@ const en: Strings = {
     { key: 'salt', name: 'Sale di Trapani', note: 'hand-harvested sea salt' },
   ],
   booking: {
-    num: 'IV',
+    num: 'V',
     name: 'Il tavolo',
     title: ['A table', 'by the oven.'],
     lead: 'Tuesday to Sunday, from noon to 11 pm. Choose a day, a time and how many of you are coming.',
@@ -208,7 +274,7 @@ const en: Strings = {
   footer: {
     notice: 'Forno Nero is a fictional restaurant: a showcase of the AiStudioBudapest Ultra package.',
     agency: 'I want a website like this',
-    wip: 'Work in progress: the opening 3D scene and table booking work today; the story, menu, gallery, chef and contact sections arrive in the next steps.',
+    wip: 'Work in progress: the opening 3D scene, the fresh pasta and table booking work today; the story, menu, gallery and contact arrive in the next steps.',
     rights: 'Design and development: AiStudioBudapest',
   },
 }

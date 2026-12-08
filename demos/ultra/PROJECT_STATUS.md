@@ -1,7 +1,8 @@
 # Forno Nero — démo de la formule Ultra : état du projet
 
-> **À lire en premier à chaque reprise.** Le site n'est **pas terminé** : seule la première
-> étape (séquence d'accueil 3D + réservation) est faite. Mis à jour le 8 décembre 2026.
+> **À lire en premier à chaque reprise.** Le site n'est **pas terminé** : sont faits la
+> séquence d'accueil 3D (pizza), le chapitre des pâtes 3D et la réservation. Restent
+> l'histoire, le menu, la galerie et le contact. Mis à jour le 8 décembre 2026.
 
 ## Objectif
 
@@ -40,14 +41,17 @@ Détail complet : [`docs/direction-artistique.md`](docs/direction-artistique.md)
   variable) + **Jost** (texte). Aucune requête vers Google Fonts.
 - Lumière « Caravage » : clé chaude en haut à gauche, braise rasante, ombres douces.
 - Chapitres numérotés en chiffres romains (I Il fuoco, II La tavola anatomica, III Il
-  capolavoro, IV Il tavolo) : c'est une vraie séquence, d'où la numérotation et le rail.
+  capolavoro, IV La pasta, V Il tavolo) : c'est une vraie séquence, d'où la numérotation et
+  le rail. Numéros centralisés dans `CH` (`src/lib/chapters.ts`) : en ajoutant un chapitre,
+  changer `CH`, le rail (`Nav.tsx`) et les chiffres romains des textes (`strings.ts`).
 
 ## Technologies
 
 Vite 8, React 19, TypeScript 6, three 0.187, @react-three/fiber 9, @react-three/drei 10,
 GSAP 3.15 + ScrollTrigger (+ @gsap/react), Lenis 1.3 (souris uniquement),
-@fontsource-variable (Bodoni Moda, Jost). Aucune image : toute la pizza est générée en code
-(géométries et textures procédurales, bruit de Perlin).
+@fontsource-variable (Bodoni Moda, Jost). Aucune photo : la pizza et les quatre pâtes sont
+générées en code (géométries et textures procédurales, bruit de Perlin). Les seules images
+(`public/stills/`) sont des rendus de cette même scène, pour les machines sans carte graphique.
 
 ## Architecture
 
@@ -56,22 +60,27 @@ demos/ultra/
   index.html                 meta, noindex, police préchargée
   vercel.json                projet Vercel séparé (noindex, cache des assets)
   scripts/shoot.mjs          captures de contrôle à chaque étape (voir « Reprendre »)
+  scripts/render-stills.mjs  rend les images du niveau static depuis la vraie scène (?capture)
   docs/                      analyse de la référence, direction artistique
   src/
     App.tsx                  coque : niveau de rendu, préchargement, Lenis, chapitres
     lib/tier.ts              niveau de rendu full / lite / static (+ ?tier= pour tester)
     lib/seq.ts               état partagé de la séquence (écrit par le scroll, lu par la 3D)
     lib/smoothScroll.ts      Lenis (souris), scrollToTarget, blocage pendant le chargement
-    lib/chapters.ts          chapitre courant (rail, couleur de la barre du haut)
+    lib/chapters.ts          numéros des chapitres (CH), chapitre courant (rail, barre du haut)
     i18n/                    textes HU/EN (strings.ts) + contexte de langue
     components/              Preloader (arche qui se dessine), Nav + Rail, LabelsOverlay
                              (étiquettes HTML/SVG synchronisées sur la 3D), Cursor, Footer
     sections/Sequence.tsx    chapitres I à III + tous les ScrollTrigger de la séquence
-    sections/Booking.tsx     chapitre IV : réservation (formulaire réel, récapitulatif honnête)
+    sections/Pasta.tsx       chapitre IV : les 4 pâtes (défilement horizontal épinglé)
+    sections/Booking.tsx     chapitre V : réservation (formulaire réel, récapitulatif honnête)
     three/GLStage.tsx        canvas fixe transparent, lumières, environnement, qualité
     three/Pizza.tsx          la pizza : 7 couches, éclatement, tourbillon, pelle, lumières
     three/pizzaGeometry.ts   géométries (pâte, sauce, mozzarella, basilic, pelle…)
-    three/textures.ts        textures procédurales (pâte léopardée, sauce, basilic, bois)
+    three/Pasta.tsx          les 4 pâtes : présentation, rotation, lumières, entrée/sortie
+    three/pastaGeometry.ts   tagliatelle (nid), ravioli, orecchiette, rigatoni
+    three/clip.ts            plan de coupe « ligne d'écran » (la 3D s'arrête au bord d'une section)
+    three/textures.ts        textures procédurales (pâte léopardée, sauce, basilic, bois, pâtes)
     three/layout.ts          position/taille de la pizza par chapitre selon l'écran
     three/Embers.tsx         braises (particules, shader additif)
     styles/                  tokens, base, app
@@ -79,7 +88,9 @@ demos/ultra/
 
 Superposition : fonds des panneaux (flux normal) → canvas 3D fixe (z 1) → textes épinglés
 (z 2) → étiquettes (z 3) → rail (z 9) → barre du haut (z 10) → préchargement (z 100) →
-curseur (z 200). La 3D ne tourne que quand la séquence est à l'écran (IntersectionObserver).
+curseur (z 200). La 3D ne tourne que quand la séquence ou les pâtes sont à l'écran
+(IntersectionObserver). Pizza et pâtes partagent le même canvas ; chacune est coupée par un
+plan au bord de sa section (`three/clip.ts`) pour ne jamais déborder sur la section voisine.
 
 ## Fonctionnalités terminées
 
@@ -91,19 +102,25 @@ curseur (z 200). La 3D ne tourne que quand la séquence est à l'écran (Interse
   légende ; légende lisible par les lecteurs d'écran dans tous les cas.
 - Tourbillon de recomposition puis pose sur la pelle en bois (chapitre III) avec appel à
   réserver.
-- Réservation (chapitre IV) : date (aujourd'hui → +60 jours, fermé le lundi), créneaux (pas
+- Les pâtes (chapitre IV) : défilement horizontal épinglé, 4 pâtes fraîches en 3D
+  générées en code (tagliatelle en nid, ravioli à bord cranté, orecchiette, rigatoni
+  cannelés), chacune avec sa région et le plat de la carte où on la retrouve ; elles tournent
+  en entrant, suivent la souris, la lumière s'allume en entrant dans la section. Téléphone : la
+  pâte au-dessus du texte ; téléphone en paysage : texte compact à gauche.
+- Réservation (chapitre V) : date (aujourd'hui → +60 jours, fermé le lundi), créneaux (pas
   de créneau passé aujourd'hui), 1 à 8 couverts, nom, e-mail, erreurs claires,
   récapitulatif ; **dit honnêtement que c'est une démo et que rien n'a été envoyé**. Aucun
   faux bouton.
-- Barre du haut (logo, HU/EN, « Asztalfoglalás »), rail des chapitres I–IV cliquable, lien
+- Barre du haut (logo, HU/EN, « Asztalfoglalás »), rail des chapitres I–V cliquable, lien
   d'évitement, focus visible, pied de page (mention « restaurant fictif », lien vers
   l'agence).
 - Préchargement réel (polices → code 3D → première image rendue), minimum 1,1 s, filet de
   sécurité à 8 s.
 - Trois niveaux de rendu : full (ombres, braises, DPR 2), lite (téléphone/tablette, allégé),
-  static (sans WebGL ou rendu logiciel : pas de canvas ; à la place, 3 images fixes rendues
-  depuis cette même scène — `public/stills/`, faites par `scripts/render-stills.mjs` avec
-  `?capture` — chargées seulement dans ce cas ; légende visible).
+  static (sans WebGL ou rendu logiciel : pas de canvas ; à la place, 7 images fixes rendues
+  depuis cette même scène — 3 de la pizza, 4 des pâtes, `public/stills/`, faites par
+  `scripts/render-stills.mjs` avec `?capture` — chargées seulement dans ce cas ; légende
+  visible ; les pâtes sont alors listées l'une sous l'autre).
 - Mouvement réduit respecté (états fixes, pas de texte animé, pas de Lenis ni de curseur).
 - Mise en page vérifiée : ordinateur (1440×900, 1280×720), tablette (768×1024), téléphones
   (390×844, 320×640), téléphone en paysage (740×360, légende en colonne à gauche).
@@ -120,30 +137,35 @@ curseur (z 200). La 3D ne tourne que quand la séquence est à l'écran (Interse
    autre), atterrissage sur la pelle, braises.
 4. Lumière qui change avec les chapitres (sombre → papier → rouge), ombres adoucies.
 5. Curseur personnalisé discret (anneau, souris uniquement), défilement lissé Lenis.
+6. Les pâtes : la rangée défile à l'horizontale pendant que la page est épinglée, chaque pâte
+   fait un demi-tour en arrivant au centre, la lumière chaude monte à l'entrée de la section ;
+   compteur « 1 / 4 » et repères en bas.
 
 ## Reste à faire (dans l'ordre prévu)
 
 1. **Aperçu Vercel** : créer le projet séparé (Root Directory `demos/ultra`, framework Vite,
-   sans domaine personnalisé), envoyer le lien à l'utilisateur.
-2. **Notre histoire** (La storia) : section éditoriale courte.
-3. **Le forme della pasta** : défilement horizontal épinglé, 4 pâtes fraîches en 3D
-   (tagliatelle, ravioli, orecchiette, rigatoni).
-4. **La carta viva** : menu fonctionnel (pizzas, pâtes, antipasti, desserts ; prix et
-   allergènes de ce restaurant fictif).
-5. **Galerie** (déplaçable à l'inertie), **Le chef**, **Contact** (adresse fictive « Forno köz
-   1., 1061 Budapest », horaires, carte stylisée en SVG, pas de Google Maps intégré).
-6. Optimisation : le fichier 3D fait ~1 Mo (non compressé), surtout drei `Environment` →
+   sans domaine personnalisé), envoyer le lien à l'utilisateur (voir « Prochaine tâche »).
+2. **Notre histoire** (La storia) + **la cheffe** (Matilde Ferraro, montrée par ses mains et
+   son geste, pas de visage inventé) : section éditoriale courte.
+3. **La carta viva** : menu fonctionnel (pizzas, pâtes, antipasti, desserts ; prix et
+   allergènes de ce restaurant fictif). Les plats cités au chapitre des pâtes doivent y être.
+4. **Galerie** (déplaçable à l'inertie), **Contact** (adresse fictive « Forno köz 1., 1061
+   Budapest », horaires, carte stylisée en SVG, pas de Google Maps intégré, pas de téléphone).
+5. Optimisation : le fichier 3D fait ~1 Mo (non compressé), surtout drei `Environment` →
    n'importer que le nécessaire ; tests sur vrais navigateurs (Chrome, Firefox, Safari, vrai
    téléphone).
-7. Intégration dans la vitrine de l'agence (carte Ultra) : **seulement avec l'accord de
+6. Intégration dans la vitrine de l'agence (carte Ultra) : **seulement avec l'accord de
    l'utilisateur**.
 
 ## Bugs et limites connus
 
 - Niveau static sur téléphone tenu en largeur : images petites (rare : un téléphone a presque
   toujours une carte graphique).
-- Si la pizza change, relancer `node scripts/render-stills.mjs` (images du niveau static) et
-  reporter les dimensions affichées dans `sections/Sequence.tsx`.
+- Si la pizza ou une pâte change, relancer `node scripts/render-stills.mjs` (images du niveau
+  static) et reporter les dimensions affichées dans `sections/Sequence.tsx` (pizza) et
+  `STILL_SIZES` de `sections/Pasta.tsx` (pâtes).
+- Pâtes : le nid de tagliatelle ressemble un peu à une couronne (bord frangé), les
+  orecchiette à une petite coupe lisse ; crédibles mais à juger sur un vrai écran.
 - Chapitre III : en hauteur (téléphone, tablette), le manche de la pelle sort par le bord droit (`peelYaw` dans `layout.ts`) ; les images du niveau static gardent l’angle ordinateur.
 - Tests faits uniquement dans Chromium sans écran (rendu logiciel SwiftShader forcé avec
   `?tier=full`) : à refaire sur de vrais appareils.
@@ -154,10 +176,15 @@ curseur (z 200). La 3D ne tourne que quand la séquence est à l'écran (Interse
 
 ## Prochaine tâche précise
 
-Créer l'aperçu Vercel séparé (projet « forno-nero-ultra », Root Directory `demos/ultra`,
-framework Vite, branche `claude/project-thread-wur9y2`, aucun domaine personnalisé), vérifier
-la page en ligne, envoyer le lien à l'utilisateur. Ensuite : section « La storia » puis
-« Le forme della pasta ».
+**Aperçu en ligne bloqué (8/12)** : le connecteur Vercel de Claude répond 403 à la création
+d'un projet (pas le droit dans l'équipe ASB). Choix demandé à l'utilisateur : (1) PR qui ajoute
+seulement `demos/ultra` (+ exclusion dans le `vercel.json` racine), puis il crée lui-même le
+projet Vercel « forno-nero-ultra », Root Directory `demos/ultra`, comme pour pr09re55 ; (2) il
+donne le droit au connecteur et Claude crée le projet depuis la branche ; (3) plus tard.
+Ne pas contourner ce refus (pas d'autre outil, pas de navigateur).
+
+En attendant : section « La storia » (histoire + la cheffe), placée entre l'accueil 3D et
+les pâtes ou juste après les pâtes (à décider en voyant le rythme), puis « La carta viva ».
 
 ## Reprendre le travail
 

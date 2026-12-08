@@ -12,6 +12,7 @@ import { EVT_GL_CHUNK, EVT_INTRO, seq } from './lib/seq'
 import { initSmoothScroll, stopScroll } from './lib/smoothScroll'
 import { detectTier, finePointer, prefersReducedMotion } from './lib/tier'
 import { Booking } from './sections/Booking'
+import { Pasta } from './sections/Pasta'
 import { Sequence } from './sections/Sequence'
 
 gsap.registerPlugin(ScrollTrigger)
@@ -62,7 +63,7 @@ function Shell() {
         start: 'top 36px',
         end: 'bottom 36px',
         onToggle: (st) => {
-          if (st.isActive) setActiveChapter(Number(el.dataset.chapter), el.dataset.nav === 'dark' ? 'dark' : 'light')
+          if (st.isActive) setActiveChapter(Number(el.dataset.chapter), el.dataset.nav === 'dark' ? 'dark' : 'light', el.hasAttribute('data-nav-solid'))
         },
       }),
     )
@@ -83,6 +84,7 @@ function Shell() {
       {withGL && <LabelsOverlay />}
       <main id="main" tabIndex={-1}>
         <Sequence tier={tier} reduced={reduced} />
+        <Pasta tier={tier} reduced={reduced} />
         <Booking />
       </main>
       <Footer />
