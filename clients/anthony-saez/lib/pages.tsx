@@ -145,11 +145,12 @@ function Home({ lang }: { lang: Lang }) {
           <Reveal className="flex items-center gap-6"><h2 className="h-cap whitespace-nowrap">{h.areasTitle}</h2><span className="h-px flex-1 bg-bone/15" /></Reveal>
           <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {AREAS.map((area, i) => {
-              const it = d.areas.items.find(x => x.slug === area)!
+              const land = area === 'business'
+              const it = land ? { title: h.landCardTitle, short: h.landCardText } : d.areas.items.find(x => x.slug === area)!
               return (
                 <Reveal key={area} delay={i * 80}>
-                  <Link href={href(lang, `/services/${area}`)} className="proj-card group flex h-full min-h-[240px] flex-col justify-between border border-bone/10 p-6 sm:p-7">
-                    <div className="flex items-start justify-between"><span className="num-red text-[2.4rem]">0{i + 1}</span>{SERVICE_ONLY.includes(area) && <span className="badge">{d.services.inDevelopment}</span>}</div>
+                  <Link href={href(lang, land ? '/portfolio/landscapes' : `/services/${area}`)} className="proj-card group flex h-full min-h-[240px] flex-col justify-between border border-bone/10 p-6 sm:p-7">
+                    <div className="flex items-start justify-between"><span className="num-red text-[2.4rem]">0{i + 1}</span>{!land && SERVICE_ONLY.includes(area) && <span className="badge">{d.services.inDevelopment}</span>}</div>
                     <div><h3 className="font-display text-[1.6rem] leading-tight">{it.title}</h3><p className="mt-3 text-sm leading-relaxed text-stone">{it.short}</p><span className="proj-arrow mt-5 inline-block text-[11px] font-medium uppercase tracking-[0.2em] text-sand">{d.areas.explore} →</span></div>
                   </Link>
                 </Reveal>
