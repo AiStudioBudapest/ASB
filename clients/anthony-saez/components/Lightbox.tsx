@@ -46,7 +46,7 @@ export default function Gallery({ images, labels, variant = 'masonry', scrollLab
           </div>}
         </div>
       ) : (
-      <ul className={variant === 'masonry' ? 'columns-1 gap-3 sm:columns-2 lg:columns-3 [&>li]:mb-3' : variant === 'mosaic' ? 'mosaic' : 'grid gap-3 sm:grid-cols-2'}>
+      <ul className={variant === 'masonry' ? 'columns-2 gap-2 sm:gap-3 md:columns-3 [&>li]:mb-2 sm:[&>li]:mb-3' : variant === 'mosaic' ? 'mosaic' : 'grid gap-3 sm:grid-cols-2'}>
         {images.map((im, k) => (
           <li key={im.src + k} className={variant === 'mosaic' ? ((im.w || 1) >= (im.h || 1) ? 'mosaic-l' : 'mosaic-p') : 'break-inside-avoid'}>
             <button type="button" aria-label={`${labels.open}: ${im.alt}`} onClick={e => { opener.current = e.currentTarget; setI(k) }} className={`hover-zoom block w-full cursor-zoom-in overflow-hidden bg-anthracite${variant === 'mosaic' ? ' h-full' : ''}`}>
