@@ -27,3 +27,7 @@ jobs:
         run: |
           cd clients/anthony-saez && npm ci && npm run build && cd ../..
           node scripts/check-mobile.mjs --dir clients/anthony-saez/out
+      - name: Site client DYRA
+        run: |
+          cd clients/dyra && npm ci && npm run build && cd ../..
+          node scripts/check-mobile.mjs --dir clients/dyra/dist
