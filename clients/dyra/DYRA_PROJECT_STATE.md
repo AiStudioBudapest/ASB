@@ -125,11 +125,14 @@ visite (horaires, ouvert/fermé, carte au clic), FAQ (+ encart « Hívás / Inst
 - `[hidden]` écrasé par `display:flex` → règle globale `[hidden]{display:none!important}`.
 
 ## 11. Tâches restantes (dans l'ordre)
-1. `npm run build && npm run check:mobile` vert (tous formats).
-2. Re-tester au clic : onglets, flèches, « + », étlap (dialog), reco, FAQ, carte, menu mobile.
-3. Commit + push, aperçu à l'utilisateur (captures dans /mnt/project-files/dyra/apercu/) AVANT la
-   PR (règle du projet), puis PR après son feu vert.
-4. Ensuite (retours utilisateur) : photos HD + accord du client, infos légales, domaine.
+1. FAIT : build + `npm run check:mobile` vert (6 formats) ; tous les boutons testés au clic (OK).
+2. FAIT : commit + push (branche `claude/project-thread-0yubvn`), aperçu dans
+   /mnt/project-files/dyra/apercu/ envoyé à l'utilisateur le 9/12 vers 02 h (Budapest).
+3. EN ATTENTE : feu vert de l'utilisateur → ouvrir la PR (attribution, assignee, abonnement).
+4. Ensuite : photos HD + accord écrit de DYRA, infos légales (Impresszum), domaine, retrait noindex.
+5. Améliorable : bords du verre crénelés en 3D direct sur téléphone (antialias coupé sur petit
+   écran pour la fluidité) ; une framboise du hero s'enfonce dans le liquide.
 
 ## 12. Prochaine action exacte
-Lancer `npm run build && npm run check:mobile` dans `clients/dyra`, corriger, puis l'aperçu.
+Attendre la réponse de l'utilisateur sur l'aperçu. Si feu vert : ouvrir la PR. Si retouches :
+les faire sur la même branche, refaire l'aperçu.
