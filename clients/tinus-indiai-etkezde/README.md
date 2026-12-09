@@ -1,6 +1,6 @@
 # Tinu's Indiai étkezde — démo formule Presztízs
 
-Site statique à un seul fichier (`index.html`, HU/EN, 2 pages par ancre `#/` et `#/kapcsolat`), dérivé du modèle Presztízs. **Projet Vercel séparé** (Root Directory `clients/tinus-indiai-etkezde`, `noindex`). Aucun build.
+Site statique à un seul fichier (`index.html`, HU/EN, 2 pages par ancre `#/` et `#/kapcsolat`), style « food delivery » marine + orange (maquette fournie le 9/12), SANS animation (demande de l'utilisateur). **Projet Vercel séparé** (Root Directory `clients/tinus-indiai-etkezde`, `noindex`). Aucun build.
 
 Aperçu local : `npx serve clients/tinus-indiai-etkezde`.
 
