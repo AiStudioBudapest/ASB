@@ -127,7 +127,8 @@
     "existingNote": "Olyan projektek, amelyeket valóban elvégeztem.",
     "cat": {
       "real-estate": "Ingatlan és belső terek átalakítása",
-      "portraits": "Portrék és modellek"
+      "portraits": "Portrék és modellek",
+      "landscapes": "Tájképek"
     },
     "developTitle": "Fejlesztés alatt álló szolgáltatások",
     "developNote": "Olyan területek, amelyekhez értek, és amelyeket bővíteni szeretnék. Ezek szolgáltatások, nem elkészült projektek: a látható képek illusztrációk.",
@@ -400,22 +401,6 @@
     "contactText": "Nyitott vagyok új projektekre és együttműködésre. Meséljen az ingatlanáról, a portréjáról vagy a vállalkozásáról.",
     "contactLocation": "Helyszín",
     "contactForm": "Kapcsolatfelvételi űrlap",
-    "openForm": "Írjon nekem",
-    "gallery": {
-      "title": "Fotógaléria",
-      "aptTitle": "Belső terek",
-      "aptText": "Lakások és házak: nappalik, hálószobák, fürdőszobák, konyhák és épülő terek.",
-      "landTitle": "Tájképek",
-      "landText": "Naplementék, tó és égbolt.",
-      "hint": "Kattints egy fotóra a nagyításhoz",
-      "scroll": "Görgess →",
-      "prev": "Görgetés balra",
-      "next": "Görgetés jobbra",
-      "altApt": "Belső tér, {n}. fotó / {total}",
-      "altLand": "Tájkép, {n}. fotó / {total}",
-      "portTitle": "Portrék",
-      "portText": "Divat- és portréfotózások, színesben és fekete-fehérben.",
-      "altPort": "Portréfotó: {n} / {total}"
-    }
+    "openForm": "Írjon nekem"
   }
 }

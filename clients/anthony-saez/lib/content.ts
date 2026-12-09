@@ -10,7 +10,7 @@ export type Block = { text?: L; images?: Img[] }
 export type Project = {
   placeholder?: boolean
   slug: string
-  category: 'real-estate' | 'portraits'
+  category: 'real-estate' | 'portraits' | 'landscapes'
   featured?: boolean
   order?: number
   year?: string

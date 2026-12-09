@@ -92,6 +92,116 @@
         "fr": "Portrait rapproché d’une jeune femme aux cheveux cuivrés, la main dans les cheveux",
         "hu": "Közeli portré egy rézszínű hajú fiatal nőről, kezével a hajában"
       }
+    },
+    {
+      "src": "/portfolio/portraits/portrait-01.webp",
+      "width": 760,
+      "height": 1139,
+      "alt": {
+        "en": "Portrait 8 of 18",
+        "fr": "Portrait 8 sur 18",
+        "hu": "Portréfotó: 8 / 18"
+      }
+    },
+    {
+      "src": "/portfolio/portraits/portrait-02.webp",
+      "width": 760,
+      "height": 1139,
+      "alt": {
+        "en": "Portrait 9 of 18",
+        "fr": "Portrait 9 sur 18",
+        "hu": "Portréfotó: 9 / 18"
+      }
+    },
+    {
+      "src": "/portfolio/portraits/portrait-03.webp",
+      "width": 760,
+      "height": 1139,
+      "alt": {
+        "en": "Portrait 10 of 18",
+        "fr": "Portrait 10 sur 18",
+        "hu": "Portréfotó: 10 / 18"
+      }
+    },
+    {
+      "src": "/portfolio/portraits/portrait-04.webp",
+      "width": 760,
+      "height": 1139,
+      "alt": {
+        "en": "Portrait 11 of 18",
+        "fr": "Portrait 11 sur 18",
+        "hu": "Portréfotó: 11 / 18"
+      }
+    },
+    {
+      "src": "/portfolio/portraits/portrait-05.webp",
+      "width": 760,
+      "height": 1139,
+      "alt": {
+        "en": "Portrait 12 of 18",
+        "fr": "Portrait 12 sur 18",
+        "hu": "Portréfotó: 12 / 18"
+      }
+    },
+    {
+      "src": "/portfolio/portraits/portrait-06.webp",
+      "width": 760,
+      "height": 1139,
+      "alt": {
+        "en": "Portrait 13 of 18",
+        "fr": "Portrait 13 sur 18",
+        "hu": "Portréfotó: 13 / 18"
+      }
+    },
+    {
+      "src": "/portfolio/portraits/portrait-07.webp",
+      "width": 756,
+      "height": 1139,
+      "alt": {
+        "en": "Portrait 14 of 18",
+        "fr": "Portrait 14 sur 18",
+        "hu": "Portréfotó: 14 / 18"
+      }
+    },
+    {
+      "src": "/portfolio/portraits/portrait-08.webp",
+      "width": 759,
+      "height": 1139,
+      "alt": {
+        "en": "Portrait 15 of 18",
+        "fr": "Portrait 15 sur 18",
+        "hu": "Portréfotó: 15 / 18"
+      }
+    },
+    {
+      "src": "/portfolio/portraits/portrait-09.webp",
+      "width": 756,
+      "height": 1138,
+      "alt": {
+        "en": "Portrait 16 of 18",
+        "fr": "Portrait 16 sur 18",
+        "hu": "Portréfotó: 16 / 18"
+      }
+    },
+    {
+      "src": "/portfolio/portraits/portrait-10.webp",
+      "width": 758,
+      "height": 1139,
+      "alt": {
+        "en": "Portrait 17 of 18",
+        "fr": "Portrait 17 sur 18",
+        "hu": "Portréfotó: 17 / 18"
+      }
+    },
+    {
+      "src": "/portfolio/portraits/portrait-11.webp",
+      "width": 756,
+      "height": 1139,
+      "alt": {
+        "en": "Portrait 18 of 18",
+        "fr": "Portrait 18 sur 18",
+        "hu": "Portréfotó: 18 / 18"
+      }
     }
   ],
   "film": {

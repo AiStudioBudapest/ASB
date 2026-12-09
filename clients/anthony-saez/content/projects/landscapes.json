@@ -1,0 +1,311 @@
+{
+  "placeholder": false,
+  "slug": "landscapes",
+  "category": "landscapes",
+  "featured": false,
+  "order": 3,
+  "title": {
+    "en": "Landscapes",
+    "fr": "Paysages",
+    "hu": "Tájképek"
+  },
+  "summary": {
+    "en": "Sunsets, lakes and skies.",
+    "fr": "Couchers de soleil, lacs et ciels.",
+    "hu": "Naplementék, tavak és égbolt."
+  },
+  "intro": {
+    "en": "Sunsets, lakes and skies.",
+    "fr": "Couchers de soleil, lacs et ciels.",
+    "hu": "Naplementék, tavak és égbolt."
+  },
+  "scope": {
+    "en": [
+      "Photography"
+    ],
+    "fr": [
+      "Photographie"
+    ],
+    "hu": [
+      "Fotó"
+    ]
+  },
+  "cover": "/portfolio/landscape/landscape-01.webp",
+  "coverAlt": {
+    "en": "Sunset landscape",
+    "fr": "Paysage au coucher du soleil",
+    "hu": "Naplemente tájkép"
+  },
+  "gallery": [
+    {
+      "src": "/portfolio/landscape/landscape-01.webp",
+      "width": 1800,
+      "height": 1350,
+      "alt": {
+        "en": "Landscape photo 1 of 27",
+        "fr": "Photo de paysage 1 sur 27",
+        "hu": "Tájkép: 1 / 27"
+      }
+    },
+    {
+      "src": "/portfolio/landscape/landscape-02.webp",
+      "width": 1800,
+      "height": 1350,
+      "alt": {
+        "en": "Landscape photo 2 of 27",
+        "fr": "Photo de paysage 2 sur 27",
+        "hu": "Tájkép: 2 / 27"
+      }
+    },
+    {
+      "src": "/portfolio/landscape/landscape-03.webp",
+      "width": 1800,
+      "height": 1351,
+      "alt": {
+        "en": "Landscape photo 3 of 27",
+        "fr": "Photo de paysage 3 sur 27",
+        "hu": "Tájkép: 3 / 27"
+      }
+    },
+    {
+      "src": "/portfolio/landscape/landscape-04.webp",
+      "width": 901,
+      "height": 1600,
+      "alt": {
+        "en": "Landscape photo 4 of 27",
+        "fr": "Photo de paysage 4 sur 27",
+        "hu": "Tájkép: 4 / 27"
+      }
+    },
+    {
+      "src": "/portfolio/landscape/landscape-05.webp",
+      "width": 1350,
+      "height": 1800,
+      "alt": {
+        "en": "Landscape photo 5 of 27",
+        "fr": "Photo de paysage 5 sur 27",
+        "hu": "Tájkép: 5 / 27"
+      }
+    },
+    {
+      "src": "/portfolio/landscape/landscape-06.webp",
+      "width": 1286,
+      "height": 949,
+      "alt": {
+        "en": "Landscape photo 6 of 27",
+        "fr": "Photo de paysage 6 sur 27",
+        "hu": "Tájkép: 6 / 27"
+      }
+    },
+    {
+      "src": "/portfolio/landscape/landscape-07.webp",
+      "width": 1600,
+      "height": 901,
+      "alt": {
+        "en": "Landscape photo 7 of 27",
+        "fr": "Photo de paysage 7 sur 27",
+        "hu": "Tájkép: 7 / 27"
+      }
+    },
+    {
+      "src": "/portfolio/landscape/landscape-08.webp",
+      "width": 1600,
+      "height": 901,
+      "alt": {
+        "en": "Landscape photo 8 of 27",
+        "fr": "Photo de paysage 8 sur 27",
+        "hu": "Tájkép: 8 / 27"
+      }
+    },
+    {
+      "src": "/portfolio/landscape/landscape-09.webp",
+      "width": 1800,
+      "height": 1350,
+      "alt": {
+        "en": "Landscape photo 9 of 27",
+        "fr": "Photo de paysage 9 sur 27",
+        "hu": "Tájkép: 9 / 27"
+      }
+    },
+    {
+      "src": "/portfolio/landscape/landscape-10.webp",
+      "width": 1800,
+      "height": 1350,
+      "alt": {
+        "en": "Landscape photo 10 of 27",
+        "fr": "Photo de paysage 10 sur 27",
+        "hu": "Tájkép: 10 / 27"
+      }
+    },
+    {
+      "src": "/portfolio/landscape/landscape-11.webp",
+      "width": 1800,
+      "height": 1350,
+      "alt": {
+        "en": "Landscape photo 11 of 27",
+        "fr": "Photo de paysage 11 sur 27",
+        "hu": "Tájkép: 11 / 27"
+      }
+    },
+    {
+      "src": "/portfolio/landscape/landscape-12.webp",
+      "width": 1800,
+      "height": 1350,
+      "alt": {
+        "en": "Landscape photo 12 of 27",
+        "fr": "Photo de paysage 12 sur 27",
+        "hu": "Tájkép: 12 / 27"
+      }
+    },
+    {
+      "src": "/portfolio/landscape/landscape-13.webp",
+      "width": 1800,
+      "height": 1350,
+      "alt": {
+        "en": "Landscape photo 13 of 27",
+        "fr": "Photo de paysage 13 sur 27",
+        "hu": "Tájkép: 13 / 27"
+      }
+    },
+    {
+      "src": "/portfolio/landscape/landscape-14.webp",
+      "width": 1800,
+      "height": 1350,
+      "alt": {
+        "en": "Landscape photo 14 of 27",
+        "fr": "Photo de paysage 14 sur 27",
+        "hu": "Tájkép: 14 / 27"
+      }
+    },
+    {
+      "src": "/portfolio/landscape/landscape-15.webp",
+      "width": 1800,
+      "height": 1459,
+      "alt": {
+        "en": "Landscape photo 15 of 27",
+        "fr": "Photo de paysage 15 sur 27",
+        "hu": "Tájkép: 15 / 27"
+      }
+    },
+    {
+      "src": "/portfolio/landscape/landscape-16.webp",
+      "width": 1800,
+      "height": 1350,
+      "alt": {
+        "en": "Landscape photo 16 of 27",
+        "fr": "Photo de paysage 16 sur 27",
+        "hu": "Tájkép: 16 / 27"
+      }
+    },
+    {
+      "src": "/portfolio/landscape/landscape-17.webp",
+      "width": 1350,
+      "height": 1800,
+      "alt": {
+        "en": "Landscape photo 17 of 27",
+        "fr": "Photo de paysage 17 sur 27",
+        "hu": "Tájkép: 17 / 27"
+      }
+    },
+    {
+      "src": "/portfolio/landscape/landscape-18.webp",
+      "width": 1350,
+      "height": 1800,
+      "alt": {
+        "en": "Landscape photo 18 of 27",
+        "fr": "Photo de paysage 18 sur 27",
+        "hu": "Tájkép: 18 / 27"
+      }
+    },
+    {
+      "src": "/portfolio/landscape/landscape-19.webp",
+      "width": 1350,
+      "height": 1800,
+      "alt": {
+        "en": "Landscape photo 19 of 27",
+        "fr": "Photo de paysage 19 sur 27",
+        "hu": "Tájkép: 19 / 27"
+      }
+    },
+    {
+      "src": "/portfolio/landscape/landscape-20.webp",
+      "width": 1350,
+      "height": 1800,
+      "alt": {
+        "en": "Landscape photo 20 of 27",
+        "fr": "Photo de paysage 20 sur 27",
+        "hu": "Tájkép: 20 / 27"
+      }
+    },
+    {
+      "src": "/portfolio/landscape/landscape-21.webp",
+      "width": 576,
+      "height": 1024,
+      "alt": {
+        "en": "Landscape photo 21 of 27",
+        "fr": "Photo de paysage 21 sur 27",
+        "hu": "Tájkép: 21 / 27"
+      }
+    },
+    {
+      "src": "/portfolio/landscape/landscape-22.webp",
+      "width": 1086,
+      "height": 1448,
+      "alt": {
+        "en": "Landscape photo 22 of 27",
+        "fr": "Photo de paysage 22 sur 27",
+        "hu": "Tájkép: 22 / 27"
+      }
+    },
+    {
+      "src": "/portfolio/landscape/landscape-23.webp",
+      "width": 1024,
+      "height": 1024,
+      "alt": {
+        "en": "Landscape photo 23 of 27",
+        "fr": "Photo de paysage 23 sur 27",
+        "hu": "Tájkép: 23 / 27"
+      }
+    },
+    {
+      "src": "/portfolio/landscape/landscape-24.webp",
+      "width": 899,
+      "height": 1600,
+      "alt": {
+        "en": "Landscape photo 24 of 27",
+        "fr": "Photo de paysage 24 sur 27",
+        "hu": "Tájkép: 24 / 27"
+      }
+    },
+    {
+      "src": "/portfolio/landscape/landscape-25.webp",
+      "width": 1350,
+      "height": 1800,
+      "alt": {
+        "en": "Landscape photo 25 of 27",
+        "fr": "Photo de paysage 25 sur 27",
+        "hu": "Tájkép: 25 / 27"
+      }
+    },
+    {
+      "src": "/portfolio/landscape/landscape-26.webp",
+      "width": 623,
+      "height": 731,
+      "alt": {
+        "en": "Landscape photo 26 of 27",
+        "fr": "Photo de paysage 26 sur 27",
+        "hu": "Tájkép: 26 / 27"
+      }
+    },
+    {
+      "src": "/portfolio/landscape/landscape-27.webp",
+      "width": 1350,
+      "height": 1800,
+      "alt": {
+        "en": "Landscape photo 27 of 27",
+        "fr": "Photo de paysage 27 sur 27",
+        "hu": "Tájkép: 27 / 27"
+      }
+    }
+  ]
+}
