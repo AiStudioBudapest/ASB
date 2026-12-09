@@ -25,6 +25,9 @@ node scripts/render-stills.mjs   # (serveur dev lancé) régénère public/rende
 - `src/three/hero.ts` : scène 3D de l'accueil (coupe de Rose Elixir devant le mot DYRA). Chargée à
   part ; sans WebGL, sur machine sans accélération graphique ou en mode économie de données, l'image
   `public/renders/hero*.webp` reste affichée.
+- Écran de chargement (logo DYRA + barre fine, à chaque arrivée) : balisage `#loader` en haut
+  d'`index.html`, styles `.ld-*` dans `src/styles.css`, logique en tête de la partie 3D de
+  `src/main.ts` (durée 1,8 s mini, 6 s maxi). `?capture` le saute (scripts de rendu).
 - `src/three/kit.ts` : verres et boissons de la carte, modélisés en code (aucun fichier 3D).
 - `still.html` + `src/still.ts` : studio interne (dev seulement) pour les images des boissons.
 

@@ -317,13 +317,79 @@ function webglOk() {
   } catch { return false }
 }
 const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData
+// ── Écran de chargement ────────────────────────────────────────────────────────────────
+// Logo DYRA + barre fine qui avance avec les vraies étapes (polices, image d'accueil, 3D),
+// minimum 1,8 s pour laisser le logo se dessiner, maximum 6 s. Puis le rideau se lève et
+// l'accueil joue son entrée (textes, 3D).
+const loader = $('#loader')
+let markLoaded!: () => void
+const loaded = new Promise<void>((r) => (markLoaded = r))
+const steps: Promise<unknown>[] = []
+const bar = loader ? $('.ld-bar i', loader) : null
+let done = 0
+// La barre avance au rythme du temps (≈ 1,7 s) sans jamais dépasser ce qui est vraiment chargé.
+let barRaf = 0
+const progress = () => {
+  if (!bar || barRaf) return
+  const t0 = performance.now()
+  const step = () => {
+    const real = done / Math.max(1, steps.length)
+    const shown = Math.min(real, (performance.now() - t0) / 1700)
+    bar.style.setProperty('--p', shown.toFixed(4))
+    barRaf = shown < 1 && loader?.isConnected ? requestAnimationFrame(step) : 0
+  }
+  barRaf = requestAnimationFrame(step)
+}
+const track = (p: Promise<unknown>) => { steps.push(p.catch(() => {}).then(() => { done++ })) }
+if (!loader || !bar || root.classList.contains('is-loaded')) {
+  loader?.remove()
+  root.classList.add('is-loaded')
+  markLoaded()
+} else {
+  lenis?.stop()
+  // Le logo attend sa police (sinon il changerait de forme en pleine animation), 1 s au plus.
+  const font = Promise.race([document.fonts?.load('600 1em "Cormorant Garamond Variable"') ?? Promise.resolve(), new Promise((r) => setTimeout(r, 1000))])
+  font.then(() => requestAnimationFrame(() => requestAnimationFrame(() => { loader.classList.add('ld-go'); progress() })))
+  track(font)
+  track(document.fonts?.ready ?? Promise.resolve())
+  const heroImg = $<HTMLImageElement>('.hero-fallback img')
+  if (heroImg) track(heroImg.decode())
+  const t0 = performance.now()
+  const finish = () => {
+    if (root.classList.contains('is-loaded')) return
+    cancelAnimationFrame(barRaf)
+    bar.style.setProperty('--p', '1')
+    setTimeout(() => {
+      loader.classList.add('ld-out')
+      root.classList.add('is-loaded')
+      lenis?.start()
+      markLoaded()
+      setTimeout(() => loader.remove(), 1700)
+    }, 380)
+  }
+  // Les étapes peuvent s'ajouter (la 3D) jusqu'au prochain tour : on attend puis on compte.
+  setTimeout(() => {
+    const all = (): Promise<unknown> => { const n = steps.length; return Promise.all(steps).then(() => (steps.length > n ? all() : undefined)) }
+    all().then(() => setTimeout(finish, Math.max(0, 1800 - (performance.now() - t0))))
+  }, 0)
+  setTimeout(finish, 6000)
+}
+
 if (!reduced && !saveData && webglOk()) {
-  import('./three/hero').then(({ initHero }) => initHero(canvas, hero, { finePointer })).catch((e) => console.warn('3D indisponible', e))
+  let firstFrame!: () => void
+  if (!root.classList.contains('is-loaded')) {
+    // La première image 3D compte dans le chargement (2,5 s au plus : sinon l'image de repli suffit).
+    const shown = new Promise<void>((r) => (firstFrame = r))
+    track(Promise.race([shown, new Promise((r) => setTimeout(r, 2500))]))
+  }
+  import('./three/hero')
+    .then(({ initHero }) => initHero(canvas, hero, { finePointer, start: loaded, onFirstFrame: () => firstFrame?.() }))
+    .catch((e) => { console.warn('3D indisponible', e); firstFrame?.() })
 }
 
 // Entrée de l'accueil (textes).
 if (!reduced) {
-  gsap.from('.nav > *', { y: -20, opacity: 0, duration: 1, stagger: 0.08, ease: 'power3.out', delay: 0.15 })
+  loaded.then(() => gsap.from('.nav > *', { y: -20, opacity: 0, duration: 1, stagger: 0.08, ease: 'power3.out', delay: 0.35 }))
   // L'entrée de la pastille et des textes est en CSS (animation `rise`) : un from() GSAP sur
   // les mêmes éléments que le fondu au scroll se figeait sur son état de départ.
   // Au scroll, les éléments de l'accueil s'effacent doucement (valeurs de départ explicites).
