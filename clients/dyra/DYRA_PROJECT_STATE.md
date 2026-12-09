@@ -125,14 +125,28 @@ visite (horaires, ouvert/fermé, carte au clic), FAQ (+ encart « Hívás / Inst
 - `[hidden]` écrasé par `display:flex` → règle globale `[hidden]{display:none!important}`.
 
 ## 11. Tâches restantes (dans l'ordre)
-1. FAIT : build + `npm run check:mobile` vert (6 formats) ; tous les boutons testés au clic (OK).
-2. FAIT : commit + push (branche `claude/project-thread-0yubvn`), aperçu dans
-   /mnt/project-files/dyra/apercu/ envoyé à l'utilisateur le 9/12 vers 02 h (Budapest).
-3. EN ATTENTE : feu vert de l'utilisateur → ouvrir la PR (attribution, assignee, abonnement).
+1. FAIT : site complet, PR #121 fusionnée par l'utilisateur le 9/12 (01 h 51, Budapest).
+   L'utilisateur a créé lui-même le projet Vercel séparé (Root Directory `clients/dyra`).
+2. FAIT (9/12, branche `claude/project-thread-0yubvn` repartie de main) : écran de chargement
+   demandé par l'utilisateur (« on rentre, hop, le logo DYRA et un petit chargement esthétique »).
+   - Balisage `#loader` juste après `<body>` (index.html) + petit CSS/JS en ligne dans le `<head>` :
+     classe `js`, `?capture` → `is-loaded no-loader` (les scripts de rendu sautent l'écran),
+     filet de sécurité à 8 s. Sans JavaScript : jamais affiché.
+   - Styles `#loader`/`.ld-*` dans styles.css : nœud, lettres D-Y-R-A qui montent une par une,
+     « Kollagén Bár & Galéria », barre fine qui se remplit ; sortie = rideau qui se lève
+     (clip-path), `pointer-events:none` dès la sortie ; mouvement réduit = simple fondu.
+   - main.ts : la barre suit le temps (≈ 1,7 s) sans dépasser ce qui est vraiment chargé
+     (police, image du hero, première image 3D, max 2,5 s) ; durée mini 1,8 s, maxi 6 s ;
+     Lenis arrêté pendant l'écran ; promesse `loaded` → entrée du menu + animation du hero
+     (hero.ts : options `start` et `onFirstFrame`).
+   - Vérifié : ordinateur 1440×900 et téléphone 390×844 (vidéos dans
+     /mnt/project-files/dyra/apercu/chargement-*.mp4), check:mobile vert, tous les boutons OK,
+     `?capture` sans écran, mouvement réduit OK, aucune erreur JS.
+3. EN ATTENTE : feu vert de l'utilisateur sur l'aperçu → ouvrir une NOUVELLE PR.
 4. Ensuite : photos HD + accord écrit de DYRA, infos légales (Impresszum), domaine, retrait noindex.
 5. Améliorable : bords du verre crénelés en 3D direct sur téléphone (antialias coupé sur petit
    écran pour la fluidité) ; une framboise du hero s'enfonce dans le liquide.
 
 ## 12. Prochaine action exacte
-Attendre la réponse de l'utilisateur sur l'aperçu. Si feu vert : ouvrir la PR. Si retouches :
-les faire sur la même branche, refaire l'aperçu.
+Attendre le feu vert de l'utilisateur sur l'aperçu de l'écran de chargement, puis ouvrir la PR
+depuis `claude/project-thread-0yubvn`. Si retouches : les faire sur la même branche, refaire l'aperçu.

@@ -45,9 +45,39 @@
     </script>
     <style>
       html, body { margin: 0; background: #ecd3d8; color: #3d0b20; }
+      /* Écran de chargement : styles en ligne pour qu'il couvre la page dès le premier affichage. */
+      #loader { display: none; }
+      .js #loader {
+        position: fixed; inset: 0; z-index: 200; display: grid; place-items: center;
+        background: radial-gradient(120% 90% at 50% 38%, #fbeef0 0%, #f4d9de 55%, #ecc6ce 100%);
+        color: #5a0f2c; clip-path: inset(0 0 0 0);
+      }
+      .js #loader .ld-inner { visibility: hidden; }
+      .js #loader.ld-go .ld-inner { visibility: visible; }
     </style>
+    <script>
+      // Le site est piloté par JS : on l'indique tout de suite (l'écran de chargement s'affiche).
+      // ?capture (rendus automatiques) saute l'écran. Filet : s'il n'est pas retiré en 8 s, on l'enlève.
+      (function () {
+        var d = document.documentElement
+        d.classList.add('js')
+        if (/[?&]capture/.test(location.search)) d.classList.add('is-loaded', 'no-loader')
+        setTimeout(function () {
+          var l = document.getElementById('loader')
+          if (l) { d.classList.add('is-loaded'); l.remove() }
+        }, 8000)
+      })()
+    </script>
   </head>
   <body>
+    <div id="loader" role="status" aria-label="Betöltés…">
+      <div class="ld-inner">
+        <img class="ld-bow" src="/bow.svg" alt="" width="80" height="50" />
+        <p class="ld-word" aria-hidden="true"><span>D</span><span>Y</span><span>R</span><span>A</span></p>
+        <p class="ld-sub" aria-hidden="true">Kollagén Bár &amp; Galéria</p>
+        <div class="ld-bar" aria-hidden="true"><i></i></div>
+      </div>
+    </div>
     <a class="skip" href="#menu">Ugrás a tartalomhoz</a>
 
     <div class="page">

@@ -8,7 +8,13 @@ import {
   mangoGeometry, mangoMaterial, petalGeometry, petalMaterial, type Quality,
 } from './kit'
 
-interface Opts { finePointer: boolean }
+interface Opts {
+  finePointer: boolean
+  /** L'intro (mot qui monte, verre qui descend) démarre quand cette promesse est tenue. */
+  start?: Promise<void>
+  /** Appelé après la première image affichée. */
+  onFirstFrame?: () => void
+}
 
 const ease = (t: number) => 1 - Math.pow(1 - Math.min(1, Math.max(0, t)), 3)
 const clamp01 = (t: number) => Math.min(1, Math.max(0, t))
@@ -186,8 +192,9 @@ export async function initHero(canvas: HTMLCanvasElement, hero: HTMLElement, opt
   document.addEventListener('visibilitychange', () => { if (!document.hidden) loop() })
 
   // Horloge maison (THREE.Clock est déprécié) : temps écoulé + écart entre deux images.
-  let last = performance.now(), elapsed = 0
-  const tickClock = () => { const now = performance.now(); const d = (now - last) / 1000; last = now; elapsed += d; return d }
+  let last = performance.now(), elapsed = 0, introOn = !opts.start
+  opts.start?.then(() => { introOn = true })
+  const tickClock = () => { const now = performance.now(); const d = (now - last) / 1000; last = now; if (introOn) elapsed += d; return d }
   let started = false
   let running = false
   let frames = 0, fpsT = 0, checked = false
@@ -237,7 +244,7 @@ export async function initHero(canvas: HTMLCanvasElement, hero: HTMLElement, opt
     cam.position.x = look.x * 0.18
     renderer.render(scene, cam)
 
-    if (!started) { started = true; hero.classList.add('gl-on') }
+    if (!started) { started = true; hero.classList.add('gl-on'); opts.onFirstFrame?.() }
     // Qualité adaptative : si la machine peine les 2 premières secondes, on baisse la résolution.
     if (!checked) {
       frames++; fpsT += dt

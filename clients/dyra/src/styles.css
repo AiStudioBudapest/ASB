@@ -150,11 +150,44 @@ em { font-family: var(--display); font-style: italic; font-weight: 500; letter-s
 .hero-sub { font-size: 0.86rem; color: var(--muted); }
 .scroll-cue { position: absolute; z-index: 4; left: 50%; bottom: 16px; width: 26px; height: 42px; border-radius: 20px; border: 1.5px solid rgba(90, 15, 44, 0.35); transform: translateX(-50%); }
 .scroll-cue span { position: absolute; left: 50%; top: 8px; width: 3px; height: 8px; border-radius: 3px; background: var(--wine); transform: translateX(-50%); animation: cue 1.8s var(--ease) infinite; }
+.js:not(.is-loaded) .hero-chip, .js:not(.is-loaded) .hero-copy > * { opacity: 0; }
 @media (prefers-reduced-motion: no-preference) {
-  .js .hero-chip, .js .hero-copy > * { animation: rise 1.1s var(--ease) 0.5s backwards; }
-  .js .hero-copy > :nth-child(2) { animation-delay: 0.58s; }
-  .js .hero-copy > :nth-child(3) { animation-delay: 0.66s; }
-  .js .hero-chip { animation-delay: 0.74s; }
+  .js.is-loaded .hero-chip, .js.is-loaded .hero-copy > * { animation: rise 1.1s var(--ease) 0.5s backwards; }
+  .js.is-loaded .hero-copy > :nth-child(2) { animation-delay: 0.58s; }
+  .js.is-loaded .hero-copy > :nth-child(3) { animation-delay: 0.66s; }
+  .js.is-loaded .hero-chip { animation-delay: 0.74s; }
+}
+
+/* ── Écran de chargement ──────────────────────────────────────────────────────────── */
+.no-loader #loader { display: none !important; }
+#loader { transition: clip-path 1.15s cubic-bezier(0.77, 0, 0.18, 1) 0.32s; }
+.ld-inner { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+.ld-bow { width: 58px; height: auto; opacity: 0; transform: translateY(10px) scale(0.85) rotate(-8deg); transition: opacity 0.9s var(--ease), transform 1.2s var(--ease); }
+.ld-word {
+  display: flex; overflow: hidden; padding: 0 0.1em 0.04em; margin: 2px 0 0;
+  font-family: var(--display); font-weight: 600; font-size: clamp(3.6rem, 10vw, 7rem); line-height: 1; letter-spacing: 0.16em;
+  padding-left: 0.26em; /* compense l'espacement après la dernière lettre */
+}
+.ld-word span {
+  display: block; transform: translateY(105%);
+  background: linear-gradient(180deg, #8e2453, #c25a85 70%, #e9a8bd); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+  transition: transform 1s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.ld-word span:nth-child(2) { transition-delay: 0.08s; }
+.ld-word span:nth-child(3) { transition-delay: 0.16s; }
+.ld-word span:nth-child(4) { transition-delay: 0.24s; }
+.ld-sub { font-size: 0.7rem; letter-spacing: 0.34em; text-transform: uppercase; color: var(--wine-2); padding-left: 0.34em; opacity: 0; transition: opacity 0.9s var(--ease) 0.45s; }
+.ld-bar { width: 150px; height: 1px; margin-top: 18px; background: rgba(90, 15, 44, 0.16); overflow: hidden; opacity: 0; transition: opacity 0.6s var(--ease) 0.6s; }
+.ld-bar i { display: block; height: 100%; background: var(--wine); transform: scaleX(var(--p, 0)); transform-origin: left; }
+#loader.ld-go .ld-bow { opacity: 1; transform: none; }
+#loader.ld-go .ld-word span { transform: none; }
+#loader.ld-go .ld-sub, #loader.ld-go .ld-bar { opacity: 1; }
+/* Sortie : le logo s'élève, puis le rideau se lève sur l'accueil. */
+#loader.ld-out { clip-path: inset(0 0 100% 0); pointer-events: none; }
+#loader.ld-out .ld-inner { transform: translateY(-28px); opacity: 0; transition: transform 0.9s var(--ease), opacity 0.6s var(--ease); }
+@media (prefers-reduced-motion: reduce) {
+  #loader, #loader * { transition: opacity 0.4s !important; transform: none !important; }
+  #loader.ld-out { clip-path: none; opacity: 0; }
 }
 @keyframes rise { from { opacity: 0; translate: 0 30px; } }
 @keyframes cue { 0% { opacity: 0; transform: translate(-50%, 0); } 30% { opacity: 1; } 100% { opacity: 0; transform: translate(-50%, 14px); } }
