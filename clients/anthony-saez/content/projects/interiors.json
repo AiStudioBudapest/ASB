@@ -30,7 +30,7 @@
       "Fotó"
     ]
   },
-  "cover": "/images/projects/interiors-1.jpg",
+  "cover": "/portfolio/appartment/appartment-10.webp",
   "coverAlt": {
     "en": "Bright living room with a kitchen, tall windows and globe pendant lights",
     "fr": "Séjour lumineux avec cuisine, hautes fenêtres et suspensions globes",
@@ -38,53 +38,13 @@
   },
   "gallery": [
     {
-      "src": "/images/projects/interiors-1.jpg",
-      "alt": {
-        "en": "Bright living room with a kitchen, tall windows and globe pendant lights",
-        "fr": "Séjour lumineux avec cuisine, hautes fenêtres et suspensions globes",
-        "hu": "Világos nappali konyhával, magas ablakokkal és gömb függőlámpákkal"
-      }
-    },
-    {
-      "src": "/images/projects/interiors-2.jpg",
-      "alt": {
-        "en": "Living room with a cream sofa, herringbone parquet and a green artwork",
-        "fr": "Salon avec canapé crème, parquet à chevrons et tableau vert",
-        "hu": "Nappali krémszínű kanapéval, halszálkás parkettával és zöld festménnyel"
-      }
-    },
-    {
-      "src": "/images/projects/interiors-3.jpg",
-      "alt": {
-        "en": "Bedroom with moulded wall panels, a crystal chandelier and dark parquet",
-        "fr": "Chambre avec boiseries murales, lustre en cristal et parquet sombre",
-        "hu": "Hálószoba faliburkolattal, kristálycsillárral és sötét parkettával"
-      }
-    },
-    {
-      "src": "/images/projects/interiors-4.jpg",
-      "alt": {
-        "en": "Living room with large glass doors opening onto a terrace, and a grey sofa",
-        "fr": "Salon avec grandes baies vitrées sur une terrasse et canapé gris",
-        "hu": "Nappali nagy üvegajtókkal a teraszra és szürke kanapéval"
-      }
-    },
-    {
-      "src": "/images/projects/interiors-5.jpg",
-      "alt": {
-        "en": "Loft apartment with a mezzanine, a light staircase and a ring chandelier",
-        "fr": "Appartement en mezzanine avec escalier clair et lustre en anneaux",
-        "hu": "Galériás lakás világos lépcsővel és gyűrű alakú csillárral"
-      }
-    },
-    {
       "src": "/portfolio/appartment/appartment-01.webp",
       "width": 1800,
       "height": 1350,
       "alt": {
-        "en": "Interior photo 6 of 49",
-        "fr": "Photo d’intérieur 6 sur 49",
-        "hu": "Belső tér fotó: 6 / 49"
+        "en": "Interior photo 1 of 44",
+        "fr": "Photo d’intérieur 1 sur 44",
+        "hu": "Belső tér fotó: 1 / 44"
       }
     },
     {
@@ -92,9 +52,9 @@
       "width": 1350,
       "height": 1800,
       "alt": {
-        "en": "Interior photo 7 of 49",
-        "fr": "Photo d’intérieur 7 sur 49",
-        "hu": "Belső tér fotó: 7 / 49"
+        "en": "Interior photo 2 of 44",
+        "fr": "Photo d’intérieur 2 sur 44",
+        "hu": "Belső tér fotó: 2 / 44"
       }
     },
     {
@@ -102,9 +62,9 @@
       "width": 1350,
       "height": 1800,
       "alt": {
-        "en": "Interior photo 8 of 49",
-        "fr": "Photo d’intérieur 8 sur 49",
-        "hu": "Belső tér fotó: 8 / 49"
+        "en": "Interior photo 3 of 44",
+        "fr": "Photo d’intérieur 3 sur 44",
+        "hu": "Belső tér fotó: 3 / 44"
       }
     },
     {
@@ -112,9 +72,9 @@
       "width": 1800,
       "height": 1350,
       "alt": {
-        "en": "Interior photo 9 of 49",
-        "fr": "Photo d’intérieur 9 sur 49",
-        "hu": "Belső tér fotó: 9 / 49"
+        "en": "Interior photo 4 of 44",
+        "fr": "Photo d’intérieur 4 sur 44",
+        "hu": "Belső tér fotó: 4 / 44"
       }
     },
     {
@@ -122,9 +82,9 @@
       "width": 1800,
       "height": 1350,
       "alt": {
-        "en": "Interior photo 10 of 49",
-        "fr": "Photo d’intérieur 10 sur 49",
-        "hu": "Belső tér fotó: 10 / 49"
+        "en": "Interior photo 5 of 44",
+        "fr": "Photo d’intérieur 5 sur 44",
+        "hu": "Belső tér fotó: 5 / 44"
       }
     },
     {
@@ -132,9 +92,9 @@
       "width": 1800,
       "height": 1197,
       "alt": {
-        "en": "Interior photo 11 of 49",
-        "fr": "Photo d’intérieur 11 sur 49",
-        "hu": "Belső tér fotó: 11 / 49"
+        "en": "Interior photo 6 of 44",
+        "fr": "Photo d’intérieur 6 sur 44",
+        "hu": "Belső tér fotó: 6 / 44"
       }
     },
     {
@@ -142,9 +102,9 @@
       "width": 1350,
       "height": 1800,
       "alt": {
-        "en": "Interior photo 12 of 49",
-        "fr": "Photo d’intérieur 12 sur 49",
-        "hu": "Belső tér fotó: 12 / 49"
+        "en": "Interior photo 7 of 44",
+        "fr": "Photo d’intérieur 7 sur 44",
+        "hu": "Belső tér fotó: 7 / 44"
       }
     },
     {
@@ -152,9 +112,9 @@
       "width": 1800,
       "height": 1350,
       "alt": {
-        "en": "Interior photo 13 of 49",
-        "fr": "Photo d’intérieur 13 sur 49",
-        "hu": "Belső tér fotó: 13 / 49"
+        "en": "Interior photo 8 of 44",
+        "fr": "Photo d’intérieur 8 sur 44",
+        "hu": "Belső tér fotó: 8 / 44"
       }
     },
     {
@@ -162,9 +122,9 @@
       "width": 1800,
       "height": 1350,
       "alt": {
-        "en": "Interior photo 14 of 49",
-        "fr": "Photo d’intérieur 14 sur 49",
-        "hu": "Belső tér fotó: 14 / 49"
+        "en": "Interior photo 9 of 44",
+        "fr": "Photo d’intérieur 9 sur 44",
+        "hu": "Belső tér fotó: 9 / 44"
       }
     },
     {
@@ -172,9 +132,9 @@
       "width": 1800,
       "height": 1350,
       "alt": {
-        "en": "Interior photo 15 of 49",
-        "fr": "Photo d’intérieur 15 sur 49",
-        "hu": "Belső tér fotó: 15 / 49"
+        "en": "Interior photo 10 of 44",
+        "fr": "Photo d’intérieur 10 sur 44",
+        "hu": "Belső tér fotó: 10 / 44"
       }
     },
     {
@@ -182,9 +142,9 @@
       "width": 1800,
       "height": 1350,
       "alt": {
-        "en": "Interior photo 16 of 49",
-        "fr": "Photo d’intérieur 16 sur 49",
-        "hu": "Belső tér fotó: 16 / 49"
+        "en": "Interior photo 11 of 44",
+        "fr": "Photo d’intérieur 11 sur 44",
+        "hu": "Belső tér fotó: 11 / 44"
       }
     },
     {
@@ -192,9 +152,9 @@
       "width": 1350,
       "height": 1800,
       "alt": {
-        "en": "Interior photo 17 of 49",
-        "fr": "Photo d’intérieur 17 sur 49",
-        "hu": "Belső tér fotó: 17 / 49"
+        "en": "Interior photo 12 of 44",
+        "fr": "Photo d’intérieur 12 sur 44",
+        "hu": "Belső tér fotó: 12 / 44"
       }
     },
     {
@@ -202,9 +162,9 @@
       "width": 1800,
       "height": 1350,
       "alt": {
-        "en": "Interior photo 18 of 49",
-        "fr": "Photo d’intérieur 18 sur 49",
-        "hu": "Belső tér fotó: 18 / 49"
+        "en": "Interior photo 13 of 44",
+        "fr": "Photo d’intérieur 13 sur 44",
+        "hu": "Belső tér fotó: 13 / 44"
       }
     },
     {
@@ -212,9 +172,9 @@
       "width": 1800,
       "height": 1350,
       "alt": {
-        "en": "Interior photo 19 of 49",
-        "fr": "Photo d’intérieur 19 sur 49",
-        "hu": "Belső tér fotó: 19 / 49"
+        "en": "Interior photo 14 of 44",
+        "fr": "Photo d’intérieur 14 sur 44",
+        "hu": "Belső tér fotó: 14 / 44"
       }
     },
     {
@@ -222,9 +182,9 @@
       "width": 1800,
       "height": 1350,
       "alt": {
-        "en": "Interior photo 20 of 49",
-        "fr": "Photo d’intérieur 20 sur 49",
-        "hu": "Belső tér fotó: 20 / 49"
+        "en": "Interior photo 15 of 44",
+        "fr": "Photo d’intérieur 15 sur 44",
+        "hu": "Belső tér fotó: 15 / 44"
       }
     },
     {
@@ -232,9 +192,9 @@
       "width": 1800,
       "height": 1350,
       "alt": {
-        "en": "Interior photo 21 of 49",
-        "fr": "Photo d’intérieur 21 sur 49",
-        "hu": "Belső tér fotó: 21 / 49"
+        "en": "Interior photo 16 of 44",
+        "fr": "Photo d’intérieur 16 sur 44",
+        "hu": "Belső tér fotó: 16 / 44"
       }
     },
     {
@@ -242,9 +202,9 @@
       "width": 1800,
       "height": 1350,
       "alt": {
-        "en": "Interior photo 22 of 49",
-        "fr": "Photo d’intérieur 22 sur 49",
-        "hu": "Belső tér fotó: 22 / 49"
+        "en": "Interior photo 17 of 44",
+        "fr": "Photo d’intérieur 17 sur 44",
+        "hu": "Belső tér fotó: 17 / 44"
       }
     },
     {
@@ -252,9 +212,9 @@
       "width": 1800,
       "height": 1350,
       "alt": {
-        "en": "Interior photo 23 of 49",
-        "fr": "Photo d’intérieur 23 sur 49",
-        "hu": "Belső tér fotó: 23 / 49"
+        "en": "Interior photo 18 of 44",
+        "fr": "Photo d’intérieur 18 sur 44",
+        "hu": "Belső tér fotó: 18 / 44"
       }
     },
     {
@@ -262,9 +222,9 @@
       "width": 1800,
       "height": 1350,
       "alt": {
-        "en": "Interior photo 24 of 49",
-        "fr": "Photo d’intérieur 24 sur 49",
-        "hu": "Belső tér fotó: 24 / 49"
+        "en": "Interior photo 19 of 44",
+        "fr": "Photo d’intérieur 19 sur 44",
+        "hu": "Belső tér fotó: 19 / 44"
       }
     },
     {
@@ -272,9 +232,9 @@
       "width": 1800,
       "height": 1350,
       "alt": {
-        "en": "Interior photo 25 of 49",
-        "fr": "Photo d’intérieur 25 sur 49",
-        "hu": "Belső tér fotó: 25 / 49"
+        "en": "Interior photo 20 of 44",
+        "fr": "Photo d’intérieur 20 sur 44",
+        "hu": "Belső tér fotó: 20 / 44"
       }
     },
     {
@@ -282,9 +242,9 @@
       "width": 1350,
       "height": 1800,
       "alt": {
-        "en": "Interior photo 26 of 49",
-        "fr": "Photo d’intérieur 26 sur 49",
-        "hu": "Belső tér fotó: 26 / 49"
+        "en": "Interior photo 21 of 44",
+        "fr": "Photo d’intérieur 21 sur 44",
+        "hu": "Belső tér fotó: 21 / 44"
       }
     },
     {
@@ -292,9 +252,9 @@
       "width": 1350,
       "height": 1800,
       "alt": {
-        "en": "Interior photo 27 of 49",
-        "fr": "Photo d’intérieur 27 sur 49",
-        "hu": "Belső tér fotó: 27 / 49"
+        "en": "Interior photo 22 of 44",
+        "fr": "Photo d’intérieur 22 sur 44",
+        "hu": "Belső tér fotó: 22 / 44"
       }
     },
     {
@@ -302,9 +262,9 @@
       "width": 1800,
       "height": 1350,
       "alt": {
-        "en": "Interior photo 28 of 49",
-        "fr": "Photo d’intérieur 28 sur 49",
-        "hu": "Belső tér fotó: 28 / 49"
+        "en": "Interior photo 23 of 44",
+        "fr": "Photo d’intérieur 23 sur 44",
+        "hu": "Belső tér fotó: 23 / 44"
       }
     },
     {
@@ -312,9 +272,9 @@
       "width": 1350,
       "height": 1800,
       "alt": {
-        "en": "Interior photo 29 of 49",
-        "fr": "Photo d’intérieur 29 sur 49",
-        "hu": "Belső tér fotó: 29 / 49"
+        "en": "Interior photo 24 of 44",
+        "fr": "Photo d’intérieur 24 sur 44",
+        "hu": "Belső tér fotó: 24 / 44"
       }
     },
     {
@@ -322,9 +282,9 @@
       "width": 1800,
       "height": 1350,
       "alt": {
-        "en": "Interior photo 30 of 49",
-        "fr": "Photo d’intérieur 30 sur 49",
-        "hu": "Belső tér fotó: 30 / 49"
+        "en": "Interior photo 25 of 44",
+        "fr": "Photo d’intérieur 25 sur 44",
+        "hu": "Belső tér fotó: 25 / 44"
       }
     },
     {
@@ -332,9 +292,9 @@
       "width": 1800,
       "height": 1350,
       "alt": {
-        "en": "Interior photo 31 of 49",
-        "fr": "Photo d’intérieur 31 sur 49",
-        "hu": "Belső tér fotó: 31 / 49"
+        "en": "Interior photo 26 of 44",
+        "fr": "Photo d’intérieur 26 sur 44",
+        "hu": "Belső tér fotó: 26 / 44"
       }
     },
     {
@@ -342,9 +302,9 @@
       "width": 1350,
       "height": 1800,
       "alt": {
-        "en": "Interior photo 32 of 49",
-        "fr": "Photo d’intérieur 32 sur 49",
-        "hu": "Belső tér fotó: 32 / 49"
+        "en": "Interior photo 27 of 44",
+        "fr": "Photo d’intérieur 27 sur 44",
+        "hu": "Belső tér fotó: 27 / 44"
       }
     },
     {
@@ -352,9 +312,9 @@
       "width": 1350,
       "height": 1800,
       "alt": {
-        "en": "Interior photo 33 of 49",
-        "fr": "Photo d’intérieur 33 sur 49",
-        "hu": "Belső tér fotó: 33 / 49"
+        "en": "Interior photo 28 of 44",
+        "fr": "Photo d’intérieur 28 sur 44",
+        "hu": "Belső tér fotó: 28 / 44"
       }
     },
     {
@@ -362,9 +322,9 @@
       "width": 1350,
       "height": 1800,
       "alt": {
-        "en": "Interior photo 34 of 49",
-        "fr": "Photo d’intérieur 34 sur 49",
-        "hu": "Belső tér fotó: 34 / 49"
+        "en": "Interior photo 29 of 44",
+        "fr": "Photo d’intérieur 29 sur 44",
+        "hu": "Belső tér fotó: 29 / 44"
       }
     },
     {
@@ -372,9 +332,9 @@
       "width": 1350,
       "height": 1800,
       "alt": {
-        "en": "Interior photo 35 of 49",
-        "fr": "Photo d’intérieur 35 sur 49",
-        "hu": "Belső tér fotó: 35 / 49"
+        "en": "Interior photo 30 of 44",
+        "fr": "Photo d’intérieur 30 sur 44",
+        "hu": "Belső tér fotó: 30 / 44"
       }
     },
     {
@@ -382,9 +342,9 @@
       "width": 1350,
       "height": 1800,
       "alt": {
-        "en": "Interior photo 36 of 49",
-        "fr": "Photo d’intérieur 36 sur 49",
-        "hu": "Belső tér fotó: 36 / 49"
+        "en": "Interior photo 31 of 44",
+        "fr": "Photo d’intérieur 31 sur 44",
+        "hu": "Belső tér fotó: 31 / 44"
       }
     },
     {
@@ -392,9 +352,9 @@
       "width": 1350,
       "height": 1800,
       "alt": {
-        "en": "Interior photo 37 of 49",
-        "fr": "Photo d’intérieur 37 sur 49",
-        "hu": "Belső tér fotó: 37 / 49"
+        "en": "Interior photo 32 of 44",
+        "fr": "Photo d’intérieur 32 sur 44",
+        "hu": "Belső tér fotó: 32 / 44"
       }
     },
     {
@@ -402,9 +362,9 @@
       "width": 1350,
       "height": 1800,
       "alt": {
-        "en": "Interior photo 38 of 49",
-        "fr": "Photo d’intérieur 38 sur 49",
-        "hu": "Belső tér fotó: 38 / 49"
+        "en": "Interior photo 33 of 44",
+        "fr": "Photo d’intérieur 33 sur 44",
+        "hu": "Belső tér fotó: 33 / 44"
       }
     },
     {
@@ -412,9 +372,9 @@
       "width": 1800,
       "height": 1350,
       "alt": {
-        "en": "Interior photo 39 of 49",
-        "fr": "Photo d’intérieur 39 sur 49",
-        "hu": "Belső tér fotó: 39 / 49"
+        "en": "Interior photo 34 of 44",
+        "fr": "Photo d’intérieur 34 sur 44",
+        "hu": "Belső tér fotó: 34 / 44"
       }
     },
     {
@@ -422,9 +382,9 @@
       "width": 1350,
       "height": 1800,
       "alt": {
-        "en": "Interior photo 40 of 49",
-        "fr": "Photo d’intérieur 40 sur 49",
-        "hu": "Belső tér fotó: 40 / 49"
+        "en": "Interior photo 35 of 44",
+        "fr": "Photo d’intérieur 35 sur 44",
+        "hu": "Belső tér fotó: 35 / 44"
       }
     },
     {
@@ -432,9 +392,9 @@
       "width": 1800,
       "height": 1350,
       "alt": {
-        "en": "Interior photo 41 of 49",
-        "fr": "Photo d’intérieur 41 sur 49",
-        "hu": "Belső tér fotó: 41 / 49"
+        "en": "Interior photo 36 of 44",
+        "fr": "Photo d’intérieur 36 sur 44",
+        "hu": "Belső tér fotó: 36 / 44"
       }
     },
     {
@@ -442,9 +402,9 @@
       "width": 1800,
       "height": 1350,
       "alt": {
-        "en": "Interior photo 42 of 49",
-        "fr": "Photo d’intérieur 42 sur 49",
-        "hu": "Belső tér fotó: 42 / 49"
+        "en": "Interior photo 37 of 44",
+        "fr": "Photo d’intérieur 37 sur 44",
+        "hu": "Belső tér fotó: 37 / 44"
       }
     },
     {
@@ -452,9 +412,9 @@
       "width": 1800,
       "height": 1350,
       "alt": {
-        "en": "Interior photo 43 of 49",
-        "fr": "Photo d’intérieur 43 sur 49",
-        "hu": "Belső tér fotó: 43 / 49"
+        "en": "Interior photo 38 of 44",
+        "fr": "Photo d’intérieur 38 sur 44",
+        "hu": "Belső tér fotó: 38 / 44"
       }
     },
     {
@@ -462,9 +422,9 @@
       "width": 1800,
       "height": 1350,
       "alt": {
-        "en": "Interior photo 44 of 49",
-        "fr": "Photo d’intérieur 44 sur 49",
-        "hu": "Belső tér fotó: 44 / 49"
+        "en": "Interior photo 39 of 44",
+        "fr": "Photo d’intérieur 39 sur 44",
+        "hu": "Belső tér fotó: 39 / 44"
       }
     },
     {
@@ -472,9 +432,9 @@
       "width": 1800,
       "height": 1350,
       "alt": {
-        "en": "Interior photo 45 of 49",
-        "fr": "Photo d’intérieur 45 sur 49",
-        "hu": "Belső tér fotó: 45 / 49"
+        "en": "Interior photo 40 of 44",
+        "fr": "Photo d’intérieur 40 sur 44",
+        "hu": "Belső tér fotó: 40 / 44"
       }
     },
     {
@@ -482,9 +442,9 @@
       "width": 1800,
       "height": 1350,
       "alt": {
-        "en": "Interior photo 46 of 49",
-        "fr": "Photo d’intérieur 46 sur 49",
-        "hu": "Belső tér fotó: 46 / 49"
+        "en": "Interior photo 41 of 44",
+        "fr": "Photo d’intérieur 41 sur 44",
+        "hu": "Belső tér fotó: 41 / 44"
       }
     },
     {
@@ -492,9 +452,9 @@
       "width": 1350,
       "height": 1800,
       "alt": {
-        "en": "Interior photo 47 of 49",
-        "fr": "Photo d’intérieur 47 sur 49",
-        "hu": "Belső tér fotó: 47 / 49"
+        "en": "Interior photo 42 of 44",
+        "fr": "Photo d’intérieur 42 sur 44",
+        "hu": "Belső tér fotó: 42 / 44"
       }
     },
     {
@@ -502,9 +462,9 @@
       "width": 1800,
       "height": 1350,
       "alt": {
-        "en": "Interior photo 48 of 49",
-        "fr": "Photo d’intérieur 48 sur 49",
-        "hu": "Belső tér fotó: 48 / 49"
+        "en": "Interior photo 43 of 44",
+        "fr": "Photo d’intérieur 43 sur 44",
+        "hu": "Belső tér fotó: 43 / 44"
       }
     },
     {
@@ -512,9 +472,9 @@
       "width": 1800,
       "height": 1350,
       "alt": {
-        "en": "Interior photo 49 of 49",
-        "fr": "Photo d’intérieur 49 sur 49",
-        "hu": "Belső tér fotó: 49 / 49"
+        "en": "Interior photo 44 of 44",
+        "fr": "Photo d’intérieur 44 sur 44",
+        "hu": "Belső tér fotó: 44 / 44"
       }
     }
   ],
