@@ -650,10 +650,12 @@ section.band .about p{padding:calc(26*var(--u)) calc(32*var(--u));border:1px sol
   color:var(--cyan);background:var(--cyan-soft);border:1px solid rgba(127,233,222,.35);
   border-radius:calc(14*var(--u));padding:calc(9*var(--u)) calc(16*var(--u));margin:0 0 calc(24*var(--u));}
 .pricing-card .maint-rate{font-size:calc(14.5*var(--u));font-weight:600;letter-spacing:.015em;}
-/* Ultra: "coming soon" tier. Same card shape as the others (no height change); a gradient tag replaces any order button. */
-.pricing-card.soon{border-color:rgba(168,85,247,.5);background:linear-gradient(180deg,rgba(99,102,241,.14),rgba(252,211,77,.05)),rgba(6,8,16,.82);}
-.pricing-card .soon-tag{align-self:flex-start;margin:calc(14*var(--u)) 0 0;padding:calc(5*var(--u)) calc(12*var(--u));border-radius:999px;font-size:calc(11.5*var(--u));font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#fff;background:linear-gradient(90deg,#6366f1,#a855f7);}
-.pricing-card.soon .price{margin-top:calc(10*var(--u));}
+/* Ultra: same card shape as the others (no height change); a gradient link to the live demo (/ultra/) sits under the title. */
+.pricing-card.ultra{border-color:rgba(168,85,247,.5);background:linear-gradient(180deg,rgba(99,102,241,.14),rgba(252,211,77,.05)),rgba(6,8,16,.82);}
+.pricing-card .ultra-tag{align-self:flex-start;margin:calc(14*var(--u)) 0 0;padding:calc(6*var(--u)) calc(14*var(--u));border-radius:calc(16*var(--u));font-size:calc(12.5*var(--u));font-weight:600;line-height:1.25;letter-spacing:.02em;text-decoration:none;color:#fff;background:linear-gradient(90deg,#6366f1,#a855f7);}
+.pricing-card .ultra-tag:focus-visible{outline:2px solid var(--cyan);outline-offset:3px;}
+@media (hover:hover){.pricing-card .ultra-tag:hover{filter:brightness(1.12);}}
+.pricing-card.ultra .price{margin-top:calc(10*var(--u));}
 .pricing-card .maint-note{font-size:calc(12.5*var(--u));font-weight:500;letter-spacing:.01em;opacity:.82;}
 /* "Online shop" condition: full-width gold banner right under the three tiers. It used to sit inside the Premium card,
    which made the two other cards stretch to the same height. Gold + cart on purpose: the photographer add-on below
@@ -746,7 +748,7 @@ section.band .about p{padding:calc(26*var(--u)) calc(32*var(--u));border:1px sol
   .pricing-card ul{gap:calc(8*var(--u));}
   .pricing-card li{font-size:calc(12.5*var(--u));padding-left:calc(15*var(--u));overflow-wrap:anywhere;}
   .pricing-card li::before{width:7px;height:7px;}
-  .pricing-card .soon-tag{font-size:calc(9.5*var(--u));letter-spacing:.08em;padding:calc(4*var(--u)) calc(8*var(--u));}
+  .pricing-card .ultra-tag{font-size:calc(11*var(--u));padding:calc(5*var(--u)) calc(10*var(--u));}
 }
 
 @media (max-width:360px){.pricing-card .price{font-size:calc(17.5*var(--u));}.pricing-card{padding:calc(14*var(--u)) calc(9*var(--u));}}
@@ -1396,9 +1398,9 @@ html.soft-gl *,html.soft-gl *::before,html.soft-gl *::after{backdrop-filter:none
         <li>Egyedi dizájn és animációk</li>
       </ul>
     </div>
-    <div class="pricing-card band-reveal soon">
+    <div class="pricing-card band-reveal ultra">
       <h3>Ultra</h3>
-      <span class="soon-tag" data-i18n="ultraSoon">Hamarosan elérhető</span>
+      <a class="ultra-tag" href="/ultra/" data-i18n="detailOpenDemo">Élő demó megnyitása ↗</a>
       <div class="price">999&nbsp;900&nbsp;Ft</div>
       <p class="maint" id="pricingUltraMaint"><span class="maint-rate">+ 69&nbsp;990&nbsp;Ft/hó karbantartás</span><span class="maint-note">az indulástól</span></p>
       <ul id="pricingUltraList">
@@ -1760,7 +1762,6 @@ hu:{
   pricingEsszMaint:{rate:'+\u00a014\u00a0990\u00a0Ft/hó karbantartás', note:'az indulástól'},
   pricingPresztMaint:{rate:'+\u00a019\u00a0990\u00a0Ft/hó karbantartás', note:'(1 hét ingyenes)'},
   pricingPremMaint:{rate:'+\u00a034\u00a0990\u00a0Ft/hó karbantartás', note:'(2 hét ingyenes)'},
-  ultraSoon:"Hamarosan elérhető",
   pricingUltraFeatures:["Minden, ami a Prémiumban","Valós idejű 3D jelenetek és termékmegjelenítés","Filmszerű, előre renderelt 3D animációk","Fejlett görgetés- és mozgóanimációk","Videók és videós hátterek","Webshop integráció","Többnyelvű weboldal","Fejlett SEO és sebességoptimalizálás","Egyedi funkciók az igényeid szerint","Elsőbbségi támogatás"],
   pricingUltraMaint:{rate:"+\u00a069\u00a0990\u00a0Ft/hó karbantartás", note:"az indulástól"},
   chooseQ:"Ki vagy te?", chooseHint:"Kattints az egyikre az ajánlatok megtekintéséhez", tabBiz:"Vállalkozás / Egyéni vállalkozó", tabBizSub:"Üzlet, szolgáltatás, szabadúszó", tabClubs:"Sportklub", tabClubsSub:"Egyesület, csapat, edzőterem", tabsAria:"Csomagtípus",
@@ -1878,7 +1879,6 @@ en:{
   pricingEsszMaint:{rate:'+\u00a014,990\u00a0Ft/month maintenance', note:'from launch'},
   pricingPresztMaint:{rate:'+\u00a019,990\u00a0Ft/month maintenance', note:'(1 week free)'},
   pricingPremMaint:{rate:'+\u00a034,990\u00a0Ft/month maintenance', note:'(2 weeks free)'},
-  ultraSoon:"Coming soon",
   pricingUltraFeatures:["Everything in Premium","Real-time 3D scenes and 3D product display","Cinematic pre-rendered 3D animations","Advanced scroll and motion animations","Videos and video backgrounds","Online shop integration","Multilingual website","Advanced SEO and speed optimisation","Custom features tailored to your needs","Priority support"],
   pricingUltraMaint:{rate:"+\u00a069,990\u00a0Ft/month maintenance", note:"from launch"},
   chooseQ:"Who are you?", chooseHint:"Tap one of the two to see the offers", tabBiz:"Business / Self-employed", tabBizSub:"Shop, service, freelancer", tabClubs:"Sports club", tabClubsSub:"Club, team, gym", tabsAria:"Plan type",
@@ -1996,7 +1996,6 @@ fr:{
   pricingEsszMaint:{rate:'+\u00a014\u00a0990\u00a0Ft/mois d\'entretien', note:'dès le lancement'},
   pricingPresztMaint:{rate:'+\u00a019\u00a0990\u00a0Ft/mois d\'entretien', note:'(1 semaine offerte)'},
   pricingPremMaint:{rate:'+\u00a034\u00a0990\u00a0Ft/mois d\'entretien', note:'(2 semaines offertes)'},
-  ultraSoon:"Bientôt disponible",
   pricingUltraFeatures:["Tout ce qu'il y a dans Premium","Scènes 3D en temps réel et produits en 3D","Animations 3D cinématiques pré-calculées","Animations avancées au défilement et en mouvement","Vidéos et arrière-plans vidéo","Boutique en ligne intégrée","Site multilingue","SEO avancé et optimisation de la vitesse","Fonctionnalités sur mesure selon vos besoins","Support prioritaire"],
   pricingUltraMaint:{rate:"+\u00a069\u00a0990\u00a0Ft/mois d'entretien", note:"dès le lancement"},
   chooseQ:"Vous êtes…", chooseHint:"Cliquez sur l’un des deux pour voir les offres", tabBiz:"Entreprise / Indépendant", tabBizSub:"Commerce, service, freelance", tabClubs:"Club sportif", tabClubsSub:"Club, équipe, salle de sport", tabsAria:"Type de formule",
@@ -2114,7 +2113,6 @@ es:{
   pricingEsszMaint:{rate:'+\u00a014\u00a0990\u00a0Ft/mes de mantenimiento', note:'desde el lanzamiento'},
   pricingPresztMaint:{rate:'+\u00a019\u00a0990\u00a0Ft/mes de mantenimiento', note:'(1 semana gratis)'},
   pricingPremMaint:{rate:'+\u00a034\u00a0990\u00a0Ft/mes de mantenimiento', note:'(2 semanas gratis)'},
-  ultraSoon:"Próximamente",
   pricingUltraFeatures:["Todo lo de Premium","Escenas 3D en tiempo real y productos en 3D","Animaciones 3D cinematográficas prerrenderizadas","Animaciones avanzadas de scroll y movimiento","Vídeos y fondos de vídeo","Tienda en línea integrada","Sitio web multilingüe","SEO avanzado y optimización de la velocidad","Funciones a medida según tus necesidades","Soporte prioritario"],
   pricingUltraMaint:{rate:"+\u00a069\u00a0990\u00a0Ft/mes de mantenimiento", note:"desde el lanzamiento"},
   chooseQ:"¿Quién eres?", chooseHint:"Pulsa una de las dos opciones para ver las ofertas", tabBiz:"Empresa / Autónomo", tabBizSub:"Negocio, servicio, freelance", tabClubs:"Club deportivo", tabClubsSub:"Club, equipo, gimnasio", tabsAria:"Tipo de plan",
@@ -2232,7 +2230,6 @@ de:{
   pricingEsszMaint:{rate:'+\u00a014.990\u00a0Ft/Monat Wartung', note:'ab dem Start'},
   pricingPresztMaint:{rate:'+\u00a019.990\u00a0Ft/Monat Wartung', note:'(1 Woche kostenlos)'},
   pricingPremMaint:{rate:'+\u00a034.990\u00a0Ft/Monat Wartung', note:'(2 Wochen kostenlos)'},
-  ultraSoon:"Demnächst verfügbar",
   pricingUltraFeatures:["Alles aus Premium","Echtzeit-3D-Szenen und 3D-Produktdarstellung","Filmreife, vorgerenderte 3D-Animationen","Fortgeschrittene Scroll- und Bewegungsanimationen","Videos und Videohintergründe","Integrierter Onlineshop","Mehrsprachige Website","Fortgeschrittenes SEO und Geschwindigkeitsoptimierung","Individuelle Funktionen nach deinem Bedarf","Priorisierter Support"],
   pricingUltraMaint:{rate:"+\u00a069.990\u00a0Ft/Monat Wartung", note:"ab dem Start"},
   chooseQ:"Wer sind Sie?", chooseHint:"Tippen Sie auf eine der beiden Optionen, um die Angebote zu sehen", tabBiz:"Unternehmen / Selbstständig", tabBizSub:"Geschäft, Dienstleistung, Freiberufler", tabClubs:"Sportverein", tabClubsSub:"Verein, Team, Fitnessstudio", tabsAria:"Pakettyp",
@@ -2351,7 +2348,6 @@ ru:{
   pricingEsszMaint:{rate:'+ 14 990 Ft/мес. поддержка', note:'с момента запуска'},
   pricingPresztMaint:{rate:'+ 19 990 Ft/мес. поддержка', note:'(1 неделя бесплатно)'},
   pricingPremMaint:{rate:'+ 34 990 Ft/мес. поддержка', note:'(2 недели бесплатно)'},
-  ultraSoon:"Скоро в продаже",
   pricingUltraFeatures:["Всё из «Премиума»","3D-сцены в реальном времени и 3D-показ товаров","Кинематографичные предрассчитанные 3D-анимации","Продвинутые анимации прокрутки и движения","Видео и видеофоны","Встроенный интернет-магазин","Многоязычный сайт","Продвинутое SEO и оптимизация скорости","Индивидуальные функции под ваши задачи","Приоритетная поддержка"],
   pricingUltraMaint:{rate:"+ 69 990 Ft/мес. поддержка", note:"с момента запуска"},
   chooseQ:"Кто вы?", chooseHint:"Нажмите на один из вариантов, чтобы увидеть предложения", tabBiz:"Компания / ИП", tabBizSub:"Магазин, услуги, фрилансер", tabClubs:"Спортивный клуб", tabClubsSub:"Клуб, команда, спортзал", tabsAria:"Тип пакета",

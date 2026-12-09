@@ -1,6 +1,11 @@
 {
-  "ignoreCommand": "git diff --quiet HEAD^ HEAD -- . ':(exclude)clients' ':(exclude)docs' ':(exclude)render' ':(exclude)demos' ':(exclude).github' ':(exclude)*.md'",
+  "ignoreCommand": "git diff --quiet HEAD^ HEAD -- . ':(exclude)clients' ':(exclude)docs' ':(exclude)render' ':(exclude).github' ':(exclude)*.md'",
   "redirects": [
+    {
+      "source": "/ultra",
+      "destination": "/ultra/",
+      "permanent": false
+    },
     {
       "source": "/index.html",
       "destination": "/premium/",
@@ -16,6 +21,16 @@
     {
       "source": "/",
       "destination": "/alexstudio/index.html"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/ultra/(.*)",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }]
+    },
+    {
+      "source": "/ultra/assets/(.*)",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
     }
   ]
 }
