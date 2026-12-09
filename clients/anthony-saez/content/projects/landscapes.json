@@ -2,7 +2,7 @@
   "placeholder": false,
   "slug": "landscapes",
   "category": "landscapes",
-  "featured": false,
+  "featured": true,
   "order": 3,
   "title": {
     "en": "Landscapes",
