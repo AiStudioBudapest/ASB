@@ -400,6 +400,22 @@
     "contactText": "Je suis ouvert à de nouveaux projets et collaborations. Parlez-moi de votre bien, de votre portrait ou de votre activité.",
     "contactLocation": "Lieu",
     "contactForm": "Formulaire de contact",
-    "openForm": "Écrivez-moi"
+    "openForm": "Écrivez-moi",
+    "gallery": {
+      "title": "Galerie photo",
+      "aptTitle": "Intérieurs",
+      "aptText": "Appartements et maisons : salons, chambres, salles de bain, cuisines et chantiers.",
+      "landTitle": "Paysages",
+      "landText": "Couchers de soleil, lac et ciels.",
+      "hint": "Cliquez sur une photo pour l'agrandir",
+      "scroll": "Faites défiler →",
+      "prev": "Défiler vers la gauche",
+      "next": "Défiler vers la droite",
+      "altApt": "Photo d'intérieur {n} sur {total}",
+      "altLand": "Photo de paysage {n} sur {total}",
+      "portTitle": "Portraits",
+      "portText": "Séances mode et portrait, en couleur et en noir et blanc.",
+      "altPort": "Portrait {n} sur {total}"
+    }
   }
 }

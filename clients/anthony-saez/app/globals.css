@@ -110,3 +110,23 @@ html.lenis, html.lenis body { height: auto; }
 .step:last-child::before { display: none; }
 .step-dot { position: absolute; left: 0; top: 0; display: grid; place-items: center; width: 36px; height: 36px; border: 1px solid #e1262d; border-radius: 9999px; color: #e1262d; font-size: 12px; font-weight: 600; background: #080606; }
 .quote-panel { background: linear-gradient(160deg, #7d0a12 0%, #4a060b 55%, #2a0306 100%); }
+
+/* ---------- Galerie photo : mosaïque (intérieurs) + bande horizontale (paysages) ---------- */
+.mosaic{--g:10px;--cols:2;display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:var(--g);grid-auto-flow:dense;container-type:inline-size;
+  grid-auto-rows:calc((((100cqw - (var(--cols) - 1)*var(--g))/var(--cols))*4/3 - var(--g))/2)}
+@supports not (width:1cqw){.mosaic{grid-auto-rows:120px}}
+@media (min-width:820px){.mosaic{--cols:4}}
+.mosaic>li{min-width:0;min-height:0}
+.mosaic-l{grid-column:span 2;grid-row:span 2}
+.mosaic-p{grid-row:span 2}
+.strip-wrap{position:relative}
+.strip{display:flex;gap:10px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;padding-bottom:14px;scrollbar-width:thin;scrollbar-color:rgba(225,38,45,.7) transparent}
+.strip-item{flex:0 0 auto;height:clamp(240px,52vh,520px);scroll-snap-align:start}
+.strip-btns{display:none}
+@media (hover:hover) and (min-width:820px){
+  .strip-btns{display:flex;gap:8px;justify-content:flex-end;margin-top:10px}
+  .strip-btns button{min-height:44px;min-width:44px;border:1px solid rgba(255,255,255,.25);color:#f1ede6;font-size:18px;transition:background .2s,color .2s}
+  .strip-btns button:hover{background:#e1262d;color:#fff;border-color:#e1262d}
+}
+.strip-item{max-width:84vw}
+.strip-item img{min-width:100%;object-fit:cover}

@@ -5,7 +5,7 @@ export type GImg = { src: string; alt: string; w?: number; h?: number }
 type Labels = { close: string; prev: string; next: string; counter: string; open: string }
 
 /** Grille de photos (colonnes « maçonnerie ») avec visionneuse plein écran : flèches, Échap, balayage. */
-export default function Gallery({ images, labels, variant = 'masonry' }: { images: GImg[]; labels: Labels; variant?: 'masonry' | 'row' }) {
+export default function Gallery({ images, labels, variant = 'masonry', scrollLabels }: { images: GImg[]; labels: Labels; variant?: 'masonry' | 'row' | 'mosaic' | 'strip'; scrollLabels?: { prev: string; next: string } }) {
   const [i, setI] = useState<number | null>(null)
   const closeRef = useRef<HTMLButtonElement>(null)
   const opener = useRef<HTMLElement | null>(null)
@@ -23,19 +23,40 @@ export default function Gallery({ images, labels, variant = 'masonry' }: { image
   }, [i, go, close])
 
   const touch = useRef(0)
+  const stripRef = useRef<HTMLUListElement>(null)
+  const scrollStrip = (d: number) => { const el = stripRef.current; if (el) el.scrollBy({ left: d * el.clientWidth * 0.8, behavior: 'smooth' }) }
   const cur = i === null ? null : images[i]
   return (
     <>
-      <ul className={variant === 'masonry' ? 'columns-1 gap-3 sm:columns-2 lg:columns-3 [&>li]:mb-3' : 'grid gap-3 sm:grid-cols-2'}>
+      {variant === 'strip' ? (
+        <div className="strip-wrap">
+          <ul ref={stripRef} className="strip" tabIndex={0}>
+            {images.map((im, k) => (
+              <li key={im.src + k} className="strip-item">
+                <button type="button" aria-label={`${labels.open}: ${im.alt}`} onClick={e => { opener.current = e.currentTarget; setI(k) }} className="hover-zoom block h-full cursor-zoom-in overflow-hidden bg-anthracite">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={im.src} alt={im.alt} width={im.w || 1600} height={im.h || 1000} loading="lazy" decoding="async" className="h-full w-auto max-w-none" />
+                </button>
+              </li>
+            ))}
+          </ul>
+          {scrollLabels && <div className="strip-btns">
+            <button type="button" aria-label={scrollLabels.prev} onClick={() => scrollStrip(-1)}>←</button>
+            <button type="button" aria-label={scrollLabels.next} onClick={() => scrollStrip(1)}>→</button>
+          </div>}
+        </div>
+      ) : (
+      <ul className={variant === 'masonry' ? 'columns-1 gap-3 sm:columns-2 lg:columns-3 [&>li]:mb-3' : variant === 'mosaic' ? 'mosaic' : 'grid gap-3 sm:grid-cols-2'}>
         {images.map((im, k) => (
-          <li key={im.src + k} className="break-inside-avoid">
-            <button type="button" aria-label={`${labels.open}: ${im.alt}`} onClick={e => { opener.current = e.currentTarget; setI(k) }} className="hover-zoom block w-full cursor-zoom-in overflow-hidden bg-anthracite">
+          <li key={im.src + k} className={variant === 'mosaic' ? ((im.w || 1) >= (im.h || 1) ? 'mosaic-l' : 'mosaic-p') : 'break-inside-avoid'}>
+            <button type="button" aria-label={`${labels.open}: ${im.alt}`} onClick={e => { opener.current = e.currentTarget; setI(k) }} className={`hover-zoom block w-full cursor-zoom-in overflow-hidden bg-anthracite${variant === 'mosaic' ? ' h-full' : ''}`}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={im.src} alt={im.alt} width={im.w || 1600} height={im.h || 1000} loading="lazy" decoding="async" className="h-auto w-full" />
+              <img src={im.src} alt={im.alt} width={im.w || 1600} height={im.h || 1000} loading="lazy" decoding="async" className={variant === 'mosaic' ? 'h-full w-full object-cover' : 'h-auto w-full'} />
             </button>
           </li>
         ))}
       </ul>
+      )}
       {cur && (
         <div role="dialog" aria-modal="true" aria-label={cur.alt} className="fixed inset-0 z-[100] flex flex-col bg-ink/95"
           onTouchStart={e => { touch.current = e.touches[0].clientX }}
