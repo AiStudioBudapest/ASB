@@ -349,6 +349,8 @@ const html = `<!doctype html>
 <script>try{history.scrollRestoration='manual'}catch(e){}if(location.hash){try{history.replaceState(history.state,'',location.pathname+location.search)}catch(e){}}scrollTo(0,0)</script>
 <script>document.documentElement.setAttribute('data-l','hu');document.documentElement.lang='hu';try{localStorage.removeItem('pm_lang')}catch(e){}</script>
 <style>${css}</style>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
+<script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
 ${jungle}
