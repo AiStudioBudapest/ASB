@@ -30,61 +30,13 @@
       "Fotó"
     ]
   },
-  "cover": "/images/projects/portraits-1.jpg",
+  "cover": "/portfolio/portraits/portrait-10.webp",
   "coverAlt": {
     "en": "Portrait of a young woman with copper hair, colour",
     "fr": "Portrait d’une jeune femme aux cheveux cuivrés, en couleur",
     "hu": "Rézszínű hajú fiatal nő portréja, színes"
   },
   "gallery": [
-    {
-      "src": "/images/projects/portraits-1.jpg",
-      "alt": {
-        "en": "Portrait of a young woman with copper hair, colour",
-        "fr": "Portrait d’une jeune femme aux cheveux cuivrés, en couleur",
-        "hu": "Rézszínű hajú fiatal nő portréja, színes"
-      }
-    },
-    {
-      "src": "/images/projects/portraits-2.jpg",
-      "alt": {
-        "en": "Portrait of a man in a dark suit, colour",
-        "fr": "Portrait d’un homme en costume sombre, en couleur",
-        "hu": "Sötét öltönyös férfi portréja, színes"
-      }
-    },
-    {
-      "src": "/images/projects/portraits-3.jpg",
-      "alt": {
-        "en": "Black and white portrait of a young woman, hand in her hair",
-        "fr": "Portrait noir et blanc d’une jeune femme, la main dans les cheveux",
-        "hu": "Fekete-fehér portré egy fiatal nőről, kezével a hajában"
-      }
-    },
-    {
-      "src": "/images/projects/portraits-4.jpg",
-      "alt": {
-        "en": "Close portrait of a man in a dark suit, colour",
-        "fr": "Portrait rapproché d’un homme en costume sombre, en couleur",
-        "hu": "Közeli portré sötét öltönyös férfiról, színes"
-      }
-    },
-    {
-      "src": "/images/projects/portraits-5.jpg",
-      "alt": {
-        "en": "Black and white portrait of a young woman, frontal",
-        "fr": "Portrait noir et blanc d’une jeune femme, de face",
-        "hu": "Fekete-fehér portré egy fiatal nőről, szemből"
-      }
-    },
-    {
-      "src": "/images/projects/portraits-6.jpg",
-      "alt": {
-        "en": "Black and white portrait of a man in a white shirt and tie",
-        "fr": "Portrait noir et blanc d’un homme en chemise blanche et cravate",
-        "hu": "Fekete-fehér portré fehér ingben és nyakkendőben álló férfiról"
-      }
-    },
     {
       "src": "/images/projects/portraits-7.jpg",
       "alt": {
@@ -98,9 +50,9 @@
       "width": 760,
       "height": 1139,
       "alt": {
-        "en": "Portrait 8 of 18",
-        "fr": "Portrait 8 sur 18",
-        "hu": "Portréfotó: 8 / 18"
+        "en": "Portrait 2 of 12",
+        "fr": "Portrait 2 sur 12",
+        "hu": "Portréfotó: 2 / 12"
       }
     },
     {
@@ -108,9 +60,9 @@
       "width": 760,
       "height": 1139,
       "alt": {
-        "en": "Portrait 9 of 18",
-        "fr": "Portrait 9 sur 18",
-        "hu": "Portréfotó: 9 / 18"
+        "en": "Portrait 3 of 12",
+        "fr": "Portrait 3 sur 12",
+        "hu": "Portréfotó: 3 / 12"
       }
     },
     {
@@ -118,9 +70,9 @@
       "width": 760,
       "height": 1139,
       "alt": {
-        "en": "Portrait 10 of 18",
-        "fr": "Portrait 10 sur 18",
-        "hu": "Portréfotó: 10 / 18"
+        "en": "Portrait 4 of 12",
+        "fr": "Portrait 4 sur 12",
+        "hu": "Portréfotó: 4 / 12"
       }
     },
     {
@@ -128,9 +80,9 @@
       "width": 760,
       "height": 1139,
       "alt": {
-        "en": "Portrait 11 of 18",
-        "fr": "Portrait 11 sur 18",
-        "hu": "Portréfotó: 11 / 18"
+        "en": "Portrait 5 of 12",
+        "fr": "Portrait 5 sur 12",
+        "hu": "Portréfotó: 5 / 12"
       }
     },
     {
@@ -138,9 +90,9 @@
       "width": 760,
       "height": 1139,
       "alt": {
-        "en": "Portrait 12 of 18",
-        "fr": "Portrait 12 sur 18",
-        "hu": "Portréfotó: 12 / 18"
+        "en": "Portrait 6 of 12",
+        "fr": "Portrait 6 sur 12",
+        "hu": "Portréfotó: 6 / 12"
       }
     },
     {
@@ -148,9 +100,9 @@
       "width": 760,
       "height": 1139,
       "alt": {
-        "en": "Portrait 13 of 18",
-        "fr": "Portrait 13 sur 18",
-        "hu": "Portréfotó: 13 / 18"
+        "en": "Portrait 7 of 12",
+        "fr": "Portrait 7 sur 12",
+        "hu": "Portréfotó: 7 / 12"
       }
     },
     {
@@ -158,9 +110,9 @@
       "width": 756,
       "height": 1139,
       "alt": {
-        "en": "Portrait 14 of 18",
-        "fr": "Portrait 14 sur 18",
-        "hu": "Portréfotó: 14 / 18"
+        "en": "Portrait 8 of 12",
+        "fr": "Portrait 8 sur 12",
+        "hu": "Portréfotó: 8 / 12"
       }
     },
     {
@@ -168,9 +120,9 @@
       "width": 759,
       "height": 1139,
       "alt": {
-        "en": "Portrait 15 of 18",
-        "fr": "Portrait 15 sur 18",
-        "hu": "Portréfotó: 15 / 18"
+        "en": "Portrait 9 of 12",
+        "fr": "Portrait 9 sur 12",
+        "hu": "Portréfotó: 9 / 12"
       }
     },
     {
@@ -178,9 +130,9 @@
       "width": 756,
       "height": 1138,
       "alt": {
-        "en": "Portrait 16 of 18",
-        "fr": "Portrait 16 sur 18",
-        "hu": "Portréfotó: 16 / 18"
+        "en": "Portrait 10 of 12",
+        "fr": "Portrait 10 sur 12",
+        "hu": "Portréfotó: 10 / 12"
       }
     },
     {
@@ -188,9 +140,9 @@
       "width": 758,
       "height": 1139,
       "alt": {
-        "en": "Portrait 17 of 18",
-        "fr": "Portrait 17 sur 18",
-        "hu": "Portréfotó: 17 / 18"
+        "en": "Portrait 11 of 12",
+        "fr": "Portrait 11 sur 12",
+        "hu": "Portréfotó: 11 / 12"
       }
     },
     {
@@ -198,9 +150,9 @@
       "width": 756,
       "height": 1139,
       "alt": {
-        "en": "Portrait 18 of 18",
-        "fr": "Portrait 18 sur 18",
-        "hu": "Portréfotó: 18 / 18"
+        "en": "Portrait 12 of 12",
+        "fr": "Portrait 12 sur 12",
+        "hu": "Portréfotó: 12 / 12"
       }
     }
   ],
