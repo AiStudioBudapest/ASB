@@ -41,7 +41,7 @@ Vérifié sur la fiche **Google Maps** le 9/12/2026 : adresse, **note 4,7 (259 a
 
 ## Photos
 
-Les images de `public/img/` sont **provisoires** : ce sont des photos de **clients de Zsebi publiées sur Google Maps** (droits d'auteur non cédés), recadrées pour chaque emplacement ; la mention figure dans le pied de page. **À remplacer par les photos du client avant la mise en ligne.** La photo du croissant du hero (`hero-croissants.webp`) est aussi provisoire (voir `ZSEBI_PROJECT_STATE.md`, § 8).
+Les images de `public/img/` sont **provisoires** : ce sont des photos de **clients de Zsebi publiées sur Google Maps** (droits d'auteur non cédés), recadrées pour chaque emplacement, **publiées dans ce dépôt à titre provisoire avec l'accord de l'utilisateur (10/12/2026)** ; la mention figure dans le pied de page. **À remplacer par les photos du client avant la mise en ligne (et retirer du dépôt).** Seule exception : le croissant du hero (`hero-croissants.webp`), qui ne vient pas de Maps. Il ne doit **jamais** être tiré de l'image de référence Pinterest ; la source prévue est une photo libre de droits de Pexels, présentée comme photo d'illustration (voir `ZSEBI_PROJECT_STATE.md`, § 8).
 
 Pour remplacer une photo : déposer un fichier du même nom et du même ratio dans `public/img/` (WebP, ~80 % de qualité). Ratios attendus :
 
