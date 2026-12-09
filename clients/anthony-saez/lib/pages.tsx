@@ -2,7 +2,6 @@ import Link from 'next/link'
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { getDict, href, loc, LANGS, OG_LOCALE, DEFAULT_LANG, type Lang } from './i18n'
-import collections from '@/content/collections.json'
 import { site, getProjects, getProject, allPaths, AREAS, AREA_IMAGE, SERVICE_ONLY, type Area, type Img } from './content'
 import Reveal from '@/components/Reveal'
 import HeroFx from '@/components/HeroFx'
@@ -141,18 +140,6 @@ function Home({ lang }: { lang: Lang }) {
         </div>
       </section>
 
-      <section className="border-y hair py-14 sm:py-20" id="gallery">
-        <div className="wrap">
-          <Reveal className="flex items-center gap-6"><h2 className="h-cap whitespace-nowrap">{h.gallery.title}</h2><span className="h-px flex-1 bg-bone/15" /><span className="hidden whitespace-nowrap text-[11px] uppercase tracking-[0.2em] text-stone sm:inline">{h.gallery.hint}</span></Reveal>
-          <Reveal className="mt-10 max-w-2xl"><h3 className="font-display text-[clamp(1.8rem,3.4vw,2.8rem)] leading-tight">{h.gallery.aptTitle}</h3><p className="mt-3 text-sm leading-relaxed text-stone">{h.gallery.aptText}</p></Reveal>
-          <Reveal className="mt-8"><Gallery variant="mosaic" labels={{ close: d.lightbox.close, prev: d.lightbox.prev, next: d.lightbox.next, counter: d.lightbox.counter, open: d.project.openImage }} images={collections.appartment.map((c, k) => ({ src: c.src, w: c.w, h: c.h, alt: h.gallery.altApt.replace('{n}', String(k + 1)).replace('{total}', String(collections.appartment.length)) }))} /></Reveal>
-          <Reveal className="mt-16 max-w-2xl"><h3 className="font-display text-[clamp(1.8rem,3.4vw,2.8rem)] leading-tight">{h.gallery.portTitle}</h3><p className="mt-3 text-sm leading-relaxed text-stone">{h.gallery.portText}</p></Reveal>
-          <Reveal className="mt-8"><Gallery variant="mosaic" labels={{ close: d.lightbox.close, prev: d.lightbox.prev, next: d.lightbox.next, counter: d.lightbox.counter, open: d.project.openImage }} images={collections.portraits.map((c, k) => ({ src: c.src, w: c.w, h: c.h, alt: h.gallery.altPort.replace('{n}', String(k + 1)).replace('{total}', String(collections.portraits.length)) }))} /></Reveal>
-          <Reveal className="mt-16 flex flex-wrap items-end justify-between gap-4"><div className="max-w-2xl"><h3 className="font-display text-[clamp(1.8rem,3.4vw,2.8rem)] leading-tight">{h.gallery.landTitle}</h3><p className="mt-3 text-sm leading-relaxed text-stone">{h.gallery.landText}</p></div><span className="text-[11px] uppercase tracking-[0.2em] text-crimson sm:hidden">{h.gallery.scroll}</span></Reveal>
-          <Reveal className="mt-8"><Gallery variant="strip" scrollLabels={{ prev: h.gallery.prev, next: h.gallery.next }} labels={{ close: d.lightbox.close, prev: d.lightbox.prev, next: d.lightbox.next, counter: d.lightbox.counter, open: d.project.openImage }} images={collections.landscape.map((c, k) => ({ src: c.src, w: c.w, h: c.h, alt: h.gallery.altLand.replace('{n}', String(k + 1)).replace('{total}', String(collections.landscape.length)) }))} /></Reveal>
-        </div>
-      </section>
-
       <section className="py-14 sm:py-20">
         <div className="wrap">
           <Reveal className="flex items-center gap-6"><h2 className="h-cap whitespace-nowrap">{h.areasTitle}</h2><span className="h-px flex-1 bg-bone/15" /></Reveal>
@@ -246,7 +233,7 @@ function Portfolio({ lang }: { lang: Lang }) {
       <section className="section">
         <div className="wrap">
           <Reveal><h2 className="h-lg">{d.portfolio.existingTitle}</h2><p className="mt-4 text-stone">{d.portfolio.existingNote}</p></Reveal>
-          {(['real-estate', 'portraits'] as const).map(cat => {
+          {(['real-estate', 'portraits', 'landscapes'] as const).map(cat => {
             const list = projects.filter(p => p.category === cat)
             return (
               <div key={cat} id={cat} className="mt-16 scroll-mt-28">
