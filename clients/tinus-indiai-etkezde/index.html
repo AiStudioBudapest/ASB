@@ -74,7 +74,8 @@ section[id]{scroll-margin-top:12px;}
 .hero-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr) minmax(0,.9fr);gap:clamp(16px,3vw,40px);align-items:center;}
 .hero h1{margin-bottom:18px;}
 .hero p.lead{color:var(--muted);max-width:42ch;margin-bottom:24px;}
-.dish{aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 50% 45%,#3A2A22 0 38%,#241A16 39% 62%,#161010 63%);box-shadow:0 22px 40px rgba(14,20,36,.28);display:flex;align-items:center;justify-content:center;color:#B9A89A;font-size:.8rem;letter-spacing:.14em;font-weight:600;}
+.dish{aspect-ratio:1;}
+.dish svg{display:block;width:100%;height:100%;filter:drop-shadow(0 18px 20px rgba(14,20,36,.25));}
 .hero-card{background:var(--orange);color:#fff;border-radius:22px;padding:26px;box-shadow:0 18px 36px rgba(255,106,0,.28);}
 .hero-card .k{font-size:.74rem;letter-spacing:.16em;font-weight:700;opacity:.9;}
 .hero-card .big{display:block;font-size:clamp(1.25rem,2.1vw,1.7rem);font-weight:800;margin:6px 0 14px;text-decoration:none;white-space:nowrap;}
@@ -105,7 +106,7 @@ section[id]{scroll-margin-top:12px;}
 @media(max-width:860px){.menu{grid-template-columns:repeat(2,minmax(0,1fr));}}
 @media(max-width:560px){.menu{grid-template-columns:minmax(0,1fr);}}
 .item{text-align:center;}
-.item .dish{width:62%;margin:0 auto 16px;box-shadow:0 14px 26px rgba(0,0,0,.4);font-size:.7rem;}
+.item .dish{width:68%;margin:0 auto 16px;}
 .item h3{color:#fff;margin-bottom:6px;}
 .item p{color:#AEB5C7;font-size:.92rem;max-width:30ch;margin:0 auto;}
 .note{text-align:center;color:#8F98B0;font-size:.88rem;margin-top:32px;}
@@ -189,7 +190,7 @@ footer a:hover{text-decoration:underline;}
         <p class="lead" data-i18n="heroP"></p>
         <a class="btn btn-o" href="#etlap" data-i18n="heroCta1">Az étlap</a>
       </div>
-      <div class="dish" role="img" aria-label="Fotó helye" data-i18n="photo">FOTÓ</div>
+      <div class="dish" id="heroDish" role="img" aria-label="Butter chicken"></div>
       <aside class="hero-card">
         <div class="k" data-i18n="cardK">KAPCSOLAT</div>
         <a class="big" href="tel:+36308819043">+36 30 881 9043</a>
@@ -334,7 +335,7 @@ var T={
   f3b:"Elvitel", f3s:"Helyben vagy elvitelre", f4b:"Vegán", f4s:"Vegetáriánus is kapható",
   galH:"Az étkezde", galP:"A végleges oldalon itt az étkezde és az ételek valódi fotói lesznek.", photo:"FOTÓ",
   svcH:"Amit érdemes megkóstolni", menuSub:"A vendégek leggyakrabban ezeket emelik ki.",
-  menuNote:"Az aktuális étlapot és az árakat a helyszínen, vagy telefonon tudjuk megadni.",
+  menuNote:"Az ételek rajzai illusztrációk. Az aktuális étlapot és az árakat a helyszínen, vagy telefonon tudjuk megadni.",
   aboutH:"Étkezde, nem díszes étterem",
   aboutP1:"A Tinu's egy kis indiai étkezde Budapest VI. kerületében: pultos kiszolgálás, kis étlap, a lényegre koncentrálva.",
   aboutP2:"A vendégek leggyakrabban a vajas csirkét, a bárányételeket, a csirke tikka masalát és a fokhagymás naant emelik ki.",
@@ -370,7 +371,7 @@ var T={
   f3b:"Takeaway", f3s:"Eat in or take away", f4b:"Vegan", f4s:"Vegetarian options too",
   galH:"The eatery", galP:"On the final site, real photos of the eatery and the dishes go here.", photo:"PHOTO",
   svcH:"What to try", menuSub:"The dishes guests mention most often.",
-  menuNote:"Ask us on site or by phone for the current menu and prices.",
+  menuNote:"The dish drawings are illustrations. Ask us on site or by phone for the current menu and prices.",
   aboutH:"An eatery, not a fancy restaurant",
   aboutP1:"Tinu's is a small Indian eatery in Budapest's 6th district: counter service, a short menu, focused on the essentials.",
   aboutP2:"Guests most often single out the butter chicken, the lamb dishes, chicken tikka masala and the garlic naan.",
@@ -403,13 +404,41 @@ function el(tag,cls,txt){var n=document.createElement(tag);if(cls)n.className=cl
 function clear(n){while(n.firstChild)n.removeChild(n.firstChild);}
 function rows(node,data){ if(!node) return; clear(node);
   data.forEach(function(r){var li=el("li");li.appendChild(el("span",null,r[0]));li.appendChild(el("span",null,r[1]));node.appendChild(li);}); }
+/* Dessins de plats (SVG, style cartoon réaliste) — illustrations, pas des photos. */
+var O="#2B1810";
+function A_chunk(x,y,r,c){return '<g transform="translate('+x+' '+y+') rotate('+r+')"><rect x="-15" y="-10" width="30" height="20" rx="9" fill="'+c+'" stroke="'+O+'" stroke-width="2.5"/><path d="M-9 -4q6-4 12-1" stroke="rgba(255,255,255,.5)" stroke-width="2.6" fill="none" stroke-linecap="round"/><circle cx="6" cy="3" r="2.2" fill="rgba(40,15,5,.55)"/><circle cx="-5" cy="4" r="1.6" fill="rgba(40,15,5,.45)"/></g>';}
+function A_leaf(x,y,r){return '<g transform="translate('+x+' '+y+') rotate('+r+')"><path d="M0 0c6-10 18-10 24 0-6 10-18 10-24 0z" fill="#4CAF50" stroke="'+O+'" stroke-width="2"/><path d="M2 0h18" stroke="#2E7D32" stroke-width="1.5"/></g>';}
+function A_plate(){return '<circle cx="100" cy="104" r="94" fill="rgba(0,0,0,.22)"/><circle cx="100" cy="100" r="94" fill="#F6EBDD" stroke="'+O+'" stroke-width="3"/><circle cx="100" cy="100" r="80" fill="none" stroke="#E4D3BE" stroke-width="3"/>';}
+function A_bowl(rim,sauce){return A_plate()+'<circle cx="100" cy="100" r="70" fill="'+rim+'" stroke="'+O+'" stroke-width="3"/><circle cx="100" cy="100" r="60" fill="'+sauce+'" stroke="'+O+'" stroke-width="2.5"/><path d="M52 78a56 56 0 0 1 36-24" stroke="rgba(255,255,255,.4)" stroke-width="5" fill="none" stroke-linecap="round"/>';}
+function A_svg(inner){return '<svg viewBox="0 0 200 200" aria-hidden="true" focusable="false">'+inner+'</svg>';}
+var ART={
+ butter:function(){return A_svg(A_bowl("#B4572B","#F08A34")+'<path d="M62 96q18-16 38 0t38 0" stroke="#FFF1D6" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M70 118q14-8 30 0t30 0" stroke="#FFF1D6" stroke-width="5" fill="none" stroke-linecap="round" opacity=".85"/>'+A_chunk(78,82,-20,"#C8631F")+A_chunk(118,86,25,"#B9561A")+A_chunk(100,114,5,"#C8631F")+A_chunk(70,116,-35,"#B9561A")+A_chunk(128,120,-15,"#C8631F")+'<ellipse cx="100" cy="100" rx="9" ry="6" fill="#F6D27A" stroke="'+O+'" stroke-width="2"/>'+A_leaf(88,64,-30)+A_leaf(112,138,150));},
+ tikka:function(){return A_svg(A_bowl("#7C2A1A","#D2401F")+'<path d="M60 100q22-14 40 2t40-2" stroke="#F3C9A0" stroke-width="5" fill="none" stroke-linecap="round" opacity=".9"/>'+A_chunk(76,80,-25,"#8F3A12")+A_chunk(120,84,30,"#7E3010")+A_chunk(98,116,-8,"#8F3A12")+A_chunk(132,118,20,"#7E3010")+A_chunk(66,114,-40,"#7E3010")+'<g fill="#C06BA8" stroke="'+O+'" stroke-width="2"><path d="M96 72q10-8 20 0-6 8-20 0z"/><path d="M84 132q10-8 20 0-6 8-20 0z"/></g>'+A_leaf(60,92,-70)+A_leaf(112,140,160));},
+ lamb:function(){var g='';for(var i=0;i<46;i++){var a=i*2.399,r=10+(i%9)*6.4;var x=100+Math.cos(a)*r*1.05,y=96+Math.sin(a)*r*.82;g+='<ellipse cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" rx="4.4" ry="1.7" fill="'+(i%3==0?"#F2A93B":(i%3==1?"#FBE9B7":"#FFF6DC"))+'" stroke="#8A5A1C" stroke-width=".7" transform="rotate('+((i*47)%180)+' '+x.toFixed(1)+' '+y.toFixed(1)+')"/>';}
+  return A_svg(A_plate()+'<path d="M100 44c36 0 62 26 62 52 0 20-24 34-62 34S38 116 38 96c0-26 26-52 62-52z" fill="#FBE9B7" stroke="'+O+'" stroke-width="3"/>'+g+A_chunk(78,84,-20,"#8A4B25")+A_chunk(120,90,25,"#7B3F1D")+A_chunk(100,112,5,"#8A4B25")+'<g fill="#7B3F1D" stroke="'+O+'" stroke-width="1.5"><path d="M64 104q8-6 16 0-6 6-16 0z"/><path d="M126 108q8-6 16 0-6 6-16 0z"/><path d="M96 66q8-6 16 0-6 6-16 0z"/></g>'+A_leaf(88,56,-20)+A_leaf(104,128,140)+A_leaf(60,70,-60));},
+ veg:function(){return A_svg(A_bowl("#8B5A2B","#F2B42D")+'<path d="M60 100q20-12 40 2t40-2" stroke="#FFF1B8" stroke-width="5" fill="none" stroke-linecap="round" opacity=".8"/>'
+  +'<g stroke="'+O+'" stroke-width="2.2"><circle cx="76" cy="80" r="9" fill="#F57C1F"/><circle cx="76" cy="80" r="3.5" fill="#FFB35C"/><circle cx="124" cy="88" r="9" fill="#F57C1F"/><circle cx="124" cy="88" r="3.5" fill="#FFB35C"/><circle cx="96" cy="124" r="9" fill="#F57C1F"/><circle cx="96" cy="124" r="3.5" fill="#FFB35C"/>'
+  +'<rect x="92" y="70" width="16" height="16" rx="4" fill="#E9CF8A"/><rect x="62" y="108" width="15" height="15" rx="4" fill="#E9CF8A" transform="rotate(20 69 115)"/><rect x="122" y="112" width="15" height="15" rx="4" fill="#E9CF8A" transform="rotate(-15 129 119)"/>'
+  +'<circle cx="110" cy="104" r="12" fill="#F4EFD8"/><circle cx="104" cy="99" r="6" fill="#FBF8EA"/><circle cx="116" cy="100" r="6" fill="#FBF8EA"/><circle cx="110" cy="110" r="6" fill="#FBF8EA"/>'
+  +'<circle cx="84" cy="100" r="4.5" fill="#5FB548"/><circle cx="140" cy="102" r="4.5" fill="#5FB548"/><circle cx="76" cy="130" r="4.5" fill="#5FB548"/><circle cx="116" cy="132" r="4.5" fill="#5FB548"/><circle cx="100" cy="92" r="4.5" fill="#5FB548"/><circle cx="130" cy="72" r="4.5" fill="#5FB548"/></g>'+A_leaf(64,92,-80)+A_leaf(118,142,160));},
+ naan:function(){var s='';var sp=[[70,80,9,6],[112,70,11,7],[134,100,9,6],[96,104,12,8],[74,120,10,6],[122,128,9,6],[100,138,8,5]];
+  sp.forEach(function(p){s+='<ellipse cx="'+p[0]+'" cy="'+p[1]+'" rx="'+p[2]+'" ry="'+p[3]+'" fill="#B5651D" opacity=".75"/>';});
+  var g='';[[86,88],[120,86],[108,118],[80,108],[134,116],[98,70],[66,98]].forEach(function(p,i){g+='<ellipse cx="'+p[0]+'" cy="'+p[1]+'" rx="4.5" ry="2.8" fill="#FFF8E5" stroke="#8A5A1C" stroke-width="1" transform="rotate('+(i*37)+' '+p[0]+' '+p[1]+')"/>';});
+  return A_svg(A_plate()+'<path d="M100 40c40-4 68 24 62 58-6 36-42 56-72 48S38 112 40 84c2-26 28-42 60-44z" fill="#EBB871" stroke="'+O+'" stroke-width="3"/>'+s+'<path d="M58 70q14-18 40-22" stroke="rgba(255,255,255,.55)" stroke-width="5" fill="none" stroke-linecap="round"/>'+g+'<g fill="#4CAF50"><circle cx="90" cy="96" r="2"/><circle cx="128" cy="104" r="2"/><circle cx="76" cy="132" r="2"/><circle cx="112" cy="58" r="2"/><circle cx="104" cy="126" r="2"/></g><rect x="118" y="78" width="16" height="12" rx="3" fill="#FFE17A" stroke="'+O+'" stroke-width="2" transform="rotate(-12 126 84)"/>');},
+ dessert:function(){var jam=function(x,y){return '<circle cx="'+x+'" cy="'+y+'" r="15" fill="#7A2E12" stroke="'+O+'" stroke-width="2.5"/><ellipse cx="'+(x-5)+'" cy="'+(y-6)+'" rx="5" ry="3" fill="rgba(255,255,255,.35)"/>';};
+  return A_svg(A_plate()+'<circle cx="86" cy="118" r="52" fill="#C97B2A" stroke="'+O+'" stroke-width="3"/><circle cx="86" cy="118" r="44" fill="#F0B13F" stroke="'+O+'" stroke-width="2.2"/>'+jam(70,108)+jam(100,106)+jam(86,132)+'<g fill="#7DBB4B"><circle cx="64" cy="122" r="2.2"/><circle cx="104" cy="124" r="2.2"/><circle cx="84" cy="96" r="2.2"/><circle cx="114" cy="118" r="2.2"/></g>'
+  +'<circle cx="150" cy="56" r="32" fill="#FFFFFF" fill-opacity=".55" stroke="'+O+'" stroke-width="3"/><circle cx="150" cy="56" r="25" fill="#FFC845" stroke="'+O+'" stroke-width="2"/><path d="M134 50q10-8 20-2" stroke="rgba(255,255,255,.6)" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="154" cy="62" r="7" fill="#FFE29A"/>'
+  +'<path d="M146 54L176 16" stroke="#E8381A" stroke-width="5" stroke-linecap="round"/><path d="M146 54L176 16" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-dasharray="6 6"/>');}
+};
+var ART_ORDER=["butter","tikka","lamb","veg","naan","dessert"];
 function menu(){
   var g=document.getElementById("svcGrid"); clear(g);
-  t("svc").forEach(function(x){
-    var c=el("div","item"); c.appendChild(el("div","dish",t("photo")));
+  t("svc").forEach(function(x,i){
+    var c=el("div","item"); var d=el("div","dish"); d.innerHTML=ART[ART_ORDER[i]](); c.appendChild(d);
     c.appendChild(el("h3",null,x[0])); c.appendChild(el("p",null,x[1])); g.appendChild(c);
   });
 }
+document.getElementById("heroDish").innerHTML=ART.butter();
 var navEl=document.getElementById("nav"), burgerEl=document.getElementById("burger");
 function setMenu(open){
   navEl.classList.toggle("open",open);

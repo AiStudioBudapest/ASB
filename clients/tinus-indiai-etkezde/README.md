@@ -8,6 +8,6 @@ Aperçu local : `npx serve clients/tinus-indiai-etkezde`.
 - Adresse : 1062 Budapest, Lehel utca 5. Téléphone : +36 30 881 9043 (annuaires : Gastro.hu, TopTop, Bonumventus…).
 - Horaires affichés : lun–ven 11:30–19:00, sam 11:30–16:00, dim fermé — **à confirmer** (sources contradictoires).
 - Plats cités : butter chicken, tikka masala, agneau/biryani, mixed curry végé, naan à l'ail, gulab jamun, mango lassi — d'après des avis en ligne, pas un menu officiel. **Aucun prix** (non trouvés) : « les prix à confirmer sur place ».
-- Photos : cases « FOTÓ » à remplacer par les vraies. Carte : dessin schématique, à remplacer.
+- Plats : dessins SVG cartoon intégrés (`ART` dans le script, demande du 9/12), à remplacer par de vraies photos si le client en fournit ; galerie et « à propos » = cases « FOTÓ ». Carte : dessin schématique, à remplacer.
 - Statut : une fiche (welovebudapest, sept. 2024) le dit « temporairement fermé », Wanderlog « définitivement fermé » (probablement périmé). **À vérifier avec le restaurant.**
 - Rien d'inventé : ni avis, ni note, ni année de création.
