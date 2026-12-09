@@ -1,0 +1,695 @@
+<!doctype html>
+<html lang="hu">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>DYRA – Kollagén Bár &amp; Galéria · Budapest, Klapka utca 7.</title>
+    <meta
+      name="description"
+      content="DYRA – Magyarország első kollagén bárja Budapesten. Kollagénes smoothie-k, shotok, kávé, matcha és apró finomságok egy elegáns, nőies térben a XIII. kerületben, a Klapka utca 7. alatt."
+    />
+    <!-- Az ügyfél jóváhagyásáig nem kerül be a keresőkbe (a Vercel X-Robots-Tag fejléce is ezt mondja). -->
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#f3dde1" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="DYRA – Kollagén Bár & Galéria" />
+    <meta property="og:description" content="Szépség, kortyonként. Magyarország első kollagén bárja, Budapest XIII., Klapka utca 7." />
+    <meta property="og:image" content="/renders/og.jpg" />
+    <meta property="og:locale" content="hu_HU" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "CafeOrCoffeeShop",
+        "name": "DYRA – Kollagén Bár & Galéria",
+        "description": "Kollagén bár Budapesten: kollagénes smoothie-k, shotok, kávé, matcha és snackek.",
+        "telephone": "+36309013202",
+        "email": "debora.art.beauty@gmail.com",
+        "priceRange": "2000–4000 Ft",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Klapka utca 7.",
+          "postalCode": "1134",
+          "addressLocality": "Budapest",
+          "addressCountry": "HU"
+        },
+        "geo": { "@type": "GeoCoordinates", "latitude": 47.5267799, "longitude": 19.066716 },
+        "openingHoursSpecification": [
+          { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Tuesday", "Wednesday", "Thursday"], "opens": "10:00", "closes": "18:00" },
+          { "@type": "OpeningHoursSpecification", "dayOfWeek": "Friday", "opens": "10:00", "closes": "17:00" },
+          { "@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "10:00", "closes": "15:00" }
+        ],
+        "acceptsReservations": "https://dyra.resos.com/booking",
+        "sameAs": ["https://www.instagram.com/dyra_kollagen_bar/", "https://www.facebook.com/61593175890859"]
+      }
+    </script>
+    <style>
+      html, body { margin: 0; background: #ecd3d8; color: #3d0b20; }
+    </style>
+  </head>
+  <body>
+    <a class="skip" href="#menu">Ugrás a tartalomhoz</a>
+
+    <div class="page">
+      <!-- ═══ ACCUEIL ═══════════════════════════════════════════════════════════════ -->
+      <header class="hero panel" id="top">
+        <nav class="nav" aria-label="Fő navigáció">
+          <ul class="nav-links">
+            <li><a href="#menu">Menü</a></li>
+            <li><a href="#rolunk">Rólunk</a></li>
+            <li><a href="#galeria">Galéria</a></li>
+          </ul>
+          <a class="logo" href="#top" aria-label="DYRA – vissza az oldal tetejére">
+            <span class="logo-word">DYRA</span>
+            <span class="logo-sub">Kollagén Bár &amp; Galéria</span>
+          </a>
+          <div class="nav-right">
+            <a class="nav-link" href="#latogatas">Kapcsolat</a>
+            <a class="pill pill--dark" href="https://dyra.resos.com/booking" target="_blank" rel="noopener">
+              Foglalás <span class="pill-dot" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="14" height="14"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+              </span>
+            </a>
+            <button class="burger" type="button" aria-expanded="false" aria-controls="mobileMenu" aria-label="Menü megnyitása">
+              <span></span><span></span>
+            </button>
+          </div>
+        </nav>
+
+        <div class="hero-stage">
+          <!-- Kép tartalék, amíg a 3D betölt (vagy ha a készülék nem támogatja). -->
+          <picture class="hero-fallback">
+            <source media="(max-width: 760px)" srcset="/renders/hero-mobile.webp" />
+            <img src="/renders/hero.webp" alt="" width="1600" height="900" fetchpriority="high" />
+          </picture>
+          <canvas class="hero-canvas" aria-hidden="true"></canvas>
+        </div>
+
+        <h1 class="sr-only">DYRA – Kollagén Bár &amp; Galéria, Budapest</h1>
+
+        <a class="hero-chip" href="#menu" data-jump="rose-elixir">
+          <img src="/renders/rose-elixir-thumb.webp" alt="" width="96" height="96" />
+          <span class="hero-chip-text">
+            <small>Kedvenc</small>
+            <strong>Rose Elixir</strong>
+            <span>2 390 Ft</span>
+          </span>
+          <span class="round-btn" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="14" height="14"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </span>
+        </a>
+
+        <div class="hero-copy">
+          <p class="hero-tag">Szépség, <em>kortyonként.</em></p>
+          <p class="hero-sub">Magyarország első kollagén bárja – smoothie, kávé, matcha és apró finomságok, mind kollagénnel.</p>
+          <a class="pill pill--dark" href="#menu">Fedezd fel a menüt</a>
+        </div>
+
+        <a class="scroll-cue" href="#menu" aria-label="Görgess tovább a menühöz"><span></span></a>
+      </header>
+
+      <div class="mobile-menu" id="mobileMenu" hidden>
+        <ul>
+          <li><a href="#menu">Menü</a></li>
+          <li><a href="#rolunk">Rólunk</a></li>
+          <li><a href="#kollagen">A kollagénről</a></li>
+          <li><a href="#galeria">Galéria</a></li>
+          <li><a href="#velemenyek">Vélemények</a></li>
+          <li><a href="#latogatas">Látogatás</a></li>
+          <li><a href="#gyik">GYIK</a></li>
+        </ul>
+        <a class="pill pill--dark" href="https://dyra.resos.com/booking" target="_blank" rel="noopener">Asztalfoglalás</a>
+      </div>
+
+      <!-- ═══ MENÜ ══════════════════════════════════════════════════════════════════ -->
+      <section class="panel menu" id="menu" aria-labelledby="menuTitle">
+        <h2 class="sr-only" id="menuTitle">Menü</h2>
+        <div class="tabs" role="tablist" aria-label="Menü kategóriák">
+          <button role="tab" aria-selected="true" data-filter="all">Mind<sup>’</sup></button>
+          <button role="tab" aria-selected="false" data-filter="smoothie">Smoothie<sup>’</sup></button>
+          <button role="tab" aria-selected="false" data-filter="shot">Shot<sup>’</sup></button>
+          <button role="tab" aria-selected="false" data-filter="kave">Kávé &amp; matcha<sup>’</sup></button>
+          <button role="tab" aria-selected="false" data-filter="snack">Snack<sup>’</sup></button>
+        </div>
+
+        <div class="rail-wrap">
+          <ul class="rail" id="menuRail">
+            <!-- Kártyák: a fénykép helyett a 3D stúdió renderelt képe (ugyanaz a pohár, mint a bárban). -->
+            <li class="card" data-cat="smoothie" id="golden-glow">
+              <div class="card-face">
+                <div class="card-img"><img src="/renders/golden-glow.webp" alt="Golden Glow smoothie kollagénnel, cannelált talpas pohárban" width="600" height="720" loading="lazy" /></div>
+                <p class="card-kind">Smoothie</p>
+                <h3>Golden Glow</h3>
+                <p class="card-desc">trópusi gyümölcsök, mangó</p>
+                <p class="card-price">2 390 Ft</p>
+              </div>
+              <button class="card-more" type="button" aria-expanded="false" aria-label="Golden Glow – részletek"><span></span></button>
+              <div class="card-back" hidden><p>Helyben készül, az ajánlott napi kollagénbevitel felével.</p><p>Extra kollagén: <strong>+400 Ft</strong></p></div>
+            </li>
+            <li class="card" data-cat="smoothie" id="rose-elixir">
+              <div class="card-face">
+                <div class="card-img"><img src="/renders/rose-elixir.webp" alt="Rose Elixir smoothie rózsabimbóval" width="600" height="720" loading="lazy" /></div>
+                <p class="card-kind">Smoothie</p>
+                <h3>Rose Elixir</h3>
+                <p class="card-desc">málna, eper, mangó</p>
+                <p class="card-price">2 390 Ft</p>
+              </div>
+              <button class="card-more" type="button" aria-expanded="false" aria-label="Rose Elixir – részletek"><span></span></button>
+              <div class="card-back" hidden><p>Helyben készül, az ajánlott napi kollagénbevitel felével.</p><p>Extra kollagén: <strong>+400 Ft</strong></p></div>
+            </li>
+            <li class="card" data-cat="smoothie" id="berry-silk">
+              <div class="card-face">
+                <div class="card-img"><img src="/renders/berry-silk.webp" alt="Berry Silk erdei gyümölcsös smoothie" width="600" height="720" loading="lazy" /></div>
+                <p class="card-kind">Smoothie</p>
+                <h3>Berry Silk</h3>
+                <p class="card-desc">erdei gyümölcsök, alma</p>
+                <p class="card-price">2 390 Ft</p>
+              </div>
+              <button class="card-more" type="button" aria-expanded="false" aria-label="Berry Silk – részletek"><span></span></button>
+              <div class="card-back" hidden><p>Helyben készül, az ajánlott napi kollagénbevitel felével.</p><p>Extra kollagén: <strong>+400 Ft</strong></p></div>
+            </li>
+            <li class="card" data-cat="shot" id="morning-reset">
+              <div class="card-face">
+                <div class="card-img"><img src="/renders/morning-reset.webp" alt="Morning Reset gyömbéres shot" width="600" height="720" loading="lazy" /></div>
+                <p class="card-kind">Shot</p>
+                <h3>Morning Reset</h3>
+                <p class="card-desc">gyömbér, citrom, alma</p>
+                <p class="card-price">1 490 Ft</p>
+              </div>
+              <button class="card-more" type="button" aria-expanded="false" aria-label="Morning Reset – részletek"><span></span></button>
+              <div class="card-back" hidden><p>Egy korty frissesség, kollagénnel.</p><p>Extra kollagén: <strong>+400 Ft</strong></p></div>
+            </li>
+            <li class="card" data-cat="shot" id="perfect-skin">
+              <div class="card-face">
+                <div class="card-img"><img src="/renders/perfect-skin.webp" alt="Perfect Skin feketeszedres shot" width="600" height="720" loading="lazy" /></div>
+                <p class="card-kind">Shot</p>
+                <h3>Perfect Skin</h3>
+                <p class="card-desc">feketeszeder, alma, lime</p>
+                <p class="card-price">1 490 Ft</p>
+              </div>
+              <button class="card-more" type="button" aria-expanded="false" aria-label="Perfect Skin – részletek"><span></span></button>
+              <div class="card-back" hidden><p>Egy korty frissesség, kollagénnel.</p><p>Extra kollagén: <strong>+400 Ft</strong></p></div>
+            </li>
+            <li class="card" data-cat="shot" id="timeless-beauty">
+              <div class="card-face">
+                <div class="card-img"><img src="/renders/timeless-beauty.webp" alt="Timeless Beauty céklás shot" width="600" height="720" loading="lazy" /></div>
+                <p class="card-kind">Shot</p>
+                <h3>Timeless Beauty</h3>
+                <p class="card-desc">cékla, alma, lime</p>
+                <p class="card-price">1 490 Ft</p>
+              </div>
+              <button class="card-more" type="button" aria-expanded="false" aria-label="Timeless Beauty – részletek"><span></span></button>
+              <div class="card-back" hidden><p>Egy korty frissesség, kollagénnel.</p><p>Extra kollagén: <strong>+400 Ft</strong></p></div>
+            </li>
+            <li class="card" data-cat="kave" id="silk-latte">
+              <div class="card-face">
+                <div class="card-img"><img src="/renders/silk-latte.webp" alt="Silk Latte kollagénes kávé" width="600" height="720" loading="lazy" /></div>
+                <p class="card-kind">Kávé</p>
+                <h3>Silk Latte</h3>
+                <p class="card-desc">arabica gombakávé</p>
+                <p class="card-price">1 790 Ft</p>
+              </div>
+              <button class="card-more" type="button" aria-expanded="false" aria-label="Silk Latte – részletek"><span></span></button>
+              <div class="card-back" hidden><p>Kollagénnel, selymes tejhabbal.</p><p>Extra kollagén: <strong>+400 Ft</strong></p></div>
+            </li>
+            <li class="card" data-cat="kave" id="caramel-dream">
+              <div class="card-face">
+                <div class="card-img"><img src="/renders/caramel-dream.webp" alt="Caramel Dream kávékülönlegesség" width="600" height="720" loading="lazy" /></div>
+                <p class="card-kind">Kávé</p>
+                <h3>Caramel Dream</h3>
+                <p class="card-desc">kávékülönlegesség</p>
+                <p class="card-price">1 990 Ft</p>
+              </div>
+              <button class="card-more" type="button" aria-expanded="false" aria-label="Caramel Dream – részletek"><span></span></button>
+              <div class="card-back" hidden><p>Kollagénnel, ahogy minden a bárban.</p><p>Extra kollagén: <strong>+400 Ft</strong></p></div>
+            </li>
+            <li class="card" data-cat="kave" id="matcha-latte">
+              <div class="card-face">
+                <div class="card-img"><img src="/renders/matcha-latte.webp" alt="Matcha Latte kollagénnel dúsítva" width="600" height="720" loading="lazy" /></div>
+                <p class="card-kind">Matcha</p>
+                <h3>Matcha Latte</h3>
+                <p class="card-desc">100% matcha íz, 0% mellékíz</p>
+                <p class="card-price">1 790 Ft</p>
+              </div>
+              <button class="card-more" type="button" aria-expanded="false" aria-label="Matcha Latte – részletek"><span></span></button>
+              <div class="card-back" hidden><p>Kollagénnel dúsítva.</p><p>Extra kollagén: <strong>+400 Ft</strong></p></div>
+            </li>
+            <li class="card" data-cat="kave" id="strawberry-matcha">
+              <div class="card-face">
+                <div class="card-img"><img src="/renders/strawberry-matcha.webp" alt="Strawberry Matcha" width="600" height="720" loading="lazy" /></div>
+                <p class="card-kind">Matcha</p>
+                <h3>Strawberry Matcha</h3>
+                <p class="card-desc">eper és matcha, rétegesen</p>
+                <p class="card-price">1 990 Ft</p>
+              </div>
+              <button class="card-more" type="button" aria-expanded="false" aria-label="Strawberry Matcha – részletek"><span></span></button>
+              <div class="card-back" hidden><p>Kollagénnel dúsítva.</p><p>Extra kollagén: <strong>+400 Ft</strong></p></div>
+            </li>
+            <li class="card card--photo" data-cat="snack" id="dip">
+              <div class="card-face">
+                <div class="card-img"><img src="/img/humusz.webp" alt="Kollagénes humusz és ropogós a DYRA-ban" width="312" height="555" loading="lazy" /></div>
+                <p class="card-kind">Snack</p>
+                <h3>Dip választék</h3>
+                <p class="card-desc">3 féle – pl. céklás humusz</p>
+                <p class="card-price">1 890 Ft</p>
+              </div>
+              <button class="card-more" type="button" aria-expanded="false" aria-label="Dip választék – részletek"><span></span></button>
+              <div class="card-back" hidden><p>Például padlizsánkrém, céklás humusz, vörös pesztós humusz – a napi kínálatról a pultnál érdeklődj.</p></div>
+            </li>
+            <li class="card card--text" data-cat="snack" id="crispy">
+              <div class="card-face">
+                <div class="card-img card-img--pattern" aria-hidden="true"><span>Crispy</span></div>
+                <p class="card-kind">Snack</p>
+                <h3>Crispy választék</h3>
+                <p class="card-desc">3 féle ropogós</p>
+                <p class="card-price">990 Ft</p>
+              </div>
+              <button class="card-more" type="button" aria-expanded="false" aria-label="Crispy választék – részletek"><span></span></button>
+              <div class="card-back" hidden><p>A dipekhez is tökéletes társ.</p></div>
+            </li>
+            <li class="card card--photo" data-cat="snack" id="desszert">
+              <div class="card-face">
+                <div class="card-img"><img src="/img/pisztacias-sutemeny.webp" alt="Pisztáciás sütemények rózsaszirommal a DYRA-ban" width="600" height="800" loading="lazy" /></div>
+                <p class="card-kind">Desszert</p>
+                <h3>Napi ajánlat</h3>
+                <p class="card-desc">a pultnál választhatsz</p>
+                <p class="card-price">napi ár</p>
+              </div>
+              <button class="card-more" type="button" aria-expanded="false" aria-label="Napi desszert – részletek"><span></span></button>
+              <div class="card-back" hidden><p>A desszertek naponta változnak – kérdezd a pultnál a mai kínálatot.</p></div>
+            </li>
+          </ul>
+          <div class="rail-nav">
+            <button class="round-btn round-btn--light" type="button" data-rail="-1" aria-label="Előző termékek">
+              <svg viewBox="0 0 24 24" width="16" height="16"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            </button>
+            <button class="round-btn round-btn--light" type="button" data-rail="1" aria-label="Következő termékek">
+              <svg viewBox="0 0 24 24" width="16" height="16"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="menu-foot">
+          <button class="pill pill--dark pill--photo" type="button" data-open="menuDialog">
+            <img src="/img/smoothie-rozsa.webp" alt="" width="40" height="40" />
+            <span>A teljes étlap<small>árak és extrák</small></span>
+            <span class="pill-dot" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="14" height="14"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            </span>
+          </button>
+        </div>
+      </section>
+
+      <!-- ═══ FILOZÓFIA ═════════════════════════════════════════════════════════════ -->
+      <section class="panel philo" id="rolunk" aria-labelledby="philoTitle">
+        <div class="philo-text">
+          <h2 id="philoTitle" class="h-light">A filozófiánk</h2>
+          <p class="philo-lead reveal-words">
+            Nálunk a napi kollagén nem kötelező kör, hanem <em>kényeztetés</em>:
+            <span class="inline-img"><img src="/img/smoothie-rozsa.webp" alt="" width="64" height="40" loading="lazy" /></span>
+            smoothie, kávé, matcha vagy egy falat humusz formájában –
+            <span class="u">mellékíz nélkül</span>. Mindez egy galériaszerű,
+            <span class="inline-img inline-img--pill"><img src="/img/belso-ter-sm.webp" alt="" width="64" height="40" loading="lazy" /></span>
+            nőies térben, ahol a <em>szépség</em> és a jó ízek egy asztalhoz ülnek.
+          </p>
+        </div>
+        <figure class="philo-photo">
+          <img src="/img/smoothie-rozsa.webp" alt="Kollagénes smoothie rózsabimbóval a DYRA márványasztalán" width="600" height="800" loading="lazy" />
+        </figure>
+      </section>
+
+      <!-- ═══ 4 KÁRTYA ══════════════════════════════════════════════════════════════ -->
+      <section class="quad" aria-label="Számokban">
+        <figure class="panel quad-photo parallax-img">
+          <img src="/img/belso-ter.webp" alt="A DYRA belső tere: lila bársonyszékek, márványasztal, virágos kirakat" width="1200" height="1600" loading="lazy" />
+        </figure>
+        <article class="panel quad-card quad-card--wine">
+          <p class="quad-num">½</p>
+          <h3>a napi kollagén</h3>
+          <p>Helyben készült termékeink az ajánlott napi kollagénbevitel felét tartalmazzák.</p>
+          <a class="pill pill--light" href="#kollagen">Mit érdemes tudni? <span class="pill-dot" aria-hidden="true">→</span></a>
+        </article>
+        <article class="panel quad-card quad-card--orchid">
+          <p class="quad-num">+400 <small>Ft</small></p>
+          <h3>extra kollagén</h3>
+          <p>Bármelyik italba kérhetsz még egy adagot – csak szólj a pultnál.</p>
+          <a class="pill pill--dark" href="#menu">Irány a menü <span class="pill-dot" aria-hidden="true">→</span></a>
+        </article>
+        <figure class="panel quad-photo parallax-img">
+          <img src="/img/pisztacias-sutemeny.webp" alt="Pisztáciás, rózsaszirmos sütemények" width="600" height="800" loading="lazy" />
+        </figure>
+      </section>
+
+      <!-- ═══ AJÁNLATUNK ════════════════════════════════════════════════════════════ -->
+      <section class="reco" aria-labelledby="recoTitle">
+        <figure class="panel reco-photo parallax-img">
+          <img src="/img/collagen-bomb.webp" alt="DYRA Collagen Bomb jeges kávé a bár bőrápolási polcai előtt" width="600" height="800" loading="lazy" />
+          <figcaption>DYRA Collagen Bomb</figcaption>
+        </figure>
+        <div class="panel reco-card">
+          <div class="reco-head">
+            <h2 id="recoTitle" class="h-light">Ajánlatunk</h2>
+            <div class="reco-dots" role="tablist" aria-label="Ajánlott italok">
+              <button role="tab" aria-selected="true" aria-label="Rose Elixir" data-reco="0"></button>
+              <button role="tab" aria-selected="false" aria-label="Timeless Beauty" data-reco="1"></button>
+              <button role="tab" aria-selected="false" aria-label="Strawberry Matcha" data-reco="2"></button>
+            </div>
+          </div>
+          <div class="reco-stage" aria-live="polite">
+            <img class="reco-img" src="/renders/rose-elixir.webp" alt="Rose Elixir smoothie" width="600" height="720" loading="lazy" />
+            <p class="reco-word">Smoothie</p>
+          </div>
+          <div class="reco-foot">
+            <p class="reco-desc"><strong>Rose Elixir</strong> – málna, eper és mangó, rózsabimbóval. <span>2 390 Ft</span></p>
+            <div class="reco-arrows">
+              <button class="round-btn round-btn--light" type="button" data-reco-step="-1" aria-label="Előző ajánlat">
+                <svg viewBox="0 0 24 24" width="16" height="16"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+              </button>
+              <button class="round-btn" type="button" data-reco-step="1" aria-label="Következő ajánlat">
+                <svg viewBox="0 0 24 24" width="16" height="16"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═══ KOLLAGÉN ══════════════════════════════════════════════════════════════ -->
+      <section class="panel collagen" id="kollagen" aria-labelledby="colTitle">
+        <div class="collagen-head">
+          <p class="eyebrow">Összetevők</p>
+          <h2 id="colTitle" class="h-light">A kollagénről, <em>őszintén</em></h2>
+        </div>
+        <div class="collagen-grid">
+          <div class="helix" aria-hidden="true">
+            <svg viewBox="0 0 220 520" preserveAspectRatio="xMidYMid meet">
+              <defs>
+                <linearGradient id="hx1" x1="0" x2="1"><stop offset="0" stop-color="#7a1d3f" /><stop offset="1" stop-color="#c25b7c" /></linearGradient>
+                <linearGradient id="hx2" x1="0" x2="1"><stop offset="0" stop-color="#e4a3b4" /><stop offset="1" stop-color="#f6d3dc" /></linearGradient>
+                <linearGradient id="hx3" x1="0" x2="1"><stop offset="0" stop-color="#c9a27e" /><stop offset="1" stop-color="#ead7c3" /></linearGradient>
+              </defs>
+              <path class="strand s1" stroke="url(#hx1)" d="" />
+              <path class="strand s2" stroke="url(#hx2)" d="" />
+              <path class="strand s3" stroke="url(#hx3)" d="" />
+            </svg>
+          </div>
+          <ol class="facts">
+            <li>
+              <span class="fact-n">01</span>
+              <h3>A test leggyakoribb fehérjéje</h3>
+              <p>A kollagén adja a szervezet fehérjéinek nagyjából 30%-át: szerkezetet és tartást ad a bőrnek, az izmoknak, a csontoknak és a kötőszöveteknek.</p>
+            </li>
+            <li>
+              <span class="fact-n">02</span>
+              <h3>Hármas spirál</h3>
+              <p>Molekulája három, egymás köré fonódó fehérjeláncból áll – ezt rajzolja ki a mellette forgó spirál.</p>
+            </li>
+            <li>
+              <span class="fact-n">03</span>
+              <h3>Az évekkel kevesebb</h3>
+              <p>A szervezet saját kollagéntermelése az életkorral csökken, a meglévő kollagén pedig gyorsabban bomlik.</p>
+            </li>
+            <li class="fact-dyra">
+              <span class="fact-n">DYRA</span>
+              <h3>Ami a poharadba kerül</h3>
+              <p>Minden ételünk és italunk tartalmaz kollagént; a helyben készült termékek az ajánlott napi bevitel felét adják. Mellé valódi gyümölcs, gyömbér, cékla, matcha – az összetevőket a menüben látod.</p>
+            </li>
+          </ol>
+        </div>
+        <p class="collagen-note">
+          Italaink élelmiszerek, nem gyógyszerek: nem ígérünk garantált eredményt, és a kiegyensúlyozott étrendet sem helyettesítik.
+          Allergénekről kérlek, érdeklődj a pultnál. Forrás az 1–3. ponthoz:
+          <a href="https://my.clevelandclinic.org/health/articles/23089-collagen" target="_blank" rel="noopener">Cleveland Clinic – Collagen</a>.
+        </p>
+      </section>
+
+      <!-- ═══ HANGULAT / GALÉRIA ═══════════════════════════════════════════════════ -->
+      <section class="panel mood" id="galeria" aria-labelledby="moodTitle">
+        <div class="mood-head">
+          <p class="h-light">a hangulat</p>
+          <h2 id="moodTitle" class="h-italic">Lassú délelőttök, <em>ragyogó</em> pillanatok</h2>
+        </div>
+        <div class="board">
+          <figure class="polaroid" style="--r:-6deg; --x:2%; --y:4%; --w:22%" data-depth="0.6">
+            <img src="/img/belso-ter-sm.webp" alt="A DYRA belső tere" width="600" height="800" loading="lazy" />
+            <figcaption>a szalon</figcaption>
+          </figure>
+          <figure class="polaroid" style="--r:4deg; --x:23%; --y:0%; --w:20%" data-depth="1.1">
+            <img src="/img/smoothie-bogyos-sm.webp" alt="Bogyós smoothie rózsabimbóval, DYRA szalvétán" width="600" height="800" loading="lazy" />
+            <figcaption>egy korty bogyó</figcaption>
+          </figure>
+          <p class="tag" style="--r:-4deg; --x:44%; --y:6%" data-depth="1.6">kollagén, <em>mellékíz nélkül</em></p>
+          <figure class="note-card" style="--r:2deg; --x:38%; --y:30%; --w:22%" data-depth="0.4">
+            <p>Szépség,<br /><em>kortyonként.</em></p>
+            <small>DYRA – Kollagén Bár</small>
+          </figure>
+          <figure class="polaroid" style="--r:7deg; --x:63%; --y:2%; --w:19%" data-depth="0.9">
+            <img src="/img/asztal-sutemeny.webp" alt="Sütemények és kollagénes ital a márványasztalon" width="600" height="800" loading="lazy" />
+            <figcaption>délelőtti rituálé</figcaption>
+          </figure>
+          <figure class="polaroid polaroid--wide" style="--r:-3deg; --x:79%; --y:12%; --w:20%" data-depth="1.3">
+            <img src="/img/kollagen-shot-sm.webp" alt="Csillogó vörös kollagénes ital kristálypohárban" width="600" height="400" loading="lazy" />
+            <figcaption>csillogás</figcaption>
+          </figure>
+          <figure class="polaroid" style="--r:-8deg; --x:6%; --y:50%; --w:19%" data-depth="1.2">
+            <img src="/img/gyumolcs.webp" alt="Málna és mangó talpas pohárban" width="600" height="770" loading="lazy" />
+            <figcaption>málna &amp; mangó</figcaption>
+          </figure>
+          <figure class="polaroid" style="--r:3deg; --x:22%; --y:46%; --w:16%" data-depth="0.7">
+            <img src="/img/humusz.webp" alt="Kollagénes humusz ropogóssal" width="312" height="555" loading="lazy" />
+            <figcaption>falatok</figcaption>
+          </figure>
+          <p class="tag tag--wine" style="--r:5deg; --x:60%; --y:48%" data-depth="1.8">made with <em>love</em> &amp; kollagén</p>
+          <figure class="polaroid" style="--r:-5deg; --x:62%; --y:58%; --w:17%" data-depth="1">
+            <img src="/img/pisztacias-sutemeny.webp" alt="Pisztáciás sütemény rózsaszirommal" width="600" height="800" loading="lazy" />
+            <figcaption>pisztácia</figcaption>
+          </figure>
+          <figure class="polaroid" style="--r:6deg; --x:81%; --y:50%; --w:17%" data-depth="0.5">
+            <img src="/img/collagen-bomb.webp" alt="DYRA Collagen Bomb pohár" width="600" height="800" loading="lazy" />
+            <figcaption>collagen bomb</figcaption>
+          </figure>
+          <span class="bow" style="--x:51%; --y:70%; --r:-12deg" data-depth="2" aria-hidden="true"></span>
+        </div>
+        <p class="mood-cta"><a class="pill pill--light" href="https://www.instagram.com/dyra_kollagen_bar/" target="_blank" rel="noopener">Még több az Instagramon · @dyra_kollagen_bar</a></p>
+      </section>
+
+      <!-- ═══ VÉLEMÉNYEK ════════════════════════════════════════════════════════════ -->
+      <section class="panel reviews" id="velemenyek" aria-labelledby="revTitle">
+        <div class="reviews-head">
+          <h2 id="revTitle" class="h-light">Minden napra, <em>egy kis ragyogás</em></h2>
+          <a class="google-badge" href="https://www.google.com/maps/place/?q=place_id:ChIJrycL9dPbQUcR_kPvSn6Gpd0" target="_blank" rel="noopener">
+            <strong>5,0</strong> <span class="stars" aria-hidden="true">★★★★★</span> <small>17 Google-értékelés</small>
+          </a>
+        </div>
+        <ul class="review-rail">
+          <li class="review">
+            <div class="review-img"><img src="/renders/berry-silk-thumb.webp" alt="" width="300" height="300" loading="lazy" /></div>
+            <p class="review-meta"><strong>Tünde M.</strong><span class="stars" aria-label="5 csillag">★★★★★</span></p>
+            <p class="review-text">„Az ízek nagyon különlegesek, nem lehet egyáltalán érezni a kollagént benne. Az erdei gyümölcsös smoothie volt a kedvencem.”</p>
+          </li>
+          <li class="review">
+            <div class="review-img"><img src="/renders/silk-latte-thumb.webp" alt="" width="300" height="300" loading="lazy" /></div>
+            <p class="review-meta"><strong>Anikó M.</strong><span class="stars" aria-label="5 csillag">★★★★★</span></p>
+            <p class="review-text">„Végre egy hely, ahol minden mellékíz nélkül ihatom a kollagénem, még akár kávé formájában is.”</p>
+          </li>
+          <li class="review">
+            <div class="review-img"><img src="/img/pisztacias-sutemeny.webp" alt="" width="300" height="300" loading="lazy" /></div>
+            <p class="review-meta"><strong>Kata D.</strong><span class="stars" aria-label="5 csillag">★★★★★</span></p>
+            <p class="review-text">„Minden, amit kóstoltunk, elképesztően finom volt, de a pisztáciás mentes sütemény külön kedvencem lett.”</p>
+          </li>
+          <li class="review">
+            <div class="review-img"><img src="/img/belso-ter-sm.webp" alt="" width="300" height="300" loading="lazy" /></div>
+            <p class="review-meta"><strong>Claudia Zs.</strong><span class="stars" aria-label="5 csillag">★★★★★</span></p>
+            <p class="review-text">„Egy igazán különleges koncepció, ahol a művészet, a szépség és az ízek találkoznak.”</p>
+          </li>
+        </ul>
+        <p class="reviews-src">Valódi vendégvélemények a Google Térképről, rövidítve.</p>
+      </section>
+
+      <!-- ═══ ÉLMÉNY ════════════════════════════════════════════════════════════════ -->
+      <section class="ritual" aria-labelledby="ritualTitle">
+        <div class="panel ritual-text">
+          <h2 id="ritualTitle" class="h-light">A DYRA és te.<br /><em>A te rituáléd, a te ragyogásod.</em></h2>
+          <ul class="ritual-list">
+            <li><span>01</span> Kollagénes italok és falatok, helyben készítve</li>
+            <li><span>02</span> Válogatott bőrápolás – koreai kozmetikumok is</li>
+            <li><span>03</span> Női workshopok és események – az Instagramon hirdetjük</li>
+            <li><span>04</span> Festmények a falakon: bár és galéria egyben</li>
+            <li><span>05</span> Kutyabarát hely, a négylábúakat is várjuk</li>
+          </ul>
+          <a class="pill pill--dark" href="https://www.instagram.com/dyra_kollagen_bar/" target="_blank" rel="noopener">Aktuális események</a>
+        </div>
+        <figure class="panel ritual-photo parallax-img">
+          <img src="/img/belso-ter.webp" alt="Levélcsillár, festmény és bársonyszékek a DYRA-ban" width="1200" height="1600" loading="lazy" />
+        </figure>
+      </section>
+
+      <!-- ═══ BANNER ════════════════════════════════════════════════════════════════ -->
+      <section class="panel banner" aria-labelledby="bannerTitle">
+        <img class="banner-img" src="/img/smoothie-bogyos.webp" alt="Bogyós kollagénes smoothie a DYRA márványasztalán, a bár logós szalvétájával" width="1200" height="1600" loading="lazy" />
+        <div class="banner-copy">
+          <h2 id="bannerTitle">Egy korty.<br /><em>Teljes ragyogás.</em></h2>
+          <p>Ülj be egy smoothie-ra a XIII. kerület legnőiesebb kis szalonjába.</p>
+          <a class="pill pill--light" href="https://dyra.resos.com/booking" target="_blank" rel="noopener">Asztalfoglalás <span class="pill-dot" aria-hidden="true">→</span></a>
+        </div>
+      </section>
+
+      <!-- ═══ LÁTOGATÁS ═════════════════════════════════════════════════════════════ -->
+      <section class="panel visit" id="latogatas" aria-labelledby="visitTitle">
+        <div class="visit-info">
+          <p class="eyebrow">Látogatás</p>
+          <h2 id="visitTitle" class="h-light">Klapka utca 7.<br /><em>1134 Budapest</em></h2>
+          <p class="open-now" data-open-status>Nyitvatartás</p>
+          <table class="hours">
+            <caption class="sr-only">Nyitvatartás</caption>
+            <tbody>
+              <tr data-day="1"><th scope="row">Hétfő</th><td>zárva</td></tr>
+              <tr data-day="2"><th scope="row">Kedd</th><td>10:00 – 18:00</td></tr>
+              <tr data-day="3"><th scope="row">Szerda</th><td>10:00 – 18:00</td></tr>
+              <tr data-day="4"><th scope="row">Csütörtök</th><td>10:00 – 18:00</td></tr>
+              <tr data-day="5"><th scope="row">Péntek</th><td>10:00 – 17:00</td></tr>
+              <tr data-day="6"><th scope="row">Szombat</th><td>10:00 – 15:00</td></tr>
+              <tr data-day="0"><th scope="row">Vasárnap</th><td>zárva</td></tr>
+            </tbody>
+          </table>
+          <div class="visit-actions">
+            <a class="pill pill--dark" href="https://www.google.com/maps/dir/?api=1&amp;destination=DYRA+Kollag%C3%A9n+B%C3%A1r%2C+Klapka+utca+7%2C+1134+Budapest" target="_blank" rel="noopener">Útvonaltervezés</a>
+            <a class="pill pill--light" href="tel:+36309013202">+36 30 901 3202</a>
+            <a class="pill pill--light" href="https://dyra.resos.com/booking" target="_blank" rel="noopener">Asztalfoglalás</a>
+          </div>
+        </div>
+        <div class="map" data-map>
+          <div class="map-poster">
+            <svg class="map-art" viewBox="0 0 600 600" aria-hidden="true">
+              <rect width="600" height="600" fill="#f6e6e9" />
+              <g stroke="#fff" stroke-linecap="round" fill="none">
+                <path d="M-20 140 L640 220" stroke-width="26" />
+                <path d="M-20 420 L640 470" stroke-width="18" />
+                <path d="M160 -20 L230 640" stroke-width="20" />
+                <path d="M430 -20 L380 640" stroke-width="16" />
+                <path d="M-20 300 L640 330" stroke-width="12" />
+                <path d="M300 -20 L310 640" stroke-width="10" />
+              </g>
+              <circle cx="300" cy="300" r="120" fill="#e9c2cc" opacity=".35" />
+            </svg>
+            <div class="map-pin" aria-hidden="true"><span>DYRA</span></div>
+            <button class="pill pill--dark" type="button" data-load-map>Térkép betöltése</button>
+            <p class="map-note">A térkép a Google Maps-ről töltődik be, csak ha rákattintasz.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═══ GYIK ══════════════════════════════════════════════════════════════════ -->
+      <section class="panel faq" id="gyik" aria-labelledby="faqTitle">
+        <div class="faq-head">
+          <p class="eyebrow">GYIK</p>
+          <h2 id="faqTitle" class="h-light">Kérdésed <em>van?</em></h2>
+        </div>
+        <div class="faq-list">
+          <details class="qa">
+            <summary>Mi az a kollagén bár?</summary>
+            <div class="qa-body"><p>Egy kávézó-szalon, ahol minden étel és ital kollagént tartalmaz: smoothie-k, shotok, kávék, matcha, ropogós falatok és desszertek. A DYRA Magyarország első kollagén bárja.</p></div>
+          </details>
+          <details class="qa">
+            <summary>Érezni a kollagén ízét?</summary>
+            <div class="qa-body"><p>A cél az, hogy ne – a matchánkat például „100% matcha íz, 0% mellékíz” mottóval készítjük. Vendégeink visszajelzései szerint ez sikerül.</p></div>
+          </details>
+          <details class="qa">
+            <summary>Mennyi kollagén van egy italban?</summary>
+            <div class="qa-body"><p>A helyben készült termékek az ajánlott napi kollagénbevitel felét tartalmazzák. Ha szeretnél, 400 Ft-ért extra adagot kérhetsz bármelyik italhoz.</p></div>
+          </details>
+          <details class="qa">
+            <summary>Kell asztalt foglalnom?</summary>
+            <div class="qa-body"><p>Online is foglalhatsz asztalt a <a href="https://dyra.resos.com/booking" target="_blank" rel="noopener">foglalási oldalunkon</a>, vagy hívj minket: <a href="tel:+36309013202">+36 30 901 3202</a>.</p></div>
+          </details>
+          <details class="qa">
+            <summary>Elvitelre is kérhetem?</summary>
+            <div class="qa-body"><p>Igen, helyben fogyasztásra és elvitelre is kérheted az italokat.</p></div>
+          </details>
+          <details class="qa">
+            <summary>Mi a helyzet az allergénekkel?</summary>
+            <div class="qa-body"><p>Az allergénekről kérlek, érdeklődj a pultnál – szívesen elmondjuk, mi van az egyes termékekben.</p></div>
+          </details>
+          <details class="qa">
+            <summary>Hozhatom a kutyámat?</summary>
+            <div class="qa-body"><p>A DYRA kutyabarát hely, a négylábú társakat is szeretettel várjuk.</p></div>
+          </details>
+          <details class="qa">
+            <summary>Vannak workshopok és események?</summary>
+            <div class="qa-body"><p>Igen, rendszeresen tartunk női workshopokat és beauty eseményeket. Az aktuális programokat az <a href="https://www.instagram.com/dyra_kollagen_bar/" target="_blank" rel="noopener">Instagramon</a> hirdetjük meg.</p></div>
+          </details>
+        </div>
+      </section>
+
+      <!-- ═══ KAPCSOLAT + LÁBLÉC ════════════════════════════════════════════════════ -->
+      <footer class="panel foot" id="kapcsolat">
+        <h2 class="foot-title">Kapcsolat</h2>
+        <div class="foot-cols">
+          <div>
+            <p class="foot-label">E-mail</p>
+            <a href="mailto:debora.art.beauty@gmail.com">debora.art.beauty@gmail.com</a>
+          </div>
+          <div>
+            <p class="foot-label">Instagram</p>
+            <a href="https://www.instagram.com/dyra_kollagen_bar/" target="_blank" rel="noopener">@dyra_kollagen_bar</a>
+          </div>
+          <div>
+            <p class="foot-label">Telefon</p>
+            <a href="tel:+36309013202">+36 30 901 3202</a>
+          </div>
+          <div>
+            <p class="foot-label">Cím</p>
+            <a href="https://www.google.com/maps/search/?api=1&amp;query=DYRA+Kollag%C3%A9n+B%C3%A1r%2C+Klapka+utca+7%2C+1134+Budapest" target="_blank" rel="noopener">Klapka utca 7., 1134 Budapest</a>
+          </div>
+        </div>
+        <div class="foot-book">
+          <p>Foglalj asztalt egy délelőtti smoothie-ra vagy egy csajos kávéra.</p>
+          <a class="pill pill--dark" href="https://dyra.resos.com/booking" target="_blank" rel="noopener">Asztalfoglalás <span class="pill-dot" aria-hidden="true">→</span></a>
+        </div>
+        <div class="foot-mark" aria-hidden="true">
+          <span class="foot-word">DYRA</span>
+          <img class="foot-glass" src="/renders/rose-elixir.webp" alt="" width="600" height="720" loading="lazy" />
+        </div>
+        <div class="foot-bottom">
+          <p>© 2026 DYRA – Kollagén Bár &amp; Galéria</p>
+          <nav aria-label="Lábléc">
+            <a href="#menu">Menü</a>
+            <a href="#rolunk">Rólunk</a>
+            <a href="#galeria">Galéria</a>
+            <a href="#gyik">GYIK</a>
+            <a href="https://www.facebook.com/61593175890859" target="_blank" rel="noopener">Facebook</a>
+          </nav>
+        </div>
+      </footer>
+    </div>
+
+    <!-- Teljes étlap -->
+    <dialog class="menu-dialog" id="menuDialog" aria-labelledby="mdTitle">
+      <form method="dialog" class="md-close-wrap"><button class="md-close" aria-label="Bezárás">×</button></form>
+      <p class="eyebrow">DYRA</p>
+      <h2 id="mdTitle">Menü</h2>
+      <p class="md-intro">Az ételek és italok kollagént tartalmaznak!</p>
+      <div class="md-cols">
+        <div>
+          <h3>Smoothie <span>2 390 Ft</span></h3>
+          <ul><li><b>Golden Glow</b> trópusi gyümölcsök, mangó</li><li><b>Rose Elixir</b> málna, eper, mangó</li><li><b>Berry Silk</b> erdei gyümölcsök, alma</li></ul>
+          <h3>Shot <span>1 490 Ft</span></h3>
+          <ul><li><b>Morning Reset</b> gyömbér, citrom, alma</li><li><b>Perfect Skin</b> feketeszeder, alma, lime</li><li><b>Timeless Beauty</b> cékla, alma, lime</li></ul>
+        </div>
+        <div>
+          <h3>Kávé</h3>
+          <ul><li><b>Silk Latte</b> arabica gombakávé <span>1 790 Ft</span></li><li><b>Caramel Dream</b> <span>1 990 Ft</span></li></ul>
+          <h3>Matcha</h3>
+          <ul><li><b>Matcha Latte</b> kollagénnel dúsítva <span>1 790 Ft</span></li><li><b>Strawberry Matcha</b> <span>1 990 Ft</span></li></ul>
+          <h3>Snack</h3>
+          <ul><li><b>Crispy választék</b> 3 féle <span>990 Ft</span></li><li><b>Dip választék</b> 3 féle <span>1 890 Ft</span></li></ul>
+          <h3>Desszert</h3>
+          <ul><li><b>Napi ajánlat</b> a pultnál</li></ul>
+        </div>
+      </div>
+      <p class="md-note">A helyben készült termékek az ajánlott napi kollagénbevitel felét tartalmazzák. Extra kollagén +400 Ft. Allergénekről kérlek, érdeklődj a pultnál!</p>
+    </dialog>
+
+    <noscript><style>.reveal, .reveal-words, .hero-canvas { opacity: 1 !important; transform: none !important; }</style></noscript>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
