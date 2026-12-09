@@ -400,6 +400,19 @@
     "contactText": "Nyitott vagyok új projektekre és együttműködésre. Meséljen az ingatlanáról, a portréjáról vagy a vállalkozásáról.",
     "contactLocation": "Helyszín",
     "contactForm": "Kapcsolatfelvételi űrlap",
-    "openForm": "Írjon nekem"
+    "openForm": "Írjon nekem",
+    "gallery": {
+      "title": "Fotógaléria",
+      "aptTitle": "Belső terek",
+      "aptText": "Lakások és házak: nappalik, hálószobák, fürdőszobák, konyhák és épülő terek.",
+      "landTitle": "Tájképek",
+      "landText": "Naplementék, tó és égbolt.",
+      "hint": "Kattints egy fotóra a nagyításhoz",
+      "scroll": "Görgess →",
+      "prev": "Görgetés balra",
+      "next": "Görgetés jobbra",
+      "altApt": "Belső tér, {n}. fotó / {total}",
+      "altLand": "Tájkép, {n}. fotó / {total}"
+    }
   }
 }

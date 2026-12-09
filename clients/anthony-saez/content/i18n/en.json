@@ -400,6 +400,19 @@
     "contactText": "I’m open to new projects and collaborations. Tell me about your property, your portrait or your business.",
     "contactLocation": "Location",
     "contactForm": "Contact form",
-    "openForm": "Write to me"
+    "openForm": "Write to me",
+    "gallery": {
+      "title": "Photo gallery",
+      "aptTitle": "Interiors",
+      "aptText": "Apartments and houses: living spaces, bedrooms, bathrooms, kitchens and work in progress.",
+      "landTitle": "Landscapes",
+      "landText": "Sunsets, lakes and skies.",
+      "hint": "Click a photo to enlarge it",
+      "scroll": "Scroll →",
+      "prev": "Scroll left",
+      "next": "Scroll right",
+      "altApt": "Interior photo {n} of {total}",
+      "altLand": "Landscape photo {n} of {total}"
+    }
   }
 }
