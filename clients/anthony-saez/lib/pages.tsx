@@ -332,12 +332,13 @@ function ProjectPage({ lang, slug }: { lang: Lang; slug: string }) {
             <Gallery images={toG(p.after.images, lang)} labels={labels} variant="row" /></Reveal>
         </div></section>
       )}
-      {p.film && (p.film.video?.url || p.film.images?.length) && (
+      {p.film && (p.film.video?.url || p.film.videos?.length || p.film.images?.length) && (
         <section className="section bg-coal"><div className="wrap">
           {chapter(p.before ? '04' : '01', pj.film)}
           <Reveal>
             {p.film.text && <p className="lead mb-10 max-w-2xl">{loc(p.film.text, lang)}</p>}
             {p.film.video?.url && <div className="mb-10"><VideoBlock url={p.film.video.url} poster={p.film.video.poster} title={loc(p.title, lang) || ''} play={pj.video} /></div>}
+            {p.film.videos && <div className="mb-10 grid gap-10 lg:grid-cols-2">{p.film.videos.map((v, i) => <figure key={v.url} className={i === 0 ? 'lg:col-span-2' : ''}><VideoBlock url={v.url} poster={v.poster} title={loc(v.title, lang) || ''} play={pj.video} /><figcaption className="mt-3 text-[11px] uppercase tracking-[0.22em] text-sand">{loc(v.title, lang)}</figcaption></figure>)}</div>}
             {p.film.images && <Gallery images={toG(p.film.images, lang)} labels={labels} />}
           </Reveal>
         </div></section>
