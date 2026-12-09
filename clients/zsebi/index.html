@@ -6,7 +6,7 @@
     <title>Zsebi – kézműves pékség és cukrászda · Pozsonyi út 22., Budapest</title>
     <meta
       name="description"
-      content="Zsebi – kézműves pékség és cukrászda Újlipótvárosban, a Pozsonyi út 22. alatt: croissant, babka, bejgli és kovászos kenyér. Bemutató weboldal."
+      content="Zsebi – kézműves pékség és cukrászda Újlipótvárosban, a Pozsonyi út 22. alatt: croissant, baszk sajttorta, brownie és kenyér, minden nap 8–17 óráig. Bemutató weboldal."
     />
     <!-- Az ügyfél jóváhagyásáig nem kerül be a keresőkbe (a Vercel X-Robots-Tag fejléce is ezt mondja). -->
     <meta name="robots" content="noindex, nofollow" />
@@ -27,6 +27,12 @@
         "name": "Zsebi",
         "description": "Kézműves pékség és cukrászda Budapesten, a Pozsonyi úton.",
         "telephone": "+3612251407",
+        "openingHoursSpecification": {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+          "opens": "08:00",
+          "closes": "17:00"
+        },
         "address": {
           "@type": "PostalAddress",
           "streetAddress": "Pozsonyi út 22.",
@@ -187,8 +193,8 @@
 
           <div class="hero__cards">
             <a class="stat" href="https://www.google.com/maps/search/?api=1&query=Zsebi+Pozsonyi+%C3%BAt+22+Budapest" target="_blank" rel="noopener">
-              <span class="stat__n">4,8<svg class="stat__star" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-star-fill" /></svg></span>
-              <span class="stat__l" data-i18n="hero.stat1">Google-<br />értékelés</span>
+              <span class="stat__n">4,7<svg class="stat__star" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-star-fill" /></svg></span>
+              <span class="stat__l" data-i18n="hero.stat1">259 Google-<br />vélemény</span>
               <span class="stat__ic"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-star" /></svg></span>
             </a>
             <a class="stat" href="#latogatas">
@@ -206,15 +212,15 @@
           <div class="sec__head">
             <span class="eyebrow" data-i18n="story.label">Történetünk</span><i class="rule" aria-hidden="true"></i>
           </div>
-          <h2 class="d-l story__title reveal" id="story-title"><span data-i18n="story.title1">ahol minden</span><br /><span data-i18n="story.title2">a szeretetről szól</span></h2>
+          <h2 class="d-l story__title reveal" id="story-title"><span data-i18n="story.title1">a név</span><br /><span data-i18n="story.title2">mögött</span></h2>
           <div class="story__grid">
             <div class="story__text">
-              <p class="lead reveal" data-i18n="story.p1">A Zsebi kézműves pékség és cukrászda Budapest XIII. kerületében, a Pozsonyi úton.</p>
+              <p class="lead reveal" data-i18n="story.p1">A Zsebi kézműves pékség és cukrászda Budapest XIII. kerületében, a Pozsonyi út 22. alatt.</p>
               <p class="reveal" data-i18n="story.p2">2020 adventjén egy kis pop-up üzletként indult, a nevét pedig egy megmentett foxterrierről kapta.</p>
-              <p class="reveal" data-i18n="story.p3">Ma a Pozsonyi út 22. szám alatt várjuk a vendégeket croissant-nal, babkával, bejglivel és kenyérrel.</p>
+              <p class="reveal" data-i18n="story.p3">Ma croissant-nal, brownie-val, baszk sajttortával és kenyérrel várjuk a vendégeket.</p>
             </div>
-            <figure class="story__fig story__fig--a reveal-img"><img src="/img/story-1.webp" width="900" height="1125" alt="" loading="lazy" decoding="async" /></figure>
-            <figure class="story__fig story__fig--b reveal-img"><img src="/img/story-2.webp" width="900" height="900" alt="" loading="lazy" decoding="async" /></figure>
+            <figure class="story__fig story__fig--a reveal-img"><img src="/img/story-1.webp" width="665" height="835" alt="A Zsebi belső tere: croissant-ok és péksütemények a pulton" data-i18n-alt="alt.story1" loading="lazy" decoding="async" /></figure>
+            <figure class="story__fig story__fig--b reveal-img"><img src="/img/story-2.webp" width="661" height="654" alt="Krétatábla a járdán: „Hello Zsebi!” – bejgli, babka" data-i18n-alt="alt.story2" loading="lazy" decoding="async" /></figure>
           </div>
         </div>
       </section>
@@ -232,41 +238,41 @@
               <li class="item is-on" data-i="0">
                 <span class="item__n">01</span>
                 <h3 class="item__t" data-i18n="p1.t">Croissant</h3>
-                <p class="item__d" data-i18n="p1.d">Aranyló, ropogós és réteges: a Zsebi névjegye.</p>
-                <figure class="item__img"><img src="/img/p-croissant.webp" width="900" height="1125" alt="" loading="lazy" decoding="async" /></figure>
+                <p class="item__d" data-i18n="p1.d">Aranyló, ropogós, réteges – a vendégek egyik kedvence.</p>
+                <figure class="item__img"><img src="/img/p-croissant.webp" width="660" height="817" alt="" loading="lazy" decoding="async" /></figure>
               </li>
               <li class="item" data-i="1">
                 <span class="item__n">02</span>
-                <h3 class="item__t" data-i18n="p2.t">Csokoládés babka</h3>
-                <p class="item__d" data-i18n="p2.d">Csavart, puha kelt tészta, csokoládés rétegekkel.</p>
-                <figure class="item__img"><img src="/img/p-babka.webp" width="900" height="1125" alt="" loading="lazy" decoding="async" /></figure>
+                <h3 class="item__t" data-i18n="p2.t">Pisztáciás tekercs</h3>
+                <p class="item__d" data-i18n="p2.d">Spirálba csavart, réteges tészta, pisztáciával megszórva.</p>
+                <figure class="item__img"><img src="/img/p-pisztacia.webp" width="709" height="889" alt="" loading="lazy" decoding="async" /></figure>
               </li>
               <li class="item" data-i="2">
                 <span class="item__n">03</span>
-                <h3 class="item__t" data-i18n="p3.t">Diós és mákos bejgli</h3>
-                <p class="item__d" data-i18n="p3.d">A magyar ünnepi asztal klasszikusa, tekercsben.</p>
-                <figure class="item__img"><img src="/img/p-bejgli.webp" width="900" height="1125" alt="" loading="lazy" decoding="async" /></figure>
+                <h3 class="item__t" data-i18n="p3.t">Baszk sajttorta</h3>
+                <p class="item__d" data-i18n="p3.d">Krémes belső, sötétre karamellizált tetővel.</p>
+                <figure class="item__img"><img src="/img/p-sajttorta.webp" width="661" height="817" alt="" loading="lazy" decoding="async" /></figure>
               </li>
               <li class="item" data-i="3">
                 <span class="item__n">04</span>
-                <h3 class="item__t" data-i18n="p4.t">Kovászos kenyér</h3>
-                <p class="item__d" data-i18n="p4.d">Kovásszal kelesztett kenyér, az asztal alapja.</p>
-                <figure class="item__img"><img src="/img/p-kenyer.webp" width="900" height="1125" alt="" loading="lazy" decoding="async" /></figure>
+                <h3 class="item__t" data-i18n="p4.t">Cheesecake brownie</h3>
+                <p class="item__d" data-i18n="p4.d">Csokoládés brownie krémes sajttortával.</p>
+                <figure class="item__img"><img src="/img/p-brownie.webp" width="602" height="756" alt="" loading="lazy" decoding="async" /></figure>
               </li>
               <li class="item" data-i="4">
                 <span class="item__n">05</span>
-                <h3 class="item__t" data-i18n="p5.t">Bagett</h3>
-                <p class="item__d" data-i18n="p5.d">A klasszikus, amihez nem kell semmi más.</p>
-                <figure class="item__img"><img src="/img/p-bagett.webp" width="900" height="1125" alt="" loading="lazy" decoding="async" /></figure>
+                <h3 class="item__t" data-i18n="p5.t">Kenyér</h3>
+                <p class="item__d" data-i18n="p5.d">Burgonyás kenyér és más frissen sült kenyerek.</p>
+                <figure class="item__img"><img src="/img/p-kenyer.webp" width="669" height="835" alt="" loading="lazy" decoding="async" /></figure>
               </li>
             </ol>
             <div class="menu__stage" aria-hidden="true">
               <figure class="menu__frame" id="menuFrame">
-                <img data-i="0" class="is-on" src="/img/p-croissant.webp" width="900" height="1125" alt="" loading="lazy" decoding="async" />
-                <img data-i="1" src="/img/p-babka.webp" width="900" height="1125" alt="" loading="lazy" decoding="async" />
-                <img data-i="2" src="/img/p-bejgli.webp" width="900" height="1125" alt="" loading="lazy" decoding="async" />
-                <img data-i="3" src="/img/p-kenyer.webp" width="900" height="1125" alt="" loading="lazy" decoding="async" />
-                <img data-i="4" src="/img/p-bagett.webp" width="900" height="1125" alt="" loading="lazy" decoding="async" />
+                <img data-i="0" class="is-on" src="/img/p-croissant.webp" width="660" height="817" alt="" loading="lazy" decoding="async" />
+                <img data-i="1" src="/img/p-pisztacia.webp" width="709" height="889" alt="" loading="lazy" decoding="async" />
+                <img data-i="2" src="/img/p-sajttorta.webp" width="661" height="817" alt="" loading="lazy" decoding="async" />
+                <img data-i="3" src="/img/p-brownie.webp" width="602" height="756" alt="" loading="lazy" decoding="async" />
+                <img data-i="4" src="/img/p-kenyer.webp" width="669" height="835" alt="" loading="lazy" decoding="async" />
               </figure>
             </div>
           </div>
@@ -282,7 +288,7 @@
             <span class="eyebrow" data-i18n="craft.label">A sütés művészete</span><i class="rule" aria-hidden="true"></i>
           </div>
           <div class="craft__grid">
-            <figure class="craft__big reveal-img"><img src="/img/craft-1.webp" width="1400" height="1000" alt="" loading="lazy" decoding="async" /></figure>
+            <figure class="craft__big reveal-img"><img src="/img/craft-1.webp" width="842" height="817" alt="" loading="lazy" decoding="async" /></figure>
             <div class="craft__text">
               <h2 class="d-l reveal" id="craft-title"><span data-i18n="craft.title1">réteg</span><br /><span data-i18n="craft.title2">rétegre</span></h2>
               <p class="lead reveal" data-i18n="craft.lead">A jó croissant türelem kérdése: a leveles tészta rétegei hajtogatásról hajtogatásra épülnek fel.</p>
@@ -292,8 +298,8 @@
                 <li class="reveal"><span class="craft__n">03</span><div><h3 data-i18n="craft.s3t">Hő</h3><p data-i18n="craft.s3d">A sütőben a rétegek szétnyílnak, a felület aranybarnára pirul.</p></div></li>
               </ol>
             </div>
-            <figure class="craft__sm craft__sm--a reveal-img"><img src="/img/craft-2.webp" width="900" height="1125" alt="" loading="lazy" decoding="async" /></figure>
-            <figure class="craft__sm craft__sm--b reveal-img"><img src="/img/craft-3.webp" width="900" height="900" alt="" loading="lazy" decoding="async" /></figure>
+            <figure class="craft__sm craft__sm--a reveal-img"><img src="/img/craft-2.webp" width="498" height="622" alt="" loading="lazy" decoding="async" /></figure>
+            <figure class="craft__sm craft__sm--b reveal-img"><img src="/img/craft-3.webp" width="828" height="817" alt="" loading="lazy" decoding="async" /></figure>
           </div>
         </div>
       </section>
@@ -306,17 +312,17 @@
           </div>
           <div class="gal__top">
             <h2 class="d-l reveal" id="gal-title" data-i18n="gal.title">pillanatok</h2>
-            <p class="reveal" data-i18n="gal.sub">Egy kis pult, egy kis sütő, sok-sok réteg. Kattints egy képre a nagyításhoz.</p>
+            <p class="reveal" data-i18n="gal.sub">Pillanatok a Zsebiből. Kattints egy képre a nagyításhoz.</p>
           </div>
           <ul class="gal" id="gal">
-            <li class="g g--1"><button type="button" class="g__b" data-full="/img/g-01.webp"><img src="/img/g-01.webp" width="900" height="1125" alt="" loading="lazy" decoding="async" /></button></li>
-            <li class="g g--2"><button type="button" class="g__b" data-full="/img/g-02.webp"><img src="/img/g-02.webp" width="1200" height="800" alt="" loading="lazy" decoding="async" /></button></li>
-            <li class="g g--3"><button type="button" class="g__b" data-full="/img/g-03.webp"><img src="/img/g-03.webp" width="900" height="900" alt="" loading="lazy" decoding="async" /></button></li>
-            <li class="g g--4"><button type="button" class="g__b" data-full="/img/g-04.webp"><img src="/img/g-04.webp" width="900" height="1125" alt="" loading="lazy" decoding="async" /></button></li>
-            <li class="g g--5"><button type="button" class="g__b" data-full="/img/g-05.webp"><img src="/img/g-05.webp" width="1200" height="800" alt="" loading="lazy" decoding="async" /></button></li>
-            <li class="g g--6"><button type="button" class="g__b" data-full="/img/g-06.webp"><img src="/img/g-06.webp" width="900" height="900" alt="" loading="lazy" decoding="async" /></button></li>
-            <li class="g g--7"><button type="button" class="g__b" data-full="/img/g-07.webp"><img src="/img/g-07.webp" width="900" height="1125" alt="" loading="lazy" decoding="async" /></button></li>
-            <li class="g g--8"><button type="button" class="g__b" data-full="/img/g-08.webp"><img src="/img/g-08.webp" width="1200" height="800" alt="" loading="lazy" decoding="async" /></button></li>
+            <li class="g"><button type="button" class="g__b" data-full="/img/g-01.webp"><img src="/img/g-01.webp" width="665" height="836" alt="ZSEBI papírzacskó, kávé és brownie egy márványasztalon" data-i18n-alt="alt.g1" loading="lazy" decoding="async" /></button></li>
+            <li class="g"><button type="button" class="g__b" data-full="/img/g-07.webp"><img src="/img/g-07.webp" width="665" height="836" alt="Csokoládés végű croissant, mellette egy ZSEBI feliratú pohár kávé" data-i18n-alt="alt.g7" loading="lazy" decoding="async" /></button></li>
+            <li class="g"><button type="button" class="g__b" data-full="/img/g-05.webp"><img src="/img/g-05.webp" width="1089" height="719" alt="A pékség belső tere, napsütötte márványpadlóval" data-i18n-alt="alt.g5" loading="lazy" decoding="async" /></button></li>
+            <li class="g"><button type="button" class="g__b" data-full="/img/g-08.webp"><img src="/img/g-08.webp" width="665" height="446" alt="Szelet baszk sajttorta kraft papír tálcában" data-i18n-alt="alt.g8" loading="lazy" decoding="async" /></button></li>
+            <li class="g"><button type="button" class="g__b" data-full="/img/g-04.webp"><img src="/img/g-04.webp" width="532" height="667" alt="Croissant-ok és péksütemények a kerek pulton" data-i18n-alt="alt.g4" loading="lazy" decoding="async" /></button></li>
+            <li class="g"><button type="button" class="g__b" data-full="/img/g-06.webp"><img src="/img/g-06.webp" width="618" height="622" alt="Zöldfűszeres péksütemények egy drótkosárban" data-i18n-alt="alt.g6" loading="lazy" decoding="async" /></button></li>
+            <li class="g"><button type="button" class="g__b" data-full="/img/g-02.webp"><img src="/img/g-02.webp" width="1241" height="817" alt="Sötét végű croissant-ok egy kosárban" data-i18n-alt="alt.g2" loading="lazy" decoding="async" /></button></li>
+            <li class="g"><button type="button" class="g__b" data-full="/img/g-03.webp"><img src="/img/g-03.webp" width="734" height="738" alt="Pisztáciával szórt tekercs fehér tányéron" data-i18n-alt="alt.g3" loading="lazy" decoding="async" /></button></li>
           </ul>
         </div>
       </section>
@@ -345,7 +351,7 @@
                 </li>
                 <li>
                   <span class="visit__ic"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-clock" /></svg></span>
-                  <div><h3 data-i18n="visit.hours">Nyitvatartás</h3><p data-i18n="visit.hoursTxt">A pontos nyitvatartást a Google Térképen találod.</p></div>
+                  <div><h3 data-i18n="visit.hours">Nyitvatartás</h3><p data-i18n="visit.hoursTxt">Minden nap 8:00–17:00</p></div>
                 </li>
               </ul>
               <div class="visit__btns reveal">
@@ -359,7 +365,7 @@
             </div>
             <div class="visit__map reveal-img">
               <div class="map" id="map">
-                <img class="map__img" src="/img/shop-front.webp" width="1200" height="1000" alt="" loading="lazy" decoding="async" />
+                <img class="map__img" src="/img/shop-front.webp" width="550" height="440" alt="" loading="lazy" decoding="async" />
                 <div class="map__veil">
                   <button type="button" class="btn btn--cream" id="mapBtn"><span data-i18n="visit.loadmap">Térkép megnyitása</span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pin" /></svg></button>
                   <p class="map__hint" data-i18n="visit.maphint">A térkép a Google szolgáltatása; csak a gombra kattintva töltődik be.</p>
@@ -400,7 +406,7 @@
           </div>
         </div>
         <div class="foot__bot">
-          <p data-i18n="foot.demo">Bemutató weboldal – a tartalom az ügyfél jóváhagyására vár.</p>
+          <p data-i18n="foot.demo">Bemutató weboldal – a szövegek és az ideiglenes fotók (Google Térkép-felhasználók képei) az ügyfél jóváhagyására várnak.</p>
           <p><a href="#top" data-i18n="foot.top">Vissza a tetejére ↑</a></p>
         </div>
       </div>
