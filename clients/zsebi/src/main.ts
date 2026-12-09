@@ -53,7 +53,7 @@ function setMenu(open: boolean): void {
 }
 burger?.addEventListener('click', () => setMenu(!menuOpen))
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && menuOpen) { setMenu(false); burger?.focus() } })
-matchMedia('(min-width: 1000px)').addEventListener('change', (e) => { if (e.matches) setMenu(false) })
+matchMedia('(min-width: 1140px)').addEventListener('change', (e) => { if (e.matches) setMenu(false) })
 
 // Horgonylinkek: sima ugrás (Lenis), a mobil menü bezárul
 document.addEventListener('click', (e) => {

@@ -1,6 +1,6 @@
 # ZSEBI — état du projet (REPRENDRE ICI)
 
-> Dernière mise à jour : 10/12/2026 vers 00 h 40 (Budapest). Branche de travail : `claude/project-thread-y3oa50`.
+> Dernière mise à jour : 10/12/2026 vers 01 h 00 (Budapest). Branche de travail : `claude/project-thread-y3oa50` (aucune PR ouverte).
 > Ce fichier est la mémoire du projet : à mettre à jour à chaque étape terminée.
 
 ## 0. Règles de reprise (à suivre dans cet ordre)
@@ -45,9 +45,10 @@ Régénérer les images : `python3 /mnt/project-files/zsebi/photos-source/make_i
 
 ## 5. Fait (vérifié)
 
-- Squelette complet commité (1433082) : hero fidèle à la référence, histoire, carte, art de la cuisson, galerie + lightbox, visite, pied de page, menu mobile, bascule HU/EN, chargement, JSON-LD `Bakery`, favicon, polices.
-- Contrôle mobile (`npm run check:mobile`) : OK sur la version squelette (6 tailles, aucun débordement).
-- Recherche de l'entreprise faite (§ 6). 23 photos réelles capturées, recadrées pour chaque emplacement (en local).
+- Site complet commité sur la branche (code + README + ce fichier) : hero fidèle à la référence, histoire « a név mögött », carte (5 produits sans prix), art de la cuisson (texte générique), galerie en colonnes + visionneuse, visite (8 h–17 h, carte au clic), pied de page, menu mobile, HU/EN, rideau de chargement, JSON-LD `Bakery` avec horaires.
+- Photos réelles recadrées pour tous les emplacements et générées dans `public/img/` (**non commitées**).
+- Tests passés (10/12) : `npm run build`, `npm run check:mobile` (6 tailles), 7 tailles × HU/EN sans débordement ni erreur (320 → 1920), tous les liens et ancres, menu mobile, visionneuse (flèches, Échap, retour du focus), mouvement réduit, textes EN. Menu complet desktop à partir de 1140 px (burger en dessous).
+- Aperçus envoyés à l'utilisateur : `/mnt/project-files/zsebi/apercu/` (fichiers `v1-…`).
 
 ## 6. Faits vérifiés (Google Maps, vus le 9/12/2026) et points à confirmer
 
@@ -75,12 +76,13 @@ Les photos sont des **photos de clients de Google Maps (droits d'auteur non céd
 
 ## 10. Reste à faire
 
-1. Appliquer les textes vérifiés (§ 11) dans `index.html` **et** `src/i18n.ts`.
-2. Générer les images finales dans `public/img/` (en local), remplacer tous les emplacements (5 produits au lieu de 5 anciens, alt réels, galerie masonry).
-3. Build + `npm run check:mobile` + captures (320, 375, 390, 768, 1024, 1440, EN, menu mobile, lightbox, reduced-motion) + test de tous les liens.
-4. Écrire `README.md` (lancer, sources des contenus/photos, ce qu'il faut confirmer, Vercel, retrait du `noindex`).
-5. Aperçu (captures sous `/mnt/project-files/zsebi/apercu/`) + carte de décision (§ 8) → **attendre le feu vert**.
-6. Ensuite seulement : committer (avec les lignes d'attribution), pousser sur la branche de travail, ouvrir la PR (corps commençant par les deux lignes d'attribution, assigner et demander la revue à AiStudioBudapest), `subscribe_pr_activity`. L'utilisateur fusionne.
+1. **Attendre la réponse de l'utilisateur** à la carte de décision (photos Maps publiables ? croissant du hero : Pexels / photo Zsebi / photos fournies) — voir § 8.
+2. Selon la réponse :
+   - Pexels autorisé : `get_environment` puis `update_environment` (`add_allowed_hosts` : `images.pexels.com`, raison), télécharger la photo 5436437 en grande taille, détourer (fond blanc) → `public/img/hero-croissants.webp` (RGBA, ~1600 px), mettre à jour `alt`, le README et le pied de page (crédit « photo d'illustration, licence Pexels »).
+   - Photos Maps publiables : `git add -f clients/zsebi/public/img` (sauf `hero-croissants.webp` provisoire tant qu'il vient de la référence), mettre à jour le README (crédits).
+   - Aucune photo tierce : attendre les photos du client, ne rien committer.
+3. Relancer `npm run build` + `npm run check:mobile`, puis committer (lignes d'attribution), pousser, **ouvrir la PR** (corps commençant par les deux lignes d'attribution + modèle de PR du dépôt s'il existe), assigner et demander la revue à AiStudioBudapest, `subscribe_pr_activity`. L'utilisateur fusionne lui-même ; le contrôle mobile GitHub dure ~43 min.
+4. Après fusion : l'utilisateur crée le projet Vercel (Root Directory `clients/zsebi`, preset Vite, pas d'`ignoreCommand`).
 
 ## 11. Textes vérifiés à appliquer (hongrois dans le HTML, anglais dans `i18n.ts`)
 
@@ -94,5 +96,5 @@ Les photos sont des **photos de clients de Google Maps (droits d'auteur non céd
 
 ## 12. PROCHAINE TÂCHE EXACTE
 
-Appliquer § 11 dans `index.html` + `src/i18n.ts`, passer la galerie en colonnes (§ 7), générer les images (§ 4), puis build/QA (§ 10-3).
-Dernier état du code : commit 1433082 poussé ; modifications du § 11 **non encore appliquées** au moment de cette note.
+Lire la réponse de l'utilisateur à la carte « Quelles photos utiliser pour la démo Zsebi ? » (fil du projet) et appliquer § 10-2, puis § 10-3. Si aucune réponse : ne rien publier, ne pas ouvrir de PR, ne pas redemander avant plusieurs heures.
+État du code : tout est commité et poussé (voir `git log`) ; `clients/zsebi/public/img/` reste non suivi.

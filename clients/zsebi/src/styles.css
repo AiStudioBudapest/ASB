@@ -160,13 +160,14 @@ ul, ol { list-style: none; }
 .nav.is-open .burger i:first-child { top: 4.25px; transform: rotate(45deg); }
 .nav.is-open .burger i:last-child { top: 4.25px; transform: rotate(-45deg); }
 
-@media (min-width: 1000px) {
+/* A teljes menüsor ~1130 px-nél fér ki; alatta a hamburger-menü marad (a nyitóképernyő elrendezése 1000 px-nél vált, ez külön). */
+@media (min-width: 1140px) {
   .nav__links { display: flex; }
   .nav__cta { display: inline-flex; }
   .nav__right .iconbtn { display: inline-grid; }
   .nav__right .nav__burger { display: none; }
 }
-@media (max-width: 999px) { .nav.is-open { background: var(--bg); box-shadow: none; } }
+@media (max-width: 1139px) { .nav.is-open { background: var(--bg); box-shadow: none; } }
 
 /* Mobil menü */
 .mnav { position: fixed; inset: 0; z-index: 40; display: flex; flex-direction: column; justify-content: space-between; padding: 110px var(--gut) 32px; background: var(--bg); clip-path: inset(0 0 100% 0); transition: clip-path 0.7s var(--ease-io); overflow-y: auto; }
@@ -178,7 +179,7 @@ ul, ol { list-style: none; }
 .mnav.is-open .mnav__in a:nth-child(3) { transition-delay: 0.28s; } .mnav.is-open .mnav__in a:nth-child(4) { transition-delay: 0.33s; }
 .mnav.is-open .mnav__in a:nth-child(5) { transition-delay: 0.38s; } .mnav.is-open .mnav__in a:nth-child(6) { transition-delay: 0.43s; }
 .mnav__foot { margin-top: 36px; color: var(--ink-2); font-size: 15px; display: grid; gap: 4px; }
-@media (min-width: 1000px) { .mnav { display: none; } }
+@media (min-width: 1140px) { .mnav { display: none; } }
 
 /* ── A. Nyitóképernyő ────────────────────────────────────────────────────── */
 .hero { position: relative; padding: calc(var(--nav-h) + 16px) 0 clamp(28px, 4vw, 56px); overflow-x: clip; }
@@ -304,7 +305,7 @@ ul, ol { list-style: none; }
   .item__d { max-height: 0; margin-top: 0; opacity: 0; overflow: hidden; transition: max-height 0.7s var(--ease), opacity 0.5s, margin 0.5s, transform 0.7s var(--ease); }
   .item.is-on .item__d { max-height: 8em; margin-top: 10px; opacity: 1; }
   .item.is-on .item__t, .item.is-on .item__d { transform: translateX(14px); }
-  .item:not(.is-on) .item__t { color: rgba(22, 17, 15, 0.42); }
+  .item:not(.is-on) .item__t { color: rgba(22, 17, 15, 0.56); }
   .item:not(.is-on) .item__n { opacity: 0.6; }
   .item__img { display: none; }
   .menu__stage { display: block; position: sticky; top: 118px; }

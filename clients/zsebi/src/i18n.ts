@@ -17,6 +17,7 @@ const EN: Record<string, string> = {
   'aria.close': 'Close',
   'aria.prev': 'Previous photo',
   'aria.next': 'Next photo',
+  'aria.rating': 'Google rating: 4.7 out of 5, based on 259 reviews',
 
   'hero.label': 'Artisan<br />croissants',
   'hero.t1': 'freshly',
@@ -24,7 +25,7 @@ const EN: Record<string, string> = {
   'hero.badge': 'Újlipótváros<br />Budapest',
   'hero.lead': 'Golden, flaky croissants and artisan pastries on Pozsonyi út, in the heart of Újlipótváros.',
   'hero.cta': 'Discover our selection',
-  'hero.stat1': '259 Google<br />reviews',
+  'hero.stat1': 'Google<br />rating',
   'hero.stat2': 'Pozsonyi út<br />District XIII',
   'hero.alt': 'Freshly baked, golden croissants',
 
