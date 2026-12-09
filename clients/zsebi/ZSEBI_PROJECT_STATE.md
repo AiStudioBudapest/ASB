@@ -1,6 +1,6 @@
 # ZSEBI — état du projet (REPRENDRE ICI)
 
-> Dernière mise à jour : 10/12/2026 vers 01 h 00 (Budapest). Branche de travail : `claude/project-thread-y3oa50` (aucune PR ouverte).
+> Dernière mise à jour : 10/12/2026 vers 01 h 15 (Budapest). Branche de travail : `claude/project-thread-y3oa50` (aucune PR ouverte). Aperçus et carte de décision (photos) envoyés à l'utilisateur : on attend sa réponse.
 > Ce fichier est la mémoire du projet : à mettre à jour à chaque étape terminée.
 
 ## 0. Règles de reprise (à suivre dans cet ordre)
@@ -48,7 +48,7 @@ Régénérer les images : `python3 /mnt/project-files/zsebi/photos-source/make_i
 - Site complet commité sur la branche (code + README + ce fichier) : hero fidèle à la référence, histoire « a név mögött », carte (5 produits sans prix), art de la cuisson (texte générique), galerie en colonnes + visionneuse, visite (8 h–17 h, carte au clic), pied de page, menu mobile, HU/EN, rideau de chargement, JSON-LD `Bakery` avec horaires.
 - Photos réelles recadrées pour tous les emplacements et générées dans `public/img/` (**non commitées**).
 - Tests passés (10/12) : `npm run build`, `npm run check:mobile` (6 tailles), 7 tailles × HU/EN sans débordement ni erreur (320 → 1920), tous les liens et ancres, menu mobile, visionneuse (flèches, Échap, retour du focus), mouvement réduit, textes EN. Menu complet desktop à partir de 1140 px (burger en dessous).
-- Aperçus envoyés à l'utilisateur : `/mnt/project-files/zsebi/apercu/` (fichiers `v1-…`).
+- Aperçus envoyés à l'utilisateur (10/12, ~01 h 15) : `/mnt/project-files/zsebi/apercu/` (fichiers `00-page-complete-ordinateur.jpg` à `11-accueil-anglais.png` : accueil/histoire/carte/art de la cuisson/galerie/visite en ordinateur, accueil/carte/galerie/menu en mobile, accueil en anglais ; les `…-v0.png` sont les anciens). Le croissant du hero visible dans ces aperçus est le détourage **provisoire** tiré de l'image de référence de l'utilisateur (jamais publiable).
 
 ## 6. Faits vérifiés (Google Maps, vus le 9/12/2026) et points à confirmer
 
