@@ -54,21 +54,22 @@ function smooth(points: [number, number][], div = 6): [number, number][] {
   return curve.getPoints(points.length * div).map((p) => [Math.max(0, p.x), p.y])
 }
 
-export const glassMaterial = (q: Quality) =>
+/** Verre clair ; `tint` = verre teinté (couleur d'atténuation), utilisé dans le hero. */
+export const glassMaterial = (_q: Quality, tint?: string) =>
   new THREE.MeshPhysicalMaterial({
     color: 0xffffff,
     metalness: 0,
     roughness: 0.04,
     transmission: 1,
-    thickness: 0.18,
+    thickness: tint ? 0.4 : 0.22,
     ior: 1.5,
+    attenuationColor: new THREE.Color(tint || '#ffffff'),
+    attenuationDistance: tint ? 0.9 : Infinity,
     specularIntensity: 1,
     clearcoat: 1,
     clearcoatRoughness: 0.03,
-    envMapIntensity: 1.25,
-    transparent: q === 'low',
-    opacity: q === 'low' ? 0.32 : 1,
-    side: THREE.DoubleSide,
+    envMapIntensity: 1.1,
+    side: THREE.FrontSide,
   })
 
 let froth: THREE.Texture | null = null
@@ -118,7 +119,7 @@ export function liquidMaterial(color: string, opts: Partial<THREE.MeshPhysicalMa
 export function coupe(q: Quality) {
   const seg = q === 'high' ? 160 : 72
   const outer = smooth([
-    [0.6, 0.0], [0.62, 0.025], [0.5, 0.05], [0.12, 0.07], [0.065, 0.16], [0.055, 0.6], [0.06, 1.0],
+    [0.6, 0.0], [0.615, 0.02], [0.56, 0.045], [0.34, 0.085], [0.14, 0.13], [0.07, 0.2], [0.055, 0.6], [0.06, 1.0],
     [0.1, 1.12], [0.42, 1.2], [0.78, 1.3], [0.9, 1.45], [0.95, 1.72], [0.98, 1.9],
   ])
   const inner = smooth([
@@ -325,9 +326,9 @@ export const DRINKS: Record<string, DrinkSpec> = {
   'strawberry-matcha': { kind: 'tumbler', layers: [[0.45, '#e77f93'], [0.95, '#f2e4dc'], [1.42, '#87a24c']] },
 }
 
-export function buildDrink(spec: DrinkSpec, q: Quality) {
+export function buildDrink(spec: DrinkSpec, q: Quality, tint?: string) {
   const g = new THREE.Group()
-  const glass = glassMaterial(q)
+  const glass = glassMaterial(q, tint)
   if (spec.kind === 'coupe') {
     g.add(new THREE.Mesh(coupe(q), glass))
     const liq = new THREE.Mesh(coupeLiquid(q), liquidMaterial(spec.color!))

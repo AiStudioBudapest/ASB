@@ -4,7 +4,7 @@
 > ce fichier peut être en retard sur le dépôt. Ne jamais recommencer de zéro.
 > Signal de fin de session : `[DYRA_SESSION_PAUSED — RESUME_FROM_DYRA_PROJECT_STATE.md]`
 
-Dernière mise à jour : 2026-12-09 01:15 (Budapest) — session 1.
+Dernière mise à jour : 2026-12-09 01:50 (Budapest) — session 1 (après le 1er contrôle visuel).
 
 ## 1. Objectif
 Site premium, immersif et haut de gamme pour **DYRA – Kollagén Bár & Galéria**, lieu physique à
@@ -52,34 +52,44 @@ Build : `npm run build` ; contrôle mobile : `npm run build && npm run check:mob
 ## 5. Architecture
 ```
 clients/dyra/
-  DYRA_PROJECT_STATE.md   ← ce fichier
+  DYRA_PROJECT_STATE.md   ← ce fichier ; README.md = mode d'emploi + provenance des images
   index.html              ← tout le contenu (HU), sections listées au §3
-  still.html + src/still.ts ← studio interne : rend une boisson (?item=…&bg=1) pour les cartes
+  still.html + src/still.ts ← studio interne (dev seulement, pas dans le build) : rend une boisson
+                             (?item=…&yaw=…&bg=7c7c7c|dadada|1)
   src/styles.css          ← tout le style (desktop, ≤1000 px, ≤760 px, ≤420 px)
-  src/main.ts             ← (À ÉCRIRE) Lenis, GSAP, onglets, carrousel, cartes +, reco, moodboard,
-                             hélice SVG, FAQ, horaires « ouvert maintenant », carte au clic, menu mobile
+  src/main.ts             ← Lenis, GSAP, onglets, carrousel, cartes +, reco, moodboard, hélice SVG,
+                             FAQ, horaires « ouvert maintenant », carte au clic, menu mobile
   src/three/kit.ts        ← verres (coupe cannelée, shot, verre droit), liquides, rose, framboise,
-                             mangue, pétale, DRINKS (10 boissons de la carte), studioEnvironment()
-  src/three/hero.ts       ← (À ÉCRIRE) scène d'accueil
+                             mangue, pétale, DRINKS (10 boissons), buildDrink(spec, q, tint?), studio
+  src/three/hero.ts       ← scène d'accueil (import dynamique depuis main.ts)
   scripts/shoot.mjs       ← capture rapide d'une page (contrôle visuel)
-  scripts/render-stills.mjs ← (À ÉCRIRE) rend public/renders/*.webp depuis still.html
-  public/img/*.webp       ← photos réelles DYRA (voir §9)
-  public/renders/         ← (À GÉNÉRER) rendus 3D des boissons + hero.webp/hero-mobile.webp + og.jpg
-  vite.config.ts, tsconfig.json, package.json
+  scripts/render-stills.mjs + pack-renders.py ← public/renders/*.webp (boissons détourées par
+                             différence sur 2 gris, vignettes -thumb, hero, hero-mobile, og.jpg)
+  public/img/*.webp       ← photos réelles DYRA (voir §9) ; public/bow.svg, favicon.svg
+  vercel.json             ← noindex + cache ; projet Vercel séparé (Root Directory clients/dyra)
 ```
 
 ## 6. Sections développées
-HTML + CSS écrits pour toutes les sections (§3) — **pas encore vus dans un navigateur**.
+Toutes les sections du §3 sont écrites et vues dans un navigateur (1440 px et 375 px, 9/12) :
+hero 3D, carte (onglets + carrousel + « + » détails + étlap complet), philosophie, quad
+(intérieur / ½ / +400 Ft / gâteaux), recommandation, collagène, moodboard, avis, rituel, bandeau,
+visite (horaires, ouvert/fermé, carte au clic), FAQ (+ encart « Hívás / Instagram »), footer.
 
 ## 7. Fonctionnalités terminées
-- Recherche des infos réelles (§9), photos récupérées et converties.
-- Kit 3D + studio de rendu (coupe, shot, verre droit, couches fondues) : testé, rendu correct.
+- Infos réelles (§9), photos converties, rendus des 10 boissons (verre vraiment transparent).
+- Toutes les interactions de `main.ts` (testées visuellement ; à re-tester au clic avant la PR).
+- Hero 3D : desktop (verre au-dessus du mot, pied devant les lettres) et portrait (mot en haut,
+  verre entre 30 % et 62 % de la hauteur), repli image sans WebGL (`hero*.webp`).
 
 ## 8. Animations / 3D
-- Fait : kit 3D procédural (`kit.ts`), environnement de studio sans HDR.
-- À faire : scène hero (mot DYRA en texture derrière la coupe, framboises / mangue / pétales
-  flottants, parallaxe souris, rotation au scroll, pause hors écran, qualité réduite sur mobile,
-  repli image sans WebGL), animations GSAP des sections, hélice de collagène animée.
+- Hero : intro (mot qui monte, verre qui descend, ingrédients en cascade), flottement, parallaxe
+  souris, au scroll le verre monte/tourne et les ingrédients s'écartent ; pause hors écran ;
+  qualité adaptative (<40 i/s → DPR 1) ; verre teinté rose (`tint`) dans le hero seulement.
+- Sections : apparitions des panneaux (batch), cascade des cartes, mots de la philosophie au scroll,
+  parallaxe des photos, moodboard (profondeur au scroll + inclinaison --r gérée par GSAP, survol en
+  JS), hélice SVG animée, mot géant du footer + verre. Entrée des textes du hero en CSS (`rise`).
+- Leçon : un `gsap.from()` relié au scroll (ou un from + un scrub sur le même élément) restait figé
+  sur l'état de départ → toujours `fromTo` avec valeurs d'arrivée explicites.
 
 ## 9. Ressources et informations vérifiées (9/12/2026)
 - Adresse : 1134 Budapest, Klapka utca 7. GPS 47.5267799, 19.066716.
@@ -108,16 +118,18 @@ HTML + CSS écrits pour toutes les sections (§3) — **pas encore vus dans un n
 - Stories Instagram (« Menü ») : connexion requise, non utilisées.
 - Pas d'infos légales (raison sociale, adószám) : pas de page Impresszum ; à demander.
 - `typescript@7` installé par défaut cassait : figé en ~6.0.2.
+- Verre blanc opaque sur fond transparent (transmission three.js) → détourage par différence
+  (2 rendus sur gris 0,2 / 0,7 linéaires, zone linéaire de NeutralToneMapping).
+- La transmission ne voit pas les objets transparents (le mot DYRA) : accepté (le pied du verre
+  ne montre pas les lettres derrière lui) ; essai alphaTest abandonné (bords crénelés).
+- `[hidden]` écrasé par `display:flex` → règle globale `[hidden]{display:none!important}`.
 
 ## 11. Tâches restantes (dans l'ordre)
-1. `src/main.ts` (toutes les interactions) + `public/bow.svg` + `public/favicon.svg`.
-2. `src/three/hero.ts` (scène d'accueil) branché dans main.ts (import dynamique).
-3. `scripts/render-stills.mjs` → `public/renders/*.webp` (10 boissons + vignettes -thumb 300 px,
-   hero.webp 1600×900, hero-mobile.webp, og.jpg).
-4. Premier contrôle visuel desktop (1440) + mobile (375) avec `scripts/shoot.mjs`, corrections.
-5. Animations GSAP (apparitions, parallaxe images, moodboard, mot « Smoothie »…).
-6. `vercel.json` (noindex, cache), `README.md` client, `npm run check:mobile` vert.
-7. Aperçu à l'utilisateur (captures) AVANT la PR (règle du projet), puis PR.
+1. `npm run build && npm run check:mobile` vert (tous formats).
+2. Re-tester au clic : onglets, flèches, « + », étlap (dialog), reco, FAQ, carte, menu mobile.
+3. Commit + push, aperçu à l'utilisateur (captures dans /mnt/project-files/dyra/apercu/) AVANT la
+   PR (règle du projet), puis PR après son feu vert.
+4. Ensuite (retours utilisateur) : photos HD + accord du client, infos légales, domaine.
 
 ## 12. Prochaine action exacte
-Écrire `src/main.ts`, puis `src/three/hero.ts`.
+Lancer `npm run build && npm run check:mobile` dans `clients/dyra`, corriger, puis l'aperçu.

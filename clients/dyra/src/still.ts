@@ -16,7 +16,10 @@ document.body.appendChild(renderer.domElement)
 
 const scene = new THREE.Scene()
 scene.environment = studioEnvironment(renderer)
-if (q.get('bg')) scene.background = new THREE.Color('#f3dfe3')
+// bg=1 : fond rose du site ; bg=7c7c7c / dadada : deux gris pour le détourage par différence
+// (scripts/pack-renders.py), qui donne une vraie transparence au verre.
+const bg = q.get('bg')
+if (bg) scene.background = new THREE.Color(bg === '1' ? '#f3dfe3' : `#${bg}`)
 const cam = new THREE.PerspectiveCamera(20, innerWidth / innerHeight, 0.1, 50)
 cam.position.set(0, 2.1, 7.6)
 cam.lookAt(0, -0.05, 0)
