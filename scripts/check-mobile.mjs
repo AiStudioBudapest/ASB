@@ -43,6 +43,7 @@ const MAIN = [
   '/esszencia/index.html',
   '/presztizs/index.html',
   '/premium/index.html',
+  '/ultra/index.html',
 ]
 const PAGES = fs.existsSync(path.join(root, 'alexstudio/index.html'))
   ? MAIN.filter(p => fs.existsSync(path.join(root, p)))
