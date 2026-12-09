@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="hu">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Zsebi – kézműves pékség és cukrászda · Pozsonyi út 22., Budapest</title>
+    <meta
+      name="description"
+      content="Zsebi – kézműves pékség és cukrászda Újlipótvárosban, a Pozsonyi út 22. alatt: croissant, babka, bejgli és kovászos kenyér. Bemutató weboldal."
+    />
+    <!-- Az ügyfél jóváhagyásáig nem kerül be a keresőkbe (a Vercel X-Robots-Tag fejléce is ezt mondja). -->
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#fcf5ed" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Zsebi – kézműves pékség és cukrászda" />
+    <meta property="og:description" content="Frissen sült croissant és kézműves péksütemények a Pozsonyi úton, Budapest XIII." />
+    <meta property="og:image" content="/img/og.jpg" />
+    <meta property="og:locale" content="hu_HU" />
+    <meta property="og:locale:alternate" content="en_GB" />
+    <link rel="preload" href="/fonts/nsd-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Bakery",
+        "name": "Zsebi",
+        "description": "Kézműves pékség és cukrászda Budapesten, a Pozsonyi úton.",
+        "telephone": "+3612251407",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Pozsonyi út 22.",
+          "postalCode": "1137",
+          "addressLocality": "Budapest",
+          "addressCountry": "HU"
+        },
+        "image": "/img/og.jpg",
+        "sameAs": ["https://www.instagram.com/zsebibudapest/"]
+      }
+    </script>
+    <style>
+      /* Első festés: krémszínű háttér és a betöltő, hogy ne villanjon fel üres oldal. */
+      html, body { margin: 0; background: #fcf5ed; color: #16110f; }
+      #intro { display: none; }
+      .js #intro { position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; background: #fcf5ed; }
+    </style>
+    <script>
+      // A weboldal JS-sel animált; az animáció nélküli (JS nélküli) változat is teljesen olvasható.
+      document.documentElement.classList.add('js')
+      // Biztonsági tartalék: ha a betöltő 6 mp alatt sem tűnik el, levesszük.
+      setTimeout(function () { document.documentElement.classList.add('is-ready') }, 6000)
+    </script>
+  </head>
+  <body>
+    <!-- Ikonok és díszek (egyszer definiálva, <use>-zal használva) -->
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true" focusable="false">
+      <symbol id="i-insta" viewBox="0 0 24 24"><rect x="3.6" y="3.6" width="16.8" height="16.8" rx="5" fill="none" stroke="currentColor" stroke-width="1.5" /><circle cx="12" cy="12" r="3.9" fill="none" stroke="currentColor" stroke-width="1.5" /><circle cx="17.1" cy="6.9" r="1" fill="currentColor" /></symbol>
+      <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21.2s-6.6-5.5-6.6-11.1a6.6 6.6 0 0 1 13.2 0c0 5.6-6.6 11.1-6.6 11.1Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" /><circle cx="12" cy="10" r="2.4" fill="none" stroke="currentColor" stroke-width="1.5" /></symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4.5 12h15M13.5 5.8 19.7 12l-6.2 6.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></symbol>
+      <symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 17 17 7M8.5 7H17v8.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></symbol>
+      <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3.8 2.45 5.1 5.55.75-4.05 3.9.98 5.55L12 16.45 7.07 19.1l.98-5.55L4 9.65l5.55-.75Z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" /></symbol>
+      <symbol id="i-star-fill" viewBox="0 0 24 24"><path d="m12 2.6 2.9 6.1 6.7.9-4.9 4.7 1.2 6.6L12 17.6 6.1 20.9l1.2-6.6L2.4 9.6l6.7-.9Z" fill="currentColor" /></symbol>
+      <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M5 19C4 11 9 5 19.5 4.5 19.5 14 14.5 19.5 5 19ZM5 19 14 10" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" /></symbol>
+      <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6.6 4h3l1.4 4-2 1.3a11 11 0 0 0 5.7 5.7l1.3-2 4 1.4v3a2 2 0 0 1-2.2 2A15.6 15.6 0 0 1 4.6 6.2 2 2 0 0 1 6.6 4Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" /></symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.4" fill="none" stroke="currentColor" stroke-width="1.5" /><path d="M12 7.4V12l3 2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" /></symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" /></symbol>
+      <!-- Croissant-vonalrajz (a logó ikonja) -->
+      <symbol id="i-croissant" viewBox="0 3.2 64 32" preserveAspectRatio="none">
+        <g fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" style="vector-effect: non-scaling-stroke">
+          <path vector-effect="non-scaling-stroke" d="M3.4 31.6C1.4 27 4 21.2 9.4 19Q11.3 10.7 19.8 10.4Q32 -1.8 44.2 10.4Q52.7 10.7 54.6 19C60 21.2 62.6 27 60.6 31.6 59.4 34.6 55.4 33.2 51.4 27.6 47.4 23.2 40.4 21.2 32 21.2 23.6 21.2 16.6 23.2 12.6 27.6 8.6 33.2 4.6 34.6 3.4 31.6Z" />
+          <path vector-effect="non-scaling-stroke" d="M9.4 19C11.4 21.6 12.6 24.4 12.6 27.6" />
+          <path vector-effect="non-scaling-stroke" d="M19.8 10.4C23.6 14.4 24 18.6 22 22.2" />
+          <path vector-effect="non-scaling-stroke" d="M44.2 10.4C40.4 14.4 40 18.6 42 22.2" />
+          <path vector-effect="non-scaling-stroke" d="M54.6 19C52.6 21.6 51.4 24.4 51.4 27.6" />
+        </g>
+      </symbol>
+      <!-- Babérág (a „kézműves” jelvény két oldalán) -->
+      <symbol id="i-laurel" viewBox="-2 -4 24 62">
+        <g fill="currentColor" stroke="currentColor">
+          <path d="M11 54Q1 28 11 2" fill="none" stroke-width="1" stroke-linecap="round" />
+          <ellipse cx="6.63" cy="46.73" rx="3.3" ry="1.05" transform="rotate(-141.1 6.63 46.73)" /><ellipse cx="10.3" cy="45.16" rx="3.8" ry="1.05" transform="rotate(-73.1 10.3 45.16)" />
+          <ellipse cx="5.22" cy="40.43" rx="3.3" ry="1.05" transform="rotate(-136.3 5.22 40.43)" /><ellipse cx="9.01" cy="39.18" rx="3.8" ry="1.05" transform="rotate(-68.3 9.01 39.18)" />
+          <ellipse cx="4.37" cy="34.14" rx="3.3" ry="1.05" transform="rotate(-131.3 4.37 34.14)" /><ellipse cx="8.26" cy="33.22" rx="3.8" ry="1.05" transform="rotate(-63.3 8.26 33.22)" />
+          <ellipse cx="4.1" cy="27.86" rx="3.3" ry="1.05" transform="rotate(-126.1 4.1 27.86)" /><ellipse cx="8.05" cy="27.3" rx="3.8" ry="1.05" transform="rotate(-58.1 8.05 27.3)" />
+          <ellipse cx="4.4" cy="21.61" rx="3.3" ry="1.05" transform="rotate(-121 4.4 21.61)" /><ellipse cx="8.38" cy="21.4" rx="3.8" ry="1.05" transform="rotate(-53 8.38 21.4)" />
+          <ellipse cx="5.25" cy="15.37" rx="3.3" ry="1.05" transform="rotate(-115.9 5.25 15.37)" /><ellipse cx="9.24" cy="15.52" rx="3.8" ry="1.05" transform="rotate(-47.9 9.24 15.52)" />
+          <ellipse cx="6.66" cy="9.17" rx="3.3" ry="1.05" transform="rotate(-110.9 6.66 9.17)" /><ellipse cx="10.62" cy="9.67" rx="3.8" ry="1.05" transform="rotate(-42.9 10.62 9.67)" />
+          <ellipse cx="8.61" cy="2.99" rx="3.3" ry="1.05" transform="rotate(-106.1 8.61 2.99)" /><ellipse cx="12.52" cy="3.82" rx="3.8" ry="1.05" transform="rotate(-38.1 12.52 3.82)" />
+          <ellipse cx="12.15" cy="-0.99" rx="3.6" ry="1.05" transform="rotate(-69 12.15 -0.99)" />
+        </g>
+      </symbol>
+    </svg>
+
+    <div id="intro" aria-hidden="true">
+      <div class="intro__mark">
+        <svg class="intro__icon" viewBox="0 0 64 30"><use href="#i-croissant" /></svg>
+        <span class="intro__name">Zsebi</span>
+      </div>
+    </div>
+
+    <a class="skip" href="#tartalom" data-i18n="skip">Ugrás a tartalomhoz</a>
+
+    <!-- ───────────── Fejléc ───────────── -->
+    <header class="nav" id="nav">
+      <div class="wrap nav__in">
+        <a class="brand" href="#top" aria-label="Zsebi – kezdőlap">
+          <svg class="brand__icon" viewBox="0 0 64 30" aria-hidden="true"><use href="#i-croissant" /></svg>
+          <span class="brand__name">Zsebi</span>
+          <span class="brand__tag" data-i18n="brand.tag">Kézműves pékség</span>
+        </a>
+
+        <nav class="nav__links" aria-label="Fő navigáció">
+          <a class="pill is-active" href="#top" data-nav="top" data-i18n="nav.home">Kezdőlap</a>
+          <a class="pill" href="#tortenet" data-nav="tortenet" data-i18n="nav.story">Történetünk</a>
+          <a class="pill" href="#kinalat" data-nav="kinalat" data-i18n="nav.menu">Kínálat</a>
+          <a class="pill" href="#galeria" data-nav="galeria" data-i18n="nav.gallery">Galéria</a>
+        </nav>
+
+        <div class="nav__right">
+          <a class="iconbtn" href="https://www.instagram.com/zsebibudapest/" target="_blank" rel="noopener" aria-label="Instagram: @zsebibudapest" data-i18n-aria="aria.insta">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-insta" /></svg>
+          </a>
+          <a class="iconbtn" href="https://www.google.com/maps/dir/?api=1&destination=Pozsonyi+%C3%BAt+22%2C+1137+Budapest" target="_blank" rel="noopener" aria-label="Útvonal a Google Térképen" data-i18n-aria="aria.map">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pin" /></svg>
+          </a>
+          <div class="lang" role="group" aria-label="Nyelv / Language">
+            <button type="button" class="lang__b is-on" data-lang="hu" lang="hu" aria-pressed="true">HU</button>
+            <button type="button" class="lang__b" data-lang="en" lang="en" aria-pressed="false">EN</button>
+          </div>
+          <a class="pill pill--out nav__cta" href="#latogatas">
+            <span data-i18n="nav.visit">Látogass el</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow" /></svg>
+          </a>
+          <button type="button" class="iconbtn nav__burger" id="burger" aria-expanded="false" aria-controls="mnav" aria-label="Menü" data-i18n-aria="aria.menu">
+            <span class="burger" aria-hidden="true"><i></i><i></i></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Mobil menü -->
+    <div class="mnav" id="mnav" hidden>
+      <nav class="mnav__in" aria-label="Mobil navigáció">
+        <a href="#top" data-i18n="nav.home">Kezdőlap</a>
+        <a href="#tortenet" data-i18n="nav.story">Történetünk</a>
+        <a href="#kinalat" data-i18n="nav.menu">Kínálat</a>
+        <a href="#sutes" data-i18n="nav.craft">A sütés művészete</a>
+        <a href="#galeria" data-i18n="nav.gallery">Galéria</a>
+        <a href="#latogatas" data-i18n="nav.visit">Látogass el</a>
+      </nav>
+      <div class="mnav__foot">
+        <p>Pozsonyi út 22., 1137 Budapest</p>
+        <p><a href="tel:+3612251407">+36 1 225 1407</a> · <a href="https://www.instagram.com/zsebibudapest/" target="_blank" rel="noopener">@zsebibudapest</a></p>
+      </div>
+    </div>
+
+    <main id="tartalom">
+      <!-- ───────────── A. Nyitóképernyő ───────────── -->
+      <section class="hero" id="top" aria-labelledby="hero-title">
+        <div class="stage">
+          <div class="hero__amp" aria-hidden="true">&amp;</div>
+
+          <div class="hero__label">
+            <span class="eyebrow" data-i18n="hero.label">Kézműves<br />croissant</span>
+            <i class="rule" aria-hidden="true"></i>
+          </div>
+
+          <h1 class="hero__title" id="hero-title">
+            <span class="ln"><span class="ln__in" data-i18n="hero.t1">frissen</span></span>
+            <span class="ln"><span class="ln__in" data-i18n="hero.t2">sütve</span></span>
+          </h1>
+
+          <div class="hero__badge" aria-hidden="true">
+            <svg class="laurel" viewBox="-2 -4 24 62"><use href="#i-laurel" /></svg>
+            <span class="hero__badge-t" data-i18n="hero.badge">Újlipótváros<br />Budapest</span>
+            <svg class="laurel laurel--r" viewBox="-2 -4 24 62"><use href="#i-laurel" /></svg>
+          </div>
+
+          <p class="hero__lead" data-i18n="hero.lead">Aranyló, réteges croissant-ok és kézműves péksütemények a Pozsonyi úton, Újlipótváros szívében.</p>
+          <a class="btn btn--ink hero__cta" href="#kinalat">
+            <span data-i18n="hero.cta">Fedezd fel a kínálatot</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow" /></svg>
+          </a>
+
+          <img class="hero__img" src="/img/hero-croissants.webp" width="1600" height="946" alt="Frissen sült, aranyló croissant" data-i18n-alt="hero.alt" fetchpriority="high" decoding="async" />
+
+          <div class="hero__cards">
+            <a class="stat" href="https://www.google.com/maps/search/?api=1&query=Zsebi+Pozsonyi+%C3%BAt+22+Budapest" target="_blank" rel="noopener">
+              <span class="stat__n">4,8<svg class="stat__star" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-star-fill" /></svg></span>
+              <span class="stat__l" data-i18n="hero.stat1">Google-<br />értékelés</span>
+              <span class="stat__ic"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-star" /></svg></span>
+            </a>
+            <a class="stat" href="#latogatas">
+              <span class="stat__n">22</span>
+              <span class="stat__l" data-i18n="hero.stat2">Pozsonyi út<br />XIII. ker.</span>
+              <span class="stat__ic"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pin" /></svg></span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ───────────── B. Történetünk ───────────── -->
+      <section class="sec story" id="tortenet" aria-labelledby="story-title">
+        <div class="wrap">
+          <div class="sec__head">
+            <span class="eyebrow" data-i18n="story.label">Történetünk</span><i class="rule" aria-hidden="true"></i>
+          </div>
+          <h2 class="d-l story__title reveal" id="story-title"><span data-i18n="story.title1">ahol minden</span><br /><span data-i18n="story.title2">a szeretetről szól</span></h2>
+          <div class="story__grid">
+            <div class="story__text">
+              <p class="lead reveal" data-i18n="story.p1">A Zsebi kézműves pékség és cukrászda Budapest XIII. kerületében, a Pozsonyi úton.</p>
+              <p class="reveal" data-i18n="story.p2">2020 adventjén egy kis pop-up üzletként indult, a nevét pedig egy megmentett foxterrierről kapta.</p>
+              <p class="reveal" data-i18n="story.p3">Ma a Pozsonyi út 22. szám alatt várjuk a vendégeket croissant-nal, babkával, bejglivel és kenyérrel.</p>
+            </div>
+            <figure class="story__fig story__fig--a reveal-img"><img src="/img/story-1.webp" width="900" height="1125" alt="" loading="lazy" decoding="async" /></figure>
+            <figure class="story__fig story__fig--b reveal-img"><img src="/img/story-2.webp" width="900" height="900" alt="" loading="lazy" decoding="async" /></figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- ───────────── C. Kínálat ───────────── -->
+      <section class="sec menu" id="kinalat" aria-labelledby="menu-title">
+        <div class="wrap">
+          <div class="sec__head">
+            <span class="eyebrow" data-i18n="menu.label">Kínálatunk</span><i class="rule" aria-hidden="true"></i>
+          </div>
+          <h2 class="d-l reveal" id="menu-title" data-i18n="menu.title">amit sütünk</h2>
+
+          <div class="menu__grid">
+            <ol class="menu__list" id="menuList">
+              <li class="item is-on" data-i="0">
+                <span class="item__n">01</span>
+                <h3 class="item__t" data-i18n="p1.t">Croissant</h3>
+                <p class="item__d" data-i18n="p1.d">Aranyló, ropogós és réteges: a Zsebi névjegye.</p>
+                <figure class="item__img"><img src="/img/p-croissant.webp" width="900" height="1125" alt="" loading="lazy" decoding="async" /></figure>
+              </li>
+              <li class="item" data-i="1">
+                <span class="item__n">02</span>
+                <h3 class="item__t" data-i18n="p2.t">Csokoládés babka</h3>
+                <p class="item__d" data-i18n="p2.d">Csavart, puha kelt tészta, csokoládés rétegekkel.</p>
+                <figure class="item__img"><img src="/img/p-babka.webp" width="900" height="1125" alt="" loading="lazy" decoding="async" /></figure>
+              </li>
+              <li class="item" data-i="2">
+                <span class="item__n">03</span>
+                <h3 class="item__t" data-i18n="p3.t">Diós és mákos bejgli</h3>
+                <p class="item__d" data-i18n="p3.d">A magyar ünnepi asztal klasszikusa, tekercsben.</p>
+                <figure class="item__img"><img src="/img/p-bejgli.webp" width="900" height="1125" alt="" loading="lazy" decoding="async" /></figure>
+              </li>
+              <li class="item" data-i="3">
+                <span class="item__n">04</span>
+                <h3 class="item__t" data-i18n="p4.t">Kovászos kenyér</h3>
+                <p class="item__d" data-i18n="p4.d">Kovásszal kelesztett kenyér, az asztal alapja.</p>
+                <figure class="item__img"><img src="/img/p-kenyer.webp" width="900" height="1125" alt="" loading="lazy" decoding="async" /></figure>
+              </li>
+              <li class="item" data-i="4">
+                <span class="item__n">05</span>
+                <h3 class="item__t" data-i18n="p5.t">Bagett</h3>
+                <p class="item__d" data-i18n="p5.d">A klasszikus, amihez nem kell semmi más.</p>
+                <figure class="item__img"><img src="/img/p-bagett.webp" width="900" height="1125" alt="" loading="lazy" decoding="async" /></figure>
+              </li>
+            </ol>
+            <div class="menu__stage" aria-hidden="true">
+              <figure class="menu__frame" id="menuFrame">
+                <img data-i="0" class="is-on" src="/img/p-croissant.webp" width="900" height="1125" alt="" loading="lazy" decoding="async" />
+                <img data-i="1" src="/img/p-babka.webp" width="900" height="1125" alt="" loading="lazy" decoding="async" />
+                <img data-i="2" src="/img/p-bejgli.webp" width="900" height="1125" alt="" loading="lazy" decoding="async" />
+                <img data-i="3" src="/img/p-kenyer.webp" width="900" height="1125" alt="" loading="lazy" decoding="async" />
+                <img data-i="4" src="/img/p-bagett.webp" width="900" height="1125" alt="" loading="lazy" decoding="async" />
+              </figure>
+            </div>
+          </div>
+          <p class="menu__note" data-i18n="menu.note">A kínálat napról napra változhat – az aktuális választékról a pultnál és az Instagramon érdeklődj.</p>
+        </div>
+      </section>
+
+      <!-- ───────────── D. A sütés művészete ───────────── -->
+      <section class="sec craft" id="sutes" aria-labelledby="craft-title">
+        <div class="craft__amp" aria-hidden="true">&amp;</div>
+        <div class="wrap">
+          <div class="sec__head">
+            <span class="eyebrow" data-i18n="craft.label">A sütés művészete</span><i class="rule" aria-hidden="true"></i>
+          </div>
+          <div class="craft__grid">
+            <figure class="craft__big reveal-img"><img src="/img/craft-1.webp" width="1400" height="1000" alt="" loading="lazy" decoding="async" /></figure>
+            <div class="craft__text">
+              <h2 class="d-l reveal" id="craft-title"><span data-i18n="craft.title1">réteg</span><br /><span data-i18n="craft.title2">rétegre</span></h2>
+              <p class="lead reveal" data-i18n="craft.lead">A jó croissant türelem kérdése: a leveles tészta rétegei hajtogatásról hajtogatásra épülnek fel.</p>
+              <ol class="craft__steps">
+                <li class="reveal"><span class="craft__n">01</span><div><h3 data-i18n="craft.s1t">Türelem</h3><p data-i18n="craft.s1d">Pihentetés, hajtogatás, újabb pihentetés: a leveles tészta nem tűri a sietséget.</p></div></li>
+                <li class="reveal"><span class="craft__n">02</span><div><h3 data-i18n="craft.s2t">Rétegek</h3><p data-i18n="craft.s2d">Tészta és zsiradék hajszálvékony, váltakozó rétegei adják a croissant jellegzetes szerkezetét.</p></div></li>
+                <li class="reveal"><span class="craft__n">03</span><div><h3 data-i18n="craft.s3t">Hő</h3><p data-i18n="craft.s3d">A sütőben a rétegek szétnyílnak, a felület aranybarnára pirul.</p></div></li>
+              </ol>
+            </div>
+            <figure class="craft__sm craft__sm--a reveal-img"><img src="/img/craft-2.webp" width="900" height="1125" alt="" loading="lazy" decoding="async" /></figure>
+            <figure class="craft__sm craft__sm--b reveal-img"><img src="/img/craft-3.webp" width="900" height="900" alt="" loading="lazy" decoding="async" /></figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- ───────────── E. Galéria ───────────── -->
+      <section class="sec gallery" id="galeria" aria-labelledby="gal-title">
+        <div class="wrap">
+          <div class="sec__head">
+            <span class="eyebrow" data-i18n="gal.label">Galéria</span><i class="rule" aria-hidden="true"></i>
+          </div>
+          <div class="gal__top">
+            <h2 class="d-l reveal" id="gal-title" data-i18n="gal.title">pillanatok</h2>
+            <p class="reveal" data-i18n="gal.sub">Egy kis pult, egy kis sütő, sok-sok réteg. Kattints egy képre a nagyításhoz.</p>
+          </div>
+          <ul class="gal" id="gal">
+            <li class="g g--1"><button type="button" class="g__b" data-full="/img/g-01.webp"><img src="/img/g-01.webp" width="900" height="1125" alt="" loading="lazy" decoding="async" /></button></li>
+            <li class="g g--2"><button type="button" class="g__b" data-full="/img/g-02.webp"><img src="/img/g-02.webp" width="1200" height="800" alt="" loading="lazy" decoding="async" /></button></li>
+            <li class="g g--3"><button type="button" class="g__b" data-full="/img/g-03.webp"><img src="/img/g-03.webp" width="900" height="900" alt="" loading="lazy" decoding="async" /></button></li>
+            <li class="g g--4"><button type="button" class="g__b" data-full="/img/g-04.webp"><img src="/img/g-04.webp" width="900" height="1125" alt="" loading="lazy" decoding="async" /></button></li>
+            <li class="g g--5"><button type="button" class="g__b" data-full="/img/g-05.webp"><img src="/img/g-05.webp" width="1200" height="800" alt="" loading="lazy" decoding="async" /></button></li>
+            <li class="g g--6"><button type="button" class="g__b" data-full="/img/g-06.webp"><img src="/img/g-06.webp" width="900" height="900" alt="" loading="lazy" decoding="async" /></button></li>
+            <li class="g g--7"><button type="button" class="g__b" data-full="/img/g-07.webp"><img src="/img/g-07.webp" width="900" height="1125" alt="" loading="lazy" decoding="async" /></button></li>
+            <li class="g g--8"><button type="button" class="g__b" data-full="/img/g-08.webp"><img src="/img/g-08.webp" width="1200" height="800" alt="" loading="lazy" decoding="async" /></button></li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ───────────── F. Látogass el ───────────── -->
+      <section class="sec visit" id="latogatas" aria-labelledby="visit-title">
+        <div class="wrap">
+          <div class="sec__head">
+            <span class="eyebrow" data-i18n="visit.label">Látogass el</span><i class="rule" aria-hidden="true"></i>
+          </div>
+          <h2 class="d-l visit__title reveal" id="visit-title"><span data-i18n="visit.title1">várunk</span> <span data-i18n="visit.title2">a Pozsonyi úton</span></h2>
+          <div class="visit__grid">
+            <div class="visit__text">
+              <ul class="visit__list reveal">
+                <li>
+                  <span class="visit__ic"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pin" /></svg></span>
+                  <div><h3 data-i18n="visit.addr">Cím</h3><p>Pozsonyi út 22.<br />1137 Budapest</p></div>
+                </li>
+                <li>
+                  <span class="visit__ic"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-phone" /></svg></span>
+                  <div><h3 data-i18n="visit.phone">Telefon</h3><p><a class="ulink" href="tel:+3612251407">+36 1 225 1407</a></p></div>
+                </li>
+                <li>
+                  <span class="visit__ic"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-insta" /></svg></span>
+                  <div><h3>Instagram</h3><p><a class="ulink" href="https://www.instagram.com/zsebibudapest/" target="_blank" rel="noopener">@zsebibudapest</a></p></div>
+                </li>
+                <li>
+                  <span class="visit__ic"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-clock" /></svg></span>
+                  <div><h3 data-i18n="visit.hours">Nyitvatartás</h3><p data-i18n="visit.hoursTxt">A pontos nyitvatartást a Google Térképen találod.</p></div>
+                </li>
+              </ul>
+              <div class="visit__btns reveal">
+                <a class="btn btn--ink" href="https://www.google.com/maps/dir/?api=1&destination=Pozsonyi+%C3%BAt+22%2C+1137+Budapest" target="_blank" rel="noopener">
+                  <span data-i18n="visit.route">Útvonaltervezés</span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow" /></svg>
+                </a>
+                <a class="btn btn--out" href="https://www.instagram.com/zsebibudapest/" target="_blank" rel="noopener">
+                  <span data-i18n="visit.insta">Instagram</span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow-up-right" /></svg>
+                </a>
+              </div>
+            </div>
+            <div class="visit__map reveal-img">
+              <div class="map" id="map">
+                <img class="map__img" src="/img/shop-front.webp" width="1200" height="1000" alt="" loading="lazy" decoding="async" />
+                <div class="map__veil">
+                  <button type="button" class="btn btn--cream" id="mapBtn"><span data-i18n="visit.loadmap">Térkép megnyitása</span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pin" /></svg></button>
+                  <p class="map__hint" data-i18n="visit.maphint">A térkép a Google szolgáltatása; csak a gombra kattintva töltődik be.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ───────────── G. Lábléc ───────────── -->
+    <footer class="foot">
+      <div class="wrap">
+        <div class="foot__top">
+          <div class="foot__brand">
+            <svg class="foot__icon" viewBox="0 0 64 30" aria-hidden="true"><use href="#i-croissant" /></svg>
+            <span class="foot__name">Zsebi</span>
+            <span class="brand__tag" data-i18n="brand.tag">Kézműves pékség</span>
+          </div>
+          <nav class="foot__nav" aria-label="Lábléc navigáció">
+            <h3 data-i18n="foot.nav">Oldalak</h3>
+            <a href="#tortenet" data-i18n="nav.story">Történetünk</a>
+            <a href="#kinalat" data-i18n="nav.menu">Kínálat</a>
+            <a href="#sutes" data-i18n="nav.craft">A sütés művészete</a>
+            <a href="#galeria" data-i18n="nav.gallery">Galéria</a>
+            <a href="#latogatas" data-i18n="nav.visit">Látogass el</a>
+          </nav>
+          <div class="foot__col">
+            <h3 data-i18n="foot.visit">Elérhetőség</h3>
+            <p>Pozsonyi út 22.<br />1137 Budapest</p>
+            <p><a href="tel:+3612251407">+36 1 225 1407</a></p>
+          </div>
+          <div class="foot__col">
+            <h3>Instagram</h3>
+            <p><a href="https://www.instagram.com/zsebibudapest/" target="_blank" rel="noopener">@zsebibudapest</a></p>
+            <a class="foot__route" href="https://www.google.com/maps/dir/?api=1&destination=Pozsonyi+%C3%BAt+22%2C+1137+Budapest" target="_blank" rel="noopener"><span data-i18n="visit.route">Útvonaltervezés</span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow-up-right" /></svg></a>
+          </div>
+        </div>
+        <div class="foot__bot">
+          <p data-i18n="foot.demo">Bemutató weboldal – a tartalom az ügyfél jóváhagyására vár.</p>
+          <p><a href="#top" data-i18n="foot.top">Vissza a tetejére ↑</a></p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Képnézegető -->
+    <dialog class="lb" id="lb" aria-label="Képnézegető">
+      <button type="button" class="lb__x" id="lbClose" aria-label="Bezárás" data-i18n-aria="aria.close"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-close" /></svg></button>
+      <button type="button" class="lb__n lb__n--p" id="lbPrev" aria-label="Előző kép" data-i18n-aria="aria.prev"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow" /></svg></button>
+      <figure class="lb__fig"><img id="lbImg" src="" alt="" /><figcaption id="lbCap" class="lb__cap"></figcaption></figure>
+      <button type="button" class="lb__n lb__n--n" id="lbNext" aria-label="Következő kép" data-i18n-aria="aria.next"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow" /></svg></button>
+    </dialog>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
