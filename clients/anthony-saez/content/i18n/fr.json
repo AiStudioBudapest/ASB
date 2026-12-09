@@ -412,7 +412,10 @@
       "prev": "Défiler vers la gauche",
       "next": "Défiler vers la droite",
       "altApt": "Photo d'intérieur {n} sur {total}",
-      "altLand": "Photo de paysage {n} sur {total}"
+      "altLand": "Photo de paysage {n} sur {total}",
+      "portTitle": "Portraits",
+      "portText": "Séances mode et portrait, en couleur et en noir et blanc.",
+      "altPort": "Portrait {n} sur {total}"
     }
   }
 }

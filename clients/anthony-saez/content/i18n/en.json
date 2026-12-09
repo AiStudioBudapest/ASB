@@ -412,7 +412,10 @@
       "prev": "Scroll left",
       "next": "Scroll right",
       "altApt": "Interior photo {n} of {total}",
-      "altLand": "Landscape photo {n} of {total}"
+      "altLand": "Landscape photo {n} of {total}",
+      "portTitle": "Portraits",
+      "portText": "Fashion and portrait sessions, in colour and in black and white.",
+      "altPort": "Portrait photo {n} of {total}"
     }
   }
 }

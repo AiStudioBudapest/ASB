@@ -412,7 +412,10 @@
       "prev": "Görgetés balra",
       "next": "Görgetés jobbra",
       "altApt": "Belső tér, {n}. fotó / {total}",
-      "altLand": "Tájkép, {n}. fotó / {total}"
+      "altLand": "Tájkép, {n}. fotó / {total}",
+      "portTitle": "Portrék",
+      "portText": "Divat- és portréfotózások, színesben és fekete-fehérben.",
+      "altPort": "Portréfotó: {n} / {total}"
     }
   }
 }
