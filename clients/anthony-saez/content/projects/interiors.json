@@ -482,6 +482,35 @@
     "video": {
       "url": "",
       "poster": ""
-    }
+    },
+    "videos": [
+      {
+        "url": "/portfolio/videos/appartment-tour.mp4",
+        "poster": "/portfolio/videos/appartment-tour.jpg",
+        "title": {
+          "en": "Apartment video tour",
+          "fr": "Visite vidéo d’un appartement",
+          "hu": "Lakásbemutató videó"
+        }
+      },
+      {
+        "url": "/portfolio/videos/house-tour.mp4",
+        "poster": "/portfolio/videos/house-tour.jpg",
+        "title": {
+          "en": "Video tour of a house with terrace",
+          "fr": "Visite vidéo d’une maison avec terrasse",
+          "hu": "Terasszal rendelkező ház bemutató videója"
+        }
+      },
+      {
+        "url": "/portfolio/videos/apartment-visit.mp4",
+        "poster": "/portfolio/videos/apartment-visit.jpg",
+        "title": {
+          "en": "Walkthrough of a second apartment",
+          "fr": "Visite filmée d’un second appartement",
+          "hu": "Egy második lakás végigjárása"
+        }
+      }
+    ]
   }
 }

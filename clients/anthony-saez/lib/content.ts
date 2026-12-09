@@ -25,7 +25,7 @@ export type Project = {
   transformation?: Block & { steps?: { title: L; text: L }[] }
   after?: Block
   beforeAfter?: { before: string; after: string; alt: L }
-  film?: Block & { video?: { url?: string; poster?: string } }
+  film?: Block & { video?: { url?: string; poster?: string }; videos?: { url: string; poster?: string; title: L }[] }
   gallery?: Img[]
 }
 
