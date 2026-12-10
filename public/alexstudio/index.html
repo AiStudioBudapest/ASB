@@ -870,6 +870,9 @@ section.band .about p{padding:calc(26*var(--u)) calc(32*var(--u));border:1px sol
 .addon-tag{display:block;font-size:calc(11.5*var(--u));letter-spacing:.24em;text-transform:uppercase;color:var(--cyan);font-weight:600;}
 .pricing-addon h3{font-family:var(--serif);font-weight:400;font-size:calc(23*var(--u));margin:calc(4*var(--u)) 0 calc(7*var(--u));text-transform:uppercase;letter-spacing:.03em;color:#fff;}
 .pricing-addon p{margin:0;color:#d3dae4;font-size:calc(15*var(--u));line-height:1.6;max-width:62ch;}
+.pricing-addon p.addon-site{margin-top:calc(10*var(--u));font-size:calc(14*var(--u));color:var(--muted);}
+.addon-site a{color:var(--cyan);font-weight:600;text-decoration:underline;text-underline-offset:3px;white-space:nowrap;}
+.addon-site a:hover{color:#fff;}
 .addon-cta{flex:none;display:flex;flex-direction:column;align-items:center;gap:calc(10*var(--u));}
 .addon-price{font-family:var(--serif);font-size:calc(22*var(--u));color:var(--cyan);white-space:nowrap;}
 @media (max-width:820px){
@@ -1506,6 +1509,7 @@ html.soft-gl *,html.soft-gl *::before,html.soft-gl *::after{backdrop-filter:none
       <span class="addon-tag" data-i18n="addonTag">Opció</span>
       <h3 data-i18n="addonTitle">Professzionális fotós</h3>
       <p data-i18n="addonDesc">Bármelyik csomaghoz kérhető: egy profi fotós elkészíti a vállalkozásod fotóit, így a weboldalad professzionális fotókkal és videókkal jelenik meg.</p>
+      <p class="addon-site"><span data-i18n="addonSiteLead">Fotósunk: Anthony Saez – munkái:</span> <a href="https://anthonysaez.com" target="_blank" rel="noopener">anthonysaez.com&nbsp;↗</a></p>
     </div>
     <div class="addon-cta">
       <span class="addon-price" data-i18n="addonPrice">Ár kérésre</span>
@@ -1785,7 +1789,7 @@ hu:{
   pricingMaintNote:'A havi karbantartás fedezi a tárhelyet, a domain nevet, a frissítéseket, a biztonsági mentéseket és a kisebb javításokat.',
   addonTag:'Opció', addonTitle:'Professzionális fotós',
   addonDesc:'Bármelyik csomaghoz kérhető: egy profi fotós elkészíti a vállalkozásod fotóit, így a weboldalad professzionális fotókkal és videókkal jelenik meg.',
-  addonPrice:'Ár kérésre', addonCta:'Ajánlatkérés',
+  addonPrice:'Ár kérésre', addonCta:'Ajánlatkérés', addonSiteLead:'Fotósunk: Anthony Saez – munkái:',
   shopTag:'Webshop',
   shopQ:'Ha termékeket szeretnél árulni a weboldaladon,',
   shopA:'a Prémium csomag szükséges:',
@@ -1902,7 +1906,7 @@ en:{
   pricingMaintNote:'Monthly maintenance covers hosting, the domain name, updates, backups and small fixes.',
   addonTag:'Option', addonTitle:'Professional photographer',
   addonDesc:'Available with any tier: a professional photographer takes photos of your business, so your website launches with professional photos and videos.',
-  addonPrice:'Price on request', addonCta:'Request a quote',
+  addonPrice:'Price on request', addonCta:'Request a quote', addonSiteLead:'Our photographer: Anthony Saez – his work:',
   shopTag:'Online shop',
   shopQ:'Want to sell products on your website?',
   shopA:'The Premium tier is necessary:',
@@ -2019,7 +2023,7 @@ fr:{
   pricingMaintNote:"L'entretien mensuel couvre l'hébergement, le nom de domaine, les mises à jour, les sauvegardes et les petites corrections.",
   addonTag:'Option', addonTitle:'Photographe professionnel',
   addonDesc:"Disponible avec toutes les formules : un photographe professionnel réalise les photos de votre entreprise, pour que votre site soit mis en ligne avec des photos et vidéos professionnelles.",
-  addonPrice:'Prix sur demande', addonCta:'Demander un devis',
+  addonPrice:'Prix sur demande', addonCta:'Demander un devis', addonSiteLead:'Notre photographe : Anthony Saez – son travail :',
   shopTag:'Boutique en ligne',
   shopQ:'Vous voulez vendre des produits sur votre site\u00a0?',
   shopA:'La formule Premium est nécessaire\u00a0:',
@@ -2136,7 +2140,7 @@ es:{
   pricingMaintNote:'El mantenimiento mensual cubre el hosting, el nombre de dominio, las actualizaciones, las copias de seguridad y los pequeños ajustes.',
   addonTag:'Opción', addonTitle:'Fotógrafo profesional',
   addonDesc:'Disponible con cualquier plan: un fotógrafo profesional hace las fotos de tu negocio, para que tu web se publique con fotos y vídeos profesionales.',
-  addonPrice:'Precio a consultar', addonCta:'Pedir presupuesto',
+  addonPrice:'Precio a consultar', addonCta:'Pedir presupuesto', addonSiteLead:'Nuestro fotógrafo: Anthony Saez – su trabajo:',
   shopTag:'Tienda online',
   shopQ:'¿Quieres vender productos en tu web?',
   shopA:'El plan Premium es necesario:',
@@ -2253,7 +2257,7 @@ de:{
   pricingMaintNote:'Die monatliche Wartung deckt Hosting, den Domainnamen, Updates, Backups und kleine Korrekturen ab.',
   addonTag:'Option', addonTitle:'Professioneller Fotograf',
   addonDesc:'Bei jedem Paket buchbar: Ein professioneller Fotograf erstellt die Fotos deines Unternehmens, damit deine Website mit professionellen Fotos und Videos online geht.',
-  addonPrice:'Preis auf Anfrage', addonCta:'Angebot anfordern',
+  addonPrice:'Preis auf Anfrage', addonCta:'Angebot anfordern', addonSiteLead:'Unser Fotograf: Anthony Saez – seine Arbeiten:',
   shopTag:'Onlineshop',
   shopQ:'Möchtest du auf deiner Website Produkte verkaufen?',
   shopA:'Dafür ist das Premium-Paket notwendig:',
@@ -2370,7 +2374,7 @@ ru:{
   pricingMaintNote:'Ежемесячная поддержка включает хостинг, доменное имя, обновления, резервные копии и мелкие правки.',
   addonTag:'Опция', addonTitle:'Профессиональный фотограф',
   addonDesc:'Можно добавить к любому пакету: профессиональный фотограф снимет ваш бизнес, чтобы сайт запустился с качественными фотографиями и видео.',
-  addonPrice:'Цена по запросу', addonCta:'Запросить предложение',
+  addonPrice:'Цена по запросу', addonCta:'Запросить предложение', addonSiteLead:'Наш фотограф: Антони Саез – его работы:',
   shopTag:'Интернет-магазин',
   shopQ:'Хотите продавать товары на своём сайте?',
   shopA:'Для этого нужен пакет «Премиум»:',
