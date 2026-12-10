@@ -27,11 +27,13 @@ npm run check:mobile # (après build) contrôle du dépôt : aucun défilement h
 **Toute nouvelle phrase = HU dans `index.html` ET EN dans `src/i18n.ts`.**
 
 ## Vidéo du hero (règle absolue du client)
-`public/media/hero.mp4` est le flux de la vidéo fournie, **copié sans réencodage** ; aucun filtre, calque, recadrage ni
-changement de vitesse ne doit être ajouté (CSS : `object-fit: contain` dans un cadre 16:9, rien d'autre). Détails de
-l'implémentation et des vérifications : `SHARIKA_PROJECT_STATE.md` §4. Pour remplacer la vidéo : déposer le nouveau fichier
-sous `public/media/hero.mp4` (+ une version 1280×720 `hero-mobile.mp4` et l'image 0 en `hero-poster.webp`), vérifier le
-rapport 16:9 ; le code n'a pas à changer.
+La vidéo fournie **est le site** : elle occupe tout le haut de la page, bord à bord, sans cadre ni marge (décision du 10/12/2026) ;
+le menu se superpose, le titre et les boutons sont dessous. `public/media/hero.mp4` est le flux de la vidéo fournie, **copié sans
+réencodage** ; aucun filtre, calque, changement de vitesse ni recadrage du contenu ne doit être ajouté. Sur téléphone en portrait,
+`hero-phone.mp4` (bande centrale de l'original, plus nette et plus légère) est servie à la place ; `hero-mobile.mp4` sert aux
+téléphones en paysage / économie de données. Détails, mesures et pièges (barre « Aurel » incrustée sous le menu, bord noir de
+l'enregistrement masqué) : `SHARIKA_PROJECT_STATE.md` §4. Pour remplacer la vidéo : voir §4 de ce fichier (il faut aussi
+refaire `hero-phone.mp4`, `hero-mobile.mp4` et les deux images de départ, et recalibrer `--bar` dans `styles.css`).
 
 ## Déploiement (projet Vercel séparé)
 Vercel → Add New → Project → dépôt ASB → **Root Directory `clients/sharika`** (le framework Vite et les en-têtes sont dans

@@ -22,7 +22,8 @@
     <meta property="og:locale:alternate" content="en_GB" />
     <link rel="preload" href="/fonts/cormorant-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/jost-latin.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/media/hero-poster.webp" as="image" type="image/webp" fetchpriority="high" />
+    <link rel="preload" href="/media/hero-phone-poster.webp" as="image" type="image/webp" fetchpriority="high" media="(max-width: 640px) and (max-aspect-ratio: 1/1)" />
+    <link rel="preload" href="/media/hero-poster.webp" as="image" type="image/webp" fetchpriority="high" media="(min-width: 641px), (min-aspect-ratio: 101/100)" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -60,6 +61,12 @@
       #loader { display: none; }
       .js #loader { position: fixed; inset: 0; z-index: 300; display: grid; place-items: center; background: #fbf6ea; }
     </style>
+    <noscript>
+      <!-- JavaScript nélkül nincs videóforrás: az üres lejátszó helyett a keret háttérképe (a videó első képkockája) látszik. -->
+      <style>
+        .hero__video { display: none; }
+      </style>
+    </noscript>
     <script>
       // A weboldal JS-sel animált; az animáció nélküli (JS nélküli) változat is teljesen olvasható.
       document.documentElement.classList.add('js')
@@ -122,24 +129,8 @@
     </div>
 
     <main id="main">
-      <!-- ───────────── A · HERO (a videó érintetlen: semmi nem takarja, nincs rajta effekt) ───────────── -->
+      <!-- ───────────── A · HERO (a videó MAGA az oldal teteje: teljes szélesség, keret nélkül; a menü alá nyúlik) ───────────── -->
       <section class="hero" id="top" aria-labelledby="hero-title">
-        <div class="hero__top">
-          <div class="hero__copy">
-            <p class="eyebrow" data-i18n="hero.eyebrow">Kézzel készült ékszerek · Budapest</p>
-            <h1 class="hero__h1" id="hero-title" data-i18n="hero.h1">Vissza a <em>lényeghez.</em></h1>
-          </div>
-          <div class="hero__aside">
-            <p class="hero__lead" data-i18n="hero.lead">
-              Egyedi, kézzel készült rézékszerek a természet apró kincseiből – Fairgrieve Sára kis boltjában, Budapest XIII. kerületében.
-            </p>
-            <div class="hero__cta">
-              <a class="btn btn--dark" href="#collections" data-i18n="hero.cta1">Fedezd fel a kollekciót</a>
-              <a class="btn btn--line" href="https://www.google.com/maps/dir/?api=1&amp;destination=Sharika%20Jewelry%2C%20Heged%C5%B1s%20Gyula%20u.%2020%2FB%2C%201136%20Budapest" target="_blank" rel="noopener" data-i18n="hero.cta2">Útvonal a boltig</a>
-            </div>
-          </div>
-        </div>
-
         <figure class="hero__stage">
           <div class="hero__frame">
             <video
@@ -149,7 +140,6 @@
               loop
               playsinline
               preload="auto"
-              poster="/media/hero-poster.webp"
               width="1920"
               height="1080"
               disablepictureinpicture
@@ -160,21 +150,61 @@
           </div>
         </figure>
         <script>
-          // A videó forrását itt, közvetlenül a <video> után állítjuk be (így nem indul el előbb a nagy fájl letöltése):
-          // asztali gépen az eredeti fájl, kis képernyőn / adattakarékos módban a könnyebb, azonos tartalmú változat;
-          // csökkentett mozgásnál nincs letöltés, csak a poszterkép látszik.
+          // A videó forrását és az első képkockát (poster) itt, közvetlenül a <video> után állítjuk be (így nem indul el előbb a nagy fájl).
+          // Álló telefonon az eredeti videó egy KÖZÉPSŐ SÁVJA (a kijelzőn úgyis csak ennyi látszana) és a hozzá tartozó első kép,
+          // kis fekvő kijelzőn / adattakarékos módban a könnyebb, azonos tartalmú változat, egyébként az eredeti fájl.
+          // Csökkentett mozgásnál nincs letöltés, csak az első kép látszik. Forgatáskor / átméretezéskor (más típusú kijelző)
+          // a forrás cserélődik, a lejátszási hely marad. A „telefon” feltétel megegyezik a CSS-ben használttal.
           ;(function () {
             var v = document.getElementById('heroVideo')
-            if (!v || matchMedia('(prefers-reduced-motion: reduce)').matches) return
+            if (!v) return
+            var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches
             var c = navigator.connection || {}
-            v.src = Math.min(screen.width, innerWidth) < 900 || c.saveData ? '/media/hero-mobile.mp4' : '/media/hero.mp4'
+            var cur = ''
+            function apply() {
+              var phone = innerWidth <= 640 && innerHeight >= innerWidth
+              var poster = phone ? '/media/hero-phone-poster.webp' : '/media/hero-poster.webp'
+              if (v.getAttribute('poster') !== poster) v.setAttribute('poster', poster)
+              if (reduce) return
+              var f = phone ? '/media/hero-phone.mp4' : c.saveData || (innerWidth > innerHeight && innerHeight < 520) ? '/media/hero-mobile.mp4' : '/media/hero.mp4'
+              if (f === cur) return
+              var t = cur ? v.currentTime : 0
+              var was = cur !== '' && !v.paused
+              cur = f
+              v.src = f
+              if (!t) return
+              v.addEventListener('loadedmetadata', function once() {
+                v.removeEventListener('loadedmetadata', once)
+                try { v.currentTime = Math.min(t, (v.duration || 7) - 0.1) } catch (e) {}
+                if (was) { var p = v.play(); if (p && p.catch) p.catch(function () {}) }
+              })
+            }
+            apply()
+            var tm
+            addEventListener('resize', function () { clearTimeout(tm); tm = setTimeout(apply, 250) })
           })()
         </script>
 
+        <div class="hero__top">
+          <div class="hero__copy rv">
+            <p class="eyebrow" data-i18n="hero.eyebrow">Kézzel készült ékszerek · Budapest</p>
+            <h1 class="hero__h1" id="hero-title" data-i18n="hero.h1">Vissza a <em>lényeghez.</em></h1>
+          </div>
+          <div class="hero__aside rv" style="--d: 0.12s">
+            <p class="hero__lead" data-i18n="hero.lead">
+              Egyedi, kézzel készült rézékszerek a természet apró kincseiből – Fairgrieve Sára kis boltjában, Budapest XIII. kerületében.
+            </p>
+            <div class="hero__cta">
+              <a class="btn btn--dark" href="#collections" data-i18n="hero.cta1">Fedezd fel a kollekciót</a>
+              <a class="btn btn--line" href="https://www.google.com/maps/dir/?api=1&amp;destination=Sharika%20Jewelry%2C%20Heged%C5%B1s%20Gyula%20u.%2020%2FB%2C%201136%20Budapest" target="_blank" rel="noopener" data-i18n="hero.cta2">Útvonal a boltig</a>
+            </div>
+          </div>
+        </div>
+
         <ul class="hero__facts">
-          <li><b>2022</b><span data-i18n="hero.f1">a SHARIKA története Abu Dhabiban kezdődött</span></li>
-          <li><b data-i18n="hero.f2t">Kézzel</b><span data-i18n="hero.f2">készül minden darab, ezért mindegyik egyedi</span></li>
-          <li><b>Budapest</b><span data-i18n="hero.f3">XIII. kerület, Hegedűs Gyula utca 20/B</span></li>
+          <li class="rv"><b>2022</b><span data-i18n="hero.f1">a SHARIKA története Abu Dhabiban kezdődött</span></li>
+          <li class="rv" style="--d: 0.09s"><b data-i18n="hero.f2t">Kézzel</b><span data-i18n="hero.f2">készül minden darab, ezért mindegyik egyedi</span></li>
+          <li class="rv" style="--d: 0.18s"><b>Budapest</b><span data-i18n="hero.f3">XIII. kerület, Hegedűs Gyula utca 20/B</span></li>
         </ul>
       </section>
 
