@@ -12,7 +12,7 @@
 *{box-sizing:border-box;}
 body{background:var(--paper);color:var(--ink);font-family:var(--sans);}
 .no-print{display:block;}
-.sheet{max-width:780px;margin:0 auto;padding:32px 20px 64px;}
+.sheet{max-width:920px;margin:0 auto;padding:32px 20px 64px;}
 
 .toolbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;display:flex;justify-content:flex-end;
   gap:10px;padding:10px 20px;background:rgba(253,253,252,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);}
@@ -44,8 +44,15 @@ p{margin:0 0 12px;font-size:14px;line-height:1.72;}
 .field .fixed{flex:1;font-weight:600;}
 .party .fixed-block{font-size:14px;line-height:1.6;margin:0 0 12px;}
 
-.tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:6px 0 20px;}
-@media (max-width:640px){.tiers{grid-template-columns:1fr;}}
+.tiers{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:6px 0 20px;}
+@media screen and (max-width:820px){.tiers{grid-template-columns:repeat(2,1fr);}}
+@media screen and (max-width:480px){.tiers{grid-template-columns:1fr;}}
+.tier{padding:12px 10px 14px;}
+.tier-head{gap:7px;}
+.tier-name{font-size:14px;}
+.tier-price{font-size:14px;}
+.tier ul{padding-left:14px;font-size:11.5px;}
+.tier .maint,.tier .nego,.tier .deposit{font-size:11px;}
 .tier{border:1px solid var(--line);border-radius:10px;padding:16px 16px 18px;}
 .tier-head{display:flex;align-items:flex-start;gap:10px;margin:0 0 10px;}
 .checkbox{flex:0 0 auto;width:18px;height:18px;border:1.5px solid var(--ink);border-radius:3px;margin-top:2px;}
@@ -59,8 +66,8 @@ p{margin:0 0 12px;font-size:14px;line-height:1.72;}
 .tier .maint{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);font-size:12px;color:var(--muted);}
 .tier .maint{display:flex;align-items:flex-start;gap:8px;}
 .tier .maint .checkbox{width:13px;height:13px;border-width:1.3px;margin-top:2px;}
-.tier .nego{margin-top:8px;display:flex;align-items:baseline;gap:6px;font-size:11.5px;color:var(--muted);}
-.tier .nego .blank{flex:1;min-width:36px;border-bottom:1px dotted var(--muted);height:1.3em;}
+.tier .nego{margin-top:8px;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 6px;font-size:11.5px;color:var(--muted);}
+.tier .nego .blank{flex:1;min-width:60px;border-bottom:1px dotted var(--muted);height:1.3em;}
 .maint-legend{margin:10px 0 0;font-size:12px;color:var(--muted);line-height:1.6;}
 .fine{font-size:12px;color:var(--muted);line-height:1.6;margin-top:-4px;}
 .tier .deposit{margin-top:8px;font-size:12px;font-weight:600;color:var(--ink);}
@@ -191,18 +198,23 @@ footer.doc-foot{margin-top:48px;padding-top:16px;border-top:1px solid var(--line
     <div class="tier">
       <div class="tier-head">
         <span class="checkbox"></span>
-        <div><div class="tier-name">Bajnok (réservé aux clubs sportifs)</div><div class="tier-price">199&nbsp;900&nbsp;Ft</div></div>
+        <div><div class="tier-name">Ultra</div><div class="tier-price">999&nbsp;900&nbsp;Ft</div></div>
       </div>
       <ul>
-        <li>Tout ce qu'il y a dans Premium (sauf la boutique en ligne)</li>
-        <li>Calendrier des matchs et résultats</li>
-        <li>Présentation de l'équipe et des joueurs</li>
-        <li>Galerie photo et vidéo, page des sponsors</li>
-        <li>Contact et inscription des nouveaux membres</li>
+        <li>Tout ce qu'il y a dans Premium</li>
+        <li>Scènes 3D en temps réel et produits en 3D</li>
+        <li>Animations 3D cinématiques pré-calculées</li>
+        <li>Animations avancées au défilement</li>
+        <li>Vidéos et arrière-plans vidéo</li>
+        <li>Boutique en ligne intégrée</li>
+        <li>Site en 5 langues</li>
+        <li>SEO avancé et optimisation de la vitesse</li>
+        <li>Fonctionnalités sur mesure</li>
+        <li>Support prioritaire</li>
       </ul>
-      <div class="maint"><span class="checkbox"></span><span>Maintenance : 14&nbsp;900&nbsp;Ft/mois</span></div>
+      <div class="maint"><span class="checkbox"></span><span>Maintenance : 69&nbsp;990&nbsp;Ft/mois, dès le lancement</span></div>
       <div class="nego"><span>Tarif négocié :</span><span class="blank"></span><span>Ft/mois</span></div>
-      <div class="deposit">Acompte (40 %) : 79&nbsp;960&nbsp;Ft</div>
+      <div class="deposit">Acompte (40 %) : 399&nbsp;960&nbsp;Ft</div>
     </div>
   </div>
   <div class="extra">
