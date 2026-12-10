@@ -27,7 +27,7 @@ const EN: Record<string, string> = {
   'hero.cta': 'Discover our selection',
   'hero.stat1': 'Google<br />rating',
   'hero.stat2': 'Pozsonyi út<br />District XIII',
-  'hero.alt': 'Freshly baked, golden croissants',
+  'hero.alt': 'Two golden, flaky croissants',
 
   'alt.story1': 'Inside Zsebi: croissants and pastries on the counter',
   'alt.story2': 'Chalkboard on the pavement: “Hello Zsebi!” – bejgli, babka',
@@ -90,7 +90,7 @@ const EN: Record<string, string> = {
 
   'foot.nav': 'Pages',
   'foot.visit': 'Contact',
-  'foot.demo': 'Demo website – the text and the temporary photos (taken from Google Maps users’ contributions) await the client’s approval.',
+  'foot.demo': 'Demo website – the text and the temporary photos (taken from Google Maps users’ contributions) await the client’s approval. The croissant photo on the home screen is an illustration (Pexels, free licence).',
   'foot.top': 'Back to top ↑',
 
   'meta.title': 'Zsebi – artisan bakery & pastry shop · Pozsonyi út 22, Budapest',

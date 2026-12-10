@@ -41,7 +41,7 @@ Vérifié sur la fiche **Google Maps** le 9/12/2026 : adresse, **note 4,7 (259 a
 
 ## Photos
 
-Les images de `public/img/` sont **provisoires** : ce sont des photos de **clients de Zsebi publiées sur Google Maps** (droits d'auteur non cédés), recadrées pour chaque emplacement, **publiées dans ce dépôt à titre provisoire avec l'accord de l'utilisateur (10/12/2026)** ; la mention figure dans le pied de page. **À remplacer par les photos du client avant la mise en ligne (et retirer du dépôt).** Seule exception : le croissant du hero (`hero-croissants.webp`), qui ne vient pas de Maps. Il ne doit **jamais** être tiré de l'image de référence Pinterest ; la source prévue est une photo libre de droits de Pexels, présentée comme photo d'illustration (voir `ZSEBI_PROJECT_STATE.md`, § 8).
+Les images de `public/img/` sont **provisoires** : ce sont des photos de **clients de Zsebi publiées sur Google Maps** (droits d'auteur non cédés), recadrées pour chaque emplacement, **publiées dans ce dépôt à titre provisoire avec l'accord de l'utilisateur (10/12/2026)** ; la mention figure dans le pied de page. **À remplacer par les photos du client avant la mise en ligne (et retirer du dépôt).** Seule exception : le croissant du hero (`hero-croissants.webp`), qui ne vient pas de Maps : c'est un **détourage de la photo libre de droits Pexels n° 5436437** (« Croissant Bread on a Ceramic Plate », licence Pexels : usage libre, attribution non obligatoire), présentée comme **photo d'illustration** (mention dans le pied de page). Le nom du photographe n'a pas pu être relevé (la page Pexels n'est pas joignable depuis l'environnement de développement) : à ajouter dans le pied de page si on le souhaite. Cette photo ne montre pas les produits de Zsebi : à remplacer par une vraie photo du client. Ne **jamais** tirer ce croissant de l'image de référence Pinterest.
 
 Pour remplacer une photo : déposer un fichier du même nom et du même ratio dans `public/img/` (WebP, ~80 % de qualité). Ratios attendus :
 
@@ -53,7 +53,7 @@ Pour remplacer une photo : déposer un fichier du même nom et du même ratio da
 | `g-01` … `g-08` | tous ratios (galerie en colonnes) | Galerie : si les ratios changent, revoir l'ordre dans `index.html` pour garder des colonnes régulières |
 | `shop-front` | ~5:4 | Arrière-plan du bouton « Térkép megnyitása » |
 | `og.jpg` | 1200×630 | Aperçu des réseaux sociaux (mettre une URL absolue dans `og:image` et dans le JSON-LD à la mise en ligne) |
-| `hero-croissants.webp` | PNG/WebP **détouré** (fond transparent), ~1600 px de large | Hero |
+| `hero-croissants.webp` | WebP **détouré** (fond transparent), 1600×1328 (ratio 1,205 : deux croissants en V) — si le ratio change, ajuster `width`/`height` dans `index.html` et `left/top/width` de `.hero__img` (en `cqw`) dans `styles.css` | Hero |
 
 Ajouter une photo à la galerie : une ligne `<li class="g">` dans `#gal` avec `width`/`height` réels, un `alt` hongrois et une clé `alt.gN` dans `src/i18n.ts`.
 
