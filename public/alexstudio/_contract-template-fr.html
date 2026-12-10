@@ -52,7 +52,8 @@ p{margin:0 0 12px;font-size:14px;line-height:1.72;}
 .tier-name{font-size:14px;}
 .tier-price{font-size:14px;}
 .tier ul{padding-left:14px;font-size:11.5px;}
-.tier .maint,.tier .nego,.tier .deposit{font-size:11px;}
+.tier .maint,.tier .nego,.tier .price-nego{margin:-2px 0 10px;}
+.tier .deposit{font-size:11px;}
 .tier{border:1px solid var(--line);border-radius:10px;padding:16px 16px 18px;}
 .tier-head{display:flex;align-items:flex-start;gap:10px;margin:0 0 10px;}
 .checkbox{flex:0 0 auto;width:18px;height:18px;border:1.5px solid var(--ink);border-radius:3px;margin-top:2px;}
@@ -154,6 +155,7 @@ footer.doc-foot{margin-top:48px;padding-top:16px;border-top:1px solid var(--line
         <span class="checkbox"></span>
         <div><div class="tier-name">Essentiel (Esszencia)</div><div class="tier-price">149&nbsp;900&nbsp;Ft</div></div>
       </div>
+      <div class="nego price-nego"><span>Tarif négocié :</span><span class="blank"></span><span>Ft</span></div>
       <ul>
         <li>Site web 1 page</li>
         <li>Présentation et coordonnées</li>
@@ -168,6 +170,7 @@ footer.doc-foot{margin-top:48px;padding-top:16px;border-top:1px solid var(--line
         <span class="checkbox"></span>
         <div><div class="tier-name">Prestige (Presztízs)</div><div class="tier-price">199&nbsp;900&nbsp;Ft</div></div>
       </div>
+      <div class="nego price-nego"><span>Tarif négocié :</span><span class="blank"></span><span>Ft</span></div>
       <ul>
         <li>Tout ce qu'il y a dans Essentiel</li>
         <li>Site web 2 pages</li>
@@ -184,6 +187,7 @@ footer.doc-foot{margin-top:48px;padding-top:16px;border-top:1px solid var(--line
         <span class="checkbox"></span>
         <div><div class="tier-name">Premium (Prémium)</div><div class="tier-price">349&nbsp;900&nbsp;Ft</div></div>
       </div>
+      <div class="nego price-nego"><span>Tarif négocié :</span><span class="blank"></span><span>Ft</span></div>
       <ul>
         <li>Tout ce qu'il y a dans Prestige</li>
         <li>5 pages ou plus</li>
@@ -200,6 +204,7 @@ footer.doc-foot{margin-top:48px;padding-top:16px;border-top:1px solid var(--line
         <span class="checkbox"></span>
         <div><div class="tier-name">Ultra</div><div class="tier-price">999&nbsp;900&nbsp;Ft</div></div>
       </div>
+      <div class="nego price-nego"><span>Tarif négocié :</span><span class="blank"></span><span>Ft</span></div>
       <ul>
         <li>Tout ce qu'il y a dans Premium</li>
         <li>Scènes 3D en temps réel et produits en 3D</li>
@@ -224,7 +229,7 @@ footer.doc-foot{margin-top:48px;padding-top:16px;border-top:1px solid var(--line
     <span class="price-blank"></span>
     <span style="color:var(--muted)">Ft</span>
   </div>
-  <p class="maint-legend" style="margin-bottom:0">Maintenance au tarif standard : cocher la petite case devant le montant mensuel de la formule choisie. Tarif négocié : laisser cette case vide et inscrire le montant mensuel convenu sur la ligne « Tarif négocié ».</p>
+  <p class="maint-legend" style="margin-bottom:0">Maintenance au tarif standard : cocher la petite case devant le montant mensuel de la formule choisie. Tarif négocié : laisser cette case vide et inscrire le montant convenu sur la ligne « Tarif négocié ». La même ligne, sous le prix de la formule, sert si le prix de départ est négocié ; le prix standard reste visible en haut de chaque carte.</p>
   <p style="margin-top:10px;font-size:12px;color:var(--muted)">Le forfait de maintenance mensuel indiqué ci-dessus est inclus de plein droit dans la formule choisie ; il ne s'agit pas d'une option.</p>
 
   <h2><span class="article-num">Article 3 —</span> Prix et modalités de paiement</h2>

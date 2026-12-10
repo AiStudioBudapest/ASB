@@ -51,7 +51,8 @@ p{margin:0 0 12px;font-size:14px;line-height:1.72;}
 .tier-name{font-size:14px;}
 .tier-price{font-size:14px;}
 .tier ul{padding-left:14px;font-size:11.5px;}
-.tier .maint,.tier .nego,.tier .deposit{font-size:11px;}
+.tier .maint,.tier .nego,.tier .price-nego{margin:-2px 0 10px;}
+.tier .deposit{font-size:11px;}
 .tier{border:1px solid var(--line);border-radius:10px;padding:16px 16px 18px;}
 .tier-head{display:flex;align-items:flex-start;gap:10px;margin:0 0 10px;}
 .checkbox{flex:0 0 auto;width:18px;height:18px;border:1.5px solid var(--ink);border-radius:3px;margin-top:2px;}
@@ -153,6 +154,7 @@ footer.doc-foot{margin-top:48px;padding-top:16px;border-top:1px solid var(--line
         <span class="checkbox"></span>
         <div><div class="tier-name">Esszencia</div><div class="tier-price">149&nbsp;900&nbsp;Ft</div></div>
       </div>
+      <div class="nego price-nego"><span>Egyedi ár:</span><span class="blank"></span><span>Ft</span></div>
       <ul>
         <li>1 oldalas weboldal</li>
         <li>Bemutatkozás és elérhetőségek</li>
@@ -167,6 +169,7 @@ footer.doc-foot{margin-top:48px;padding-top:16px;border-top:1px solid var(--line
         <span class="checkbox"></span>
         <div><div class="tier-name">Presztízs</div><div class="tier-price">199&nbsp;900&nbsp;Ft</div></div>
       </div>
+      <div class="nego price-nego"><span>Egyedi ár:</span><span class="blank"></span><span>Ft</span></div>
       <ul>
         <li>Minden, ami az Esszenciában</li>
         <li>2 oldalas weboldal</li>
@@ -183,6 +186,7 @@ footer.doc-foot{margin-top:48px;padding-top:16px;border-top:1px solid var(--line
         <span class="checkbox"></span>
         <div><div class="tier-name">Prémium</div><div class="tier-price">349&nbsp;900&nbsp;Ft</div></div>
       </div>
+      <div class="nego price-nego"><span>Egyedi ár:</span><span class="blank"></span><span>Ft</span></div>
       <ul>
         <li>Minden, ami a Presztízsben</li>
         <li>5 vagy több oldal</li>
@@ -199,6 +203,7 @@ footer.doc-foot{margin-top:48px;padding-top:16px;border-top:1px solid var(--line
         <span class="checkbox"></span>
         <div><div class="tier-name">Ultra</div><div class="tier-price">999&nbsp;900&nbsp;Ft</div></div>
       </div>
+      <div class="nego price-nego"><span>Egyedi ár:</span><span class="blank"></span><span>Ft</span></div>
       <ul>
         <li>Minden, ami a Prémiumban</li>
         <li>Valós idejű 3D jelenetek és termékmegjelenítés</li>
@@ -223,7 +228,7 @@ footer.doc-foot{margin-top:48px;padding-top:16px;border-top:1px solid var(--line
     <span class="price-blank"></span>
     <span style="color:var(--muted)">Ft</span>
   </div>
-  <p class="maint-legend" style="margin-bottom:0">Standard tarifa esetén jelölje be a választott csomag havi díja előtti kis négyzetet. Egyedi megállapodás esetén hagyja üresen a négyzetet, és írja be a megállapodás szerinti havi díjat az „Egyedi havi díj” sorba.</p>
+  <p class="maint-legend" style="margin-bottom:0">Standard tarifa esetén jelölje be a választott csomag havi díja előtti kis négyzetet. Egyedi megállapodás esetén hagyja üresen a négyzetet, és írja be a megállapodás szerinti havi díjat az „Egyedi havi díj” sorba. Ugyanígy az „Egyedi ár” sor a csomag alapárának egyedi megállapodására szolgál; a standard ár mindig látható a kártya tetején.</p>
   <p style="margin-top:10px;font-size:12px;color:var(--muted)">A fent jelzett havi karbantartási csomag a választott csomag szerves része, nem opcionális elem.</p>
 
   <h2><span class="article-num">3. —</span> Ár és fizetési feltételek</h2>
