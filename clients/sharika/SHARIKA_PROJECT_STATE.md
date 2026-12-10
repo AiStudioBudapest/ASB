@@ -5,7 +5,8 @@
 > Signal de fin de session (limite d'usage) : `[SHARIKA_PAUSED — RESUME_FROM_PROJECT_STATE]`
 
 Dernière mise à jour : 2026-12-10, soir (2e passe : **hero plein écran**, la vidéo EST le haut du site). Site complet,
-testé, poussé sur la branche ; **PR non ouverte** : attente du feu vert de l'utilisateur sur l'aperçu (§11).
+testé, poussé sur la branche. **Feu vert de l'utilisateur reçu le 10/12 à 20 h 19 (Budapest)** : « Oui, c'est ça » sur
+l'aperçu du hero plein écran → **PR ouverte** juste après (voir GitHub, §11).
 
 ## 1. Objectif et règles absolues
 Site vitrine premium, cinématique, pour **SHARIKA Jewelry** (bijouterie de cuivre faits main, Budapest XIII.,
@@ -15,7 +16,8 @@ Règles de l'utilisateur (brief du 10/12/2026) :
   aucune vitesse changée, aucun calque dessus, pas de contrôles ; logo, navigation, titre, texte et boutons sont AUTOUR.
 - **Décision de l'utilisateur du 10/12 (19 h 30) : « l'animation de la vidéo doit être littéralement le site et pas une
   vidéo sur le site »** → la vidéo occupe tout le haut de la page, **bord à bord** : ni cadre, ni marge, ni liseré, ni
-  ombre. (La 1re version, vidéo dans un cadre 16:9 sur page crème, a été refusée : ne pas y revenir.)
+  ombre. (La 1re version, vidéo dans un cadre 16:9 sur page crème, a été refusée : ne pas y revenir.) **Cette 2e version
+  (plein écran) a été validée par l'utilisateur le 10/12 à 20 h 19** (carte de décision, option « Oui, c'est ça »).
 - Rien d'inventé : activité, horaires, prix, matières, pierres, histoire, avis. Ne jamais ajouter de prix.
 - Photos réelles de la boutique d'abord ; vérifier les comptes officiels.
 - Animations discrètes seulement ; responsive complet ; accessible ; SEO ; tester dans un vrai navigateur.
@@ -28,8 +30,8 @@ optimisées ; logo refait en vectoriel ; site complet (8 sections) en HU + EN ; 
 menu par-dessus, texte dessous) avec fichiers dédiés téléphone ; tests navigateur (27 tailles 320→2560, tablette, mobile,
 paysage, anglais, mouvement réduit, sans JS, rotation) ; contrôle `scripts/check-mobile.mjs` vert ; étape ajoutée dans
 `.github/workflows/mobile-check.yml`.
-RESTE : feu vert de l'utilisateur → ouvrir la PR ; créer le projet Vercel (voir §10) ; points à confirmer avec la
-cliente (§7) ; remplacer la vidéo si l'utilisateur en fournit une sans marque tierce (§4).
+RESTE : contrôle mobile de la PR (≈ 43 min) puis fusion par l'utilisateur ; créer le projet Vercel (voir §10) ; points à
+confirmer avec la cliente (§7) ; remplacer la vidéo si l'utilisateur en fournit une sans marque tierce (§4).
 
 ## 3. Structure des fichiers
 ```
@@ -156,19 +158,20 @@ Scripts : `/mnt/project-files/sharika/_build-tools/tests/` (LISEZMOI.txt).
 ## 10. Points ouverts pour l'utilisateur
 1. Vidéo : maintenant plein écran, elle montre le site d'une AUTRE marque (« Aurel », « POUR THE GOLD. », « Shop rings », « 18K GOLD »).
    Garder telle quelle (règle du brief) ou fournir une vidéo propre à SHARIKA / sans incrustation.
-2. Variantes possibles du hero si « plein écran » ne correspond pas encore à ce qu'il veut : (B) vidéo plein écran qui avance quand
-   on fait défiler (ne serait plus le fichier identique : images pré-calculées) ; (C) refaire la scène en vrai code, avec les textes
-   SHARIKA / cuivre, sans vidéo (contredit « pas de recréation » du brief).
+2. ~~Variantes du hero~~ : le « plein écran » est **validé** (10/12, 20 h 19). Variantes écartées sauf nouvelle demande : (B) vidéo
+   plein écran qui avance quand on fait défiler (ne serait plus le fichier identique : images pré-calculées) ; (C) refaire la scène
+   en vrai code, avec les textes SHARIKA / cuivre, sans vidéo (contredit « pas de recréation » du brief).
 3. Photos et vidéo dans le dépôt public : accord provisoire pour la démo ?
 4. Projet Vercel à créer : Add New → Project → dépôt ASB → **Root Directory `clients/sharika`** (réglages dans `vercel.json`).
 5. Domaine, numéro de téléphone, vraie page « Impresszum » : inconnus.
 
 ## 11. Prochaine tâche exacte
-1. Attendre le feu vert de l'utilisateur sur l'aperçu du hero plein écran (captures dans `/mnt/project-files/sharika/apercu/`).
-2. Puis : ouvrir la PR depuis `claude/project-thread-la7ktc` (attribution requise), assigner l'utilisateur, demander sa revue,
-   `subscribe_pr_activity` ; ne pas fusionner (l'utilisateur fusionne lui-même).
-3. Appliquer ses retouches dans `index.html` / `src/` (jamais d'effet sur la vidéo) puis relancer le build, `hero2.cjs` et le
-   contrôle mobile.
+1. ✅ Feu vert de l'utilisateur sur l'aperçu du hero plein écran (10/12, 20 h 19 ; captures dans `/mnt/project-files/sharika/apercu/`).
+2. ✅ PR ouverte depuis `claude/project-thread-la7ktc` (attribution requise, utilisateur assigné, revue demandée,
+   `subscribe_pr_activity`). Ne pas fusionner : l'utilisateur fusionne lui-même, **rouge = ne pas fusionner**.
+3. Surveiller le contrôle mobile (≈ 43 min) ; s'il est rouge, corriger (vérifié en local avant la PR : 6 tailles OK).
+4. Après la fusion : l'utilisateur crée le projet Vercel (§10 point 4). Puis appliquer ses retouches dans `index.html` / `src/`
+   (jamais d'effet sur la vidéo), relancer le build, `hero2.cjs` et le contrôle mobile, dans une NOUVELLE PR.
 
 ## 12. Protocole « REPRENDRE SHARIKA »
 Lire ce fichier → `git log --oneline -- clients/sharika` + `git status` → `cd clients/sharika && npm ci && npm run build` →
