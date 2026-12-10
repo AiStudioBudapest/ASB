@@ -117,15 +117,10 @@ section[id]{scroll-margin-top:12px;}
 .about-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,60px);align-items:center;}
 @media(max-width:800px){.about-grid{grid-template-columns:minmax(0,1fr);}}
 .about .photo{aspect-ratio:4/3;border-radius:24px;background:linear-gradient(150deg,#F4EFEA,#E6DDD4);display:flex;align-items:center;justify-content:center;color:#A39687;font-size:.8rem;letter-spacing:.14em;font-weight:600;}
-@property --x{syntax:"<percentage>";inherits:true;initial-value:100%;}
-@keyframes ais-shine{0%{--x:100%;transform:scale(.8);}60%{--x:-100%;transform:scale(1);}100%{--x:-100%;transform:scale(1);}}
-.ais-badge{position:fixed;right:max(12px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom));z-index:60;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 24px;border-radius:10px;background:radial-gradient(circle at 50% 0%,rgba(255,106,0,.22) 0%,transparent 60%),rgba(14,20,36,.88);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);text-decoration:none;--x:100%;animation:ais-shine 3.2s cubic-bezier(.3,.1,.3,1) infinite;transition:box-shadow .3s ease;}
-.ais-badge:hover{box-shadow:0 0 20px rgba(255,106,0,.35);}
-.ais-badge:active{transform:scale(.95);}
-.ais-badge:focus-visible{outline:3px solid var(--orange);outline-offset:3px;}
-.ais-badge span{position:relative;display:block;font:300 .8rem/1 inherit;text-transform:uppercase;letter-spacing:.06em;color:rgba(255,255,255,.92);-webkit-mask-image:linear-gradient(-75deg,#000 calc(var(--x) + 20%),transparent calc(var(--x) + 30%),#000 calc(var(--x) + 100%));mask-image:linear-gradient(-75deg,#000 calc(var(--x) + 20%),transparent calc(var(--x) + 30%),#000 calc(var(--x) + 100%));}
-.ais-badge::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;background:linear-gradient(-75deg,rgba(255,106,0,.1) calc(var(--x) + 20%),rgba(255,106,0,.9) calc(var(--x) + 25%),rgba(255,106,0,.1) calc(var(--x) + 100%));-webkit-mask:linear-gradient(#000,#000) content-box,linear-gradient(#000,#000);-webkit-mask-composite:xor;mask:linear-gradient(#000,#000) content-box exclude,linear-gradient(#000,#000);}
-@media(prefers-reduced-motion:reduce){.ais-badge{animation:none;--x:-100%;}}
+.ais-badge{position:fixed;right:max(12px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom));z-index:60;display:inline-flex;align-items:center;padding:0 14px;height:34px;border-radius:999px;background:#0d0f13;border:1px solid rgba(255,255,255,.12);color:#f4f3f1;font-family:inherit;font-weight:500;font-size:.72rem;line-height:1;letter-spacing:.02em;text-decoration:none;}
+.ais-badge::before{content:"";position:absolute;inset:-6px;}
+.ais-badge:hover{border-color:#7fe9de;}
+.ais-badge:focus-visible{outline:2px solid #7fe9de;outline-offset:3px;}
 .gal img,.about .photo img{width:100%;height:100%;object-fit:cover;display:block;}
 .about .photo{overflow:hidden;}
 .about .bar{width:44px;height:4px;background:var(--red);border-radius:2px;margin-bottom:16px;}
@@ -512,6 +507,6 @@ document.getElementById("msgForm").addEventListener("submit",function(e){
 applyLang(); route();
 })();
 </script>
-<a class="ais-badge" href="https://www.aistudiobudapest.com" target="_blank" rel="noopener"><span>AiStudioBudapest</span></a>
+<a class="ais-badge" href="https://www.aistudiobudapest.com" target="_blank" rel="noopener">AiStudioBudapest</a>
 </body>
 </html>
