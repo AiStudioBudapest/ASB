@@ -56,6 +56,12 @@ p{margin:0 0 12px;font-size:14px;line-height:1.72;}
 .tier ul{margin:10px 0 0;padding-left:18px;font-size:12.5px;color:var(--muted);line-height:1.65;}
 .tier li{margin:0 0 3px;}
 .tier .maint{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);font-size:12px;color:var(--muted);}
+.tier .maint{display:flex;align-items:flex-start;gap:8px;}
+.tier .maint .checkbox{width:13px;height:13px;border-width:1.3px;margin-top:2px;}
+.tier .nego{margin-top:8px;display:flex;align-items:baseline;gap:6px;font-size:11.5px;color:var(--muted);}
+.tier .nego .blank{flex:1;min-width:36px;border-bottom:1px dotted var(--muted);height:1.3em;}
+.maint-legend{margin:10px 0 0;font-size:12px;color:var(--muted);line-height:1.6;}
+.fine{font-size:12px;color:var(--muted);line-height:1.6;margin-top:-4px;}
 .tier .deposit{margin-top:8px;font-size:12px;font-weight:600;color:var(--ink);}
 
 .extra{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;font-size:14px;margin:18px 0 0;}
@@ -88,6 +94,7 @@ footer.doc-foot{margin-top:48px;padding-top:16px;border-top:1px solid var(--line
   @page{size:A4;margin:16mm 14mm;}
   h2{break-after:avoid;}
   .tier{break-inside:avoid;}
+  .fine,.maint-legend{break-inside:avoid;}
   .sign{break-inside:avoid;}
 }
 </style>
@@ -144,7 +151,8 @@ footer.doc-foot{margin-top:48px;padding-top:16px;border-top:1px solid var(--line
         <li>Bemutatkozás és elérhetőségek</li>
         <li>Nyitvatartás és fotók</li>
       </ul>
-      <div class="maint">Karbantartás: 14&nbsp;990&nbsp;Ft/hó, az indulástól</div>
+      <div class="maint"><span class="checkbox"></span><span>Karbantartás: 14&nbsp;990&nbsp;Ft/hó, az indulástól</span></div>
+      <div class="nego"><span>Egyedi havi díj:</span><span class="blank"></span><span>Ft/hó</span></div>
       <div class="deposit">Előleg (40%): 59&nbsp;960&nbsp;Ft</div>
     </div>
     <div class="tier">
@@ -159,7 +167,8 @@ footer.doc-foot{margin-top:48px;padding-top:16px;border-top:1px solid var(--line
         <li>Fotógaléria</li>
         <li>Kapcsolati űrlap</li>
       </ul>
-      <div class="maint">Karbantartás: 1 hét ingyenes, utána 19&nbsp;990&nbsp;Ft/hó</div>
+      <div class="maint"><span class="checkbox"></span><span>Karbantartás: 1 hét ingyenes, utána 19&nbsp;990&nbsp;Ft/hó</span></div>
+      <div class="nego"><span>Egyedi havi díj:</span><span class="blank"></span><span>Ft/hó</span></div>
       <div class="deposit">Előleg (40%): 79&nbsp;960&nbsp;Ft</div>
     </div>
     <div class="tier">
@@ -174,7 +183,8 @@ footer.doc-foot{margin-top:48px;padding-top:16px;border-top:1px solid var(--line
         <li>Blog, vendégértékelések</li>
         <li>Egyedi dizájn és animációk</li>
       </ul>
-      <div class="maint">Karbantartás: 2 hét ingyenes, utána 34&nbsp;990&nbsp;Ft/hó</div>
+      <div class="maint"><span class="checkbox"></span><span>Karbantartás: 2 hét ingyenes, utána 34&nbsp;990&nbsp;Ft/hó</span></div>
+      <div class="nego"><span>Egyedi havi díj:</span><span class="blank"></span><span>Ft/hó</span></div>
       <div class="deposit">Előleg (40%): 139&nbsp;960&nbsp;Ft</div>
     </div>
     <div class="tier">
@@ -189,7 +199,8 @@ footer.doc-foot{margin-top:48px;padding-top:16px;border-top:1px solid var(--line
         <li>Fotó- és videógaléria, szponzorok oldala</li>
         <li>Kapcsolat és új tagok jelentkezése</li>
       </ul>
-      <div class="maint">Karbantartás: 14&nbsp;900&nbsp;Ft/hó</div>
+      <div class="maint"><span class="checkbox"></span><span>Karbantartás: 14&nbsp;900&nbsp;Ft/hó</span></div>
+      <div class="nego"><span>Egyedi havi díj:</span><span class="blank"></span><span>Ft/hó</span></div>
       <div class="deposit">Előleg (40%): 79&nbsp;960&nbsp;Ft</div>
     </div>
   </div>
@@ -200,6 +211,7 @@ footer.doc-foot{margin-top:48px;padding-top:16px;border-top:1px solid var(--line
     <span class="price-blank"></span>
     <span style="color:var(--muted)">Ft</span>
   </div>
+  <p class="maint-legend" style="margin-bottom:0">Standard tarifa esetén jelölje be a választott csomag havi díja előtti kis négyzetet. Egyedi megállapodás esetén hagyja üresen a négyzetet, és írja be a megállapodás szerinti havi díjat az „Egyedi havi díj” sorba.</p>
   <p style="margin-top:10px;font-size:12px;color:var(--muted)">A fent jelzett havi karbantartási csomag a választott csomag szerves része, nem opcionális elem.</p>
 
   <h2><span class="article-num">3. —</span> Ár és fizetési feltételek</h2>
@@ -224,6 +236,7 @@ footer.doc-foot{margin-top:48px;padding-top:16px;border-top:1px solid var(--line
 
   <h2><span class="article-num">7. —</span> Tárhely és karbantartás</h2>
   <p>A tárhelyet, a domain nevet és a weboldal frissítéseit a Szolgáltató biztosítja a 2. pontban meghatározott havi karbantartási csomag teljes időtartama alatt, a megfelelő havi díj ellenében. A karbantartási díj meg nem fizetése esetén a Szolgáltató 15 napos írásbeli felszólítást követően felfüggesztheti a tárhelyszolgáltatást.</p>
+  <p class="fine">A havi karbantartási díj (akár a standard, akár az egyedileg megállapodott összeg) évente az infláció mértékének megfelelően módosulhat; erről a Szolgáltató a módosítás alkalmazása előtt írásban tájékoztatja az Ügyfelet.</p>
 
   <h2><span class="article-num">8. —</span> Lemondás és visszatérítés</h2>
   <p>A Megrendelő a munka tényleges megkezdése előtt írásban (e-mailben is) elállhat a szerződéstől — ebben az esetben a kifizetett előleg teljes összegben visszajár. A munka megkezdését követő elállás esetén a Szolgáltatót a már elvégzett munka arányos díjazása illeti meg, a felek egyeztetése alapján.</p>

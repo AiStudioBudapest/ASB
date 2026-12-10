@@ -57,6 +57,12 @@ p{margin:0 0 12px;font-size:14px;line-height:1.72;}
 .tier ul{margin:10px 0 0;padding-left:18px;font-size:12.5px;color:var(--muted);line-height:1.65;}
 .tier li{margin:0 0 3px;}
 .tier .maint{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);font-size:12px;color:var(--muted);}
+.tier .maint{display:flex;align-items:flex-start;gap:8px;}
+.tier .maint .checkbox{width:13px;height:13px;border-width:1.3px;margin-top:2px;}
+.tier .nego{margin-top:8px;display:flex;align-items:baseline;gap:6px;font-size:11.5px;color:var(--muted);}
+.tier .nego .blank{flex:1;min-width:36px;border-bottom:1px dotted var(--muted);height:1.3em;}
+.maint-legend{margin:10px 0 0;font-size:12px;color:var(--muted);line-height:1.6;}
+.fine{font-size:12px;color:var(--muted);line-height:1.6;margin-top:-4px;}
 .tier .deposit{margin-top:8px;font-size:12px;font-weight:600;color:var(--ink);}
 
 .extra{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;font-size:14px;margin:18px 0 0;}
@@ -89,6 +95,7 @@ footer.doc-foot{margin-top:48px;padding-top:16px;border-top:1px solid var(--line
   @page{size:A4;margin:16mm 14mm;}
   h2{break-after:avoid;}
   .tier{break-inside:avoid;}
+  .fine,.maint-legend{break-inside:avoid;}
   .sign{break-inside:avoid;}
 }
 </style>
@@ -145,7 +152,8 @@ footer.doc-foot{margin-top:48px;padding-top:16px;border-top:1px solid var(--line
         <li>Présentation et coordonnées</li>
         <li>Horaires et photos</li>
       </ul>
-      <div class="maint">Maintenance : 14&nbsp;990&nbsp;Ft/mois, dès le lancement</div>
+      <div class="maint"><span class="checkbox"></span><span>Maintenance : 14&nbsp;990&nbsp;Ft/mois, dès le lancement</span></div>
+      <div class="nego"><span>Tarif négocié :</span><span class="blank"></span><span>Ft/mois</span></div>
       <div class="deposit">Acompte (40 %) : 59&nbsp;960&nbsp;Ft</div>
     </div>
     <div class="tier">
@@ -160,7 +168,8 @@ footer.doc-foot{margin-top:48px;padding-top:16px;border-top:1px solid var(--line
         <li>Galerie photo</li>
         <li>Formulaire de contact</li>
       </ul>
-      <div class="maint">Maintenance : 1 semaine offerte, puis 19&nbsp;990&nbsp;Ft/mois</div>
+      <div class="maint"><span class="checkbox"></span><span>Maintenance : 1 semaine offerte, puis 19&nbsp;990&nbsp;Ft/mois</span></div>
+      <div class="nego"><span>Tarif négocié :</span><span class="blank"></span><span>Ft/mois</span></div>
       <div class="deposit">Acompte (40 %) : 79&nbsp;960&nbsp;Ft</div>
     </div>
     <div class="tier">
@@ -175,7 +184,8 @@ footer.doc-foot{margin-top:48px;padding-top:16px;border-top:1px solid var(--line
         <li>Blog, avis clients</li>
         <li>Design et animations sur mesure</li>
       </ul>
-      <div class="maint">Maintenance : 2 semaines offertes, puis 34&nbsp;990&nbsp;Ft/mois</div>
+      <div class="maint"><span class="checkbox"></span><span>Maintenance : 2 semaines offertes, puis 34&nbsp;990&nbsp;Ft/mois</span></div>
+      <div class="nego"><span>Tarif négocié :</span><span class="blank"></span><span>Ft/mois</span></div>
       <div class="deposit">Acompte (40 %) : 139&nbsp;960&nbsp;Ft</div>
     </div>
     <div class="tier">
@@ -190,7 +200,8 @@ footer.doc-foot{margin-top:48px;padding-top:16px;border-top:1px solid var(--line
         <li>Galerie photo et vidéo, page des sponsors</li>
         <li>Contact et inscription des nouveaux membres</li>
       </ul>
-      <div class="maint">Maintenance : 14&nbsp;900&nbsp;Ft/mois</div>
+      <div class="maint"><span class="checkbox"></span><span>Maintenance : 14&nbsp;900&nbsp;Ft/mois</span></div>
+      <div class="nego"><span>Tarif négocié :</span><span class="blank"></span><span>Ft/mois</span></div>
       <div class="deposit">Acompte (40 %) : 79&nbsp;960&nbsp;Ft</div>
     </div>
   </div>
@@ -201,6 +212,7 @@ footer.doc-foot{margin-top:48px;padding-top:16px;border-top:1px solid var(--line
     <span class="price-blank"></span>
     <span style="color:var(--muted)">Ft</span>
   </div>
+  <p class="maint-legend" style="margin-bottom:0">Maintenance au tarif standard : cocher la petite case devant le montant mensuel de la formule choisie. Tarif négocié : laisser cette case vide et inscrire le montant mensuel convenu sur la ligne « Tarif négocié ».</p>
   <p style="margin-top:10px;font-size:12px;color:var(--muted)">Le forfait de maintenance mensuel indiqué ci-dessus est inclus de plein droit dans la formule choisie ; il ne s'agit pas d'une option.</p>
 
   <h2><span class="article-num">Article 3 —</span> Prix et modalités de paiement</h2>
@@ -225,6 +237,7 @@ footer.doc-foot{margin-top:48px;padding-top:16px;border-top:1px solid var(--line
 
   <h2><span class="article-num">Article 7 —</span> Hébergement et maintenance</h2>
   <p>L'hébergement, le nom de domaine et les mises à jour du site sont assurés par le Prestataire pendant toute la durée du forfait de maintenance décrit à l'Article 2, moyennant le règlement du montant mensuel correspondant. En cas de non-paiement de la maintenance, le Prestataire peut suspendre l'hébergement après un préavis écrit de 15 jours.</p>
+  <p class="fine">Le montant mensuel de la maintenance (tarif standard ou négocié) peut être ajusté chaque année en fonction de l'inflation ; le Prestataire en informe le Client par écrit avant toute application.</p>
 
   <h2><span class="article-num">Article 8 —</span> Annulation et remboursement</h2>
   <p>Le Client peut résilier le contrat par écrit (y compris par e-mail) avant le début effectif des travaux — l'acompte versé est alors intégralement remboursé. En cas de résiliation après le début des travaux, le Prestataire a droit à une rémunération proportionnelle au travail déjà effectué, à convenir entre les parties.</p>
