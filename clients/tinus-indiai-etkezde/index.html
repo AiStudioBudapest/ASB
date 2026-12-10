@@ -101,7 +101,7 @@ section[id]{scroll-margin-top:12px;}
 .sec-sub{text-align:center;color:#AEB5C7;max-width:52ch;margin:0 auto 30px;}
 .gal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;}
 @media(max-width:800px){.gal{grid-template-columns:repeat(2,minmax(0,1fr));}}
-.gal figure{margin:0;aspect-ratio:1;border-radius:18px;background:linear-gradient(150deg,#2A3350,#1B2340);display:flex;align-items:center;justify-content:center;color:#7C86A3;font-size:.8rem;letter-spacing:.14em;font-weight:600;}
+.gal figure{margin:0;overflow:hidden;aspect-ratio:1;border-radius:18px;background:linear-gradient(150deg,#2A3350,#1B2340);display:flex;align-items:center;justify-content:center;color:#7C86A3;font-size:.8rem;letter-spacing:.14em;font-weight:600;}
 .menu{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px 24px;margin-top:6px;}
 @media(max-width:860px){.menu{grid-template-columns:repeat(2,minmax(0,1fr));}}
 @media(max-width:560px){.menu{grid-template-columns:minmax(0,1fr);}}
@@ -117,6 +117,8 @@ section[id]{scroll-margin-top:12px;}
 .about-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,60px);align-items:center;}
 @media(max-width:800px){.about-grid{grid-template-columns:minmax(0,1fr);}}
 .about .photo{aspect-ratio:4/3;border-radius:24px;background:linear-gradient(150deg,#F4EFEA,#E6DDD4);display:flex;align-items:center;justify-content:center;color:#A39687;font-size:.8rem;letter-spacing:.14em;font-weight:600;}
+.gal img,.about .photo img{width:100%;height:100%;object-fit:cover;display:block;}
+.about .photo{overflow:hidden;}
 .about .bar{width:44px;height:4px;background:var(--red);border-radius:2px;margin-bottom:16px;}
 .about p{color:var(--muted);}
 .about .btn{margin-top:14px;}
@@ -216,10 +218,10 @@ footer a:hover{text-decoration:underline;}
       <h2 class="sec-title" data-i18n="galH">Az étkezde</h2>
       <p class="sec-sub" data-i18n="galP"></p>
       <div class="gal">
-        <figure data-i18n="photo">FOTÓ</figure>
-        <figure data-i18n="photo">FOTÓ</figure>
-        <figure data-i18n="photo">FOTÓ</figure>
-        <figure data-i18n="photo">FOTÓ</figure>
+        <figure><img src="img/gal-belso.jpg" alt="Az étkezde belső tere, fali tányérokkal" data-i18n-alt="gal-belso" loading="lazy" width="640" height="640"></figure>
+        <figure><img src="img/gal-pult.jpg" alt="A kínálat a pultban" data-i18n-alt="gal-pult" loading="lazy" width="640" height="640"></figure>
+        <figure><img src="img/gal-naan.jpg" alt="Frissen sült naan" data-i18n-alt="gal-naan" loading="lazy" width="640" height="640"></figure>
+        <figure><img src="img/gal-bejarat.jpg" alt="Az étkezde bejárata a Lehel utcában" data-i18n-alt="gal-bejarat" loading="lazy" width="640" height="640"></figure>
       </div>
     </div>
     <section class="wrap" id="etlap" style="padding-top:0">
@@ -237,7 +239,7 @@ footer a:hover{text-decoration:underline;}
 
   <section class="about">
     <div class="wrap about-grid">
-      <div class="photo" data-i18n="photo">FOTÓ</div>
+      <div class="photo"><img src="img/about-terem.jpg" alt="Az étkezde étterme" data-i18n-alt="about-terem" loading="lazy" width="1000" height="750"></div>
       <div>
         <div class="bar"></div>
         <h2 style="margin-bottom:14px" data-i18n="aboutH">Étkezde, nem díszes étterem</h2>
@@ -333,7 +335,7 @@ var T={
   cardK:"KAPCSOLAT", cardBtn:"Írjon nekünk",
   f1b:"VI. ker.", f1s:"Budapest", f2b:"Lehel u. 5.", f2s:"Cím",
   f3b:"Elvitel", f3s:"Helyben vagy elvitelre", f4b:"Vegán", f4s:"Vegetáriánus is kapható",
-  galH:"Az étkezde", galP:"A végleges oldalon itt az étkezde és az ételek valódi fotói lesznek.", photo:"FOTÓ",
+  galH:"Az étkezde", galP:"Az étkezde belül-kívül, és néhány étel a pultból.", photo:"FOTÓ",
   svcH:"Amit érdemes megkóstolni", menuSub:"A vendégek leggyakrabban ezeket emelik ki.",
   menuNote:"Az ételek rajzai illusztrációk. Az aktuális étlapot és az árakat a helyszínen, vagy telefonon tudjuk megadni.",
   aboutH:"Étkezde, nem díszes étterem",
@@ -369,7 +371,7 @@ var T={
   cardK:"CONTACT", cardBtn:"Write to us",
   f1b:"District VI", f1s:"Budapest", f2b:"5 Lehel St.", f2s:"Address",
   f3b:"Takeaway", f3s:"Eat in or take away", f4b:"Vegan", f4s:"Vegetarian options too",
-  galH:"The eatery", galP:"On the final site, real photos of the eatery and the dishes go here.", photo:"PHOTO",
+  galH:"The eatery", galP:"The eatery inside and out, and a few dishes from the counter.", photo:"PHOTO",
   svcH:"What to try", menuSub:"The dishes guests mention most often.",
   menuNote:"The dish drawings are illustrations. Ask us on site or by phone for the current menu and prices.",
   aboutH:"An eatery, not a fancy restaurant",
@@ -445,8 +447,10 @@ function setMenu(open){
   burgerEl.setAttribute("aria-expanded",open?"true":"false");
   burgerEl.setAttribute("aria-label",open?t("menuClose"):t("menuOpen"));
 }
+var ALT={hu:{"gal-belso":"Az étkezde belső tere, fali tányérokkal","gal-pult":"A kínálat a pultban","gal-naan":"Frissen sült naan","gal-bejarat":"Az étkezde bejárata a Lehel utcában","about-terem":"Az étkezde étterme"},en:{"gal-belso":"The dining room, with plates on the wall","gal-pult":"The dishes on the counter","gal-naan":"Freshly baked naan","gal-bejarat":"The entrance on Lehel utca","about-terem":"The dining room"}};
 function applyLang(){
   document.documentElement.lang=lang;
+  document.querySelectorAll("[data-i18n-alt]").forEach(function(n){n.alt=ALT[lang][n.getAttribute("data-i18n-alt")];});
   document.querySelectorAll("[data-i18n]").forEach(function(n){
     var v=T[lang][n.getAttribute("data-i18n")]; if(typeof v==="string") n.textContent=v;
   });
