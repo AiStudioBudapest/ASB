@@ -35,3 +35,7 @@ jobs:
         run: |
           cd clients/zsebi && npm ci && npm run build && cd ../..
           node scripts/check-mobile.mjs --dir clients/zsebi/dist
+      - name: Site client Sharika
+        run: |
+          cd clients/sharika && npm ci && npm run build && cd ../..
+          node scripts/check-mobile.mjs --dir clients/sharika/dist
