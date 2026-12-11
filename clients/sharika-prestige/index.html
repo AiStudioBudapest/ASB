@@ -3,10 +3,10 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <title>SHARIKA Jewelry – kézzel készült rézékszerek · webshop (bemutató)</title>
+    <title>SHARIKA Jewelry – kézzel készült rézékszerek · Budapest</title>
     <meta
       name="description"
-      content="SHARIKA Jewelry: egyedi, kézzel készült rézékszerek a természet apró kincseiből, Budapest XIII. kerületében (Hegedűs Gyula utca 20/B). Nyitva hétfőtől csütörtökig 11–16 óráig. Bemutató webshop: a termékek és az árak mintaadatok."
+      content="SHARIKA Jewelry: egyedi, kézzel készült rézékszerek a természet apró kincseiből, Budapest XIII. kerületében (Hegedűs Gyula utca 20/B). Nyitva hétfőtől csütörtökig 11–16 óráig."
     />
     <!-- A SHARIKA jóváhagyásáig nem kerül be a keresőkbe (a Vercel X-Robots-Tag fejléce is ezt mondja). -->
     <meta name="robots" content="noindex, nofollow" />
@@ -63,26 +63,10 @@
       /* Első festés: a hero mélybordó színe, hogy ne villanjon fel fehér oldal betöltés közben. */
       html, body { margin: 0; background: #4e0e1c; }
     </style>
-    <script>
-      // Az animációk JS-sel működnek; JS nélkül is teljesen olvasható az oldal.
-      // Betöltő képernyő: csak JS-sel, és csak ha a látogató kívülről érkezik (a webshop másik oldaláról lapozva nem jelenik meg újra).
-      ;(function () {
-        var root = document.documentElement
-        root.classList.add('js')
-        try {
-          var ref = document.referrer
-          if (!(ref && new URL(ref).origin === location.origin)) {
-            root.classList.add('has-loader')
-            // Biztonsági kapu: ha a fő szkript valamiért nem fut le, 8 másodperc után a betöltő akkor is eltűnik.
-            setTimeout(function () { root.classList.remove('has-loader') }, 8000)
-          }
-        } catch (e) {}
-      })()
-    </script>
+    <script>document.documentElement.classList.add('js')</script>
   </head>
   <body data-page="home">
-    <!--@include loader-->
-    <!--@include icons-->
+        <!--@include icons-->
     <!--@include header-->
 
     <main id="main">
@@ -115,7 +99,7 @@
               Egyedi, kézzel készült rézékszerek a <u>természet apró kincseiből</u> – Fairgrieve Sára kis boltjában, Budapest XIII. kerületében.
             </p>
             <div class="hero__cta">
-              <a class="btn btn--light" href="/shop">Tovább a boltba<span class="btn__ic"><svg class="i" aria-hidden="true"><use href="#i-arrow" /></svg></span></a>
+              <a class="btn btn--light" href="#kollekcio">Fedezd fel a kollekciót<span class="btn__ic"><svg class="i" aria-hidden="true"><use href="#i-arrow" /></svg></span></a>
               <a class="btn btn--ghost" href="#kapcsolat">Látogass el</a>
             </div>
           </div>
@@ -204,7 +188,7 @@
             </div>
             <div class="rez__side rv">
               <p>Meleg árnyalata szinte minden bőrtónushoz jól áll. Idővel nemes patinát kap, így a darab a viselőjével együtt öregszik szépen. Ha a fényes ragyogást szereted, egy kis polírozással visszahozható.</p>
-              <a class="textlink" href="/shop"><span class="textlink__ic"><svg class="i" aria-hidden="true"><use href="#i-arrow" /></svg></span>Fedezd fel a kollekciót</a>
+              <a class="textlink" href="#kollekcio"><span class="textlink__ic"><svg class="i" aria-hidden="true"><use href="#i-arrow" /></svg></span>Fedezd fel a kollekciót</a>
             </div>
           </div>
 
@@ -240,7 +224,7 @@
               </figcaption>
             </figure>
 
-            <a class="bento__tall rv" href="/shop">
+            <a class="bento__tall rv" href="#kollekcio">
               <img
                 src="/img/headpiece-1024.webp"
                 srcset="/img/headpiece-640.webp 640w, /img/headpiece-1024.webp 1024w, /img/headpiece-1500.webp 1500w"
@@ -289,18 +273,23 @@
         </div>
       </section>
 
-      <!-- ───────────── KIEMELT DARABOK (webshop) ───────────── -->
-      <section class="sec picks" id="kiemelt" aria-labelledby="picks-title">
+      <!-- ───────────── KOLLEKCIÓ ───────────── -->
+      <section class="sec picks" id="kollekcio" aria-labelledby="picks-title">
         <div class="wrap">
           <div class="head">
-            <p class="pill rv"><svg class="i" aria-hidden="true"><use href="#i-spark" /></svg>A boltból</p>
-            <h2 class="h2 h2--serif rv" id="picks-title">Kiemelt darabok</h2>
+            <p class="pill rv"><svg class="i" aria-hidden="true"><use href="#i-spark" /></svg>A kollekcióból</p>
+            <h2 class="h2 h2--serif rv" id="picks-title">Ízelítő a darabokból</h2>
           </div>
-          <div class="demo-note rv"><svg class="i" aria-hidden="true"><use href="#i-info" /></svg><p>Bemutató bolt: a termékek és az árak mintaadatok. A vásárlás és a fizetés még nem aktív.</p></div>
-          <div class="toggle rv" id="homeFilter" role="group" aria-label="Kategória szűrő"></div>
-          <div class="pgrid" id="homeGrid" aria-live="polite"></div>
-          <noscript><p class="noscript">A bolt megjelenítéséhez JavaScript szükséges.</p></noscript>
-          <div class="center rv"><a class="btn btn--wine" href="/shop">Minden termék<span class="btn__ic"><svg class="i" aria-hidden="true"><use href="#i-arrow" /></svg></span></a></div>
+          <p class="kgal__note rv">Minden darab egyedi, egyetlen példányban készül. Az árakról és a rendelésről kérésre adunk tájékoztatást a boltban vagy e-mailben.</p>
+          <div class="kgal">
+            <figure class="kgal__i rv"><img src="/img/ring-macro-1024.webp" srcset="/img/ring-macro-640.webp 640w, /img/ring-macro-1024.webp 1024w" sizes="(min-width:1000px) 30vw, 46vw" width="1024" height="1365" alt="Gyűrű nagy, nyers lila kővel és réz textúrával, faág előtt" loading="lazy" decoding="async" /></figure>
+            <figure class="kgal__i rv"><img src="/img/pearl-earrings-1024.webp" srcset="/img/pearl-earrings-640.webp 640w, /img/pearl-earrings-1024.webp 1024w" sizes="(min-width:1000px) 30vw, 46vw" width="1024" height="1365" alt="Réz fülbevalók gyöngyházfényű gyöngyökkel egy ágon" loading="lazy" decoding="async" /></figure>
+            <figure class="kgal__i rv"><img src="/img/necklace-stand-1024.webp" srcset="/img/necklace-stand-640.webp 640w, /img/necklace-stand-1024.webp 1024w" sizes="(min-width:1000px) 30vw, 46vw" width="1024" height="1365" alt="Réz nyaklánc medállal és gyűrű egy fehér tartón" loading="lazy" decoding="async" /></figure>
+            <figure class="kgal__i rv"><img src="/img/bracelet-1024.webp" srcset="/img/bracelet-640.webp 640w, /img/bracelet-1024.webp 1024w" sizes="(min-width:1000px) 30vw, 46vw" width="1024" height="1365" alt="Réz karkötő színes természetes kövekkel" loading="lazy" decoding="async" /></figure>
+            <figure class="kgal__i rv"><img src="/img/pendant-bust-1024.webp" srcset="/img/pendant-bust-640.webp 640w, /img/pendant-bust-1024.webp 1024w" sizes="(min-width:1000px) 30vw, 46vw" width="1024" height="1365" alt="Réz medál kék kővel egy próbababán" loading="lazy" decoding="async" /></figure>
+            <figure class="kgal__i rv"><img src="/img/black-pendant-1024.webp" srcset="/img/black-pendant-640.webp 640w, /img/black-pendant-1024.webp 1024w" sizes="(min-width:1000px) 30vw, 46vw" width="1024" height="1365" alt="Fekete kő medál réz foglalatban" loading="lazy" decoding="async" /></figure>
+          </div>
+          <div class="center rv"><a class="btn btn--wine" href="mailto:sharikajewelry@gmail.com">Érdeklődöm e-mailben<span class="btn__ic"><svg class="i" aria-hidden="true"><use href="#i-arrow" /></svg></span></a></div>
         </div>
       </section>
 
@@ -369,8 +358,8 @@
               <p>A réz él és változik: idővel nemes patinát kap, így a darab a viselőjével együtt öregszik szépen. Ha a fényes ragyogást szereted, egy kis polírozással visszahozható.</p>
             </details>
             <details name="faq">
-              <summary>Már lehet rendelni a webshopból?</summary>
-              <p>Még nem. A webshop egyelőre bemutató változat: a termékek és az árak mintaadatok, a fizetés még nincs bekapcsolva. A valódi termékek később kerülnek fel.</p>
+              <summary>Hogyan rendelhetek?</summary>
+              <p>Nézz be a boltba, vagy írj nekünk e-mailben a sharikajewelry@gmail.com címre. Az árakról és az elérhető darabokról kérésre adunk tájékoztatást.</p>
             </details>
           </div>
         </div>
@@ -378,7 +367,6 @@
     </main>
 
     <!--@include footer-->
-    <!--@include cart-->
 
     <script type="module" src="/src/main.ts"></script>
   </body>

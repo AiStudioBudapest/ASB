@@ -3,6 +3,7 @@ import { esc, formatPrice, pick } from '../shop/format'
 import type { ShopCategory, ShopProduct } from '../shop/types'
 import { t } from '../texts'
 import { icon } from './dom'
+import { isFav } from './fav'
 
 let cats: ShopCategory[] | null = null
 const catName = new Map<string, string>()
@@ -36,6 +37,7 @@ export function productCard(p: ShopProduct): string {
     <img src="${esc(img.src)}"${img.srcset ? ` srcset="${esc(img.srcset)}" sizes="(min-width:1100px) 22vw, (min-width:760px) 30vw, 46vw"` : ''} width="${img.width}" height="${img.height}" alt="" loading="lazy" decoding="async" />
     ${p.demo ? `<span class="pcard__tag">${t.demoTag}</span>` : ''}
   </a>
+  <button class="fav" type="button" data-fav="${esc(p.id)}" aria-pressed="${isFav(p.id)}" aria-label="${esc(`Kedvencekhez: ${name}`)}">${icon('heart')}</button>
   <div class="pcard__body">
     <p class="pcard__cat">${esc(catName.get(p.category) ?? '')}</p>
     <h3 class="pcard__name"><a href="${productUrl(p)}">${esc(name)}</a></h3>
@@ -49,5 +51,5 @@ export function productCard(p: ShopProduct): string {
 export function filterButtons(categories: ShopCategory[], active: string): string {
   const mk = (id: string, label: string): string =>
     `<button type="button" data-cat="${esc(id)}" aria-pressed="${id === active}">${esc(label)}</button>`
-  return mk('all', t.all) + categories.map((c) => mk(c.id, pick(c.title))).join('')
+  return mk('all', t.all) + mk('fav', '♥ Kedvencek') + categories.map((c) => mk(c.id, pick(c.title))).join('')
 }
