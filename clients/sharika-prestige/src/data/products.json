@@ -1,0 +1,132 @@
+{
+  "categories": [
+    {"id": "gyuru", "title": {"hu": "Gyűrűk"}},
+    {"id": "nyaklanc", "title": {"hu": "Nyakláncok"}},
+    {"id": "fulbevalo", "title": {"hu": "Fülbevalók"}},
+    {"id": "karkoto", "title": {"hu": "Karkötők"}}
+  ],
+  "products": [
+    {
+      "id": "demo-gyuru-01", "handle": "gyuru-minta-01", "category": "gyuru", "demo": true, "focus": "50% 38%",
+      "title": {"hu": "Gyűrű · minta\u00a001"},
+      "description": {"hu": "Mintatermék a webshop bemutatásához. A valódi leírást, anyagot és méretet a SHARIKA tölti fel, amikor a bolt élesedik."},
+      "images": [
+        {"slug": "ring-macro", "width": 1500, "height": 2000, "sizes": [640, 1024, 1500], "alt": {"hu": "Gyűrű nagy, nyers lila kővel és réz textúrával, faág előtt (közeli kép)"}},
+        {"slug": "pendant-driftwood", "width": 1500, "height": 2000, "sizes": [640, 1024, 1500], "alt": {"hu": "Réz medál és lila kővel készült gyűrű természetes faanyag között"}}
+      ],
+      "variants": [
+        {"id": "demo-gyuru-01-52", "title": {"hu": "52"}, "price": 18900, "available": true},
+        {"id": "demo-gyuru-01-54", "title": {"hu": "54"}, "price": 18900, "available": true},
+        {"id": "demo-gyuru-01-56", "title": {"hu": "56"}, "price": 18900, "available": true},
+        {"id": "demo-gyuru-01-58", "title": {"hu": "58"}, "price": 18900, "available": true}
+      ]
+    },
+    {
+      "id": "demo-nyaklanc-01", "handle": "nyaklanc-minta-01", "category": "nyaklanc", "demo": true, "focus": "50% 42%",
+      "title": {"hu": "Nyaklánc · minta\u00a001"},
+      "description": {"hu": "Mintatermék a webshop bemutatásához. A valódi leírást, anyagot és méretet a SHARIKA tölti fel, amikor a bolt élesedik."},
+      "images": [
+        {"slug": "pendant-bust", "width": 1500, "height": 2000, "sizes": [640, 1024, 1500], "alt": {"hu": "Nyaklánc medállal egy fehér mellszobron, fa fülkében"}},
+        {"slug": "necklace-niche", "width": 1500, "height": 2000, "sizes": [640, 1024, 1500], "alt": {"hu": "Nyaklánc medállal egy fából faragott fülkében, fehér ékszertartón"}}
+      ],
+      "variants": [
+        {"id": "demo-nyaklanc-01-default", "title": {"hu": "Alap"}, "price": 21900, "available": true}
+      ]
+    },
+    {
+      "id": "demo-fulbevalo-01", "handle": "fulbevalo-minta-01", "category": "fulbevalo", "demo": true, "focus": "50% 50%",
+      "title": {"hu": "Fülbevaló · minta\u00a001"},
+      "description": {"hu": "Mintatermék a webshop bemutatásához. A valódi leírást, anyagot és méretet a SHARIKA tölti fel, amikor a bolt élesedik."},
+      "images": [
+        {"slug": "pearl-earrings", "width": 1080, "height": 1024, "sizes": [640, 1024, 1080], "alt": {"hu": "Réz fülbevaló barokk gyöngyökkel, pampafű előtt"}}
+      ],
+      "variants": [
+        {"id": "demo-fulbevalo-01-default", "title": {"hu": "Alap"}, "price": 12900, "available": true}
+      ]
+    },
+    {
+      "id": "demo-karkoto-01", "handle": "karkoto-minta-01", "category": "karkoto", "demo": true, "focus": "50% 50%",
+      "title": {"hu": "Karkötő · minta\u00a001"},
+      "description": {"hu": "Mintatermék a webshop bemutatásához. A valódi leírást, anyagot és méretet a SHARIKA tölti fel, amikor a bolt élesedik."},
+      "images": [
+        {"slug": "bracelet", "width": 2000, "height": 1452, "sizes": [640, 1024, 1536], "alt": {"hu": "Fonott rézkarkötő színes kövekkel, természetes fa háttér előtt"}},
+        {"slug": "hand-bracelet", "width": 1500, "height": 2000, "sizes": [640, 1024, 1500], "alt": {"hu": "Kézen viselt karkötők és gyűrűk szárított virágok előtt"}}
+      ],
+      "variants": [
+        {"id": "demo-karkoto-01-default", "title": {"hu": "Alap"}, "price": 13900, "available": true}
+      ]
+    },
+    {
+      "id": "demo-gyuru-02", "handle": "gyuru-minta-02", "category": "gyuru", "demo": true, "focus": "50% 40%",
+      "title": {"hu": "Gyűrű · minta\u00a002"},
+      "description": {"hu": "Mintatermék a webshop bemutatásához. A valódi leírást, anyagot és méretet a SHARIKA tölti fel, amikor a bolt élesedik."},
+      "images": [
+        {"slug": "ring-pedestal", "width": 1500, "height": 2000, "sizes": [640, 1024, 1500], "alt": {"hu": "Gyűrű egy fa talapzaton, növények között"}}
+      ],
+      "variants": [
+        {"id": "demo-gyuru-02-52", "title": {"hu": "52"}, "price": 15900, "available": true},
+        {"id": "demo-gyuru-02-54", "title": {"hu": "54"}, "price": 15900, "available": true},
+        {"id": "demo-gyuru-02-56", "title": {"hu": "56"}, "price": 15900, "available": true},
+        {"id": "demo-gyuru-02-58", "title": {"hu": "58"}, "price": 15900, "available": true}
+      ]
+    },
+    {
+      "id": "demo-nyaklanc-02", "handle": "nyaklanc-minta-02", "category": "nyaklanc", "demo": true, "focus": "50% 40%",
+      "title": {"hu": "Nyaklánc · minta\u00a002"},
+      "description": {"hu": "Mintatermék a webshop bemutatásához. A valódi leírást, anyagot és méretet a SHARIKA tölti fel, amikor a bolt élesedik."},
+      "images": [
+        {"slug": "necklace-niche", "width": 1500, "height": 2000, "sizes": [640, 1024, 1500], "alt": {"hu": "Nyaklánc medállal egy fából faragott fülkében, fehér ékszertartón"}}
+      ],
+      "variants": [
+        {"id": "demo-nyaklanc-02-default", "title": {"hu": "Alap"}, "price": 19900, "available": true}
+      ]
+    },
+    {
+      "id": "demo-gyuru-03", "handle": "gyuru-minta-03", "category": "gyuru", "demo": true, "focus": "50% 45%",
+      "title": {"hu": "Gyűrű · minta\u00a003"},
+      "description": {"hu": "Mintatermék a webshop bemutatásához. A valódi leírást, anyagot és méretet a SHARIKA tölti fel, amikor a bolt élesedik."},
+      "images": [
+        {"slug": "hand-rings", "width": 1500, "height": 2000, "sizes": [640, 1024, 1500], "alt": {"hu": "Kézen viselt gyűrűk szárított virágok között"}}
+      ],
+      "variants": [
+        {"id": "demo-gyuru-03-52", "title": {"hu": "52"}, "price": 14900, "available": true},
+        {"id": "demo-gyuru-03-54", "title": {"hu": "54"}, "price": 14900, "available": true},
+        {"id": "demo-gyuru-03-56", "title": {"hu": "56"}, "price": 14900, "available": true},
+        {"id": "demo-gyuru-03-58", "title": {"hu": "58"}, "price": 14900, "available": true}
+      ]
+    },
+    {
+      "id": "demo-nyaklanc-03", "handle": "nyaklanc-minta-03", "category": "nyaklanc", "demo": true, "focus": "50% 45%",
+      "title": {"hu": "Nyaklánc · minta\u00a003"},
+      "description": {"hu": "Mintatermék a webshop bemutatásához. A valódi leírást, anyagot és méretet a SHARIKA tölti fel, amikor a bolt élesedik."},
+      "images": [
+        {"slug": "black-pendant", "width": 1500, "height": 2000, "sizes": [640, 1024, 1500], "alt": {"hu": "Fekete kő medál réz foglalatban, fehér háttér előtt"}}
+      ],
+      "variants": [
+        {"id": "demo-nyaklanc-03-default", "title": {"hu": "Alap"}, "price": 16900, "available": true}
+      ]
+    },
+    {
+      "id": "demo-nyaklanc-04", "handle": "nyaklanc-minta-04", "category": "nyaklanc", "demo": true, "focus": "50% 45%",
+      "title": {"hu": "Nyaklánc · minta\u00a004"},
+      "description": {"hu": "Mintatermék a webshop bemutatásához. A valódi leírást, anyagot és méretet a SHARIKA tölti fel, amikor a bolt élesedik."},
+      "images": [
+        {"slug": "necklace-stand", "width": 1500, "height": 2000, "sizes": [640, 1024, 1500], "alt": {"hu": "Réz nyaklánc és gyűrű fehér tartón, régi fa asztalon"}}
+      ],
+      "variants": [
+        {"id": "demo-nyaklanc-04-default", "title": {"hu": "Alap"}, "price": 17900, "available": true}
+      ]
+    },
+    {
+      "id": "demo-karkoto-02", "handle": "karkoto-minta-02", "category": "karkoto", "demo": true, "focus": "50% 45%",
+      "title": {"hu": "Karkötő · minta\u00a002"},
+      "description": {"hu": "Mintatermék a webshop bemutatásához. A valódi leírást, anyagot és méretet a SHARIKA tölti fel, amikor a bolt élesedik."},
+      "images": [
+        {"slug": "hand-bracelet", "width": 1500, "height": 2000, "sizes": [640, 1024, 1500], "alt": {"hu": "Kézen viselt karkötők és gyűrűk szárított virágok előtt"}}
+      ],
+      "variants": [
+        {"id": "demo-karkoto-02-default", "title": {"hu": "Alap"}, "price": 11900, "available": true}
+      ]
+    }
+  ]
+}
