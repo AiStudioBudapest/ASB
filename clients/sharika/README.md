@@ -68,8 +68,10 @@ arbitraires** : ce sont des exemples pour montrer la boutique, pas de vrais prod
 Logo cuivre + « SHARIKA » + barre fine sur le bordeaux du hero. **Quand** : seulement à l'arrivée depuis l'extérieur (adresse tapée,
 favori, réseau social : `document.referrer` vide ou d'une autre origine) ; **jamais** en passant d'une page du site à l'autre, ni sans
 JavaScript. Le script du `<head>` (dans `index.html`, `shop.html`, `product.html`) pose `has-loader` sur `<html>` et un filet de
-sécurité de 8 s. `src/ui/loader.ts` attend les polices et `load` (1,5 s minimum, 6 s maximum ; 0,45 s en mouvement réduit), verrouille
-le défilement, puis fond la page (0,7 s). Les animations du hero et `initReveal()` démarrent à la sortie (pas derrière le chargeur).
+sécurité de 8 s. `src/ui/loader.ts` attend les polices et `load` (2,3 s minimum, 6 s maximum ; 0,45 s en mouvement réduit), verrouille
+le défilement, puis fond la page (0,7 s). Durée totale visible ≈ 3,1 s (elle était de ≈ 2,3 s : ralentie « légèrement » à la demande du
+client le 11/12). Les animations du logo, des lettres, de « JEWELRY » et de la barre (bloc `.loader` de `styles.css`) sont calées pour finir
+juste avant les 2,3 s : si on change `MIN_MS`, ajuster ces durées avec lui. Les animations du hero et `initReveal()` démarrent à la sortie (pas derrière le chargeur).
 Pour le désactiver : retirer `<!--@include loader-->` et le script `has-loader` des 3 pages. Pour tester : ouvrir l'adresse dans un
 nouvel onglet (ou `page.goto(url)` sans `referer` dans Playwright) ; avec `referer` du même site, il ne s'affiche pas.
 
