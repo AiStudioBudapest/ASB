@@ -23,30 +23,9 @@ function partials(): Plugin {
   }
 }
 
-/** /shop → shop.html et /shop/<handle> → product.html (en production : cleanUrls + rewrite de vercel.json). */
-function cleanRoutes(): Plugin {
-  type Req = { url?: string }
-  const rewrite = (req: Req): void => {
-    const [path, query] = (req.url ?? '/').split('?')
-    const q = query ? `?${query}` : ''
-    if (path === '/shop' || path === '/shop/') req.url = `/shop.html${q}`
-    else if (/^\/shop\/[^/]+\/?$/.test(path)) req.url = `/product.html${q}`
-    else if (path === '/product') req.url = `/product.html${q}`
-  }
-  return {
-    name: 'sharika-clean-routes',
-    configureServer(server) {
-      server.middlewares.use((req, _res, next) => (rewrite(req), next()))
-    },
-    configurePreviewServer(server) {
-      server.middlewares.use((req, _res, next) => (rewrite(req), next()))
-    },
-  }
-}
-
 export default defineConfig({
   appType: 'mpa',
-  plugins: [partials(), cleanRoutes()],
+  plugins: [partials()],
   server: { host: true, port: 5197 },
   preview: { port: 4197 },
   build: {
@@ -54,8 +33,6 @@ export default defineConfig({
     rollupOptions: {
       input: {
         index: resolve(root, 'index.html'),
-        shop: resolve(root, 'shop.html'),
-        product: resolve(root, 'product.html'),
       },
     },
   },

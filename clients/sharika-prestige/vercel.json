@@ -1,7 +1,6 @@
 {
   "framework": "vite",
   "cleanUrls": true,
-  "rewrites": [{ "source": "/shop/:handle", "destination": "/product.html" }],
   "headers": [
     {
       "source": "/(.*)",

@@ -82,7 +82,7 @@ export function initNav(): void {
   } else {
     setActive('home')
     if ('IntersectionObserver' in window) {
-      const secs = ['rolunk', 'rez', 'kapcsolat'].map((id) => document.getElementById(id)).filter((s): s is HTMLElement => !!s)
+      const secs = ['rolunk', 'kollekcio', 'rez', 'kapcsolat'].map((id) => document.getElementById(id)).filter((s): s is HTMLElement => !!s)
       const io = new IntersectionObserver(
         (entries) => {
           for (const en of entries) if (en.isIntersecting) setActive(en.target.id)

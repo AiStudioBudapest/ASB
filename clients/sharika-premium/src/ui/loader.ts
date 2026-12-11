@@ -10,7 +10,7 @@ import { lockScroll } from './scroll'
  * majd elhalványul és kikerül a lapból. A Promise a kilépés kezdetén teljesül: ekkor indulhat a hero belépő animációja
  * és a „megjelenés görgetésre”, így azok nem a betöltő mögött játszódnak le.
  */
-const MIN_MS = reduceMotion ? 450 : 1500
+const MIN_MS = reduceMotion ? 450 : 2300 // 11/12: az első változat 1500 volt; a megrendelő kicsit lassabbat kért (a CSS animációk is ehhez igazodnak)
 const MAX_MS = 6000
 const LEAVE_MS = reduceMotion ? 0 : 750 // a CSS-ben a .loader opacity átmenete 0,7 s
 
