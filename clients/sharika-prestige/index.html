@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="hu">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>SHARIKA Jewelry – kézzel készült rézékszerek · webshop (bemutató)</title>
+    <meta
+      name="description"
+      content="SHARIKA Jewelry: egyedi, kézzel készült rézékszerek a természet apró kincseiből, Budapest XIII. kerületében (Hegedűs Gyula utca 20/B). Nyitva hétfőtől csütörtökig 11–16 óráig. Bemutató webshop: a termékek és az árak mintaadatok."
+    />
+    <!-- A SHARIKA jóváhagyásáig nem kerül be a keresőkbe (a Vercel X-Robots-Tag fejléce is ezt mondja). -->
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#4e0e1c" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="SHARIKA Jewelry – kézzel készült rézékszerek" />
+    <meta property="og:description" content="Egyedi, kézzel készült rézékszerek a természet apró kincseiből. Budapest XIII., Hegedűs Gyula utca 20/B." />
+    <meta property="og:image" content="/img/og.jpg" />
+    <meta property="og:locale" content="hu_HU" />
+    <link rel="preload" href="/fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link
+      rel="preload"
+      as="image"
+      href="/img/hand-rings-1024.webp"
+      imagesrcset="/img/hand-rings-640.webp 640w, /img/hand-rings-1024.webp 1024w, /img/hand-rings-1500.webp 1500w"
+      imagesizes="(min-width:900px) 54vw, 100vw"
+      fetchpriority="high"
+    />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "JewelryStore",
+        "name": "SHARIKA Jewelry",
+        "description": "Egyedi, kézzel készült rézékszerek Budapesten, Fairgrieve Sára boltjában.",
+        "founder": { "@type": "Person", "name": "Fairgrieve Sára" },
+        "email": "sharikajewelry@gmail.com",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Hegedűs Gyula utca 20/B",
+          "postalCode": "1136",
+          "addressLocality": "Budapest",
+          "addressCountry": "HU"
+        },
+        "geo": { "@type": "GeoCoordinates", "latitude": 47.5151072, "longitude": 19.0542254 },
+        "openingHoursSpecification": {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday"],
+          "opens": "11:00",
+          "closes": "16:00"
+        },
+        "hasMap": "https://www.google.com/maps/place/Sharika+Jewelry/@47.5151072,19.0542254,17z",
+        "image": "/img/og.jpg",
+        "sameAs": [
+          "https://www.instagram.com/sharikajewelry/",
+          "https://www.facebook.com/p/Sharika-Jewelry-100075786831094/",
+          "https://www.tiktok.com/@thesharikalife"
+        ]
+      }
+    </script>
+    <style>
+      /* Első festés: a hero mélybordó színe, hogy ne villanjon fel fehér oldal betöltés közben. */
+      html, body { margin: 0; background: #4e0e1c; }
+    </style>
+    <script>
+      // Az animációk JS-sel működnek; JS nélkül is teljesen olvasható az oldal.
+      // Betöltő képernyő: csak JS-sel, és csak ha a látogató kívülről érkezik (a webshop másik oldaláról lapozva nem jelenik meg újra).
+      ;(function () {
+        var root = document.documentElement
+        root.classList.add('js')
+        try {
+          var ref = document.referrer
+          if (!(ref && new URL(ref).origin === location.origin)) {
+            root.classList.add('has-loader')
+            // Biztonsági kapu: ha a fő szkript valamiért nem fut le, 8 másodperc után a betöltő akkor is eltűnik.
+            setTimeout(function () { root.classList.remove('has-loader') }, 8000)
+          }
+        } catch (e) {}
+      })()
+    </script>
+  </head>
+  <body data-page="home">
+    <!--@include loader-->
+    <!--@include icons-->
+    <!--@include header-->
+
+    <main id="main">
+      <!-- ───────────── HERO ───────────── -->
+      <section class="hero" id="top" aria-labelledby="hero-title">
+        <div class="hero__lines" aria-hidden="true">
+          <i class="hl hl--top"></i><i class="hl hl--bot"></i>
+          <i class="plus" style="--x: 0%"></i><i class="plus" style="--x: 38%"></i><i class="plus" style="--x: 72%"></i><i class="plus" style="--x: 100%"></i>
+          <i class="plus plus--b" style="--x: 0%"></i><i class="plus plus--b" style="--x: 100%"></i>
+        </div>
+        <p class="hero__ghost" aria-hidden="true">SHARIKA</p>
+        <figure class="hero__photo">
+          <img
+            src="/img/hand-rings-1024.webp"
+            srcset="/img/hand-rings-640.webp 640w, /img/hand-rings-1024.webp 1024w, /img/hand-rings-1500.webp 1500w"
+            sizes="(min-width:900px) 54vw, 100vw"
+            width="1500"
+            height="2000"
+            alt="Kézen viselt gyűrűk szárított virágok között"
+            fetchpriority="high"
+            decoding="async"
+          />
+        </figure>
+
+        <div class="hero__in">
+          <div class="hero__copy">
+            <p class="eyebrow"><i class="eyebrow__ic"></i>Kézzel készült rézékszerek</p>
+            <h1 class="hero__h1" id="hero-title">Vissza a lényeghez.</h1>
+            <p class="hero__lead">
+              Egyedi, kézzel készült rézékszerek a <u>természet apró kincseiből</u> – Fairgrieve Sára kis boltjában, Budapest XIII. kerületében.
+            </p>
+            <div class="hero__cta">
+              <a class="btn btn--light" href="/shop">Tovább a boltba<span class="btn__ic"><svg class="i" aria-hidden="true"><use href="#i-arrow" /></svg></span></a>
+              <a class="btn btn--ghost" href="#kapcsolat">Látogass el</a>
+            </div>
+          </div>
+
+          <a class="chip chip--card" href="#rez" aria-label="A réz művészete">
+            <span class="chip__img"><img src="/img/ring-macro-640.webp" width="1500" height="2000" alt="" loading="lazy" decoding="async" /></span>
+            <span class="chip__row"><span class="chip__txt">Kézzel formálva,<br />minden részletében</span><svg class="i" aria-hidden="true"><use href="#i-arrow-ne" /></svg></span>
+          </a>
+
+          <a class="chip chip--glass" href="#kapcsolat" aria-label="Látogass el a boltba">
+            <img class="chip__logo" src="/logo/logo-mark.svg" width="40" height="39" alt="" />
+            <span class="chip__lines">
+              <span class="chip__sm">Látogass el a boltba</span>
+              <span class="chip__b">Hegedűs Gyula u. 20/B</span>
+              <span class="chip__sm">H–Cs 11:00 – 16:00</span>
+            </span>
+            <span class="chip__go"><svg class="i" aria-hidden="true"><use href="#i-arrow-ne" /></svg></span>
+          </a>
+        </div>
+
+        <ul class="hero__facts">
+          <li><b>2022</b><span>ekkor született a SHARIKA Abu Dhabiban</span></li>
+          <li><b>Kézzel</b><span>készül minden darab</span></li>
+          <li><b>Egyedi</b><span>minden darab egyetlen példány</span></li>
+          <li><b>XIII. ker.</b><span>Budapest, Hegedűs Gyula utca</span></li>
+        </ul>
+      </section>
+
+      <!-- ───────────── ANYAGOK ───────────── -->
+      <section class="mats" aria-label="Anyagok és technika">
+        <div class="wrap mats__in">
+          <p class="mats__lab">Anyagok<br />és technika</p>
+          <ul class="mats__list">
+            <li class="m1">Réz</li>
+            <li class="m2">Természetes kövek</li>
+            <li class="m3">Gyöngyök</li>
+            <li class="m4">Levelek és virágok</li>
+            <li class="m5">Elektroformálás</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ───────────── TÖBB, MINT ÉKSZER ───────────── -->
+      <section class="sec feat" id="rolunk" aria-labelledby="feat-title">
+        <div class="wrap feat__grid">
+          <div class="feat__text">
+            <p class="pill rv"><svg class="i" aria-hidden="true"><use href="#i-spark" /></svg>Több, mint ékszer</p>
+            <h2 class="h2 rv" id="feat-title"><span class="t-ink">A természet</span> <span class="t-dust">apró kincsei</span> <span class="t-wine">rézbe foglalva</span></h2>
+            <p class="lede rv">
+              A SHARIKA 2022-ben született Abu Dhabiban, most pedig Budapesten kelt új életre egy saját kis boltban, a XIII. kerületben. Alapítója, Fairgrieve Sára évekig dolgozott külföldön luxusmárkáknál, ékszerek és szép dolgok között. Egy idő után rájött, hogy nem csak eladni szeretné őket, hanem megalkotni.
+            </p>
+            <blockquote class="quote rv">
+              <p>„Számomra minden ékszer egy történet. A természet szépségéről, az elmúlásról, az újjászületésről és arról, hogy a tökéletlenségben is mennyi szépség rejlik.”</p>
+              <footer>Fairgrieve Sára, a SHARIKA megálmodója</footer>
+            </blockquote>
+          </div>
+          <div class="feat__art">
+            <svg class="spark" viewBox="0 0 120 120" aria-hidden="true">
+              <defs><radialGradient id="sg" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#f6c9d2" stop-opacity=".9" /><stop offset="1" stop-color="#f6c9d2" stop-opacity="0" /></radialGradient></defs>
+              <circle cx="60" cy="60" r="38" fill="url(#sg)" />
+              <path d="M60 4c2 31 25 54 56 56-31 2-54 25-56 56C58 85 35 62 4 60 35 58 58 35 60 4z" fill="#f4b8c4" opacity=".85" />
+            </svg>
+            <figure class="feat__card rv">
+              <img
+                src="/img/pendant-driftwood-1024.webp"
+                srcset="/img/pendant-driftwood-640.webp 640w, /img/pendant-driftwood-1024.webp 1024w, /img/pendant-driftwood-1500.webp 1500w"
+                sizes="(min-width:900px) 30vw, 80vw"
+                width="1500"
+                height="2000"
+                alt="Réz medál és lila kővel készült gyűrű természetes faanyag között"
+                loading="lazy"
+                decoding="async"
+              />
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- ───────────── A RÉZ MŰVÉSZETE ───────────── -->
+      <section class="sec rez" id="rez" aria-labelledby="rez-title">
+        <div class="wrap">
+          <div class="rez__head">
+            <div>
+              <p class="pill rv"><svg class="i" aria-hidden="true"><use href="#i-spark" /></svg>A réz művészete</p>
+              <h2 class="h2 rv" id="rez-title"><span class="t-ink">A réz él,</span> <span class="t-wine">minden darab a saját</span> <span class="t-dust">történetét írja</span></h2>
+            </div>
+            <div class="rez__side rv">
+              <p>Meleg árnyalata szinte minden bőrtónushoz jól áll. Idővel nemes patinát kap, így a darab a viselőjével együtt öregszik szépen. Ha a fényes ragyogást szereted, egy kis polírozással visszahozható.</p>
+              <a class="textlink" href="/shop"><span class="textlink__ic"><svg class="i" aria-hidden="true"><use href="#i-arrow" /></svg></span>Fedezd fel a kollekciót</a>
+            </div>
+          </div>
+
+          <div class="bento">
+            <div class="bento__col">
+              <article class="stat rv">
+                <p class="stat__lab"><svg class="i" aria-hidden="true"><use href="#i-spark" /></svg>Ősi fém</p>
+                <p class="stat__num">Évezredek</p>
+                <p class="stat__txt">Az emberiség egyik legősibb fémje: évezredek óta hordunk belőle ékszert.</p>
+              </article>
+              <article class="stat rv">
+                <p class="stat__lab"><svg class="i" aria-hidden="true"><use href="#i-spark" /></svg>Kézzel formálva</p>
+                <p class="stat__num">3–4 nap</p>
+                <p class="stat__txt">A foglalatokat elektroformálással, kézzel készíti – egy-egy textúrás darab akár 3–4 napig is készül.</p>
+              </article>
+            </div>
+
+            <figure class="bento__photo rv">
+              <img
+                src="/img/hand-bracelet-1024.webp"
+                srcset="/img/hand-bracelet-640.webp 640w, /img/hand-bracelet-1024.webp 1024w, /img/hand-bracelet-1500.webp 1500w"
+                sizes="(min-width:1000px) 30vw, (min-width:700px) 46vw, 92vw"
+                width="1500"
+                height="2000"
+                alt="Kézen viselt karkötők és gyűrűk szárított virágok előtt"
+                loading="lazy"
+                decoding="async"
+              />
+              <figcaption class="rate">
+                <p class="rate__top"><span class="stars" aria-hidden="true"><svg class="i"><use href="#i-star" /></svg><svg class="i"><use href="#i-star" /></svg><svg class="i"><use href="#i-star" /></svg><svg class="i"><use href="#i-star" /></svg><svg class="i"><use href="#i-star" /></svg></span><b>5,0/5</b><span class="rate__src">Google · 2 vélemény</span></p>
+                <p class="rate__q">„Egy csipetnyi természet a nagyváros közepén, egy csodás tulajdonossal.”</p>
+                <p class="rate__by">Luca H. · Google-vélemény</p>
+              </figcaption>
+            </figure>
+
+            <a class="bento__tall rv" href="/shop">
+              <img
+                src="/img/headpiece-1024.webp"
+                srcset="/img/headpiece-640.webp 640w, /img/headpiece-1024.webp 1024w, /img/headpiece-1500.webp 1500w"
+                sizes="(min-width:1000px) 28vw, 92vw"
+                width="1500"
+                height="2000"
+                alt="Fejdísz réz és köves részletekkel egy próbababán"
+                loading="lazy"
+                decoding="async"
+              />
+              <span class="bento__cap"><span>Egyedi darabok,<br />egyetlen példányban</span><svg class="i" aria-hidden="true"><use href="#i-arrow-ne" /></svg></span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ───────────── LÁTOGASS EL ───────────── -->
+      <section class="sec visit" id="kapcsolat" aria-labelledby="visit-title">
+        <div class="wrap">
+          <div class="panel rv">
+            <img
+              class="panel__img"
+              src="/img/storefront-1024.webp"
+              srcset="/img/storefront-640.webp 640w, /img/storefront-1024.webp 1024w, /img/storefront-1536.webp 1536w"
+              sizes="(min-width:1000px) 1200px, 100vw"
+              width="2000"
+              height="1125"
+              alt="A SHARIKA Jewelry üzletének kirakata a Hegedűs Gyula utcában"
+              loading="lazy"
+              decoding="async"
+            />
+            <div class="panel__body">
+              <p class="panel__lab">Látogass el a boltba</p>
+              <h2 class="panel__h" id="visit-title">Hegedűs Gyula utca 20/B</h2>
+              <p class="panel__sub">1136 Budapest · XIII. kerület</p>
+              <dl class="hours">
+                <div><dt>Hétfő – Csütörtök</dt><dd>11:00 – 16:00</dd></div>
+                <div><dt>Péntek – Vasárnap</dt><dd>zárva</dd></div>
+              </dl>
+              <div class="panel__cta">
+                <a class="btn btn--light" href="https://www.google.com/maps/dir/?api=1&amp;destination=Sharika%20Jewelry%2C%20Heged%C5%B1s%20Gyula%20u.%2020%2FB%2C%201136%20Budapest" target="_blank" rel="noopener">Útvonal a Google Térképen<span class="btn__ic"><svg class="i" aria-hidden="true"><use href="#i-arrow-ne" /></svg></span></a>
+                <a class="btn btn--ghost" href="mailto:sharikajewelry@gmail.com">Írj nekünk</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ───────────── KIEMELT DARABOK (webshop) ───────────── -->
+      <section class="sec picks" id="kiemelt" aria-labelledby="picks-title">
+        <div class="wrap">
+          <div class="head">
+            <p class="pill rv"><svg class="i" aria-hidden="true"><use href="#i-spark" /></svg>A boltból</p>
+            <h2 class="h2 h2--serif rv" id="picks-title">Kiemelt darabok</h2>
+          </div>
+          <div class="demo-note rv"><svg class="i" aria-hidden="true"><use href="#i-info" /></svg><p>Bemutató bolt: a termékek és az árak mintaadatok. A vásárlás és a fizetés még nem aktív.</p></div>
+          <div class="toggle rv" id="homeFilter" role="group" aria-label="Kategória szűrő"></div>
+          <div class="pgrid" id="homeGrid" aria-live="polite"></div>
+          <noscript><p class="noscript">A bolt megjelenítéséhez JavaScript szükséges.</p></noscript>
+          <div class="center rv"><a class="btn btn--wine" href="/shop">Minden termék<span class="btn__ic"><svg class="i" aria-hidden="true"><use href="#i-arrow" /></svg></span></a></div>
+        </div>
+      </section>
+
+      <!-- ───────────── VÉLEMÉNYEK ───────────── -->
+      <section class="sec reviews" id="velemenyek" aria-labelledby="rev-title">
+        <div class="wrap">
+          <div class="rev__head">
+            <div>
+              <p class="pill rv"><svg class="i" aria-hidden="true"><use href="#i-spark" /></svg>Vélemények</p>
+              <h2 class="h2 h2--serif rv" id="rev-title"><span class="t-ink">Mit mondanak a</span> <span class="t-dust">vendégek</span></h2>
+            </div>
+            <p class="rev__side rv">Valódi vendégvélemények a SHARIKA Jewelry Google-profiljáról.</p>
+          </div>
+          <div class="rev__grid">
+            <article class="rcard rcard--sum rv">
+              <p class="rcard__big">5,0</p>
+              <p class="stars stars--lg" aria-hidden="true"><svg class="i"><use href="#i-star" /></svg><svg class="i"><use href="#i-star" /></svg><svg class="i"><use href="#i-star" /></svg><svg class="i"><use href="#i-star" /></svg><svg class="i"><use href="#i-star" /></svg></p>
+              <p class="rcard__txt">Google-értékelés, 2 vélemény alapján.</p>
+            </article>
+            <article class="rcard rv">
+              <header class="rcard__head"><span class="av" aria-hidden="true">D</span><span><b>Dimitrios K.</b><small>Google-vélemény</small></span></header>
+              <blockquote lang="en"><p>“Such a lovely little shop with a warm and welcoming atmosphere!”</p></blockquote>
+              <p class="rcard__tr">Fordítás: „Milyen kedves kis bolt, meleg és barátságos hangulattal!”</p>
+              <p class="stars" role="img" aria-label="5 csillag az 5-ből"><svg class="i"><use href="#i-star" /></svg><svg class="i"><use href="#i-star" /></svg><svg class="i"><use href="#i-star" /></svg><svg class="i"><use href="#i-star" /></svg><svg class="i"><use href="#i-star" /></svg></p>
+            </article>
+            <article class="rcard rv">
+              <header class="rcard__head"><span class="av" aria-hidden="true">L</span><span><b>Luca H.</b><small>Google-vélemény</small></span></header>
+              <blockquote><p>„Egy csipetnyi természet a nagyváros közepén, egy csodás tulajdonossal.”</p></blockquote>
+              <p class="stars" role="img" aria-label="5 csillag az 5-ből"><svg class="i"><use href="#i-star" /></svg><svg class="i"><use href="#i-star" /></svg><svg class="i"><use href="#i-star" /></svg><svg class="i"><use href="#i-star" /></svg><svg class="i"><use href="#i-star" /></svg></p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ───────────── GYIK ───────────── -->
+      <section class="sec faq" id="gyik" aria-labelledby="faq-title">
+        <div class="wrap faq__grid">
+          <div class="faq__left">
+            <p class="pill rv"><svg class="i" aria-hidden="true"><use href="#i-spark" /></svg>GYIK</p>
+            <h2 class="h2 h2--serif rv" id="faq-title"><span class="t-ink">Gyakran ismételt</span> <span class="t-dust">kérdések</span></h2>
+            <div class="faq__ask rv">
+              <h3>Van más kérdésed?</h3>
+              <p>Szívesen segítünk – írj nekünk, vagy nézz be a boltba.</p>
+              <a class="btn btn--wine" href="mailto:sharikajewelry@gmail.com">Írj nekünk<span class="btn__ic"><svg class="i" aria-hidden="true"><use href="#i-arrow" /></svg></span></a>
+            </div>
+          </div>
+          <div class="faq__list rv">
+            <details name="faq" open>
+              <summary>Hol találom a boltot?</summary>
+              <p>Budapest XIII. kerületében, a Hegedűs Gyula utca 20/B alatt (1136).</p>
+            </details>
+            <details name="faq">
+              <summary>Mikor vagytok nyitva?</summary>
+              <p>Hétfőtől csütörtökig 11:00 és 16:00 között. Péntektől vasárnapig zárva vagyunk.</p>
+            </details>
+            <details name="faq">
+              <summary>Miből készülnek az ékszerek?</summary>
+              <p>Rézből, természetes kövekkel és gyöngyökkel. A foglalatokat elektroformálással, kézzel készíti Sára. Valódi leveleket, virágokat és más természeti csodákat is megőriz rézbe foglalva.</p>
+            </details>
+            <details name="faq">
+              <summary>Mennyi ideig készül egy darab?</summary>
+              <p>Minden darab kézzel készül; egy-egy textúrás darab akár 3–4 napig is eltarthat.</p>
+            </details>
+            <details name="faq">
+              <summary>Hogyan ápoljam a rézékszert?</summary>
+              <p>A réz él és változik: idővel nemes patinát kap, így a darab a viselőjével együtt öregszik szépen. Ha a fényes ragyogást szereted, egy kis polírozással visszahozható.</p>
+            </details>
+            <details name="faq">
+              <summary>Már lehet rendelni a webshopból?</summary>
+              <p>Még nem. A webshop egyelőre bemutató változat: a termékek és az árak mintaadatok, a fizetés még nincs bekapcsolva. A valódi termékek később kerülnek fel.</p>
+            </details>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!--@include footer-->
+    <!--@include cart-->
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
