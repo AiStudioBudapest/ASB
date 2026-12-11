@@ -19,6 +19,10 @@
   ],
   "rewrites": [
     {
+      "source": "/links",
+      "destination": "/links/index.html"
+    },
+    {
       "source": "/",
       "destination": "/alexstudio/index.html"
     }
