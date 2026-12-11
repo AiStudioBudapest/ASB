@@ -22,11 +22,24 @@
       html, body { margin: 0; background: #4e0e1c; }
     </style>
     <script>
-      // Az animációk JS-sel működnek; JS nélkül is olvasható az oldal.
-      document.documentElement.classList.add('js')
+      // Az animációk JS-sel működnek; JS nélkül is teljesen olvasható az oldal.
+      // Betöltő képernyő: csak JS-sel, és csak ha a látogató kívülről érkezik (a webshop másik oldaláról lapozva nem jelenik meg újra).
+      ;(function () {
+        var root = document.documentElement
+        root.classList.add('js')
+        try {
+          var ref = document.referrer
+          if (!(ref && new URL(ref).origin === location.origin)) {
+            root.classList.add('has-loader')
+            // Biztonsági kapu: ha a fő szkript valamiért nem fut le, 8 másodperc után a betöltő akkor is eltűnik.
+            setTimeout(function () { root.classList.remove('has-loader') }, 8000)
+          }
+        } catch (e) {}
+      })()
     </script>
   </head>
   <body data-page="shop">
+    <!--@include loader-->
     <!--@include icons-->
     <!--@include header-->
 

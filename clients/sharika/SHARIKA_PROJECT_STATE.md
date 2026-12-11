@@ -33,18 +33,23 @@ produit, couche Shopify préparée (non branchée), documents mis à jour ; `npm
 `check-mobile` vert (3 pages × 6 tailles) ; essais navigateur : bureau 1440 / 1920 / 2560, tablette, mobiles 320→430, paysage, mouvement
 réduit, sans JS, panier (ajout, quantités, suppression, mémoire après rechargement, Échap, clic sur le fond, piège du focus),
 filtres, tri, lien profond `/shop?kategoria=…`, page produit inconnue, `/product.html` sans identifiant → aucune erreur JS.
-RESTE : feu vert de l'utilisateur sur l'aperçu → commit + push + PR ; l'utilisateur fusionne ; création du projet Vercel et
-**vérification de `/shop/<handle>` en ligne** (réécriture `vercel.json`, testée seulement en local) ; contenu réel (produits, prix,
-photos, textes validés par la cliente) ; branchement Shopify ; anglais.
+PR #151 FUSIONNÉE le 11/12 à 1 h 33 (merge `cf8ac55`) ; contrôle mobile GitHub fini VERT à 2 h 10 ; projet Vercel « sharika » créé par
+l'utilisateur (Root Directory `clients/sharika` confirmé, builds verts).
+**2e demande (11/12, 14 h 47) — FAIT dans cette branche, en attente du feu vert avant PR** : (1) photo de la main du hero plus petite et plus
+basse (le mot « SHARIKA » se voit en entier ; ordinateur et mobile) ; (2) **écran de chargement** (voir README « Écran de chargement » et §4) ;
+(3) cible tactile du lien « Bolt » du menu portée à 44 px de large. Tests : `tests-v4/` (§8), contrôle du dépôt vert.
+RESTE : feu vert de l'utilisateur sur l'aperçu `apercu/v4-*` → PR → fusion ; **vérification de `/shop/<handle>` en ligne** (réécriture
+`vercel.json`, testée seulement en local ; l'aperçu Vercel est protégé, le conteneur ne peut pas l'ouvrir : demander à l'utilisateur) ;
+contenu réel (produits, prix, photos, textes validés par la cliente) ; branchement Shopify ; anglais.
 
 ## 3. Structure des fichiers
 ```
 clients/sharika/
   index.html  shop.html  product.html   ← 3 pages HTML (têtes, JSON-LD, contenu statique HU)
-  src/partials/{icons,header,cart,footer}.html  ← partagés, inclus par <!--@include nom--> (plugin dans vite.config.ts)
+  src/partials/{loader,icons,header,cart,footer}.html  ← partagés, inclus par <!--@include nom--> (plugin dans vite.config.ts)
   src/main.ts                 ← point d'entrée : défilement (Lenis souris seulement), menu, panier, apparitions, puis la page (body[data-page])
   src/pages/{home,shop,product}.ts   ← rendu des grilles / filtres / tri / fiche produit
-  src/ui/{dom,scroll,reveal,nav,cards,cart-ui}.ts  ← cartes produit, tiroir du panier (focus piégé, Échap), menu mobile, apparitions
+  src/ui/{dom,scroll,loader,reveal,nav,cards,cart-ui}.ts  ← cartes produit, tiroir du panier (focus piégé, Échap), menu mobile, apparitions, écran de chargement
   src/shop/{types,catalog,cart,format,shopify}.ts   ← COUCHE BOUTIQUE : interface Catalog / panier (localStorage `sharika_cart_v1`, ne
                                 stocke que {variantId, quantité}) / formats de prix / raccord Shopify documenté et non branché
   src/data/products.json      ← catalogue de démonstration
@@ -54,7 +59,7 @@ clients/sharika/
   vercel.json (cleanUrls, réécriture /shop/:handle → /product.html, noindex, caches)   vite.config.ts (appType mpa, 3 entrées)
 ```
 Hors dépôt (projet Claude, `/mnt/project-files/sharika/`) : `reference/` (maquette Pinterest), `logo/`, `photos-source/`, `video-source/`,
-`apercu/` (captures ; préfixe `v3-` pour cette version), `_build-tools/` (dont `tests-v3/` : scripts Playwright de cette version).
+`apercu/` (captures ; préfixes `v3-` webshop, `v4-` hero + chargement), `_build-tools/` (dont `tests-v3/` : scripts Playwright de cette version).
 
 ## 4. Design (d'après la référence)
 - Hero bordeaux (`#5b1023 → #4a0c1b → #2e0710` + halo), énorme mot fantôme « SHARIKA » à moitié caché par la photo des bagues, titre en
@@ -62,6 +67,17 @@ Hors dépôt (projet Claude, `/mnt/project-files/sharika/`) : `reference/` (maqu
   (photo + carte sombre « Látogass el »), rangée de 4 repères (2022 / Kézzel / Egyedi / XIII. ker.), croix de repérage et filets.
   **Téléphone/tablette** : la photo est dans le flux sous le mot fantôme, elle s'efface vers le bas et le titre repose sur du bordeaux
   uni (sinon illisible sur les fleurs) ; ≥ 900 px mise en page absolue comme la référence.
+- **Hero, réglage du 11/12** : la photo est plus petite et plus basse pour montrer tout le mot fantôme. ≥ 900 px : `.hero{--ghost-h:calc(.82*min(19.4vw,340px))}`,
+  `.hero__photo{inset:calc(var(--nav-h) + var(--ghost-h)*.66 + 1.4vw) var(--edge) 0 auto; width:min(46vw,720px)}`, fondu du haut 0→16 %, du bas 70→100 %,
+  `object-position:50% 36%` (les bagues restent hors de la puce sombre du bas). Mobile/tablette : photo à 88 % de large (max 560 px), collée à droite,
+  fondue à gauche (masque horizontal ∩ vertical), `margin-top:clamp(38px,14vw,112px)`. Si on la remonte, le mot « SHARIKA » est de nouveau caché.
+- **Écran de chargement** (11/12) : bordeaux du hero, logo `logo-mark.svg` + « SHARIKA » en Lora (lettres qui arrivent une à une) + « JEWELRY » cuivre + barre
+  cuivre ; sortie en fondu (0,7 s). Pièges : (1) il ne s'affiche que si le `<head>` pose `has-loader` (référent externe/vide + JS) — c'est voulu, sinon il
+  reviendrait à chaque page de la boutique ; (2) les animations d'entrée du hero sont en pause tant que `has-loader` sans `loader-leaving` (sinon elles se
+  jouent derrière le chargeur) ; (3) `initReveal()` est appelé à la sortie (`initLoader().then(initReveal)`) ; les `observeReveal()` des pages sont sans effet
+  avant, puis `initReveal` rattrape tout ; (4) `lockScroll(false)` au DÉBUT du fondu (la barre de défilement revient sous le chargeur opaque, sans saut visible) ;
+  (5) en mouvement réduit les animations/transitions sont coupées par la règle globale : le chargeur est statique et court (0,45 s) ; (6) le filet de sécurité
+  de 8 s est dans le `<head>` (indépendant du bundle) ; (7) l'étiquette « K » manquante sur une capture réduite = artefact de réduction d'image, pas un bug.
 - Pastilles roses « ✦ … », titres en 3 tons (encre `#3a0612` / bordeaux `#801026` / rose poussière `#b4707f`), cartes statistiques, bento
   (cartes + photo avec note Google + grande photo), panneau large « Látogass el » (photo de la devanture sous un dégradé bordeaux),
   cartes produit (catégorie, nom en serif Lora, prix, bouton pilule), sélecteur de catégorie en pilule, avis (carte résumé + 2 vrais avis
@@ -100,9 +116,13 @@ Navigateur (Playwright, Chromium) avec `npx vite preview --port 4197`, puis `NOD
 `/mnt/project-files/sharika/_build-tools/tests-v3/` : `shot.cjs` (captures bureau/mobile), `cart-test.cjs` (panier, fiche produit, filtres, tri, pages
 inconnues, FAQ), `mobile-test.cjs` (13 tailles × 4 pages : défilement horizontal, erreurs, champs ≥ 16 px, images cassées, cibles tactiles),
 `modes.cjs` (mouvement réduit, sans JS), `mshots.cjs`/`hero-shots.cjs` (captures mobiles), `targets.cjs` (liste des cibles < 44 px), `zoom.cjs`.
+Version 4 (écran de chargement, hero) : `/mnt/project-files/sharika/_build-tools/tests-v4/` — `loader-tests.cjs` (arrivée directe, molette bloquée, durée,
+navigation interne, /shop et fiche produit, mouvement réduit, sans JS, filet de sécurité 8 s, 320→768 px, lien profond `/#kapcsolat`), `hero.cjs`, `prev.cjs`
+(captures avant/après), `old/` (anciens scripts adaptés : port 4297 + `referer` pour sauter le chargeur). Pour sauter le chargeur dans un test :
+`page.goto(url, { referer: base + '/' })`.
 
 ## 9. Points ouverts pour l'utilisateur
-1. Feu vert sur l'aperçu de cette 3e version (puis PR, fusion, création du projet Vercel, vérification de `/shop/<handle>` en ligne).
+1. Feu vert sur l'aperçu « hero + écran de chargement » (puis PR, fusion) ; vérification de `/shop/<handle>` sur Vercel (à faire par l'utilisateur).
 2. Photos dans le dépôt public (provisoire) ; l'ancienne vidéo « Aurel » reste dans l'historique git public (à effacer ? = réécriture d'historique).
 3. Contenu réel du webshop : produits, noms, prix, tailles, livraison, paiement (viendront avec Shopify) ; pages légales d'une boutique réelle.
 4. Anglais : à ajouter plus tard (README). Domaine, téléphone, Impresszum : inconnus.

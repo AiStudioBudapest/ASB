@@ -1,5 +1,6 @@
 import './styles.css'
 import { initCartUI } from './ui/cart-ui'
+import { initLoader } from './ui/loader'
 import { initNav } from './ui/nav'
 import { initReveal } from './ui/reveal'
 import { initScroll } from './ui/scroll'
@@ -13,7 +14,8 @@ const page = document.body.dataset.page
 initScroll()
 initNav()
 initCartUI()
-initReveal()
+// A „megjelenés görgetésre” a betöltő kilépésekor indul (ha nincs betöltő, azonnal), hogy ne a takarásában játszódjon le.
+void initLoader().then(initReveal)
 
 if (page === 'home') void initHome()
 else if (page === 'shop') void initShop()
