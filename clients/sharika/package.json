@@ -1,9 +1,9 @@
 {
   "name": "sharika-jewelry",
   "private": true,
-  "version": "0.1.0",
+  "version": "0.2.0",
   "type": "module",
-  "description": "SHARIKA Jewelry – kézzel készült rézékszerek (Budapest) : site vitrine démo, Vite + TypeScript + Lenis, vidéo hero fournie (aucun effet), sans 3D",
+  "description": "SHARIKA Jewelry – kézzel készült rézékszerek (Budapest) : site vitrine + webshop de démonstration (HU), Vite + TypeScript + Lenis, prêt pour Shopify (non connecté), sans vidéo",
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
