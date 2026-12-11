@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="hu">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Bolt · SHARIKA Jewelry – kézzel készült rézékszerek (bemutató webshop)</title>
+    <meta name="description" content="SHARIKA Jewelry webshop (bemutató): gyűrűk, nyakláncok, fülbevalók és karkötők. A termékek és az árak mintaadatok." />
+    <!-- A SHARIKA jóváhagyásáig nem kerül be a keresőkbe (a Vercel X-Robots-Tag fejléce is ezt mondja). -->
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#4e0e1c" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Bolt · SHARIKA Jewelry – kézzel készült rézékszerek (bemutató webshop)" />
+    <meta property="og:description" content="SHARIKA Jewelry webshop (bemutató): gyűrűk, nyakláncok, fülbevalók és karkötők. A termékek és az árak mintaadatok." />
+    <meta property="og:image" content="/img/og.jpg" />
+    <meta property="og:locale" content="hu_HU" />
+    <link rel="preload" href="/fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <style>
+      /* Első festés: mélybordó háttér, hogy ne villanjon fel fehér oldal betöltés közben. */
+      html, body { margin: 0; background: #4e0e1c; }
+    </style>
+    <script>
+      // Az animációk JS-sel működnek; JS nélkül is olvasható az oldal.
+      document.documentElement.classList.add('js')
+    </script>
+  </head>
+  <body data-page="shop">
+    <!--@include icons-->
+    <!--@include header-->
+
+    <main id="main">
+      <section class="pagehead" aria-labelledby="shop-title">
+        <p class="hero__ghost pagehead__ghost" aria-hidden="true">WEBSHOP</p>
+        <div class="wrap pagehead__in">
+          <p class="eyebrow"><i class="eyebrow__ic"></i>Webshop · bemutató</p>
+          <h1 class="pagehead__h1" id="shop-title">Kollekció</h1>
+          <p class="pagehead__lead">Kézzel készült rézékszerek: gyűrűk, nyakláncok, fülbevalók és karkötők.</p>
+        </div>
+      </section>
+
+      <section class="sec shop" aria-label="Termékek">
+        <div class="wrap">
+          <div class="demo-note"><svg class="i" aria-hidden="true"><use href="#i-info" /></svg><p>Bemutató bolt: a termékek és az árak mintaadatok. A vásárlás és a fizetés még nem aktív.</p></div>
+          <div class="toolbar">
+            <div class="toggle" id="shopFilter" role="group" aria-label="Kategória szűrő"></div>
+            <div class="toolbar__right">
+              <p class="toolbar__count" id="shopCount" aria-live="polite"></p>
+              <label class="sort"><span>Rendezés</span>
+                <select id="shopSort">
+                  <option value="default">Ajánlott</option>
+                  <option value="asc">Ár: növekvő</option>
+                  <option value="desc">Ár: csökkenő</option>
+                </select>
+              </label>
+            </div>
+          </div>
+          <div class="pgrid pgrid--4" id="shopGrid" aria-live="polite"></div>
+          <noscript><p class="noscript">A bolt megjelenítéséhez JavaScript szükséges.</p></noscript>
+        </div>
+      </section>
+    </main>
+
+    <!--@include footer-->
+    <!--@include cart-->
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

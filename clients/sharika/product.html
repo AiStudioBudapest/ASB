@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="hu">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Termék · SHARIKA Jewelry</title>
+    <meta name="description" content="SHARIKA Jewelry webshop (bemutató): termékoldal. A termékek és az árak mintaadatok." />
+    <!-- A SHARIKA jóváhagyásáig nem kerül be a keresőkbe (a Vercel X-Robots-Tag fejléce is ezt mondja). -->
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#4e0e1c" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Termék · SHARIKA Jewelry" />
+    <meta property="og:description" content="SHARIKA Jewelry webshop (bemutató): termékoldal. A termékek és az árak mintaadatok." />
+    <meta property="og:image" content="/img/og.jpg" />
+    <meta property="og:locale" content="hu_HU" />
+    <link rel="preload" href="/fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <style>
+      /* Első festés: mélybordó háttér, hogy ne villanjon fel fehér oldal betöltés közben. */
+      html, body { margin: 0; background: #4e0e1c; }
+    </style>
+    <script>
+      // Az animációk JS-sel működnek; JS nélkül is olvasható az oldal.
+      document.documentElement.classList.add('js')
+    </script>
+  </head>
+  <body data-page="product">
+    <!--@include icons-->
+    <!--@include header-->
+
+    <main id="main">
+      <section class="pdp" aria-label="Termék">
+        <div class="wrap">
+          <nav class="crumbs" aria-label="Morzsamenü" id="pdpCrumbs"></nav>
+          <div class="pdp__grid" id="pdpGrid" aria-live="polite"><p class="pdp__loading">Betöltés…</p></div>
+          <noscript><p class="noscript">A termék megjelenítéséhez JavaScript szükséges.</p></noscript>
+        </div>
+      </section>
+
+      <section class="sec related" id="related" aria-labelledby="related-title" hidden>
+        <div class="wrap">
+          <div class="head">
+            <p class="pill"><svg class="i" aria-hidden="true"><use href="#i-spark" /></svg>A boltból</p>
+            <h2 class="h2 h2--serif" id="related-title">Ezek is tetszhetnek</h2>
+          </div>
+          <div class="pgrid pgrid--4" id="relatedGrid"></div>
+        </div>
+      </section>
+    </main>
+
+    <!--@include footer-->
+    <!--@include cart-->
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
