@@ -23,7 +23,7 @@ connecté à la fin à Shopify. » Puis : « Non, non, tu vas aussi enlever la v
   la boutique associées arbitrairement), panier réel mais **aucun paiement**. **Shopify : prévu à la fin, NON connecté**, seulement préparé.
 - Marque = **cuivre**, jamais « or ». Rien d'inventé (vrais produits, prix, avis, statistiques, infos légales). Pas d'Impresszum tant que
   les données d'entreprise sont inconnues.
-- Mobile/tablette 100 % ; `noindex` ; projet Vercel séparé (Root Directory `clients/sharika`, **pas encore créé**).
+- Mobile/tablette 100 % ; `noindex` ; projet Vercel séparé « sharika » (Root Directory `clients/sharika`, créé par l'utilisateur le 11/12).
 - Règle générale : **aperçu rapide + feu vert AVANT toute PR longue** (contrôle mobile GitHub ≈ 43 min). L'utilisateur fusionne vite ;
   après une fusion, les retouches vont dans une NOUVELLE PR depuis `origin/main`. Ne rien toucher dans les autres dossiers `clients/`.
 
@@ -35,12 +35,15 @@ réduit, sans JS, panier (ajout, quantités, suppression, mémoire après rechar
 filtres, tri, lien profond `/shop?kategoria=…`, page produit inconnue, `/product.html` sans identifiant → aucune erreur JS.
 PR #151 FUSIONNÉE le 11/12 à 1 h 33 (merge `cf8ac55`) ; contrôle mobile GitHub fini VERT à 2 h 10 ; projet Vercel « sharika » créé par
 l'utilisateur (Root Directory `clients/sharika` confirmé, builds verts).
-**2e demande (11/12, 14 h 47) — FAIT dans cette branche (feu vert reçu à 18 h 39 : PR ouverte)** : (1) photo de la main du hero plus petite et plus
+**2e demande (11/12, 14 h 47) — FAIT, PR #155 FUSIONNÉE le 11/12 à 18 h 42 (merge `cd09304`)** : (1) photo de la main du hero plus petite et plus
 basse (le mot « SHARIKA » se voit en entier ; ordinateur et mobile) ; (2) **écran de chargement** (voir README « Écran de chargement » et §4) ;
 (3) cible tactile du lien « Bolt » du menu portée à 44 px de large. Tests : `tests-v4/` (§8), contrôle du dépôt vert.
 **3e demande (11/12, 15 h 32) — FAIT dans la même branche** : le grand mot « SHARIKA » de l'accueil est plus clair et plus contrasté, « légèrement »
 (voir §4, « Mot fantôme »). Aperçu `apercu/v5-*`.
-RESTE : fusion de cette PR par l'utilisateur après le contrôle mobile GitHub (~45 min) ; **vérification de `/shop/<handle>` en ligne** (réécriture
+**4e demande (11/12, 19 h 35) — FAIT dans une NOUVELLE branche/PR depuis `origin/main` (PR #155 déjà fusionnée)** : écran de chargement « légèrement plus
+lent » : `MIN_MS` 1,5 s → 2,3 s et animations du `.loader` allongées d'autant (logo 1,4 s, lettres 1,1 s décalées de 0,1 s dès 0,4 s, « JEWELRY » dès 1,15 s,
+barre 2,1 s) ; durée totale visible mesurée ≈ 2,27 s → ≈ 3,07 s. Aperçu `apercu/v6-*` (GIF avant/après + planche) ; test A5 de `loader-tests.cjs` ajusté (2,6–4,4 s).
+RESTE : feu vert de l'utilisateur pour la PR du chargeur plus lent ; **vérification de `/shop/<handle>` en ligne** (réécriture
 `vercel.json`, testée seulement en local ; l'aperçu Vercel est protégé, le conteneur ne peut pas l'ouvrir : demander à l'utilisateur) ;
 contenu réel (produits, prix, photos, textes validés par la cliente) ; branchement Shopify ; anglais.
 
@@ -87,7 +90,10 @@ Hors dépôt (projet Claude, `/mnt/project-files/sharika/`) : `reference/` (maqu
   jouent derrière le chargeur) ; (3) `initReveal()` est appelé à la sortie (`initLoader().then(initReveal)`) ; les `observeReveal()` des pages sont sans effet
   avant, puis `initReveal` rattrape tout ; (4) `lockScroll(false)` au DÉBUT du fondu (la barre de défilement revient sous le chargeur opaque, sans saut visible) ;
   (5) en mouvement réduit les animations/transitions sont coupées par la règle globale : le chargeur est statique et court (0,45 s) ; (6) le filet de sécurité
-  de 8 s est dans le `<head>` (indépendant du bundle) ; (7) l'étiquette « K » manquante sur une capture réduite = artefact de réduction d'image, pas un bug.
+  de 8 s est dans le `<head>` (indépendant du bundle) ; (7) l'étiquette « K » manquante sur une capture réduite = artefact de réduction d'image, pas un bug ;
+  (8) **durées couplées** : `MIN_MS` (loader.ts, 2,3 s) et les animations du bloc `.loader` (styles.css : dernière lettre finie à 2,1 s, « JEWELRY » à 2,2 s, barre à 2,1 s)
+  doivent finir juste avant la sortie ; si on change l'un, changer l'autre (demande du 11/12 : « légèrement plus lent », avant 1,5 s). Le fondu de sortie (0,7 s) est
+  aussi dans `LEAVE_MS` (0,75 s).
 - Pastilles roses « ✦ … », titres en 3 tons (encre `#3a0612` / bordeaux `#801026` / rose poussière `#b4707f`), cartes statistiques, bento
   (cartes + photo avec note Google + grande photo), panneau large « Látogass el » (photo de la devanture sous un dégradé bordeaux),
   cartes produit (catégorie, nom en serif Lora, prix, bouton pilule), sélecteur de catégorie en pilule, avis (carte résumé + 2 vrais avis
@@ -131,11 +137,12 @@ navigation interne, /shop et fiche produit, mouvement réduit, sans JS, filet de
 (captures avant/après), `old/` (anciens scripts adaptés : port 4297 + `referer` pour sauter le chargeur). Mot fantôme (3e demande) : `serve.cjs <dist> <port>`
 (serveur statique, pour garder une copie « avant »), `variants.cjs` + `measure.py` (couleurs essayées et contraste du mot), `legib.cjs` + `legib.py` (lisibilité de
 l'étiquette/du titre devant le mot, 8 tailles d'écran), `overlap.cjs` + `overlap.py` (recouvrement texte/mot), `shots2.cjs` + `compose.py` (avant/après).
+Durée du chargeur (4e demande) : `rec.cjs <port> <dossier> <l> <h>` (enregistre l'arrivée directe en vidéo) + `mk-preview.py` (GIF et planche avant/après).
 Pour sauter le chargeur dans un test :
 `page.goto(url, { referer: base + '/' })`.
 
 ## 9. Points ouverts pour l'utilisateur
-1. Fusion de la PR « hero + écran de chargement + mot SHARIKA plus clair » (feu vert reçu le 11/12 à 18 h 39) ; vérification de `/shop/<handle>` sur Vercel (à faire par l'utilisateur).
+1. Feu vert pour la PR « écran de chargement légèrement plus lent » (4e demande, 11/12) ; vérification de `/shop/<handle>` sur Vercel (à faire par l'utilisateur).
 2. Photos dans le dépôt public (provisoire) ; l'ancienne vidéo « Aurel » reste dans l'historique git public (à effacer ? = réécriture d'historique).
 3. Contenu réel du webshop : produits, noms, prix, tailles, livraison, paiement (viendront avec Shopify) ; pages légales d'une boutique réelle.
 4. Anglais : à ajouter plus tard (README). Domaine, téléphone, Impresszum : inconnus.
