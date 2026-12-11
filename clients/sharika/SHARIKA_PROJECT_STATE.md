@@ -38,7 +38,9 @@ l'utilisateur (Root Directory `clients/sharika` confirmé, builds verts).
 **2e demande (11/12, 14 h 47) — FAIT dans cette branche, en attente du feu vert avant PR** : (1) photo de la main du hero plus petite et plus
 basse (le mot « SHARIKA » se voit en entier ; ordinateur et mobile) ; (2) **écran de chargement** (voir README « Écran de chargement » et §4) ;
 (3) cible tactile du lien « Bolt » du menu portée à 44 px de large. Tests : `tests-v4/` (§8), contrôle du dépôt vert.
-RESTE : feu vert de l'utilisateur sur l'aperçu `apercu/v4-*` → PR → fusion ; **vérification de `/shop/<handle>` en ligne** (réécriture
+**3e demande (11/12, 15 h 32) — FAIT dans la même branche** : le grand mot « SHARIKA » de l'accueil est plus clair et plus contrasté, « légèrement »
+(voir §4, « Mot fantôme »). Aperçu `apercu/v5-*`.
+RESTE : feu vert de l'utilisateur sur les aperçus `apercu/v4-*` et `v5-*` → PR → fusion ; **vérification de `/shop/<handle>` en ligne** (réécriture
 `vercel.json`, testée seulement en local ; l'aperçu Vercel est protégé, le conteneur ne peut pas l'ouvrir : demander à l'utilisateur) ;
 contenu réel (produits, prix, photos, textes validés par la cliente) ; branchement Shopify ; anglais.
 
@@ -71,6 +73,14 @@ Hors dépôt (projet Claude, `/mnt/project-files/sharika/`) : `reference/` (maqu
   `.hero__photo{inset:calc(var(--nav-h) + var(--ghost-h)*.66 + 1.4vw) var(--edge) 0 auto; width:min(46vw,720px)}`, fondu du haut 0→16 %, du bas 70→100 %,
   `object-position:50% 36%` (les bagues restent hors de la puce sombre du bas). Mobile/tablette : photo à 88 % de large (max 560 px), collée à droite,
   fondue à gauche (masque horizontal ∩ vertical), `margin-top:clamp(38px,14vw,112px)`. Si on la remonte, le mot « SHARIKA » est de nouveau caché.
+- **Mot fantôme « SHARIKA »** (11/12, 3e demande : « plus blanc / plus de contraste, mais légèrement ») : `.hero__ghost` = dégradé vertical
+  `rgba(246,205,214,.72) → rgba(216,134,158,.58) 62 % → rgba(176,76,104,.36)` (avant : `.5 / .34 / .14` en tons plus sombres). Contraste mesuré sur le fond
+  (ordinateur) : haut 1,8 → 3,9:1, milieu 1,35 → 2,7:1, bas 1,1 → 1,7:1 ; variantes plus claires essayées et écartées (trop « blanc », il concurrence le titre).
+  Le mot « WEBSHOP » de la page boutique (`.pagehead__ghost`) **garde l'ancien dégradé** (`background-image` dans sa propre règle) : le titre et l'étiquette
+  passent dessus, la page est identique pixel pour pixel. **Piège** : sur les écrans d'ordinateur peu hauts (≈ 650–780 px de haut : 1440×700, 1536×730,
+  1280×650…) l'étiquette et le titre du hero passent DEVANT le mot (le bloc de texte est collé en bas) ; un mot plus clair y rend l'étiquette illisible
+  (2,2:1). Remède en place (≥ 900 px) : étiquette en `--rose-100` + ombre sombre douce sur l'étiquette et le titre → étiquette ≥ 5,2:1 et titre ≥ 4,2:1 sur
+  1280×650 … 1920×1080. Si on éclaircit encore le mot, remesurer avec `tests-v4/legib.cjs` + `legib.py` (et `overlap.cjs` pour voir où ça se recouvre).
 - **Écran de chargement** (11/12) : bordeaux du hero, logo `logo-mark.svg` + « SHARIKA » en Lora (lettres qui arrivent une à une) + « JEWELRY » cuivre + barre
   cuivre ; sortie en fondu (0,7 s). Pièges : (1) il ne s'affiche que si le `<head>` pose `has-loader` (référent externe/vide + JS) — c'est voulu, sinon il
   reviendrait à chaque page de la boutique ; (2) les animations d'entrée du hero sont en pause tant que `has-loader` sans `loader-leaving` (sinon elles se
@@ -118,11 +128,14 @@ inconnues, FAQ), `mobile-test.cjs` (13 tailles × 4 pages : défilement horizont
 `modes.cjs` (mouvement réduit, sans JS), `mshots.cjs`/`hero-shots.cjs` (captures mobiles), `targets.cjs` (liste des cibles < 44 px), `zoom.cjs`.
 Version 4 (écran de chargement, hero) : `/mnt/project-files/sharika/_build-tools/tests-v4/` — `loader-tests.cjs` (arrivée directe, molette bloquée, durée,
 navigation interne, /shop et fiche produit, mouvement réduit, sans JS, filet de sécurité 8 s, 320→768 px, lien profond `/#kapcsolat`), `hero.cjs`, `prev.cjs`
-(captures avant/après), `old/` (anciens scripts adaptés : port 4297 + `referer` pour sauter le chargeur). Pour sauter le chargeur dans un test :
+(captures avant/après), `old/` (anciens scripts adaptés : port 4297 + `referer` pour sauter le chargeur). Mot fantôme (3e demande) : `serve.cjs <dist> <port>`
+(serveur statique, pour garder une copie « avant »), `variants.cjs` + `measure.py` (couleurs essayées et contraste du mot), `legib.cjs` + `legib.py` (lisibilité de
+l'étiquette/du titre devant le mot, 8 tailles d'écran), `overlap.cjs` + `overlap.py` (recouvrement texte/mot), `shots2.cjs` + `compose.py` (avant/après).
+Pour sauter le chargeur dans un test :
 `page.goto(url, { referer: base + '/' })`.
 
 ## 9. Points ouverts pour l'utilisateur
-1. Feu vert sur l'aperçu « hero + écran de chargement » (puis PR, fusion) ; vérification de `/shop/<handle>` sur Vercel (à faire par l'utilisateur).
+1. Feu vert sur les aperçus « hero + écran de chargement + mot SHARIKA plus clair » (puis PR, fusion) ; vérification de `/shop/<handle>` sur Vercel (à faire par l'utilisateur).
 2. Photos dans le dépôt public (provisoire) ; l'ancienne vidéo « Aurel » reste dans l'historique git public (à effacer ? = réécriture d'historique).
 3. Contenu réel du webshop : produits, noms, prix, tailles, livraison, paiement (viendront avec Shopify) ; pages légales d'une boutique réelle.
 4. Anglais : à ajouter plus tard (README). Domaine, téléphone, Impresszum : inconnus.
