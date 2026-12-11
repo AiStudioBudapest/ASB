@@ -35,12 +35,12 @@ réduit, sans JS, panier (ajout, quantités, suppression, mémoire après rechar
 filtres, tri, lien profond `/shop?kategoria=…`, page produit inconnue, `/product.html` sans identifiant → aucune erreur JS.
 PR #151 FUSIONNÉE le 11/12 à 1 h 33 (merge `cf8ac55`) ; contrôle mobile GitHub fini VERT à 2 h 10 ; projet Vercel « sharika » créé par
 l'utilisateur (Root Directory `clients/sharika` confirmé, builds verts).
-**2e demande (11/12, 14 h 47) — FAIT dans cette branche, en attente du feu vert avant PR** : (1) photo de la main du hero plus petite et plus
+**2e demande (11/12, 14 h 47) — FAIT dans cette branche (feu vert reçu à 18 h 39 : PR ouverte)** : (1) photo de la main du hero plus petite et plus
 basse (le mot « SHARIKA » se voit en entier ; ordinateur et mobile) ; (2) **écran de chargement** (voir README « Écran de chargement » et §4) ;
 (3) cible tactile du lien « Bolt » du menu portée à 44 px de large. Tests : `tests-v4/` (§8), contrôle du dépôt vert.
 **3e demande (11/12, 15 h 32) — FAIT dans la même branche** : le grand mot « SHARIKA » de l'accueil est plus clair et plus contrasté, « légèrement »
 (voir §4, « Mot fantôme »). Aperçu `apercu/v5-*`.
-RESTE : feu vert de l'utilisateur sur les aperçus `apercu/v4-*` et `v5-*` → PR → fusion ; **vérification de `/shop/<handle>` en ligne** (réécriture
+RESTE : fusion de cette PR par l'utilisateur après le contrôle mobile GitHub (~45 min) ; **vérification de `/shop/<handle>` en ligne** (réécriture
 `vercel.json`, testée seulement en local ; l'aperçu Vercel est protégé, le conteneur ne peut pas l'ouvrir : demander à l'utilisateur) ;
 contenu réel (produits, prix, photos, textes validés par la cliente) ; branchement Shopify ; anglais.
 
@@ -135,7 +135,7 @@ Pour sauter le chargeur dans un test :
 `page.goto(url, { referer: base + '/' })`.
 
 ## 9. Points ouverts pour l'utilisateur
-1. Feu vert sur les aperçus « hero + écran de chargement + mot SHARIKA plus clair » (puis PR, fusion) ; vérification de `/shop/<handle>` sur Vercel (à faire par l'utilisateur).
+1. Fusion de la PR « hero + écran de chargement + mot SHARIKA plus clair » (feu vert reçu le 11/12 à 18 h 39) ; vérification de `/shop/<handle>` sur Vercel (à faire par l'utilisateur).
 2. Photos dans le dépôt public (provisoire) ; l'ancienne vidéo « Aurel » reste dans l'historique git public (à effacer ? = réécriture d'historique).
 3. Contenu réel du webshop : produits, noms, prix, tailles, livraison, paiement (viendront avec Shopify) ; pages légales d'une boutique réelle.
 4. Anglais : à ajouter plus tard (README). Domaine, téléphone, Impresszum : inconnus.
