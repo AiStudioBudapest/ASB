@@ -24,7 +24,8 @@ npm run check:mobile # (après build) contrôle du dépôt : aucun défilement h
 |---|---|
 | Accueil (hero, matériaux, « Több, mint ékszer », « A réz művészete », visite, pièces vedettes, avis, FAQ) | `index.html` |
 | Boutique (filtres, tri) / fiche produit | `shop.html` / `product.html` (URL `/shop` et `/shop/<handle>`) |
-| En-tête, pied de page, tiroir du panier, symboles SVG (partagés par les 3 pages) | `src/partials/*.html` (inclus par `<!--@include nom-->`, plugin dans `vite.config.ts`) |
+| En-tête, pied de page, tiroir du panier, symboles SVG, écran de chargement (partagés par les 3 pages) | `src/partials/*.html` (inclus par `<!--@include nom-->`, plugin dans `vite.config.ts`) |
+| Écran de chargement (logo + SHARIKA + barre) | `src/partials/loader.html`, `src/ui/loader.ts`, bloc « Betöltő képernyő » de `src/styles.css`, petit script dans le `<head>` des 3 pages (voir plus bas) |
 | Produits de démonstration (catégories, photos, variantes, prix d'exemple) | `src/data/products.json` |
 | Couche « boutique » indépendante de la source : types, catalogue, panier, formats | `src/shop/{types,catalog,cart,format}.ts` |
 | Raccord Shopify (**non branché**, documenté) | `src/shop/shopify.ts` |
@@ -63,16 +64,26 @@ arbitraires** : ce sont des exemples pour montrer la boutique, pas de vrais prod
    d'une boutique réelle (Impresszum, ÁSZF, adatvédelem, retours) **fournies par la cliente, jamais inventées**.
 6. Vérifier : `npm run build`, contrôle mobile, un achat de test en mode test Shopify.
 
+## Écran de chargement
+Logo cuivre + « SHARIKA » + barre fine sur le bordeaux du hero. **Quand** : seulement à l'arrivée depuis l'extérieur (adresse tapée,
+favori, réseau social : `document.referrer` vide ou d'une autre origine) ; **jamais** en passant d'une page du site à l'autre, ni sans
+JavaScript. Le script du `<head>` (dans `index.html`, `shop.html`, `product.html`) pose `has-loader` sur `<html>` et un filet de
+sécurité de 8 s. `src/ui/loader.ts` attend les polices et `load` (1,5 s minimum, 6 s maximum ; 0,45 s en mouvement réduit), verrouille
+le défilement, puis fond la page (0,7 s). Les animations du hero et `initReveal()` démarrent à la sortie (pas derrière le chargeur).
+Pour le désactiver : retirer `<!--@include loader-->` et le script `has-loader` des 3 pages. Pour tester : ouvrir l'adresse dans un
+nouvel onglet (ou `page.goto(url)` sans `referer` dans Playwright) ; avec `referer` du même site, il ne s'affiche pas.
+
 ## Ajouter l'anglais plus tard
 Tous les textes JS passent par `src/texts.ts` (`hu` seulement ; ajouter un objet `en` de même forme et changer `LANG`) et les données
 produit sont déjà des `{hu, en?}` (`Localized`). Les textes statiques sont dans les 3 fichiers HTML et dans les partials : il
 faudra un petit système de traduction (l'ancienne version du site en avait un : `src/i18n.ts` avec `data-i18n`, récupérable dans
 l'historique git avant la refonte du 11/12/2026).
 
-## Déploiement (projet Vercel séparé, pas encore créé)
-Vercel → Add New → Project → dépôt ASB → **Root Directory `clients/sharika`** (framework Vite, en-têtes et réécritures dans
-`vercel.json`). Le site est en `noindex` (balise + en-tête) tant que la cliente n'a pas validé.
-**À vérifier au premier déploiement** : `/shop` (cleanUrls) et `/shop/<handle>` (réécriture vers `product.html`) fonctionnent, y
+## Déploiement (projet Vercel séparé « sharika », créé)
+Vercel (équipe ASB) → projet **sharika**, **Root Directory `clients/sharika`** (framework Vite, en-têtes et réécritures dans
+`vercel.json`). Le site est en `noindex` (balise + en-tête) tant que la cliente n'a pas validé. L'aperçu des branches est protégé par
+la connexion Vercel.
+**À vérifier en ligne** : `/shop` (cleanUrls) et `/shop/<handle>` (réécriture vers `product.html`) fonctionnent, y
 compris en rechargeant la page ; sinon corriger `vercel.json` (la réécriture n'a pu être testée qu'en local).
 
 ## Ce qui est vérifié, ce qui ne l'est pas

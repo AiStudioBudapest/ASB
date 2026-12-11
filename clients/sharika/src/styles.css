@@ -509,7 +509,9 @@ body[data-page='product'] .nav {
 }
 .nav__links a {
   position: relative;
+  min-width: 44px;
   padding: 16px 8px;
+  text-align: center;
   font: 600 13px/1 var(--sans);
   color: var(--rose-200);
   transition: color 0.2s;
@@ -674,21 +676,25 @@ body[data-page='product'] .nav {
   text-transform: uppercase;
   white-space: nowrap;
   color: transparent;
-  background: linear-gradient(180deg, rgba(226, 142, 162, 0.5) 0%, rgba(160, 58, 86, 0.34) 62%, rgba(120, 30, 56, 0.14) 100%);
+  /* fent világos rózsaszín, lent is jól kivehető (a megrendelő kérésére világosabb, mint az első változat: ~2× kontraszt) */
+  background: linear-gradient(180deg, rgba(246, 205, 214, 0.72) 0%, rgba(216, 134, 158, 0.58) 62%, rgba(176, 76, 104, 0.36) 100%);
   -webkit-background-clip: text;
   background-clip: text;
   user-select: none;
   pointer-events: none;
 }
 
-/* telefon / tablet: a fotó a szellem-szó alatt kezdődik és a szöveg fölött elhalványul, így a cím tiszta bordón olvasható */
+/* telefon / tablet: a (kisebb) fotó a szellem-szó alatt kezdődik, jobbra zárva; balról és a szöveg fölött elhalványul, így a SHARIKA felirat látszik, a cím pedig tiszta bordón olvasható */
 .hero__photo {
   position: relative;
   z-index: 1;
-  margin: clamp(22px, 7vw, 44px) 0 0;
-  height: clamp(380px, 112vw, 600px);
-  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 16%, #000 54%, transparent 100%);
-  mask-image: linear-gradient(to bottom, transparent 0%, #000 16%, #000 54%, transparent 100%);
+  width: min(88%, 560px);
+  margin: clamp(38px, 14vw, 112px) 0 0 auto;
+  height: clamp(340px, 100vw, 540px);
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 24%, #000 100%), linear-gradient(to bottom, transparent 0%, #000 16%, #000 56%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0%, #000 24%, #000 100%), linear-gradient(to bottom, transparent 0%, #000 16%, #000 56%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
 }
 .hero__photo img {
   width: 100%;
@@ -795,6 +801,7 @@ body[data-page='product'] .nav {
 @media (min-width: 900px) {
   .hero {
     --facts-h: 132px;
+    --ghost-h: calc(0.82 * min(19.4vw, 340px)); /* a szellem-szó magassága */
     display: block;
     height: clamp(700px, 100svh, 940px);
     min-height: 0;
@@ -806,17 +813,18 @@ body[data-page='product'] .nav {
   }
   .hero__photo {
     position: absolute;
-    inset: var(--nav-h) var(--edge) 0 auto;
-    width: min(54vw, 860px);
+    /* a fotó kisebb és lejjebb kezdődik, hogy a nagy SHARIKA felirat jól látsszon mögötte */
+    inset: calc(var(--nav-h) + var(--ghost-h) * 0.66 + 1.4vw) var(--edge) 0 auto;
+    width: min(46vw, 720px);
     height: auto;
     margin: 0;
-    -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 38%, #000 90%, transparent 100%), linear-gradient(to bottom, transparent 0%, #000 12%, #000 66%, transparent 100%);
-    mask-image: linear-gradient(to right, transparent 0%, #000 38%, #000 90%, transparent 100%), linear-gradient(to bottom, transparent 0%, #000 12%, #000 66%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 38%, #000 90%, transparent 100%), linear-gradient(to bottom, transparent 0%, #000 16%, #000 70%, transparent 100%);
+    mask-image: linear-gradient(to right, transparent 0%, #000 38%, #000 90%, transparent 100%), linear-gradient(to bottom, transparent 0%, #000 16%, #000 70%, transparent 100%);
     -webkit-mask-composite: source-in;
     mask-composite: intersect;
   }
   .hero__photo img {
-    object-position: 50% 28%;
+    object-position: 50% 36%;
   }
   .hero__lines {
     position: absolute;
@@ -884,6 +892,12 @@ body[data-page='product'] .nav {
   }
   .hero__h1 {
     font-size: clamp(52px, 5.4vw, 84px);
+    text-shadow: 0 0 18px rgba(58, 6, 22, 0.5), 0 2px 34px rgba(58, 6, 22, 0.45);
+  }
+  /* alacsonyabb képernyőn a felirat és a cím ráér a nagy szóra: világosabb felirat és halvány sötét árnyék, hogy olvasható maradjon */
+  .hero .eyebrow {
+    color: var(--rose-100);
+    text-shadow: 0 0 6px rgba(58, 6, 22, 0.95), 0 0 14px rgba(58, 6, 22, 0.8), 0 0 28px rgba(58, 6, 22, 0.6);
   }
   .chip {
     position: absolute;
@@ -993,6 +1007,12 @@ body[data-page='product'] .nav {
   .hero__facts li + li {
     border-left: 1px solid rgba(243, 220, 223, 0.16);
   }
+}
+
+/* a betöltő képernyő alatt a hero belépő animációi várnak, és a betöltő kilépésével együtt indulnak */
+.has-loader:not(.loader-leaving) .hero,
+.has-loader:not(.loader-leaving) .hero * {
+  animation-play-state: paused;
 }
 
 /* belépő animáció (csak ha van JS és nincs mozgáscsökkentés) */
@@ -1903,6 +1923,8 @@ body[data-page='product'] .nav {
   z-index: 0;
   top: calc(var(--nav-h) + 2px);
   font-size: min(17vw, 290px);
+  /* itt a felirat és a cím ráér a szóra, ezért marad a halványabb átmenet (a kezdőlap SHARIKA szava világosabb) */
+  background-image: linear-gradient(180deg, rgba(226, 142, 162, 0.5) 0%, rgba(160, 58, 86, 0.34) 62%, rgba(120, 30, 56, 0.14) 100%);
 }
 .pagehead__in {
   position: relative;
@@ -2400,6 +2422,100 @@ html:not(.js) .nav__in {
   }
   .toggle button {
     padding: 0 14px;
+  }
+}
+
+/* ── Betöltő képernyő ───────────────────────────────────────────────────────────────────────── */
+.loader {
+  display: none;
+}
+.has-loader .loader {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  overflow: clip;
+  color: var(--rose-100);
+  background: radial-gradient(70% 52% at 50% 44%, rgba(176, 40, 70, 0.5) 0%, rgba(176, 40, 70, 0) 70%), linear-gradient(180deg, #5b1023 0%, #4a0c1b 46%, #2e0710 100%);
+  touch-action: none;
+  overscroll-behavior: contain;
+  transition: opacity 0.7s var(--ease), visibility 0s linear 0.7s;
+}
+.loader-leaving .loader {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+.loader__in {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  padding: 0 var(--gut);
+  text-align: center;
+  transition: transform 0.7s var(--ease);
+}
+.loader-leaving .loader__in {
+  transform: translate3d(0, -14px, 0) scale(0.97);
+}
+.loader__mark {
+  width: clamp(58px, 17vw, 88px);
+  height: auto;
+  margin-bottom: 8px;
+  animation: loader-mark 1s var(--ease) both;
+}
+.loader__word {
+  display: flex;
+  margin: 0;
+  padding-left: 0.16em; /* a betűköz utolsó betű utáni részét ellensúlyozza, így a felirat optikailag középen áll */
+  font: 600 clamp(25px, 7.2vw, 38px) / 1 var(--serif);
+  letter-spacing: 0.16em;
+}
+.loader__word span {
+  display: inline-block;
+  animation: loader-letter 0.8s var(--ease) both;
+  animation-delay: calc(0.3s + var(--i, 0) * 0.07s);
+}
+.loader__sub {
+  margin: 0;
+  padding-left: 0.5em;
+  font: 600 clamp(9px, 2.4vw, 11px) / 1 var(--sans);
+  letter-spacing: 0.5em;
+  color: var(--copper);
+  animation: fade 0.9s var(--ease) 0.85s both;
+}
+.loader__bar {
+  display: block;
+  width: clamp(120px, 34vw, 190px);
+  height: 2px;
+  margin-top: 18px;
+  border-radius: 2px;
+  overflow: hidden;
+  background: rgba(243, 220, 223, 0.14);
+}
+.loader__bar i {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-origin: 0 50%;
+  background: linear-gradient(90deg, #a8664a, var(--copper) 55%, #e3b08f);
+  animation: loader-bar 1.3s cubic-bezier(0.5, 0, 0.2, 1) both;
+}
+@keyframes loader-mark {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0) scale(0.88);
+  }
+}
+@keyframes loader-letter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 0.45em, 0);
+  }
+}
+@keyframes loader-bar {
+  from {
+    transform: scaleX(0);
   }
 }
 
