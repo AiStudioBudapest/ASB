@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>DYRA – Kollagén Bár &amp; Galéria · Budapest, Klapka utca 7.</title>
+<meta name="description" content="DYRA – Magyarország első kollagén bárja Budapesten. Kollagénes smoothie-k, shotok, kávé, matcha és apró finomságok a XIII. kerületben, a Klapka utca 7. alatt." />
+<meta name="robots" content="noindex, nofollow" />
+<meta name="theme-color" content="#f3dde1" />
+<link rel="icon" href="favicon.svg" type="image/svg+xml" />
+<link rel="preload" href="fonts/outfit-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+<style>
+@font-face{font-family:"Cormorant Garamond";font-weight:300 700;font-display:swap;src:url(fonts/cormorant-garamond-latin-ext-wght-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Cormorant Garamond";font-weight:300 700;font-display:swap;src:url(fonts/cormorant-garamond-latin-wght-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Outfit";font-weight:100 900;font-display:swap;src:url(fonts/outfit-latin-ext-wght-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Outfit";font-weight:100 900;font-display:swap;src:url(fonts/outfit-latin-wght-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+
+:root{--wine:#5a0f2c;--wine2:#7a1d3f;--blush:#f3dde1;--cream:#fbf1f2;--ink:#3d0b20}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--blush);color:var(--ink);font:400 17px/1.65 "Outfit",system-ui,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+.wrap{width:min(680px,100% - 40px);margin:0 auto}
+h1,h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;color:var(--wine);margin:0;line-height:1.1}
+
+header{text-align:center;padding:48px 0 36px}
+header img.bow{width:64px;margin:0 auto 10px}
+header h1{font-size:clamp(56px,16vw,92px);letter-spacing:.12em;padding-left:.12em}
+header .sub{margin:4px 0 0;font-size:13px;letter-spacing:.28em;text-transform:uppercase;color:var(--wine2)}
+header .tag{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-size:26px;margin:26px 0 0;color:var(--wine)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 28px;border-radius:999px;background:var(--wine);color:var(--cream);text-decoration:none;font-weight:500;font-size:16px;margin-top:22px}
+.btn:focus-visible,a:focus-visible{outline:3px solid var(--wine2);outline-offset:3px}
+
+.photo{border-radius:24px;overflow:hidden;margin:0 0 8px;background:#e9c2cc}
+.photo img{width:100%;aspect-ratio:3/2;object-fit:cover}
+
+section{padding:44px 0 8px}
+h2{font-size:clamp(34px,8vw,44px);margin-bottom:20px;text-align:center}
+.card{background:var(--cream);border-radius:24px;padding:26px 24px}
+.menu h3{font-size:13px;letter-spacing:.22em;text-transform:uppercase;font-weight:500;color:var(--wine2);margin:26px 0 8px}
+.menu h3:first-child{margin-top:0}
+.menu ul{list-style:none;margin:0;padding:0}
+.menu li{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-bottom:1px solid rgba(90,15,44,.12)}
+.menu li:last-child{border-bottom:0}
+.menu li span.d{display:block;font-size:14px;opacity:.75}
+.menu li b{font-weight:500}
+.menu .p{white-space:nowrap;font-weight:500;color:var(--wine)}
+.note{font-size:14px;opacity:.8;text-align:center;margin:16px 0 0}
+
+.about p{margin:0 0 14px;text-align:center}
+table{width:100%;border-collapse:collapse}
+th,td{padding:8px 0;border-bottom:1px solid rgba(90,15,44,.12);text-align:left;font-weight:400}
+td{text-align:right}
+tr:last-child th,tr:last-child td{border-bottom:0}
+.contact{text-align:center}
+.contact p{margin:6px 0}
+.contact a{font-weight:500}
+footer{text-align:center;font-size:14px;padding:44px 0 40px;opacity:.8}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <img class="bow" src="bow.svg" alt="" width="64" height="40" />
+    <h1>DYRA</h1>
+    <p class="sub">Kollagén Bár &amp; Galéria</p>
+    <p class="tag">Szépség, kortyonként.</p>
+    <a class="btn" href="tel:+36309013202">Hívj minket: +36 30 901 3202</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <figure class="photo"><img src="img/smoothie-bogyos-sm.webp" alt="Bogyós kollagénes smoothie a DYRA márványasztalán" width="600" height="800" style="object-position:center 62%" /></figure>
+
+  <section class="about" aria-labelledby="a">
+    <h2 id="a">Rólunk</h2>
+    <p>A DYRA Magyarország első kollagén bárja. Minden ételünk és italunk kollagént tartalmaz – smoothie, kávé, matcha vagy egy falat humusz formájában.</p>
+    <p>A helyben készült termékek az ajánlott napi kollagénbevitel felét adják, mellékíz nélkül, egy nőies, galériaszerű térben.</p>
+  </section>
+
+  <section class="menu" aria-labelledby="m">
+    <h2 id="m">Étlap</h2>
+    <div class="card">
+      <h3>Smoothie</h3>
+      <ul>
+        <li><div><b>Golden Glow</b><span class="d">trópusi gyümölcsök, mangó</span></div><span class="p">2 390&nbsp;Ft</span></li>
+        <li><div><b>Rose Elixir</b><span class="d">málna, eper, mangó</span></div><span class="p">2 390&nbsp;Ft</span></li>
+        <li><div><b>Berry Silk</b><span class="d">erdei gyümölcsök, alma</span></div><span class="p">2 390&nbsp;Ft</span></li>
+      </ul>
+      <h3>Shot</h3>
+      <ul>
+        <li><div><b>Morning Reset</b><span class="d">gyömbér, citrom, alma</span></div><span class="p">1 490&nbsp;Ft</span></li>
+        <li><div><b>Perfect Skin</b><span class="d">feketeszeder, alma, lime</span></div><span class="p">1 490&nbsp;Ft</span></li>
+        <li><div><b>Timeless Beauty</b><span class="d">cékla, alma, lime</span></div><span class="p">1 490&nbsp;Ft</span></li>
+      </ul>
+      <h3>Kávé &amp; matcha</h3>
+      <ul>
+        <li><div><b>Silk Latte</b><span class="d">arabica gombakávé</span></div><span class="p">1 790&nbsp;Ft</span></li>
+        <li><div><b>Caramel Dream</b></div><span class="p">1 990&nbsp;Ft</span></li>
+        <li><div><b>Matcha Latte</b><span class="d">100% matcha íz, 0% mellékíz</span></div><span class="p">1 790&nbsp;Ft</span></li>
+        <li><div><b>Strawberry Matcha</b></div><span class="p">1 990&nbsp;Ft</span></li>
+      </ul>
+      <h3>Snack</h3>
+      <ul>
+        <li><div><b>Crispy</b><span class="d">3 féle közül választhatsz</span></div><span class="p">990&nbsp;Ft</span></li>
+        <li><div><b>Dip</b><span class="d">3 féle közül választhatsz</span></div><span class="p">1 890&nbsp;Ft</span></li>
+        <li><div><b>Desszert</b><span class="d">napi ajánlat a pultnál</span></div><span class="p">napi ár</span></li>
+      </ul>
+    </div>
+    <p class="note">Extra kollagén bármelyik italhoz: +400&nbsp;Ft. Allergénekről a pultnál érdeklődj.</p>
+  </section>
+
+  <section aria-labelledby="h">
+    <h2 id="h">Nyitvatartás</h2>
+    <div class="card">
+      <table>
+        <tr><th scope="row">Hétfő</th><td>zárva</td></tr>
+        <tr><th scope="row">Kedd – Csütörtök</th><td>10:00 – 18:00</td></tr>
+        <tr><th scope="row">Péntek</th><td>10:00 – 17:00</td></tr>
+        <tr><th scope="row">Szombat</th><td>10:00 – 15:00</td></tr>
+        <tr><th scope="row">Vasárnap</th><td>zárva</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section class="contact" aria-labelledby="k">
+    <h2 id="k">Kapcsolat</h2>
+    <div class="card">
+      <p>Klapka utca 7., 1134 Budapest</p>
+      <p><a href="tel:+36309013202">+36 30 901 3202</a></p>
+      <p><a href="mailto:debora.art.beauty@gmail.com">debora.art.beauty@gmail.com</a></p>
+      <p><a href="https://www.instagram.com/dyra_kollagen_bar/" target="_blank" rel="noopener">Instagram: @dyra_kollagen_bar</a></p>
+      <a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=DYRA+Kollag%C3%A9n+B%C3%A1r%2C+Klapka+utca+7%2C+1134+Budapest" target="_blank" rel="noopener">Útvonaltervezés</a>
+    </div>
+  </section>
+
+  <figure class="photo" style="margin-top:40px"><img src="img/belso-ter-sm.webp" alt="A DYRA belső tere: lila bársonyszékek és márványasztal" width="600" height="800" style="aspect-ratio:4/3;object-position:center 60%" loading="lazy" /></figure>
+</main>
+
+<footer><div class="wrap">© 2026 DYRA – Kollagén Bár &amp; Galéria</div></footer>
+</body>
+</html>
