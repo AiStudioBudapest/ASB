@@ -19,6 +19,11 @@
   ],
   "rewrites": [
     {
+      "source": "/",
+      "has": [{ "type": "host", "value": "(www\\.)?aistudiobudapest\\.link" }],
+      "destination": "/links/index.html"
+    },
+    {
       "source": "/links",
       "destination": "/links/index.html"
     },
