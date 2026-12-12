@@ -1,6 +1,9 @@
-// A weboldal JS-ből megjelenő szövegei (kosár, bolt, termékoldal). A statikus szövegek az .html fájlokban vannak.
-// Egyelőre csak magyar. Angol később: új `en` objektum ugyanebben a szerkezetben, és a LANG átállítása (lásd README).
-export const LANG = 'hu' as const
+// A weboldal JS-ből megjelenő szövegei (kosár, bolt, termékoldal). A HTML-ben lévő szövegek fordítása: i18n/static-dict.ts.
+// Nyelvek: magyar (alapértelmezett), angol, német; a kiválasztott nyelv a lang.ts-ben él.
+import { LANG } from './lang'
+
+export { LANG }
+export type { Lang } from './lang'
 
 const hu = {
   all: 'Mind',
@@ -11,6 +14,13 @@ const hu = {
   options: 'Részletek',
   soldOut: 'Elfogyott',
   filterLabel: 'Kategória szűrő',
+  from: '-tól',
+  favFilter: '♥ Kedvencek',
+  favAria: (name: string): string => `Kedvencekhez: ${name}`,
+  favEmpty: 'Még nincs kedvenc darabod: koppints a szívre egy terméken.',
+  menuOpen: 'Menü megnyitása',
+  menuClose: 'Menü bezárása',
+  images: 'Képek',
   cart: {
     openN: (n: number): string => (n > 0 ? `Kosár megnyitása, ${n} tétel` : 'Kosár megnyitása'),
     title: 'Kosár',
@@ -55,5 +65,125 @@ const hu = {
   },
 }
 
-export const dict = { hu }
+const en: typeof hu = {
+  all: 'All',
+  demoTag: 'demo',
+  demoPrice: 'sample price',
+  add: 'Add to cart',
+  addAgain: 'Add another to cart',
+  options: 'Details',
+  soldOut: 'Sold out',
+  filterLabel: 'Category filter',
+  from: 'from',
+  favFilter: '♥ Favorites',
+  favAria: (name: string): string => `Add to favorites: ${name}`,
+  favEmpty: 'No favorites yet: tap the heart on a product.',
+  menuOpen: 'Open menu',
+  menuClose: 'Close menu',
+  images: 'Images',
+  cart: {
+    openN: (n: number): string => (n > 0 ? `Open cart, ${n} ${n === 1 ? 'item' : 'items'}` : 'Open cart'),
+    title: 'Cart',
+    empty: 'Your cart is empty.',
+    emptyHint: 'Have a look around the shop and pick something beautiful.',
+    toShop: 'Go to the shop',
+    subtotal: 'Subtotal',
+    note: 'Shipping costs and payment methods will be shown at checkout. This is not active yet in the demo shop.',
+    checkout: 'Checkout coming soon (demo)',
+    keepShopping: 'Continue shopping',
+    remove: (name: string): string => `Remove from cart: ${name}`,
+    dec: (name: string): string => `Fewer: ${name}`,
+    inc: (name: string): string => `More: ${name}`,
+    qty: 'Quantity',
+    size: 'Size',
+  },
+  shop: {
+    count: (n: number): string => `${n} ${n === 1 ? 'product' : 'products'}`,
+    empty: 'There are no products in this category yet.',
+    sort: { default: 'Recommended', asc: 'Price: low to high', desc: 'Price: high to low' },
+  },
+  pdp: {
+    home: 'Home',
+    shop: 'Shop',
+    size: 'Size',
+    qty: 'Quantity',
+    qtyDec: 'Fewer',
+    qtyInc: 'More',
+    add: 'Add to cart',
+    demoNote: 'Sample product: the image, name and price serve to demonstrate the webshop.',
+    details: 'Details',
+    detailsText: 'This is a sample product. The real description, material and sizes will be added here later.',
+    care: 'Material and care',
+    careText: 'Handmade copper jewelry. Copper develops a noble patina over time; if you love the bright shine, a little polishing brings it back.',
+    shipping: 'Shipping and payment',
+    shippingText: 'Coming soon. The webshop is a demo version for now: ordering and payment are not switched on yet.',
+    gallery: (i: number, n: number): string => `Image ${i} / ${n}`,
+    notFound: 'Product not found.',
+    notFoundText: 'It may no longer be available, or the link is wrong.',
+    backToShop: 'Back to the shop',
+    unavailable: 'Currently unavailable',
+  },
+}
+
+const de: typeof hu = {
+  all: 'Alle',
+  demoTag: 'Demo',
+  demoPrice: 'Beispielpreis',
+  add: 'In den Warenkorb',
+  addAgain: 'Noch eins in den Warenkorb',
+  options: 'Details',
+  soldOut: 'Ausverkauft',
+  filterLabel: 'Kategoriefilter',
+  from: 'ab',
+  favFilter: '♥ Favoriten',
+  favAria: (name: string): string => `Zu den Favoriten: ${name}`,
+  favEmpty: 'Noch keine Favoriten: Tippe bei einem Produkt auf das Herz.',
+  menuOpen: 'Menü öffnen',
+  menuClose: 'Menü schließen',
+  images: 'Bilder',
+  cart: {
+    openN: (n: number): string => (n > 0 ? `Warenkorb öffnen, ${n} ${'Artikel'}` : 'Warenkorb öffnen'),
+    title: 'Warenkorb',
+    empty: 'Dein Warenkorb ist leer.',
+    emptyHint: 'Schau dich im Shop um und such dir etwas Schönes aus.',
+    toShop: 'Weiter zum Shop',
+    subtotal: 'Zwischensumme',
+    note: 'Versandkosten und Zahlungsarten zeigt später die Kasse. Im Demo-Shop ist das noch nicht aktiv.',
+    checkout: 'Bezahlung demnächst (Demo)',
+    keepShopping: 'Weiter einkaufen',
+    remove: (name: string): string => `Aus dem Warenkorb entfernen: ${name}`,
+    dec: (name: string): string => `Weniger: ${name}`,
+    inc: (name: string): string => `Mehr: ${name}`,
+    qty: 'Menge',
+    size: 'Größe',
+  },
+  shop: {
+    count: (n: number): string => `${n} ${n === 1 ? 'Produkt' : 'Produkte'}`,
+    empty: 'In dieser Kategorie gibt es noch keine Produkte.',
+    sort: { default: 'Empfohlen', asc: 'Preis: aufsteigend', desc: 'Preis: absteigend' },
+  },
+  pdp: {
+    home: 'Startseite',
+    shop: 'Shop',
+    size: 'Größe',
+    qty: 'Menge',
+    qtyDec: 'Weniger',
+    qtyInc: 'Mehr',
+    add: 'In den Warenkorb',
+    demoNote: 'Beispielprodukt: Bild, Name und Preis dienen der Vorführung des Webshops.',
+    details: 'Details',
+    detailsText: 'Dies ist ein Beispielprodukt. Die echte Beschreibung, das Material und die Größen folgen später.',
+    care: 'Material und Pflege',
+    careText: 'Handgefertigter Kupferschmuck. Kupfer bekommt mit der Zeit eine edle Patina; wenn du den hellen Glanz magst, bringt ihn etwas Polieren zurück.',
+    shipping: 'Versand und Zahlung',
+    shippingText: 'Demnächst. Der Webshop ist vorerst eine Demoversion: Bestellung und Bezahlung sind noch nicht aktiviert.',
+    gallery: (i: number, n: number): string => `Bild ${i} / ${n}`,
+    notFound: 'Produkt nicht gefunden.',
+    notFoundText: 'Vielleicht ist es nicht mehr erhältlich, oder der Link ist fehlerhaft.',
+    backToShop: 'Zurück zum Shop',
+    unavailable: 'Derzeit nicht bestellbar',
+  },
+}
+
+export const dict = { hu, en, de }
 export const t = dict[LANG]

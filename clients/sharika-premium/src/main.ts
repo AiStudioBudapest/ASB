@@ -1,4 +1,6 @@
 import './styles.css'
+import { translateStatic } from './i18n/apply'
+import { initLangSwitch } from './ui/langswitch'
 import { initCartUI } from './ui/cart-ui'
 import { initLoader } from './ui/loader'
 import { initNav } from './ui/nav'
@@ -13,6 +15,9 @@ import { initShop } from './pages/shop'
 // Mindhárom oldal (nyitólap, bolt, termékoldal) ugyanezt a belépőt használja; az oldal típusa a <body data-page="…"> értékből jön.
 const page = document.body.dataset.page
 
+// Először a HTML-ben lévő szövegek fordítása (angol / német), mielőtt bármi más a DOM-hoz nyúl.
+translateStatic()
+initLangSwitch()
 initScroll()
 initNav()
 initCartUI()

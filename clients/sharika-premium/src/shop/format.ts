@@ -1,4 +1,4 @@
-import { LANG } from '../texts'
+import { LANG } from '../lang'
 import type { Localized } from './types'
 
 export const NBSP = ' '

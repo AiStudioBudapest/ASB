@@ -1,4 +1,5 @@
 import { $, $$ } from './dom'
+import { t } from '../texts'
 import { lockScroll, scrollToEl, scrollToTop } from './scroll'
 
 const root = document.documentElement
@@ -15,7 +16,7 @@ export function initNav(): void {
     menuOpen = open
     root.classList.toggle('menu-open', open)
     burger.setAttribute('aria-expanded', String(open))
-    burger.setAttribute('aria-label', open ? 'Menü bezárása' : 'Menü megnyitása')
+    burger.setAttribute('aria-label', open ? t.menuClose : t.menuOpen)
     mnav.setAttribute('aria-hidden', String(!open))
     mnav.toggleAttribute('inert', !open)
     lockScroll(open)

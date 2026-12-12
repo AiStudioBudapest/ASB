@@ -1,7 +1,7 @@
 import { catalog } from '../shop/catalog'
 import { esc, formatPrice, pick } from '../shop/format'
 import type { ShopCategory, ShopProduct } from '../shop/types'
-import { t } from '../texts'
+import { LANG, t } from '../texts'
 import { icon } from './dom'
 import { isFav } from './fav'
 
@@ -31,17 +31,20 @@ export function productCard(p: ShopProduct): string {
   const action = single
     ? `<button class="btn btn--wine btn--sm" type="button" data-add="${esc(p.variants[0].id)}" aria-label="${esc(`${t.add}: ${name}`)}">${t.add}<span class="btn__ic">${icon('plus')}</span></button>`
     : `<a class="btn btn--line btn--sm" href="${productUrl(p)}" aria-label="${esc(`${t.options}: ${name}`)}">${t.options}<span class="btn__ic">${icon('arrow')}</span></a>`
-  const from = new Set(p.variants.map((v) => v.price)).size > 1 ? '<span class="pcard__from">-tól</span>' : ''
+  const multi = new Set(p.variants.map((v) => v.price)).size > 1
+  const price = `<span>${formatPrice(minPrice(p))}</span>`
+  // Magyarul az ár után áll a „-tól”, angolul/németül előtte a „from” / „ab”.
+  const priceHTML = !multi ? price : LANG === 'hu' ? `${price}<span class="pcard__from">${t.from}</span>` : `<span class="pcard__from pcard__from--pre">${t.from}</span> ${price}`
   return `<article class="pcard rv">
   <a class="pcard__img" href="${productUrl(p)}" tabindex="-1" aria-hidden="true"${p.focus ? ` style="--focus-pos:${esc(p.focus)}"` : ''}>
     <img src="${esc(img.src)}"${img.srcset ? ` srcset="${esc(img.srcset)}" sizes="(min-width:1100px) 22vw, (min-width:760px) 30vw, 46vw"` : ''} width="${img.width}" height="${img.height}" alt="" loading="lazy" decoding="async" />
     ${p.demo ? `<span class="pcard__tag">${t.demoTag}</span>` : ''}
   </a>
-  <button class="fav" type="button" data-fav="${esc(p.id)}" aria-pressed="${isFav(p.id)}" aria-label="${esc(`Kedvencekhez: ${name}`)}">${icon('heart')}</button>
+  <button class="fav" type="button" data-fav="${esc(p.id)}" aria-pressed="${isFav(p.id)}" aria-label="${esc(t.favAria(name))}">${icon('heart')}</button>
   <div class="pcard__body">
     <p class="pcard__cat">${esc(catName.get(p.category) ?? '')}</p>
     <h3 class="pcard__name"><a href="${productUrl(p)}">${esc(name)}</a></h3>
-    <p class="pcard__price"><span>${formatPrice(minPrice(p))}</span>${from}</p>
+    <p class="pcard__price">${priceHTML}</p>
     <div class="pcard__act">${action}</div>
   </div>
 </article>`
@@ -51,5 +54,5 @@ export function productCard(p: ShopProduct): string {
 export function filterButtons(categories: ShopCategory[], active: string): string {
   const mk = (id: string, label: string): string =>
     `<button type="button" data-cat="${esc(id)}" aria-pressed="${id === active}">${esc(label)}</button>`
-  return mk('all', t.all) + mk('fav', '♥ Kedvencek') + categories.map((c) => mk(c.id, pick(c.title))).join('')
+  return mk('all', t.all) + mk('fav', t.favFilter) + categories.map((c) => mk(c.id, pick(c.title))).join('')
 }

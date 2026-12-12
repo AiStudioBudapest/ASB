@@ -108,3 +108,10 @@ compris en rechargeant la page ; sinon corriger `vercel.json` (la réécriture n
 - À confirmer avec la cliente : reformulations « Rólunk » / « A réz művészete », publication des avis, droit d'usage des photos
   (toutes publiées par elle sur Google Maps, dépôt public = provisoire), e-mail public, horaires, vrais produits et prix.
 - Pas de page « Impresszum » ni de téléphone : données inconnues, ne rien inventer.
+
+## Nyelvek: magyar, angol, német
+
+- A fejlécben (asztali gép) és a mobil menüben HU / EN / DE váltó. Új látogató mindig magyarul indul; a választás a `localStorage`-ban él (`sharika_lang`), váltáskor az oldal újratöltődik (a betöltő képernyő ilyenkor nem jelenik meg újra).
+- HTML-ben lévő szövegek: `src/i18n/static-dict.ts` (kulcs = a magyar szöveg, érték = [angol, német]; az ikonok helyén „§”). Új vagy módosított magyar szöveg az `.html`-ben = új/módosított sor ott is; ami hiányzik, magyarul marad.
+- JS-ből jövő szövegek (kosár, bolt, termékoldal): `src/texts.ts` (`hu`, `en`, `de`). Termékek, kategóriák, képleírások: `src/data/products.json` (`hu` / `en` / `de` mezők).
+- A termék- és az üzletadatok (cím, nyitvatartás, vélemények) nem változtak; a Dimitrios K. angol véleménye eredetiben marad, magyarul fordítással.
