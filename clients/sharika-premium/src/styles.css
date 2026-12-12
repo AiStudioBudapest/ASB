@@ -2595,3 +2595,50 @@ html:not(.js) .nav__in {
 .fav.pop { animation: fav-pop 0.4s var(--ease); }
 @keyframes fav-pop { 40% { transform: scale(1.22); } }
 .pill--dark { background: rgba(243, 220, 223, 0.1); color: var(--rose-100); border-color: rgba(243, 220, 223, 0.25); }
+
+/* ── NYELVVÁLTÓ (HU / EN / DE) ──────────────────────────────────────────────────────────────── */
+html.i18n-pending body {
+  visibility: hidden;
+}
+.langsw {
+  display: none;
+  align-items: center;
+  gap: 2px;
+}
+.langsw button {
+  min-width: 36px;
+  min-height: 36px;
+  padding: 0 6px;
+  border-radius: 999px;
+  font: 700 12px/1 var(--sans);
+  letter-spacing: 0.08em;
+  color: var(--rose-300);
+  transition: color 0.2s, background-color 0.2s;
+}
+.langsw button[aria-pressed='true'] {
+  color: var(--wine-btn);
+  background: var(--rose-200);
+}
+.langsw--m {
+  display: flex;
+  gap: 8px;
+}
+.langsw--m button {
+  min-width: 52px;
+  min-height: 44px;
+  border: 1px solid rgba(243, 220, 223, 0.3);
+  font-size: 14px;
+}
+@media (min-width: 1000px) {
+  .nav__right > .langsw {
+    display: flex;
+  }
+}
+@media (hover: hover) {
+  .langsw button:not([aria-pressed='true']):hover {
+    color: var(--rose-50);
+  }
+}
+.pcard__from--pre {
+  margin-right: 0.15em;
+}

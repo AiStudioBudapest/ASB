@@ -33,7 +33,7 @@ function pdpHTML(p: ShopProduct, catLabel: string): string {
   const gallery = p.images
   const thumbs =
     gallery.length > 1
-      ? `<div class="pdp__thumbs" role="group" aria-label="Képek">${gallery
+      ? `<div class="pdp__thumbs" role="group" aria-label="${t.images}">${gallery
           .map(
             (g, i) =>
               `<button type="button" data-i="${i}" aria-pressed="${i === 0}" aria-label="${esc(t.pdp.gallery(i + 1, gallery.length))}"><img src="${esc(g.src.replace('-1024', '-640'))}" width="${g.width}" height="${g.height}" alt="" loading="lazy" decoding="async" /></button>`,

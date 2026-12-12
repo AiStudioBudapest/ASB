@@ -69,9 +69,21 @@
       ;(function () {
         var root = document.documentElement
         root.classList.add('js')
+        // Nyelv (hu / en / de): angolnál és németnél a fő szkript fordítja le a szövegeket; addig rejtve marad az oldal (legfeljebb 3 mp).
+        var skipLoader = false
+        try {
+          var lg = localStorage.getItem('sharika_lang')
+          if (lg === 'en' || lg === 'de') {
+            root.lang = lg
+            root.classList.add('i18n-pending')
+            setTimeout(function () { root.classList.remove('i18n-pending') }, 3000)
+          }
+          skipLoader = !!sessionStorage.getItem('sharika_noloader') // nyelvváltás utáni újratöltésnél nincs betöltő
+          sessionStorage.removeItem('sharika_noloader')
+        } catch (e) {}
         try {
           var ref = document.referrer
-          if (!(ref && new URL(ref).origin === location.origin)) {
+          if (!skipLoader && !(ref && new URL(ref).origin === location.origin)) {
             root.classList.add('has-loader')
             // Biztonsági kapu: ha a fő szkript valamiért nem fut le, 8 másodperc után a betöltő akkor is eltűnik.
             setTimeout(function () { root.classList.remove('has-loader') }, 8000)

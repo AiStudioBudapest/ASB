@@ -1,131 +1,608 @@
 {
   "categories": [
-    {"id": "gyuru", "title": {"hu": "Gyűrűk"}},
-    {"id": "nyaklanc", "title": {"hu": "Nyakláncok"}},
-    {"id": "fulbevalo", "title": {"hu": "Fülbevalók"}},
-    {"id": "karkoto", "title": {"hu": "Karkötők"}}
+    {
+      "id": "gyuru",
+      "title": {
+        "hu": "Gyűrűk",
+        "en": "Rings",
+        "de": "Ringe"
+      }
+    },
+    {
+      "id": "nyaklanc",
+      "title": {
+        "hu": "Nyakláncok",
+        "en": "Necklaces",
+        "de": "Halsketten"
+      }
+    },
+    {
+      "id": "fulbevalo",
+      "title": {
+        "hu": "Fülbevalók",
+        "en": "Earrings",
+        "de": "Ohrringe"
+      }
+    },
+    {
+      "id": "karkoto",
+      "title": {
+        "hu": "Karkötők",
+        "en": "Bracelets",
+        "de": "Armbänder"
+      }
+    }
   ],
   "products": [
     {
-      "id": "demo-gyuru-01", "handle": "gyuru-minta-01", "category": "gyuru", "demo": true, "focus": "50% 38%",
-      "title": {"hu": "Gyűrű · minta\u00a001"},
-      "description": {"hu": "Mintatermék a webshop bemutatásához. A valódi leírást, anyagot és méretet a SHARIKA tölti fel, amikor a bolt élesedik."},
+      "id": "demo-gyuru-01",
+      "handle": "gyuru-minta-01",
+      "category": "gyuru",
+      "demo": true,
+      "focus": "50% 38%",
+      "title": {
+        "hu": "Gyűrű · minta 01",
+        "en": "Ring · sample 01",
+        "de": "Ring · Muster 01"
+      },
+      "description": {
+        "hu": "Mintatermék a webshop bemutatásához. A valódi leírást, anyagot és méretet a SHARIKA tölti fel, amikor a bolt élesedik.",
+        "en": "Sample product to demonstrate the webshop. SHARIKA will upload the real description, material and size when the shop goes live.",
+        "de": "Beispielprodukt zur Vorführung des Webshops. Die echte Beschreibung, das Material und die Größe lädt SHARIKA hoch, sobald der Shop live geht."
+      },
       "images": [
-        {"slug": "ring-macro", "width": 1500, "height": 2000, "sizes": [640, 1024, 1500], "alt": {"hu": "Gyűrű nagy, nyers lila kővel és réz textúrával, faág előtt (közeli kép)"}},
-        {"slug": "pendant-driftwood", "width": 1500, "height": 2000, "sizes": [640, 1024, 1500], "alt": {"hu": "Réz medál és lila kővel készült gyűrű természetes faanyag között"}}
+        {
+          "slug": "ring-macro",
+          "width": 1500,
+          "height": 2000,
+          "sizes": [
+            640,
+            1024,
+            1500
+          ],
+          "alt": {
+            "hu": "Gyűrű nagy, nyers lila kővel és réz textúrával, faág előtt (közeli kép)",
+            "en": "Ring with a large raw purple stone and copper texture in front of a branch (close-up)",
+            "de": "Ring mit großem, rohem lila Stein und Kupferstruktur vor einem Ast (Nahaufnahme)"
+          }
+        },
+        {
+          "slug": "pendant-driftwood",
+          "width": 1500,
+          "height": 2000,
+          "sizes": [
+            640,
+            1024,
+            1500
+          ],
+          "alt": {
+            "hu": "Réz medál és lila kővel készült gyűrű természetes faanyag között",
+            "en": "A copper pendant and a ring with a purple stone among natural wood",
+            "de": "Ein Kupferanhänger und ein Ring mit lila Stein zwischen Naturholz"
+          }
+        }
       ],
       "variants": [
-        {"id": "demo-gyuru-01-52", "title": {"hu": "52"}, "price": 18900, "available": true},
-        {"id": "demo-gyuru-01-54", "title": {"hu": "54"}, "price": 18900, "available": true},
-        {"id": "demo-gyuru-01-56", "title": {"hu": "56"}, "price": 18900, "available": true},
-        {"id": "demo-gyuru-01-58", "title": {"hu": "58"}, "price": 18900, "available": true}
+        {
+          "id": "demo-gyuru-01-52",
+          "title": {
+            "hu": "52"
+          },
+          "price": 18900,
+          "available": true
+        },
+        {
+          "id": "demo-gyuru-01-54",
+          "title": {
+            "hu": "54"
+          },
+          "price": 18900,
+          "available": true
+        },
+        {
+          "id": "demo-gyuru-01-56",
+          "title": {
+            "hu": "56"
+          },
+          "price": 18900,
+          "available": true
+        },
+        {
+          "id": "demo-gyuru-01-58",
+          "title": {
+            "hu": "58"
+          },
+          "price": 18900,
+          "available": true
+        }
       ]
     },
     {
-      "id": "demo-nyaklanc-01", "handle": "nyaklanc-minta-01", "category": "nyaklanc", "demo": true, "focus": "50% 42%",
-      "title": {"hu": "Nyaklánc · minta\u00a001"},
-      "description": {"hu": "Mintatermék a webshop bemutatásához. A valódi leírást, anyagot és méretet a SHARIKA tölti fel, amikor a bolt élesedik."},
+      "id": "demo-nyaklanc-01",
+      "handle": "nyaklanc-minta-01",
+      "category": "nyaklanc",
+      "demo": true,
+      "focus": "50% 42%",
+      "title": {
+        "hu": "Nyaklánc · minta 01",
+        "en": "Necklace · sample 01",
+        "de": "Halskette · Muster 01"
+      },
+      "description": {
+        "hu": "Mintatermék a webshop bemutatásához. A valódi leírást, anyagot és méretet a SHARIKA tölti fel, amikor a bolt élesedik.",
+        "en": "Sample product to demonstrate the webshop. SHARIKA will upload the real description, material and size when the shop goes live.",
+        "de": "Beispielprodukt zur Vorführung des Webshops. Die echte Beschreibung, das Material und die Größe lädt SHARIKA hoch, sobald der Shop live geht."
+      },
       "images": [
-        {"slug": "pendant-bust", "width": 1500, "height": 2000, "sizes": [640, 1024, 1500], "alt": {"hu": "Nyaklánc medállal egy fehér mellszobron, fa fülkében"}},
-        {"slug": "necklace-niche", "width": 1500, "height": 2000, "sizes": [640, 1024, 1500], "alt": {"hu": "Nyaklánc medállal egy fából faragott fülkében, fehér ékszertartón"}}
+        {
+          "slug": "pendant-bust",
+          "width": 1500,
+          "height": 2000,
+          "sizes": [
+            640,
+            1024,
+            1500
+          ],
+          "alt": {
+            "hu": "Nyaklánc medállal egy fehér mellszobron, fa fülkében",
+            "en": "Necklace with a pendant on a white bust, in a wooden niche",
+            "de": "Halskette mit Anhänger auf einer weißen Büste in einer Holznische"
+          }
+        },
+        {
+          "slug": "necklace-niche",
+          "width": 1500,
+          "height": 2000,
+          "sizes": [
+            640,
+            1024,
+            1500
+          ],
+          "alt": {
+            "hu": "Nyaklánc medállal egy fából faragott fülkében, fehér ékszertartón",
+            "en": "Necklace with a pendant on a white jewelry stand in a niche carved from wood",
+            "de": "Halskette mit Anhänger auf einem weißen Schmuckständer in einer aus Holz geschnitzten Nische"
+          }
+        }
       ],
       "variants": [
-        {"id": "demo-nyaklanc-01-default", "title": {"hu": "Alap"}, "price": 21900, "available": true}
+        {
+          "id": "demo-nyaklanc-01-default",
+          "title": {
+            "hu": "Alap",
+            "en": "Standard",
+            "de": "Standard"
+          },
+          "price": 21900,
+          "available": true
+        }
       ]
     },
     {
-      "id": "demo-fulbevalo-01", "handle": "fulbevalo-minta-01", "category": "fulbevalo", "demo": true, "focus": "50% 50%",
-      "title": {"hu": "Fülbevaló · minta\u00a001"},
-      "description": {"hu": "Mintatermék a webshop bemutatásához. A valódi leírást, anyagot és méretet a SHARIKA tölti fel, amikor a bolt élesedik."},
+      "id": "demo-fulbevalo-01",
+      "handle": "fulbevalo-minta-01",
+      "category": "fulbevalo",
+      "demo": true,
+      "focus": "50% 50%",
+      "title": {
+        "hu": "Fülbevaló · minta 01",
+        "en": "Earrings · sample 01",
+        "de": "Ohrringe · Muster 01"
+      },
+      "description": {
+        "hu": "Mintatermék a webshop bemutatásához. A valódi leírást, anyagot és méretet a SHARIKA tölti fel, amikor a bolt élesedik.",
+        "en": "Sample product to demonstrate the webshop. SHARIKA will upload the real description, material and size when the shop goes live.",
+        "de": "Beispielprodukt zur Vorführung des Webshops. Die echte Beschreibung, das Material und die Größe lädt SHARIKA hoch, sobald der Shop live geht."
+      },
       "images": [
-        {"slug": "pearl-earrings", "width": 1080, "height": 1024, "sizes": [640, 1024, 1080], "alt": {"hu": "Réz fülbevaló barokk gyöngyökkel, pampafű előtt"}}
+        {
+          "slug": "pearl-earrings",
+          "width": 1080,
+          "height": 1024,
+          "sizes": [
+            640,
+            1024,
+            1080
+          ],
+          "alt": {
+            "hu": "Réz fülbevaló barokk gyöngyökkel, pampafű előtt",
+            "en": "Copper earrings with baroque pearls in front of pampas grass",
+            "de": "Kupferohrringe mit Barockperlen vor Pampasgras"
+          }
+        }
       ],
       "variants": [
-        {"id": "demo-fulbevalo-01-default", "title": {"hu": "Alap"}, "price": 12900, "available": true}
+        {
+          "id": "demo-fulbevalo-01-default",
+          "title": {
+            "hu": "Alap",
+            "en": "Standard",
+            "de": "Standard"
+          },
+          "price": 12900,
+          "available": true
+        }
       ]
     },
     {
-      "id": "demo-karkoto-01", "handle": "karkoto-minta-01", "category": "karkoto", "demo": true, "focus": "50% 50%",
-      "title": {"hu": "Karkötő · minta\u00a001"},
-      "description": {"hu": "Mintatermék a webshop bemutatásához. A valódi leírást, anyagot és méretet a SHARIKA tölti fel, amikor a bolt élesedik."},
+      "id": "demo-karkoto-01",
+      "handle": "karkoto-minta-01",
+      "category": "karkoto",
+      "demo": true,
+      "focus": "50% 50%",
+      "title": {
+        "hu": "Karkötő · minta 01",
+        "en": "Bracelet · sample 01",
+        "de": "Armband · Muster 01"
+      },
+      "description": {
+        "hu": "Mintatermék a webshop bemutatásához. A valódi leírást, anyagot és méretet a SHARIKA tölti fel, amikor a bolt élesedik.",
+        "en": "Sample product to demonstrate the webshop. SHARIKA will upload the real description, material and size when the shop goes live.",
+        "de": "Beispielprodukt zur Vorführung des Webshops. Die echte Beschreibung, das Material und die Größe lädt SHARIKA hoch, sobald der Shop live geht."
+      },
       "images": [
-        {"slug": "bracelet", "width": 2000, "height": 1452, "sizes": [640, 1024, 1536], "alt": {"hu": "Fonott rézkarkötő színes kövekkel, természetes fa háttér előtt"}},
-        {"slug": "hand-bracelet", "width": 1500, "height": 2000, "sizes": [640, 1024, 1500], "alt": {"hu": "Kézen viselt karkötők és gyűrűk szárított virágok előtt"}}
+        {
+          "slug": "bracelet",
+          "width": 2000,
+          "height": 1452,
+          "sizes": [
+            640,
+            1024,
+            1536
+          ],
+          "alt": {
+            "hu": "Fonott rézkarkötő színes kövekkel, természetes fa háttér előtt",
+            "en": "Braided copper bracelet with colorful stones in front of a natural wood background",
+            "de": "Geflochtenes Kupferarmband mit bunten Steinen vor einem Naturholz-Hintergrund"
+          }
+        },
+        {
+          "slug": "hand-bracelet",
+          "width": 1500,
+          "height": 2000,
+          "sizes": [
+            640,
+            1024,
+            1500
+          ],
+          "alt": {
+            "hu": "Kézen viselt karkötők és gyűrűk szárított virágok előtt",
+            "en": "Bracelets and rings worn on a hand in front of dried flowers",
+            "de": "Armbänder und Ringe an einer Hand vor Trockenblumen"
+          }
+        }
       ],
       "variants": [
-        {"id": "demo-karkoto-01-default", "title": {"hu": "Alap"}, "price": 13900, "available": true}
+        {
+          "id": "demo-karkoto-01-default",
+          "title": {
+            "hu": "Alap",
+            "en": "Standard",
+            "de": "Standard"
+          },
+          "price": 13900,
+          "available": true
+        }
       ]
     },
     {
-      "id": "demo-gyuru-02", "handle": "gyuru-minta-02", "category": "gyuru", "demo": true, "focus": "50% 40%",
-      "title": {"hu": "Gyűrű · minta\u00a002"},
-      "description": {"hu": "Mintatermék a webshop bemutatásához. A valódi leírást, anyagot és méretet a SHARIKA tölti fel, amikor a bolt élesedik."},
+      "id": "demo-gyuru-02",
+      "handle": "gyuru-minta-02",
+      "category": "gyuru",
+      "demo": true,
+      "focus": "50% 40%",
+      "title": {
+        "hu": "Gyűrű · minta 02",
+        "en": "Ring · sample 02",
+        "de": "Ring · Muster 02"
+      },
+      "description": {
+        "hu": "Mintatermék a webshop bemutatásához. A valódi leírást, anyagot és méretet a SHARIKA tölti fel, amikor a bolt élesedik.",
+        "en": "Sample product to demonstrate the webshop. SHARIKA will upload the real description, material and size when the shop goes live.",
+        "de": "Beispielprodukt zur Vorführung des Webshops. Die echte Beschreibung, das Material und die Größe lädt SHARIKA hoch, sobald der Shop live geht."
+      },
       "images": [
-        {"slug": "ring-pedestal", "width": 1500, "height": 2000, "sizes": [640, 1024, 1500], "alt": {"hu": "Gyűrű egy fa talapzaton, növények között"}}
+        {
+          "slug": "ring-pedestal",
+          "width": 1500,
+          "height": 2000,
+          "sizes": [
+            640,
+            1024,
+            1500
+          ],
+          "alt": {
+            "hu": "Gyűrű egy fa talapzaton, növények között",
+            "en": "Ring on a wooden stand among plants",
+            "de": "Ring auf einem Holzsockel zwischen Pflanzen"
+          }
+        }
       ],
       "variants": [
-        {"id": "demo-gyuru-02-52", "title": {"hu": "52"}, "price": 15900, "available": true},
-        {"id": "demo-gyuru-02-54", "title": {"hu": "54"}, "price": 15900, "available": true},
-        {"id": "demo-gyuru-02-56", "title": {"hu": "56"}, "price": 15900, "available": true},
-        {"id": "demo-gyuru-02-58", "title": {"hu": "58"}, "price": 15900, "available": true}
+        {
+          "id": "demo-gyuru-02-52",
+          "title": {
+            "hu": "52"
+          },
+          "price": 15900,
+          "available": true
+        },
+        {
+          "id": "demo-gyuru-02-54",
+          "title": {
+            "hu": "54"
+          },
+          "price": 15900,
+          "available": true
+        },
+        {
+          "id": "demo-gyuru-02-56",
+          "title": {
+            "hu": "56"
+          },
+          "price": 15900,
+          "available": true
+        },
+        {
+          "id": "demo-gyuru-02-58",
+          "title": {
+            "hu": "58"
+          },
+          "price": 15900,
+          "available": true
+        }
       ]
     },
     {
-      "id": "demo-nyaklanc-02", "handle": "nyaklanc-minta-02", "category": "nyaklanc", "demo": true, "focus": "50% 40%",
-      "title": {"hu": "Nyaklánc · minta\u00a002"},
-      "description": {"hu": "Mintatermék a webshop bemutatásához. A valódi leírást, anyagot és méretet a SHARIKA tölti fel, amikor a bolt élesedik."},
+      "id": "demo-nyaklanc-02",
+      "handle": "nyaklanc-minta-02",
+      "category": "nyaklanc",
+      "demo": true,
+      "focus": "50% 40%",
+      "title": {
+        "hu": "Nyaklánc · minta 02",
+        "en": "Necklace · sample 02",
+        "de": "Halskette · Muster 02"
+      },
+      "description": {
+        "hu": "Mintatermék a webshop bemutatásához. A valódi leírást, anyagot és méretet a SHARIKA tölti fel, amikor a bolt élesedik.",
+        "en": "Sample product to demonstrate the webshop. SHARIKA will upload the real description, material and size when the shop goes live.",
+        "de": "Beispielprodukt zur Vorführung des Webshops. Die echte Beschreibung, das Material und die Größe lädt SHARIKA hoch, sobald der Shop live geht."
+      },
       "images": [
-        {"slug": "necklace-niche", "width": 1500, "height": 2000, "sizes": [640, 1024, 1500], "alt": {"hu": "Nyaklánc medállal egy fából faragott fülkében, fehér ékszertartón"}}
+        {
+          "slug": "necklace-niche",
+          "width": 1500,
+          "height": 2000,
+          "sizes": [
+            640,
+            1024,
+            1500
+          ],
+          "alt": {
+            "hu": "Nyaklánc medállal egy fából faragott fülkében, fehér ékszertartón",
+            "en": "Necklace with a pendant on a white jewelry stand in a niche carved from wood",
+            "de": "Halskette mit Anhänger auf einem weißen Schmuckständer in einer aus Holz geschnitzten Nische"
+          }
+        }
       ],
       "variants": [
-        {"id": "demo-nyaklanc-02-default", "title": {"hu": "Alap"}, "price": 19900, "available": true}
+        {
+          "id": "demo-nyaklanc-02-default",
+          "title": {
+            "hu": "Alap",
+            "en": "Standard",
+            "de": "Standard"
+          },
+          "price": 19900,
+          "available": true
+        }
       ]
     },
     {
-      "id": "demo-gyuru-03", "handle": "gyuru-minta-03", "category": "gyuru", "demo": true, "focus": "50% 45%",
-      "title": {"hu": "Gyűrű · minta\u00a003"},
-      "description": {"hu": "Mintatermék a webshop bemutatásához. A valódi leírást, anyagot és méretet a SHARIKA tölti fel, amikor a bolt élesedik."},
+      "id": "demo-gyuru-03",
+      "handle": "gyuru-minta-03",
+      "category": "gyuru",
+      "demo": true,
+      "focus": "50% 45%",
+      "title": {
+        "hu": "Gyűrű · minta 03",
+        "en": "Ring · sample 03",
+        "de": "Ring · Muster 03"
+      },
+      "description": {
+        "hu": "Mintatermék a webshop bemutatásához. A valódi leírást, anyagot és méretet a SHARIKA tölti fel, amikor a bolt élesedik.",
+        "en": "Sample product to demonstrate the webshop. SHARIKA will upload the real description, material and size when the shop goes live.",
+        "de": "Beispielprodukt zur Vorführung des Webshops. Die echte Beschreibung, das Material und die Größe lädt SHARIKA hoch, sobald der Shop live geht."
+      },
       "images": [
-        {"slug": "hand-rings", "width": 1500, "height": 2000, "sizes": [640, 1024, 1500], "alt": {"hu": "Kézen viselt gyűrűk szárított virágok között"}}
+        {
+          "slug": "hand-rings",
+          "width": 1500,
+          "height": 2000,
+          "sizes": [
+            640,
+            1024,
+            1500
+          ],
+          "alt": {
+            "hu": "Kézen viselt gyűrűk szárított virágok között",
+            "en": "Rings worn on a hand among dried flowers",
+            "de": "Ringe an einer Hand zwischen Trockenblumen"
+          }
+        }
       ],
       "variants": [
-        {"id": "demo-gyuru-03-52", "title": {"hu": "52"}, "price": 14900, "available": true},
-        {"id": "demo-gyuru-03-54", "title": {"hu": "54"}, "price": 14900, "available": true},
-        {"id": "demo-gyuru-03-56", "title": {"hu": "56"}, "price": 14900, "available": true},
-        {"id": "demo-gyuru-03-58", "title": {"hu": "58"}, "price": 14900, "available": true}
+        {
+          "id": "demo-gyuru-03-52",
+          "title": {
+            "hu": "52"
+          },
+          "price": 14900,
+          "available": true
+        },
+        {
+          "id": "demo-gyuru-03-54",
+          "title": {
+            "hu": "54"
+          },
+          "price": 14900,
+          "available": true
+        },
+        {
+          "id": "demo-gyuru-03-56",
+          "title": {
+            "hu": "56"
+          },
+          "price": 14900,
+          "available": true
+        },
+        {
+          "id": "demo-gyuru-03-58",
+          "title": {
+            "hu": "58"
+          },
+          "price": 14900,
+          "available": true
+        }
       ]
     },
     {
-      "id": "demo-nyaklanc-03", "handle": "nyaklanc-minta-03", "category": "nyaklanc", "demo": true, "focus": "50% 45%",
-      "title": {"hu": "Nyaklánc · minta\u00a003"},
-      "description": {"hu": "Mintatermék a webshop bemutatásához. A valódi leírást, anyagot és méretet a SHARIKA tölti fel, amikor a bolt élesedik."},
+      "id": "demo-nyaklanc-03",
+      "handle": "nyaklanc-minta-03",
+      "category": "nyaklanc",
+      "demo": true,
+      "focus": "50% 45%",
+      "title": {
+        "hu": "Nyaklánc · minta 03",
+        "en": "Necklace · sample 03",
+        "de": "Halskette · Muster 03"
+      },
+      "description": {
+        "hu": "Mintatermék a webshop bemutatásához. A valódi leírást, anyagot és méretet a SHARIKA tölti fel, amikor a bolt élesedik.",
+        "en": "Sample product to demonstrate the webshop. SHARIKA will upload the real description, material and size when the shop goes live.",
+        "de": "Beispielprodukt zur Vorführung des Webshops. Die echte Beschreibung, das Material und die Größe lädt SHARIKA hoch, sobald der Shop live geht."
+      },
       "images": [
-        {"slug": "black-pendant", "width": 1500, "height": 2000, "sizes": [640, 1024, 1500], "alt": {"hu": "Fekete kő medál réz foglalatban, fehér háttér előtt"}}
+        {
+          "slug": "black-pendant",
+          "width": 1500,
+          "height": 2000,
+          "sizes": [
+            640,
+            1024,
+            1500
+          ],
+          "alt": {
+            "hu": "Fekete kő medál réz foglalatban, fehér háttér előtt",
+            "en": "Black stone pendant in a copper setting in front of a white background",
+            "de": "Anhänger mit schwarzem Stein in Kupferfassung vor weißem Hintergrund"
+          }
+        }
       ],
       "variants": [
-        {"id": "demo-nyaklanc-03-default", "title": {"hu": "Alap"}, "price": 16900, "available": true}
+        {
+          "id": "demo-nyaklanc-03-default",
+          "title": {
+            "hu": "Alap",
+            "en": "Standard",
+            "de": "Standard"
+          },
+          "price": 16900,
+          "available": true
+        }
       ]
     },
     {
-      "id": "demo-nyaklanc-04", "handle": "nyaklanc-minta-04", "category": "nyaklanc", "demo": true, "focus": "50% 45%",
-      "title": {"hu": "Nyaklánc · minta\u00a004"},
-      "description": {"hu": "Mintatermék a webshop bemutatásához. A valódi leírást, anyagot és méretet a SHARIKA tölti fel, amikor a bolt élesedik."},
+      "id": "demo-nyaklanc-04",
+      "handle": "nyaklanc-minta-04",
+      "category": "nyaklanc",
+      "demo": true,
+      "focus": "50% 45%",
+      "title": {
+        "hu": "Nyaklánc · minta 04",
+        "en": "Necklace · sample 04",
+        "de": "Halskette · Muster 04"
+      },
+      "description": {
+        "hu": "Mintatermék a webshop bemutatásához. A valódi leírást, anyagot és méretet a SHARIKA tölti fel, amikor a bolt élesedik.",
+        "en": "Sample product to demonstrate the webshop. SHARIKA will upload the real description, material and size when the shop goes live.",
+        "de": "Beispielprodukt zur Vorführung des Webshops. Die echte Beschreibung, das Material und die Größe lädt SHARIKA hoch, sobald der Shop live geht."
+      },
       "images": [
-        {"slug": "necklace-stand", "width": 1500, "height": 2000, "sizes": [640, 1024, 1500], "alt": {"hu": "Réz nyaklánc és gyűrű fehér tartón, régi fa asztalon"}}
+        {
+          "slug": "necklace-stand",
+          "width": 1500,
+          "height": 2000,
+          "sizes": [
+            640,
+            1024,
+            1500
+          ],
+          "alt": {
+            "hu": "Réz nyaklánc és gyűrű fehér tartón, régi fa asztalon",
+            "en": "Copper necklace and ring on a white stand on an old wooden table",
+            "de": "Kupferkette und Ring auf einem weißen Ständer auf einem alten Holztisch"
+          }
+        }
       ],
       "variants": [
-        {"id": "demo-nyaklanc-04-default", "title": {"hu": "Alap"}, "price": 17900, "available": true}
+        {
+          "id": "demo-nyaklanc-04-default",
+          "title": {
+            "hu": "Alap",
+            "en": "Standard",
+            "de": "Standard"
+          },
+          "price": 17900,
+          "available": true
+        }
       ]
     },
     {
-      "id": "demo-karkoto-02", "handle": "karkoto-minta-02", "category": "karkoto", "demo": true, "focus": "50% 45%",
-      "title": {"hu": "Karkötő · minta\u00a002"},
-      "description": {"hu": "Mintatermék a webshop bemutatásához. A valódi leírást, anyagot és méretet a SHARIKA tölti fel, amikor a bolt élesedik."},
+      "id": "demo-karkoto-02",
+      "handle": "karkoto-minta-02",
+      "category": "karkoto",
+      "demo": true,
+      "focus": "50% 45%",
+      "title": {
+        "hu": "Karkötő · minta 02",
+        "en": "Bracelet · sample 02",
+        "de": "Armband · Muster 02"
+      },
+      "description": {
+        "hu": "Mintatermék a webshop bemutatásához. A valódi leírást, anyagot és méretet a SHARIKA tölti fel, amikor a bolt élesedik.",
+        "en": "Sample product to demonstrate the webshop. SHARIKA will upload the real description, material and size when the shop goes live.",
+        "de": "Beispielprodukt zur Vorführung des Webshops. Die echte Beschreibung, das Material und die Größe lädt SHARIKA hoch, sobald der Shop live geht."
+      },
       "images": [
-        {"slug": "hand-bracelet", "width": 1500, "height": 2000, "sizes": [640, 1024, 1500], "alt": {"hu": "Kézen viselt karkötők és gyűrűk szárított virágok előtt"}}
+        {
+          "slug": "hand-bracelet",
+          "width": 1500,
+          "height": 2000,
+          "sizes": [
+            640,
+            1024,
+            1500
+          ],
+          "alt": {
+            "hu": "Kézen viselt karkötők és gyűrűk szárított virágok előtt",
+            "en": "Bracelets and rings worn on a hand in front of dried flowers",
+            "de": "Armbänder und Ringe an einer Hand vor Trockenblumen"
+          }
+        }
       ],
       "variants": [
-        {"id": "demo-karkoto-02-default", "title": {"hu": "Alap"}, "price": 11900, "available": true}
+        {
+          "id": "demo-karkoto-02-default",
+          "title": {
+            "hu": "Alap",
+            "en": "Standard",
+            "de": "Standard"
+          },
+          "price": 11900,
+          "available": true
+        }
       ]
     }
   ]

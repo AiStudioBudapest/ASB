@@ -3,10 +3,11 @@
 
 export type CategoryId = 'gyuru' | 'nyaklanc' | 'fulbevalo' | 'karkoto'
 
-/** Szöveg nyelvenként. Most csak `hu` van; az angol később az `en` mezőbe kerül. */
+/** Szöveg nyelvenként (hu kötelező, en és de ha van). Hiányzó nyelvnél a magyar jelenik meg. */
 export interface Localized {
   hu: string
   en?: string
+  de?: string
 }
 
 export interface ShopImage {

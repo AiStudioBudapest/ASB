@@ -26,7 +26,7 @@ export async function initShop(): Promise<void> {
     const list = (active === 'all' ? products : active === 'fav' ? products.filter((p) => isFav(p.id)) : products.filter((p) => p.category === active)).slice()
     if (order === 'asc') list.sort((a, b) => minPrice(a) - minPrice(b))
     else if (order === 'desc') list.sort((a, b) => minPrice(b) - minPrice(a))
-    grid.innerHTML = list.length ? list.map(productCard).join('') : `<p class="empty">${active === 'fav' ? 'Még nincs kedvenc darabod: koppints a szívre egy terméken.' : t.shop.empty}</p>`
+    grid.innerHTML = list.length ? list.map(productCard).join('') : `<p class="empty">${active === 'fav' ? t.favEmpty : t.shop.empty}</p>`
     count.textContent = t.shop.count(list.length)
     observeReveal(grid)
     const next = new URLSearchParams()
