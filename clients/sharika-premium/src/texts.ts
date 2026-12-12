@@ -6,6 +6,12 @@ export { LANG }
 export type { Lang } from './lang'
 
 const hu = {
+  contact: {
+    sending: 'Küldés…',
+    sent: 'Köszönjük! Az üzeneted megérkezett a SHARIKA-hoz, hamarosan válaszolunk.',
+    invalid: 'Kérjük, add meg az e-mail-címedet (pl. nev@pelda.hu).',
+    error: 'Nem sikerült elküldeni. Kérjük, próbáld újra egy kicsit később.',
+  },
   all: 'Mind',
   demoTag: 'demó',
   demoPrice: 'minta ár',
@@ -66,6 +72,12 @@ const hu = {
 }
 
 const en: typeof hu = {
+  contact: {
+    sending: 'Sending…',
+    sent: 'Thank you! Your message has reached SHARIKA, we’ll reply soon.',
+    invalid: 'Please enter your email address (e.g. name@example.com).',
+    error: 'Sending failed. Please try again in a little while.',
+  },
   all: 'All',
   demoTag: 'demo',
   demoPrice: 'sample price',
@@ -126,6 +138,12 @@ const en: typeof hu = {
 }
 
 const de: typeof hu = {
+  contact: {
+    sending: 'Wird gesendet …',
+    sent: 'Danke! Deine Nachricht ist bei SHARIKA angekommen, wir antworten bald.',
+    invalid: 'Bitte gib deine E-Mail-Adresse ein (z. B. name@beispiel.de).',
+    error: 'Senden fehlgeschlagen. Bitte versuche es später noch einmal.',
+  },
   all: 'Alle',
   demoTag: 'Demo',
   demoPrice: 'Beispielpreis',

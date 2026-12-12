@@ -115,3 +115,8 @@ compris en rechargeant la page ; sinon corriger `vercel.json` (la réécriture n
 - HTML-ben lévő szövegek: `src/i18n/static-dict.ts` (kulcs = a magyar szöveg, érték = [angol, német]; az ikonok helyén „§”). Új vagy módosított magyar szöveg az `.html`-ben = új/módosított sor ott is; ami hiányzik, magyarul marad.
 - JS-ből jövő szövegek (kosár, bolt, termékoldal): `src/texts.ts` (`hu`, `en`, `de`). Termékek, kategóriák, képleírások: `src/data/products.json` (`hu` / `en` / `de` mezők).
 - A termék- és az üzletadatok (cím, nyitvatartás, vélemények) nem változtak; a Dimitrios K. angol véleménye eredetiben marad, magyarul fordítással.
+
+## Üzenet űrlap („Írj nekünk”, a lap alján)
+
+- Az oldal alján (`#uzenet`) űrlap van: e-mail-cím + üzenet; a „Küldés” a FormSubmit szolgáltatáson át elküldi a SHARIKA címére (`src/ui/contact.ts`, `TO`). Nem nyílik meg a levelezőprogram; sehol nincs `mailto:` hivatkozás.
+- Egyszeri teendő: az első üzenetnél a FormSubmit megerősítő e-mailt küld a `sharikajewelry@gmail.com` címre; azon a linken jóvá kell hagyni, utána érkeznek az üzenetek. Másik cél címnél a `TO` értékét kell cserélni.

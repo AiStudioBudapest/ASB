@@ -9,6 +9,7 @@ import { initSpectacle } from './ui/spectacle'
 import { initReveal } from './ui/reveal'
 import { initScroll } from './ui/scroll'
 import { initHome } from './pages/home'
+import { initContact } from './ui/contact'
 import { initProduct } from './pages/product'
 import { initShop } from './pages/shop'
 
@@ -26,6 +27,9 @@ initSpectacle()
 // A „megjelenés görgetésre” a betöltő kilépésekor indul (ha nincs betöltő, azonnal), hogy ne a takarásában játszódjon le.
 void initLoader().then(initReveal)
 
-if (page === 'home') void initHome()
+if (page === 'home') {
+  initContact()
+  void initHome()
+}
 else if (page === 'shop') void initShop()
 else if (page === 'product') void initProduct()
