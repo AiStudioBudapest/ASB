@@ -310,7 +310,7 @@
               </dl>
               <div class="panel__cta">
                 <a class="btn btn--light" href="https://www.google.com/maps/dir/?api=1&amp;destination=Sharika%20Jewelry%2C%20Heged%C5%B1s%20Gyula%20u.%2020%2FB%2C%201136%20Budapest" target="_blank" rel="noopener">Útvonal a Google Térképen<span class="btn__ic"><svg class="i" aria-hidden="true"><use href="#i-arrow-ne" /></svg></span></a>
-                <a class="btn btn--ghost" href="mailto:sharikajewelry@gmail.com">Írj nekünk</a>
+                <a class="btn btn--ghost" href="#uzenet">Írj nekünk</a>
               </div>
             </div>
           </div>
@@ -372,7 +372,7 @@
             <div class="faq__ask rv">
               <h3>Van más kérdésed?</h3>
               <p>Szívesen segítünk – írj nekünk, vagy nézz be a boltba.</p>
-              <a class="btn btn--wine" href="mailto:sharikajewelry@gmail.com">Írj nekünk<span class="btn__ic"><svg class="i" aria-hidden="true"><use href="#i-arrow" /></svg></span></a>
+              <a class="btn btn--wine" href="#uzenet">Írj nekünk<span class="btn__ic"><svg class="i" aria-hidden="true"><use href="#i-arrow" /></svg></span></a>
             </div>
           </div>
           <div class="faq__list rv">
@@ -401,6 +401,24 @@
               <p>Még nem. A webshop egyelőre bemutató változat: a termékek és az árak mintaadatok, a fizetés még nincs bekapcsolva. A valódi termékek később kerülnek fel.</p>
             </details>
           </div>
+        </div>
+      </section>
+
+      <!-- ───────────── ÍRJ NEKÜNK (üzenet űrlap) ───────────── -->
+      <section class="sec msg" id="uzenet" aria-labelledby="msg-title">
+        <div class="wrap msg__wrap">
+          <div class="msg__text">
+            <p class="pill rv"><svg class="i" aria-hidden="true"><use href="#i-mail" /></svg>Írj nekünk</p>
+            <h2 class="h2 h2--serif rv" id="msg-title"><span class="t-ink">Írj nekünk,</span> <span class="t-dust">válaszolunk</span></h2>
+            <p class="lede rv">Add meg az e-mail-címedet és az üzenetedet, a SHARIKA megkapja. A választ az e-mail-címedre küldjük.</p>
+          </div>
+          <form class="msg__form rv" id="msgForm" novalidate>
+            <label class="msg__f"><span>E-mail-címed</span><input type="email" name="email" id="msgEmail" autocomplete="email" inputmode="email" required placeholder="nev@pelda.hu" /></label>
+            <label class="msg__f"><span>Üzeneted (nem kötelező)</span><textarea name="message" id="msgText" rows="4" maxlength="1500"></textarea></label>
+            <input class="msg__hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" />
+            <button class="btn btn--wine" type="submit" id="msgSend">Küldés<span class="btn__ic"><svg class="i" aria-hidden="true"><use href="#i-arrow" /></svg></span></button>
+            <p class="msg__status" id="msgStatus" role="status" aria-live="polite"></p>
+          </form>
         </div>
       </section>
     </main>

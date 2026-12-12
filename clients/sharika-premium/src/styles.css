@@ -2642,3 +2642,81 @@ html.i18n-pending body {
 .pcard__from--pre {
   margin-right: 0.15em;
 }
+
+/* ── ÜZENET ŰRLAP (Írj nekünk) ──────────────────────────────────────────────────────────────── */
+.msg {
+  background: var(--rose-100);
+}
+.msg__wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(28px, 4vw, 56px);
+  align-items: start;
+}
+.msg__form {
+  display: grid;
+  gap: 16px;
+  padding: clamp(20px, 3vw, 36px);
+  border-radius: var(--r-xl);
+  background: #fff;
+  border: 1px solid var(--line);
+  box-shadow: 0 18px 50px rgba(78, 14, 28, 0.08);
+}
+.msg__f {
+  display: grid;
+  gap: 8px;
+}
+.msg__f span {
+  font: 700 13px/1.2 var(--sans);
+  color: var(--wine-850);
+}
+.msg__f input,
+.msg__f textarea {
+  width: 100%;
+  min-height: 52px;
+  padding: 14px 16px;
+  border-radius: var(--r-md);
+  border: 1px solid rgba(128, 16, 38, 0.28);
+  background: var(--rose-50);
+  font: 500 16px/1.4 var(--sans); /* 16 px: iOS ne nagyítson */
+  color: var(--ink);
+  resize: vertical;
+}
+.msg__f input:focus-visible,
+.msg__f textarea:focus-visible {
+  outline: 2px solid var(--wine-500);
+  outline-offset: 2px;
+}
+.msg__f input[aria-invalid='true'] {
+  border-color: var(--wine-500);
+  background: #fff1f3;
+}
+.msg__hp {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+.msg__form .btn {
+  justify-self: start;
+}
+.msg__form .btn[disabled] {
+  opacity: 0.6;
+}
+.msg__status {
+  min-height: 1.4em;
+  font: 600 14px/1.5 var(--sans);
+  color: var(--body);
+}
+.msg__status[data-kind='ok'] {
+  color: #2f6b3f;
+}
+.msg__status[data-kind='err'] {
+  color: var(--wine-500);
+}
+@media (min-width: 900px) {
+  .msg__wrap {
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr);
+  }
+}
