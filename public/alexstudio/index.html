@@ -656,6 +656,12 @@ section.band .about p{padding:calc(26*var(--u)) calc(32*var(--u));border:1px sol
 .pricing-card .ultra-tag:focus-visible{outline:2px solid var(--cyan);outline-offset:3px;}
 @media (hover:hover){.pricing-card .ultra-tag:hover{filter:brightness(1.12);}}
 .pricing-card.ultra .price{margin-top:calc(10*var(--u));}
+/* "Free" badge on the Presztízs card: absolutely positioned on the top edge so it adds no height (the other cards must not stretch). */
+.pricing-card{position:relative;}
+.free-badge{position:absolute;top:0;right:calc(16*var(--u));transform:translateY(-50%);padding:calc(6*var(--u)) calc(13*var(--u));border-radius:999px;font-size:calc(11.5*var(--u));font-weight:800;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;color:#05010e;background:#34d399;box-shadow:0 0 0 3px rgba(5,1,14,.9);}
+.pricing-card.has-free .maint{border-color:rgba(52,211,153,.6);}
+.pricing-card.has-free .maint-note{color:#34d399;font-weight:700;opacity:1;}
+@media (max-width:640px){.free-badge{font-size:calc(10*var(--u));padding:calc(5*var(--u)) calc(9*var(--u));right:calc(10*var(--u));letter-spacing:.05em;}}
 .pricing-card .maint-note{font-size:calc(12.5*var(--u));font-weight:500;letter-spacing:.01em;opacity:.82;}
 /* "Online shop" condition: full-width gold banner right under the three tiers. It used to sit inside the Premium card,
    which made the two other cards stretch to the same height. Gold + cart on purpose: the photographer add-on below
@@ -1424,7 +1430,8 @@ html.soft-gl *,html.soft-gl *::before,html.soft-gl *::after{backdrop-filter:none
         <li>1 nyelvű weboldal</li>
       </ul>
     </div>
-    <div class="pricing-card band-reveal">
+    <div class="pricing-card band-reveal has-free">
+      <span class="free-badge" data-i18n="freeBadge">1 hét ajándék</span>
       <h3 id="planPresztName" data-i18n="planPreszt">Presztízs</h3>
       <div class="price">199&nbsp;900&nbsp;Ft</div>
       <p class="maint" id="pricingPresztMaint"><span class="maint-rate">+ 19&nbsp;990&nbsp;Ft/hó karbantartás</span><span class="maint-note">(1 hét ingyenes)</span></p>
@@ -1830,6 +1837,7 @@ hu:{
   pricingPremFeatures:['Minden, ami a Presztízsben','5 vagy több oldal','Több szolgáltatás bemutatása','Blog','Vendégértékelések','Egyedi dizájn és animációk','3 nyelvű weboldal'],
   pricingEsszMaint:{rate:'+\u00a014\u00a0990\u00a0Ft/hó karbantartás', note:'az indulástól'},
   pricingPresztMaint:{rate:'+\u00a019\u00a0990\u00a0Ft/hó karbantartás', note:'(1 hét ingyenes)'},
+  freeBadge:'1 hét ajándék',
   pricingPremMaint:{rate:'+\u00a034\u00a0990\u00a0Ft/hó karbantartás', note:'(2 hét ingyenes)'},
   pricingUltraFeatures:["Minden, ami a Prémiumban","Valós idejű 3D jelenetek és termékmegjelenítés","Filmszerű, előre renderelt 3D animációk","Fejlett görgetés- és mozgóanimációk","Videók és videós hátterek","Webshop integráció","5 nyelvű weboldal","Fejlett SEO és sebességoptimalizálás","Egyedi funkciók az igényeid szerint","Elsőbbségi támogatás"],
   pricingUltraMaint:{rate:"+\u00a069\u00a0990\u00a0Ft/hó karbantartás", note:"az indulástól"},
@@ -1948,6 +1956,7 @@ en:{
   pricingPremFeatures:['Everything in Prestige','5 or more pages','Multiple services presented','Blog','Guest reviews','Custom design and animations','Website in 3 languages'],
   pricingEsszMaint:{rate:'+\u00a014,990\u00a0Ft/month maintenance', note:'from launch'},
   pricingPresztMaint:{rate:'+\u00a019,990\u00a0Ft/month maintenance', note:'(1 week free)'},
+  freeBadge:'1 week free',
   pricingPremMaint:{rate:'+\u00a034,990\u00a0Ft/month maintenance', note:'(2 weeks free)'},
   pricingUltraFeatures:["Everything in Premium","Real-time 3D scenes and 3D product display","Cinematic pre-rendered 3D animations","Advanced scroll and motion animations","Videos and video backgrounds","Online shop integration","Website in 5 languages","Advanced SEO and speed optimisation","Custom features tailored to your needs","Priority support"],
   pricingUltraMaint:{rate:"+\u00a069,990\u00a0Ft/month maintenance", note:"from launch"},
@@ -2066,6 +2075,7 @@ fr:{
   pricingPremFeatures:["Tout ce qu'il y a dans Prestige",'5 pages ou plus','Présentation de plusieurs services','Blog','Avis clients','Design et animations sur mesure','Site en 3 langues'],
   pricingEsszMaint:{rate:'+\u00a014\u00a0990\u00a0Ft/mois d\'entretien', note:'dès le lancement'},
   pricingPresztMaint:{rate:'+\u00a019\u00a0990\u00a0Ft/mois d\'entretien', note:'(1 semaine offerte)'},
+  freeBadge:'1 semaine offerte',
   pricingPremMaint:{rate:'+\u00a034\u00a0990\u00a0Ft/mois d\'entretien', note:'(2 semaines offertes)'},
   pricingUltraFeatures:["Tout ce qu'il y a dans Premium","Scènes 3D en temps réel et produits en 3D","Animations 3D cinématiques pré-calculées","Animations avancées au défilement et en mouvement","Vidéos et arrière-plans vidéo","Boutique en ligne intégrée","Site en 5 langues","SEO avancé et optimisation de la vitesse","Fonctionnalités sur mesure selon vos besoins","Support prioritaire"],
   pricingUltraMaint:{rate:"+\u00a069\u00a0990\u00a0Ft/mois d'entretien", note:"dès le lancement"},
@@ -2184,6 +2194,7 @@ es:{
   pricingPremFeatures:['Todo lo de Prestigio','5 páginas o más','Presentación de varios servicios','Blog','Reseñas de clientes','Diseño y animaciones a medida','Sitio web en 3 idiomas'],
   pricingEsszMaint:{rate:'+\u00a014\u00a0990\u00a0Ft/mes de mantenimiento', note:'desde el lanzamiento'},
   pricingPresztMaint:{rate:'+\u00a019\u00a0990\u00a0Ft/mes de mantenimiento', note:'(1 semana gratis)'},
+  freeBadge:'1 semana gratis',
   pricingPremMaint:{rate:'+\u00a034\u00a0990\u00a0Ft/mes de mantenimiento', note:'(2 semanas gratis)'},
   pricingUltraFeatures:["Todo lo de Premium","Escenas 3D en tiempo real y productos en 3D","Animaciones 3D cinematográficas prerrenderizadas","Animaciones avanzadas de scroll y movimiento","Vídeos y fondos de vídeo","Tienda en línea integrada","Sitio web en 5 idiomas","SEO avanzado y optimización de la velocidad","Funciones a medida según tus necesidades","Soporte prioritario"],
   pricingUltraMaint:{rate:"+\u00a069\u00a0990\u00a0Ft/mes de mantenimiento", note:"desde el lanzamiento"},
@@ -2302,6 +2313,7 @@ de:{
   pricingPremFeatures:['Alles aus Prestige','5 oder mehr Seiten','Vorstellung mehrerer Leistungen','Blog','Kundenbewertungen','Individuelles Design und Animationen','Website in 3 Sprachen'],
   pricingEsszMaint:{rate:'+\u00a014.990\u00a0Ft/Monat Wartung', note:'ab dem Start'},
   pricingPresztMaint:{rate:'+\u00a019.990\u00a0Ft/Monat Wartung', note:'(1 Woche kostenlos)'},
+  freeBadge:'1 Woche gratis',
   pricingPremMaint:{rate:'+\u00a034.990\u00a0Ft/Monat Wartung', note:'(2 Wochen kostenlos)'},
   pricingUltraFeatures:["Alles aus Premium","Echtzeit-3D-Szenen und 3D-Produktdarstellung","Filmreife, vorgerenderte 3D-Animationen","Fortgeschrittene Scroll- und Bewegungsanimationen","Videos und Videohintergründe","Integrierter Onlineshop","Website in 5 Sprachen","Fortgeschrittenes SEO und Geschwindigkeitsoptimierung","Individuelle Funktionen nach deinem Bedarf","Priorisierter Support"],
   pricingUltraMaint:{rate:"+\u00a069.990\u00a0Ft/Monat Wartung", note:"ab dem Start"},
@@ -2421,6 +2433,7 @@ ru:{
   pricingPremFeatures:['Всё из «Престижа»','5 страниц и больше','Описание нескольких услуг','Блог','Отзывы клиентов','Индивидуальный дизайн и анимации','Сайт на 3 языках'],
   pricingEsszMaint:{rate:'+ 14 990 Ft/мес. поддержка', note:'с момента запуска'},
   pricingPresztMaint:{rate:'+ 19 990 Ft/мес. поддержка', note:'(1 неделя бесплатно)'},
+  freeBadge:'1 неделя в подарок',
   pricingPremMaint:{rate:'+ 34 990 Ft/мес. поддержка', note:'(2 недели бесплатно)'},
   pricingUltraFeatures:["Всё из «Премиума»","3D-сцены в реальном времени и 3D-показ товаров","Кинематографичные предрассчитанные 3D-анимации","Продвинутые анимации прокрутки и движения","Видео и видеофоны","Встроенный интернет-магазин","Сайт на 5 языках","Продвинутое SEO и оптимизация скорости","Индивидуальные функции под ваши задачи","Приоритетная поддержка"],
   pricingUltraMaint:{rate:"+ 69 990 Ft/мес. поддержка", note:"с момента запуска"},
