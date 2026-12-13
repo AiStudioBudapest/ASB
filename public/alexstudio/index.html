@@ -698,21 +698,24 @@ section.band .about p{padding:calc(26*var(--u)) calc(32*var(--u));border:1px sol
 
 
 /* Pricing tabs (businesses / sports clubs). On phones the 4 business cards sit 2 x 2 instead of one long column. */
-.pricing-choose{max-width:calc(900*var(--u));margin:0 auto calc(30*var(--u));text-align:center;}
+.pricing-choose{max-width:calc(1100*var(--u));margin:0 auto calc(30*var(--u));text-align:center;}
 .choose-q{margin:0 0 calc(16*var(--u));font-family:var(--serif);font-size:calc(30*var(--u));color:#fff;line-height:1.2;}
-.pricing-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(18*var(--u));}
+.pricing-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(18*var(--u));}
 .pricing-tab{appearance:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(6*var(--u));text-align:center;font:inherit;color:#fff;cursor:pointer;
   padding:calc(26*var(--u)) calc(18*var(--u));min-height:calc(150*var(--u));border-radius:calc(18*var(--u));border:2px solid rgba(127,233,222,.75);
   background:linear-gradient(160deg,rgba(127,233,222,.16),rgba(99,102,241,.12)),rgba(6,8,16,.85);box-shadow:0 0 0 0 rgba(127,233,222,.5);
   animation:chooseGlow 2.2s ease-in-out infinite;transition:background .25s var(--ease),color .25s var(--ease),border-color .25s var(--ease),transform .25s var(--ease);}
 .pricing-tab[data-tab="clubs"]{border-color:rgba(52,211,153,.8);background:linear-gradient(160deg,rgba(52,211,153,.18),rgba(99,102,241,.1)),rgba(6,8,16,.85);}
+.pricing-tab[data-tab="hotel"]{border-color:rgba(167,139,250,.85);background:linear-gradient(160deg,rgba(167,139,250,.2),rgba(99,102,241,.1)),rgba(6,8,16,.85);}
 .tab-ico{font-size:calc(34*var(--u));line-height:1;}
 .tab-title{font-weight:700;font-size:calc(20*var(--u));line-height:1.25;overflow-wrap:anywhere;}
 .tab-sub{font-size:calc(13.5*var(--u));color:#b9c2cf;line-height:1.4;}
 .tab-go{font-size:calc(22*var(--u));color:var(--cyan);animation:chooseBob 1.4s ease-in-out infinite;}
 .pricing-tab.is-on{animation:none;background:var(--cyan);color:#05010e;border-color:var(--cyan);}
 .pricing-tab[data-tab="clubs"].is-on{background:#34d399;border-color:#34d399;}
+.pricing-tab[data-tab="hotel"].is-on{background:#a78bfa;border-color:#a78bfa;}
 .pricing-tab.is-on .tab-sub{color:#10261f;}
+.pricing-tab[data-tab="hotel"].is-on .tab-sub{color:#241a45;}
 .pricing-tab.is-on .tab-go{display:none;}
 .pricing-tab:focus-visible{outline:3px solid #fff;outline-offset:3px;}
 .choose-hint{margin:calc(14*var(--u)) 0 0;color:var(--cyan);font-size:calc(14*var(--u));font-weight:600;letter-spacing:.03em;}
@@ -737,6 +740,7 @@ section.band .about p{padding:calc(26*var(--u)) calc(32*var(--u));border:1px sol
   .pricing-tab{min-height:calc(120*var(--u));padding:calc(20*var(--u)) calc(14*var(--u));}
   .tab-title{font-size:calc(21*var(--u));}
   .pricing-choose.chosen .pricing-tabs{grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(8*var(--u));}
+  .pricing-choose.chosen .pricing-tab[data-tab="hotel"]{grid-column:1/-1;}
   .pricing-choose.chosen .tab-ico{display:none;}
   .pricing-choose.chosen .tab-title{font-size:calc(14*var(--u));}
   .pricing-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(10*var(--u));}
@@ -779,6 +783,13 @@ section.band .about p{padding:calc(26*var(--u)) calc(32*var(--u));border:1px sol
   .club-list{grid-template-columns:minmax(0,1fr);}
   .pricing-club{padding:calc(20*var(--u)) calc(16*var(--u));}
 }
+
+/* Hotel / guesthouse / school tab: same band as Bajnok, violet accent. Placeholder until the offer is defined (no prices, no mock-ups yet). */
+.pricing-hotel{--grn:#a78bfa;border-color:rgba(167,139,250,.85);background:linear-gradient(135deg,rgba(167,139,250,.17),rgba(167,139,250,.05)),rgba(6,8,16,.82);}
+.pricing-hotel .club-side{border-left-color:rgba(167,139,250,.35);max-width:calc(300*var(--u));}
+.pricing-hotel .club-soon{font-family:var(--serif);font-size:calc(28*var(--u));color:var(--grn);line-height:1.1;}
+.pricing-hotel .club-maint{white-space:normal;color:#d3dae4;}
+@media (max-width:820px){.pricing-hotel .club-side{border-top-color:rgba(167,139,250,.3);max-width:none;}}
 
 /* Club website examples (Club tab, under the Bajnok band). Illustrative mock-ups, 2 x 2 grid; swipeable row on phones. */
 .cx{max-width:calc(1100*var(--u));margin:calc(46*var(--u)) auto 0;}
@@ -1317,6 +1328,7 @@ html.soft-gl *,html.soft-gl *::before,html.soft-gl *::after{backdrop-filter:none
     <div class="pricing-tabs" role="tablist" aria-label="Csomagtípus" data-i18n-aria="tabsAria">
       <button type="button" class="pricing-tab" role="tab" id="tabBiz" aria-selected="false" aria-controls="pricingBiz" data-tab="biz" tabindex="0"><span class="tab-ico" aria-hidden="true">💼</span><span class="tab-title" data-i18n="tabBiz">Vállalkozás / Egyéni vállalkozó</span><span class="tab-sub" data-i18n="tabBizSub">Üzlet, szolgáltatás, szabadúszó</span><span class="tab-go" aria-hidden="true">▾</span></button>
       <button type="button" class="pricing-tab" role="tab" id="tabClubs" aria-selected="false" aria-controls="clubs" data-tab="clubs" tabindex="0"><span class="tab-ico" aria-hidden="true">🏆</span><span class="tab-title" data-i18n="tabClubs">Sportklub</span><span class="tab-sub" data-i18n="tabClubsSub">Egyesület, csapat, edzőterem</span><span class="tab-go" aria-hidden="true">▾</span></button>
+      <button type="button" class="pricing-tab" role="tab" id="tabHotel" aria-selected="false" aria-controls="hotel" data-tab="hotel" tabindex="0"><span class="tab-ico" aria-hidden="true">🏨</span><span class="tab-title" data-i18n="tabHotel">Szálloda, panzió, iskola</span><span class="tab-sub" data-i18n="tabHotelSub">Szálláshelyek és oktatási intézmények</span><span class="tab-go" aria-hidden="true">▾</span></button>
     </div>
     <p class="choose-hint" data-i18n="chooseHint">Kattints az egyikre az ajánlatok megtekintéséhez</p>
   </div>
@@ -1526,6 +1538,21 @@ html.soft-gl *,html.soft-gl *::before,html.soft-gl *::after{backdrop-filter:none
     <div class="cx-foot"><a class="btn-secondary" href="#contact" data-i18n="clubExCta">Ilyen oldalt szeretnék</a>
       <p class="cx-note" data-i18n="clubExNote">Illusztratív koncepciók, nem valódi ügyfelek munkái. A képeken látható nevek és jelzések a jogtulajdonosaik tulajdonai, kizárólag a stílus szemléltetésére szolgálnak.</p></div>
   </section>
+  </div>
+  <div class="pricing-panel" id="hotel" role="tabpanel" aria-labelledby="tabHotel" hidden>
+  <div class="pricing-club pricing-hotel band-reveal" id="pricingHotel">
+    <div class="club-main">
+      <span class="club-badge" data-i18n="hotelBadge">Szállás és oktatás</span>
+      <h3 data-i18n="hotelTitle">Szálloda, panzió, iskola</h3>
+      <p class="club-sub" data-i18n="hotelSub">Intézmények ajánlata</p>
+      <p class="club-desc" data-i18n="hotelDesc">Szálláshelyek és oktatási intézmények számára összeállított weboldal. Az ajánlat részletei hamarosan itt jelennek meg.</p>
+    </div>
+    <div class="club-side">
+      <div class="club-soon" data-i18n="hotelSoon">Hamarosan</div>
+      <div class="club-maint" data-i18n="hotelNote">Addig is kérj egyedi ajánlatot.</div>
+      <a class="btn-secondary" href="#contact" data-i18n="clubCta">Ajánlatkérés</a>
+    </div>
+  </div>
   </div>
   <div class="pricing-addon band-reveal" id="pricingAddon">
     <span class="addon-icon" aria-hidden="true">
@@ -1799,7 +1826,7 @@ hu:{
   pricingPremMaint:{rate:'+\u00a034\u00a0990\u00a0Ft/hó karbantartás', note:'(2 hét ingyenes)'},
   pricingUltraFeatures:["Minden, ami a Prémiumban","Valós idejű 3D jelenetek és termékmegjelenítés","Filmszerű, előre renderelt 3D animációk","Fejlett görgetés- és mozgóanimációk","Videók és videós hátterek","Webshop integráció","5 nyelvű weboldal","Fejlett SEO és sebességoptimalizálás","Egyedi funkciók az igényeid szerint","Elsőbbségi támogatás"],
   pricingUltraMaint:{rate:"+\u00a069\u00a0990\u00a0Ft/hó karbantartás", note:"az indulástól"},
-  chooseQ:"Ki vagy te?", chooseHint:"Kattints az egyikre az ajánlatok megtekintéséhez", tabBiz:"Vállalkozás / Egyéni vállalkozó", tabBizSub:"Üzlet, szolgáltatás, szabadúszó", tabClubs:"Sportklub", tabClubsSub:"Egyesület, csapat, edzőterem", tabsAria:"Csomagtípus",
+  chooseQ:"Ki vagy te?", chooseHint:"Kattints az egyikre az ajánlatok megtekintéséhez", tabBiz:"Vállalkozás / Egyéni vállalkozó", tabBizSub:"Üzlet, szolgáltatás, szabadúszó", tabClubs:"Sportklub", tabClubsSub:"Egyesület, csapat, edzőterem", tabHotel:"Szálloda, panzió, iskola", tabHotelSub:"Szálláshelyek és oktatási intézmények", tabsAria:"Csomagtípus",
   clubExTag:"Stílusminták", clubExTitle:"Így nézhet ki a klubod weboldala", clubExSub:"Négy példa különböző sportágakra és színvilágokra. A klubod színeire, logójára és fotóira szabjuk.", clubExCta:"Ilyen oldalt szeretnék", clubExZoom:"Nagyítás", clubExClose:"Bezárás",
   clubExNote:"Illusztratív koncepciók, nem valódi ügyfelek munkái. A képeken látható nevek és jelzések a jogtulajdonosaik tulajdonai, kizárólag a stílus szemléltetésére szolgálnak.",
   clubEx1Sport:"Jégkorong", clubEx1Color:"fekete és sárga", clubExOpen1:"Nagyítás: Jégkorong", clubExAlt1:"Jégkorong – példa sportklub weboldal",
@@ -1811,6 +1838,7 @@ hu:{
   clubDesc:"A Prémium színvonalú, nagyon igényes weboldal, kifejezetten sportklubok (MMA, kézilabda, foci és más sportágak) számára összeállítva.",
   clubFeatures:["Minden, ami a Prémiumban (a webshop kivételével)", "Mérkőzésnaptár és eredmények", "Csapat és játékosok bemutatása", "Fotó- és videógaléria", "Szponzorok oldala", "Kapcsolat és új tagok jelentkezése"],
   clubNoShop:"Webshop nem tartozik az ajánlathoz.", clubCta:"Ajánlatkérés",
+  hotelBadge:"Szállás és oktatás", hotelTitle:"Szálloda, panzió, iskola", hotelSub:"Intézmények ajánlata", hotelDesc:"Szálláshelyek és oktatási intézmények számára összeállított weboldal. Az ajánlat részletei hamarosan itt jelennek meg.", hotelSoon:"Hamarosan", hotelNote:"Addig is kérj egyedi ajánlatot.",
   clubMaint:'+\u00a019\u00a0990\u00a0Ft/hó karbantartás',
   pricingMaintNote:'A havi karbantartás fedezi a tárhelyet, a domain nevet, a frissítéseket, a biztonsági mentéseket és a kisebb javításokat.',
   addonTag:'Opció', addonTitle:'Professzionális fotós',
@@ -1916,7 +1944,7 @@ en:{
   pricingPremMaint:{rate:'+\u00a034,990\u00a0Ft/month maintenance', note:'(2 weeks free)'},
   pricingUltraFeatures:["Everything in Premium","Real-time 3D scenes and 3D product display","Cinematic pre-rendered 3D animations","Advanced scroll and motion animations","Videos and video backgrounds","Online shop integration","Website in 5 languages","Advanced SEO and speed optimisation","Custom features tailored to your needs","Priority support"],
   pricingUltraMaint:{rate:"+\u00a069,990\u00a0Ft/month maintenance", note:"from launch"},
-  chooseQ:"Who are you?", chooseHint:"Tap one of the two to see the offers", tabBiz:"Business / Self-employed", tabBizSub:"Shop, service, freelancer", tabClubs:"Sports club", tabClubsSub:"Club, team, gym", tabsAria:"Plan type",
+  chooseQ:"Who are you?", chooseHint:"Tap one of the three to see the offers", tabBiz:"Business / Self-employed", tabBizSub:"Shop, service, freelancer", tabClubs:"Sports club", tabClubsSub:"Club, team, gym", tabHotel:"Hotel, guesthouse, school", tabHotelSub:"Accommodation and educational institutions", tabsAria:"Plan type",
   clubExTag:"Style examples", clubExTitle:"What your club's website could look like", clubExSub:"Four examples for different sports and colour palettes. We tailor everything to your club's colours, logo and photos.", clubExCta:"I want a site like this", clubExZoom:"Enlarge", clubExClose:"Close",
   clubExNote:"Illustrative concepts, not the work of real clients. Names and marks shown in the images belong to their respective owners and only serve to illustrate a style.",
   clubEx1Sport:"Ice hockey", clubEx1Color:"black and yellow", clubExOpen1:"Enlarge: Ice hockey", clubExAlt1:"Ice hockey – example sports club website",
@@ -1928,6 +1956,7 @@ en:{
   clubDesc:"A Premium-grade, highly polished website put together specifically for sports clubs (MMA, handball, football and other sports).",
   clubFeatures:["Everything in Premium (except the online shop)", "Match calendar and results", "Team and players presentation", "Photo and video gallery", "Sponsors page", "Contact and sign-up for new members"],
   clubNoShop:"The online shop is not included in this offer.", clubCta:"Request a quote",
+  hotelBadge:"Accommodation and education", hotelTitle:"Hotel, guesthouse, school", hotelSub:"Offer for institutions", hotelDesc:"A website built for accommodation providers and schools. The details of this offer will appear here soon.", hotelSoon:"Coming soon", hotelNote:"In the meantime, ask us for a custom quote.",
   clubMaint:'+\u00a019,990\u00a0Ft/month maintenance',
   pricingMaintNote:'Monthly maintenance covers hosting, the domain name, updates, backups and small fixes.',
   addonTag:'Option', addonTitle:'Professional photographer',
@@ -2033,7 +2062,7 @@ fr:{
   pricingPremMaint:{rate:'+\u00a034\u00a0990\u00a0Ft/mois d\'entretien', note:'(2 semaines offertes)'},
   pricingUltraFeatures:["Tout ce qu'il y a dans Premium","Scènes 3D en temps réel et produits en 3D","Animations 3D cinématiques pré-calculées","Animations avancées au défilement et en mouvement","Vidéos et arrière-plans vidéo","Boutique en ligne intégrée","Site en 5 langues","SEO avancé et optimisation de la vitesse","Fonctionnalités sur mesure selon vos besoins","Support prioritaire"],
   pricingUltraMaint:{rate:"+\u00a069\u00a0990\u00a0Ft/mois d'entretien", note:"dès le lancement"},
-  chooseQ:"Vous êtes…", chooseHint:"Cliquez sur l’un des deux pour voir les offres", tabBiz:"Entreprise / Indépendant", tabBizSub:"Commerce, service, freelance", tabClubs:"Club sportif", tabClubsSub:"Club, équipe, salle de sport", tabsAria:"Type de formule",
+  chooseQ:"Vous êtes…", chooseHint:"Cliquez sur l’un des trois pour voir les offres", tabBiz:"Entreprise / Indépendant", tabBizSub:"Commerce, service, freelance", tabClubs:"Club sportif", tabClubsSub:"Club, équipe, salle de sport", tabHotel:"Hôtel, pension, école", tabHotelSub:"Hébergement et établissements scolaires", tabsAria:"Type de formule",
   clubExTag:"Exemples de style", clubExTitle:"À quoi peut ressembler le site de votre club", clubExSub:"Quatre exemples pour différents sports et palettes de couleurs. Nous adaptons tout aux couleurs, au logo et aux photos de votre club.", clubExCta:"Je veux un site comme ça", clubExZoom:"Agrandir", clubExClose:"Fermer",
   clubExNote:"Concepts illustratifs, pas des réalisations de vrais clients. Les noms et marques visibles sur les images appartiennent à leurs propriétaires et ne servent qu'à illustrer un style.",
   clubEx1Sport:"Hockey sur glace", clubEx1Color:"noir et jaune", clubExOpen1:"Agrandir: Hockey sur glace", clubExAlt1:"Hockey sur glace – exemple de site de club sportif",
@@ -2045,6 +2074,7 @@ fr:{
   clubDesc:"Un site de niveau Premium, très soigné, conçu spécialement pour les clubs sportifs (MMA, handball, football et autres sports).",
   clubFeatures:["Tout ce qu'il y a dans Premium (sauf la boutique en ligne)", "Calendrier des matchs et résultats", "Présentation de l'équipe et des joueurs", "Galerie photo et vidéo", "Page des sponsors", "Contact et inscription des nouveaux membres"],
   clubNoShop:"La boutique en ligne n'est pas incluse dans cette offre.", clubCta:"Demander un devis",
+  hotelBadge:"Hébergement et enseignement", hotelTitle:"Hôtel, pension, école", hotelSub:"Offre établissements", hotelDesc:"Un site conçu pour les hôtels, pensions et écoles. Le détail de cette offre arrive bientôt ici.", hotelSoon:"Bientôt", hotelNote:"En attendant, demandez-nous un devis sur mesure.",
   clubMaint:'+\u00a019\u00a0990\u00a0Ft/mois d\'entretien',
   pricingMaintNote:"L'entretien mensuel couvre l'hébergement, le nom de domaine, les mises à jour, les sauvegardes et les petites corrections.",
   addonTag:'Option', addonTitle:'Photographe professionnel',
@@ -2150,7 +2180,7 @@ es:{
   pricingPremMaint:{rate:'+\u00a034\u00a0990\u00a0Ft/mes de mantenimiento', note:'(2 semanas gratis)'},
   pricingUltraFeatures:["Todo lo de Premium","Escenas 3D en tiempo real y productos en 3D","Animaciones 3D cinematográficas prerrenderizadas","Animaciones avanzadas de scroll y movimiento","Vídeos y fondos de vídeo","Tienda en línea integrada","Sitio web en 5 idiomas","SEO avanzado y optimización de la velocidad","Funciones a medida según tus necesidades","Soporte prioritario"],
   pricingUltraMaint:{rate:"+\u00a069\u00a0990\u00a0Ft/mes de mantenimiento", note:"desde el lanzamiento"},
-  chooseQ:"¿Quién eres?", chooseHint:"Pulsa una de las dos opciones para ver las ofertas", tabBiz:"Empresa / Autónomo", tabBizSub:"Negocio, servicio, freelance", tabClubs:"Club deportivo", tabClubsSub:"Club, equipo, gimnasio", tabsAria:"Tipo de plan",
+  chooseQ:"¿Quién eres?", chooseHint:"Pulsa una de las tres opciones para ver las ofertas", tabBiz:"Empresa / Autónomo", tabBizSub:"Negocio, servicio, freelance", tabClubs:"Club deportivo", tabClubsSub:"Club, equipo, gimnasio", tabHotel:"Hotel, pensión, escuela", tabHotelSub:"Alojamientos y centros educativos", tabsAria:"Tipo de plan",
   clubExTag:"Ejemplos de estilo", clubExTitle:"Así podría verse la web de tu club", clubExSub:"Cuatro ejemplos para distintos deportes y paletas de color. Adaptamos todo a los colores, el logo y las fotos de tu club.", clubExCta:"Quiero una web así", clubExZoom:"Ampliar", clubExClose:"Cerrar",
   clubExNote:"Conceptos ilustrativos, no trabajos de clientes reales. Los nombres y marcas que aparecen en las imágenes pertenecen a sus propietarios y solo sirven para ilustrar un estilo.",
   clubEx1Sport:"Hockey sobre hielo", clubEx1Color:"negro y amarillo", clubExOpen1:"Ampliar: Hockey sobre hielo", clubExAlt1:"Hockey sobre hielo – ejemplo de web de club deportivo",
@@ -2162,6 +2192,7 @@ es:{
   clubDesc:"Un sitio de nivel Premium, muy cuidado, creado especialmente para clubes deportivos (MMA, balonmano, fútbol y otros deportes).",
   clubFeatures:["Todo lo de Premium (excepto la tienda en línea)", "Calendario de partidos y resultados", "Presentación del equipo y los jugadores", "Galería de fotos y vídeos", "Página de patrocinadores", "Contacto e inscripción de nuevos miembros"],
   clubNoShop:"La tienda en línea no está incluida en esta oferta.", clubCta:"Pedir presupuesto",
+  hotelBadge:"Alojamiento y educación", hotelTitle:"Hotel, pensión, escuela", hotelSub:"Oferta para centros", hotelDesc:"Un sitio web pensado para hoteles, pensiones y escuelas. Los detalles de esta oferta aparecerán aquí muy pronto.", hotelSoon:"Próximamente", hotelNote:"Mientras tanto, pídenos un presupuesto a medida.",
   clubMaint:'+\u00a019\u00a0990\u00a0Ft/mes de mantenimiento',
   pricingMaintNote:'El mantenimiento mensual cubre el hosting, el nombre de dominio, las actualizaciones, las copias de seguridad y los pequeños ajustes.',
   addonTag:'Opción', addonTitle:'Fotógrafo profesional',
@@ -2267,7 +2298,7 @@ de:{
   pricingPremMaint:{rate:'+\u00a034.990\u00a0Ft/Monat Wartung', note:'(2 Wochen kostenlos)'},
   pricingUltraFeatures:["Alles aus Premium","Echtzeit-3D-Szenen und 3D-Produktdarstellung","Filmreife, vorgerenderte 3D-Animationen","Fortgeschrittene Scroll- und Bewegungsanimationen","Videos und Videohintergründe","Integrierter Onlineshop","Website in 5 Sprachen","Fortgeschrittenes SEO und Geschwindigkeitsoptimierung","Individuelle Funktionen nach deinem Bedarf","Priorisierter Support"],
   pricingUltraMaint:{rate:"+\u00a069.990\u00a0Ft/Monat Wartung", note:"ab dem Start"},
-  chooseQ:"Wer sind Sie?", chooseHint:"Tippen Sie auf eine der beiden Optionen, um die Angebote zu sehen", tabBiz:"Unternehmen / Selbstständig", tabBizSub:"Geschäft, Dienstleistung, Freiberufler", tabClubs:"Sportverein", tabClubsSub:"Verein, Team, Fitnessstudio", tabsAria:"Pakettyp",
+  chooseQ:"Wer sind Sie?", chooseHint:"Tippen Sie auf eine der drei Optionen, um die Angebote zu sehen", tabBiz:"Unternehmen / Selbstständig", tabBizSub:"Geschäft, Dienstleistung, Freiberufler", tabClubs:"Sportverein", tabClubsSub:"Verein, Team, Fitnessstudio", tabHotel:"Hotel, Pension, Schule", tabHotelSub:"Unterkünfte und Bildungseinrichtungen", tabsAria:"Pakettyp",
   clubExTag:"Stilbeispiele", clubExTitle:"So könnte die Website Ihres Vereins aussehen", clubExSub:"Vier Beispiele für verschiedene Sportarten und Farbwelten. Wir passen alles an Farben, Logo und Fotos Ihres Vereins an.", clubExCta:"Ich möchte so eine Seite", clubExZoom:"Vergrößern", clubExClose:"Schließen",
   clubExNote:"Illustrative Konzepte, keine Arbeiten echter Kunden. Die auf den Bildern gezeigten Namen und Zeichen gehören ihren jeweiligen Inhabern und dienen nur zur Veranschaulichung eines Stils.",
   clubEx1Sport:"Eishockey", clubEx1Color:"Schwarz und Gelb", clubExOpen1:"Vergrößern: Eishockey", clubExAlt1:"Eishockey – Beispiel einer Sportverein-Website",
@@ -2279,6 +2310,7 @@ de:{
   clubDesc:"Eine hochwertige Website auf Premium-Niveau, speziell für Sportvereine (MMA, Handball, Fußball und andere Sportarten) zusammengestellt.",
   clubFeatures:["Alles aus Premium (außer dem Onlineshop)", "Spielkalender und Ergebnisse", "Vorstellung von Team und Spielern", "Foto- und Videogalerie", "Sponsorenseite", "Kontakt und Anmeldung neuer Mitglieder"],
   clubNoShop:"Der Onlineshop ist in diesem Angebot nicht enthalten.", clubCta:"Angebot anfragen",
+  hotelBadge:"Unterkunft und Bildung", hotelTitle:"Hotel, Pension, Schule", hotelSub:"Angebot für Einrichtungen", hotelDesc:"Eine Website für Hotels, Pensionen und Schulen. Die Details dieses Angebots erscheinen hier in Kürze.", hotelSoon:"Demnächst", hotelNote:"Fragen Sie in der Zwischenzeit ein individuelles Angebot an.",
   clubMaint:'+\u00a019.990\u00a0Ft/Monat Wartung',
   pricingMaintNote:'Die monatliche Wartung deckt Hosting, den Domainnamen, Updates, Backups und kleine Korrekturen ab.',
   addonTag:'Option', addonTitle:'Professioneller Fotograf',
@@ -2385,7 +2417,7 @@ ru:{
   pricingPremMaint:{rate:'+ 34 990 Ft/мес. поддержка', note:'(2 недели бесплатно)'},
   pricingUltraFeatures:["Всё из «Премиума»","3D-сцены в реальном времени и 3D-показ товаров","Кинематографичные предрассчитанные 3D-анимации","Продвинутые анимации прокрутки и движения","Видео и видеофоны","Встроенный интернет-магазин","Сайт на 5 языках","Продвинутое SEO и оптимизация скорости","Индивидуальные функции под ваши задачи","Приоритетная поддержка"],
   pricingUltraMaint:{rate:"+ 69 990 Ft/мес. поддержка", note:"с момента запуска"},
-  chooseQ:"Кто вы?", chooseHint:"Нажмите на один из вариантов, чтобы увидеть предложения", tabBiz:"Компания / ИП", tabBizSub:"Магазин, услуги, фрилансер", tabClubs:"Спортивный клуб", tabClubsSub:"Клуб, команда, спортзал", tabsAria:"Тип пакета",
+  chooseQ:"Кто вы?", chooseHint:"Нажмите на один из трёх вариантов, чтобы увидеть предложения", tabBiz:"Компания / ИП", tabBizSub:"Магазин, услуги, фрилансер", tabClubs:"Спортивный клуб", tabClubsSub:"Клуб, команда, спортзал", tabHotel:"Отель, пансион, школа", tabHotelSub:"Размещение и учебные заведения", tabsAria:"Тип пакета",
   clubExTag:"Примеры стиля", clubExTitle:"Как может выглядеть сайт вашего клуба", clubExSub:"Четыре примера для разных видов спорта и цветовых решений. Мы адаптируем всё под цвета, логотип и фото вашего клуба.", clubExCta:"Хочу такой сайт", clubExZoom:"Увеличить", clubExClose:"Закрыть",
   clubExNote:"Иллюстративные концепции, а не работы реальных клиентов. Названия и знаки на изображениях принадлежат их владельцам и служат только для демонстрации стиля.",
   clubEx1Sport:"Хоккей", clubEx1Color:"чёрный и жёлтый", clubExOpen1:"Увеличить: Хоккей", clubExAlt1:"Хоккей – пример сайта спортивного клуба",
@@ -2396,6 +2428,7 @@ ru:{
   clubDesc:"Качественный сайт премиального уровня, специально собранный для спортивных клубов (ММА, гандбол, футбол и другие виды спорта).",
   clubFeatures:["Всё из «Премиума» (кроме интернет-магазина)", "Календарь матчей и результаты", "Представление команды и игроков", "Фото- и видеогалерея", "Страница спонсоров", "Контакты и запись новых участников"],
   clubNoShop:"Интернет-магазин в это предложение не входит.", clubCta:"Запросить предложение",
+  hotelBadge:"Размещение и обучение", hotelTitle:"Отель, пансион, школа", hotelSub:"Предложение для заведений", hotelDesc:"Сайт для отелей, пансионов и школ. Подробности этого предложения скоро появятся здесь.", hotelSoon:"Скоро", hotelNote:"А пока запросите индивидуальное предложение.",
   clubMaint:'+ 14 990 Ft/мес. поддержка',
   pricingMaintNote:'Ежемесячная поддержка включает хостинг, доменное имя, обновления, резервные копии и мелкие правки.',
   addonTag:'Опция', addonTitle:'Профессиональный фотограф',
@@ -3161,6 +3194,7 @@ if(logoLink){
   }
   function jumpTo(id, smooth){
     if(id === 'clubs') setPricingTab('clubs');
+    if(id === 'hotel') setPricingTab('hotel');
     if(id === 'showcase') setPricingTab('biz');
     var el = id === 'top' ? null : document.getElementById(id);
     if(id !== 'top' && !el) return false;
@@ -3206,13 +3240,13 @@ if(logoLink){
 
 /* Pricing tabs: businesses / sports clubs. #clubs is also a direct link (…/#clubs opens the clubs tab). */
 function setPricingTab(which){
-  var biz = which !== 'clubs';
-  var pb = document.getElementById('pricingBiz'), pc = document.getElementById('clubs');
-  if(!pb || !pc) return;
-  pb.hidden = !biz; pc.hidden = biz;
+  var biz = which !== 'clubs' && which !== 'hotel';
+  var pb = document.getElementById('pricingBiz'), pc = document.getElementById('clubs'), ph = document.getElementById('hotel');
+  if(!pb || !pc || !ph) return;
+  pb.hidden = !biz; pc.hidden = which !== 'clubs'; ph.hidden = which !== 'hotel';
   var ch = document.getElementById('pricingChoose'); if(ch) ch.classList.add('chosen'); document.getElementById('pricing').classList.add('has-choice');
   document.querySelectorAll('.pricing-tab').forEach(function(b){
-    var on = (b.getAttribute('data-tab') === 'biz') === biz;
+    var on = b.getAttribute('data-tab') === (biz ? 'biz' : which);
     b.classList.toggle('is-on', on); b.setAttribute('aria-selected', on ? 'true' : 'false');
   });
   if(biz && window.aisLoadFrames){ window.aisLoadFrames(); window.aisLoadFrames = null; } /* desktop: demos load only once "Business" is chosen */
