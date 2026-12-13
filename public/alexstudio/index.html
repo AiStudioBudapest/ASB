@@ -729,6 +729,13 @@ section.band .about p{padding:calc(26*var(--u)) calc(32*var(--u));border:1px sol
 @keyframes chooseBob{0%,100%{transform:translateY(0);}50%{transform:translateY(5px);}}
 @media (prefers-reduced-motion:reduce){.pricing-tab,.tab-go{animation:none;}}
 .pricing-panel[hidden]{display:none;}
+/* Slow, soft reveal each time a category is chosen: the panel's blocks fade in and rise one after the other. */
+@keyframes panelIn{from{opacity:0;transform:translateY(calc(34*var(--u)));}to{opacity:1;transform:none;}}
+.pricing-panel:not([hidden])>*{animation:panelIn 1.1s cubic-bezier(.22,.7,.2,1) backwards;}
+.pricing-panel:not([hidden])>*:nth-child(2){animation-delay:.18s;}
+.pricing-panel:not([hidden])>*:nth-child(3){animation-delay:.36s;}
+.pricing-panel:not([hidden])>*:nth-child(n+4){animation-delay:.5s;}
+@media (prefers-reduced-motion:reduce){.pricing-panel:not([hidden])>*{animation:none;}}
 /* The 3-site showcase now lives inside the business panel (only shown after "Business"): compact, not a full screen. */
 #pricingBiz .stage{min-height:0;padding:0 0 calc(50*var(--u));transform:none;}
 #pricingBiz .showcase{padding-top:0;}
