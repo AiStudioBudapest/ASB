@@ -1419,46 +1419,6 @@ html.soft-gl *,html.soft-gl *::before,html.soft-gl *::after{backdrop-filter:none
   </div>
 </div>
   <div class="pricing-grid">
-    <div class="pricing-card band-reveal">
-      <h3 id="planEssName" data-i18n="planEss">Esszencia</h3>
-      <div class="price">149&nbsp;900&nbsp;Ft</div>
-      <p class="maint" id="pricingEsszMaint"><span class="maint-rate">+ 14&nbsp;990&nbsp;Ft/hó karbantartás</span><span class="maint-note">az indulástól</span></p>
-      <ul id="pricingEsszList">
-        <li>1 oldalas weboldal</li>
-        <li>Bemutatkozás és elérhetőségek</li>
-        <li>Nyitvatartás és fotók</li>
-        <li>1 nyelvű weboldal</li>
-      </ul>
-    </div>
-    <div class="pricing-card band-reveal has-free">
-      <span class="free-badge" data-i18n="freeBadge">1 hét ajándék</span>
-      <h3 id="planPresztName" data-i18n="planPreszt">Presztízs</h3>
-      <div class="price">199&nbsp;900&nbsp;Ft</div>
-      <p class="maint" id="pricingPresztMaint"><span class="maint-rate">+ 19&nbsp;990&nbsp;Ft/hó karbantartás</span><span class="maint-note">(1 hét ingyenes)</span></p>
-      <ul id="pricingPresztList">
-        <li>Minden, ami az Esszenciában</li>
-        <li>2 oldalas weboldal</li>
-        <li>Online időpontfoglalás</li>
-        <li>Fotógaléria</li>
-        <li>Kapcsolati űrlap</li>
-        <li>2 nyelvű weboldal</li>
-      </ul>
-    </div>
-    <div class="pricing-card band-reveal featured has-free">
-      <span class="free-badge" data-i18n="freeBadge2">2 hét ajándék</span>
-      <h3 id="planPremName" data-i18n="planPrem">Prémium</h3>
-      <div class="price">349&nbsp;900&nbsp;Ft</div>
-      <p class="maint" id="pricingPremMaint"><span class="maint-rate">+ 34&nbsp;990&nbsp;Ft/hó karbantartás</span><span class="maint-note">(2 hét ingyenes)</span></p>
-      <ul id="pricingPremList">
-        <li>Minden, ami a Presztízsben</li>
-        <li>5 vagy több oldal</li>
-        <li>Több szolgáltatás bemutatása</li>
-        <li>Blog</li>
-        <li>Vendégértékelések</li>
-        <li>Egyedi dizájn és animációk</li>
-        <li>3 nyelvű weboldal</li>
-      </ul>
-    </div>
     <div class="pricing-card band-reveal ultra has-free">
       <span class="free-badge" data-i18n="freeBadge3">3 hét ajándék</span>
       <h3>Ultra</h3>
@@ -1476,6 +1436,46 @@ html.soft-gl *,html.soft-gl *::before,html.soft-gl *::after{backdrop-filter:none
         <li>Fejlett SEO és sebességoptimalizálás</li>
         <li>Egyedi funkciók az igényeid szerint</li>
         <li>Elsőbbségi támogatás</li>
+      </ul>
+    </div>
+    <div class="pricing-card band-reveal featured has-free">
+      <span class="free-badge" data-i18n="freeBadge2">2 hét ajándék</span>
+      <h3 id="planPremName" data-i18n="planPrem">Prémium</h3>
+      <div class="price">349&nbsp;900&nbsp;Ft</div>
+      <p class="maint" id="pricingPremMaint"><span class="maint-rate">+ 34&nbsp;990&nbsp;Ft/hó karbantartás</span><span class="maint-note">(2 hét ingyenes)</span></p>
+      <ul id="pricingPremList">
+        <li>Minden, ami a Presztízsben</li>
+        <li>5 vagy több oldal</li>
+        <li>Több szolgáltatás bemutatása</li>
+        <li>Blog</li>
+        <li>Vendégértékelések</li>
+        <li>Egyedi dizájn és animációk</li>
+        <li>3 nyelvű weboldal</li>
+      </ul>
+    </div>
+    <div class="pricing-card band-reveal has-free">
+      <span class="free-badge" data-i18n="freeBadge">1 hét ajándék</span>
+      <h3 id="planPresztName" data-i18n="planPreszt">Presztízs</h3>
+      <div class="price">199&nbsp;900&nbsp;Ft</div>
+      <p class="maint" id="pricingPresztMaint"><span class="maint-rate">+ 19&nbsp;990&nbsp;Ft/hó karbantartás</span><span class="maint-note">(1 hét ingyenes)</span></p>
+      <ul id="pricingPresztList">
+        <li>Minden, ami az Esszenciában</li>
+        <li>2 oldalas weboldal</li>
+        <li>Online időpontfoglalás</li>
+        <li>Fotógaléria</li>
+        <li>Kapcsolati űrlap</li>
+        <li>2 nyelvű weboldal</li>
+      </ul>
+    </div>
+    <div class="pricing-card band-reveal">
+      <h3 id="planEssName" data-i18n="planEss">Esszencia</h3>
+      <div class="price">149&nbsp;900&nbsp;Ft</div>
+      <p class="maint" id="pricingEsszMaint"><span class="maint-rate">+ 14&nbsp;990&nbsp;Ft/hó karbantartás</span><span class="maint-note">az indulástól</span></p>
+      <ul id="pricingEsszList">
+        <li>1 oldalas weboldal</li>
+        <li>Bemutatkozás és elérhetőségek</li>
+        <li>Nyitvatartás és fotók</li>
+        <li>1 nyelvű weboldal</li>
       </ul>
     </div>
   </div>
@@ -3354,7 +3354,7 @@ function renderProject(key){
   var t = T[currentLang], i = ORDER.indexOf(key), info = PROJECT_I18N[key][currentLang];
   var feats = [t.pricingEsszFeatures, t.pricingPresztFeatures, t.pricingPremFeatures][i];
   var maint = [t.pricingEsszMaint, t.pricingPresztMaint, t.pricingPremMaint][i];
-  var priceEl = document.querySelectorAll('#pricing .pricing-card .price')[i];
+  var priceEl = document.getElementById(['planEssName','planPresztName','planPremName'][i]).parentNode.querySelector('.price');
   document.getElementById('pmCat').textContent = info.category;
   document.getElementById('pmTitle').textContent = pname(key);
   document.getElementById('pmDesc').textContent = info.description;
