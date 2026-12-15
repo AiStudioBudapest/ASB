@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#B3262B">
+<meta name="robots" content="noindex">
+<title>Lehel Vendéglő – Házias ízek, napi menü Budapesten</title>
+<meta name="description" content="Lehel Vendéglő, Budapest XIII., Lehel utca 17/d. Változatos napi menü és à la carte magyaros ételek, házias ízek. Hétfőtől péntekig 11:00–16:00.">
+<meta property="og:title" content="Lehel Vendéglő – Budapest">
+<meta property="og:description" content="Napi menü és à la carte magyaros ételek. Lehel utca 17/d.">
+<meta property="og:type" content="restaurant">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/roboto-slab-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Restaurant","name":"Lehel Vendéglő","servesCuisine":"Hungarian","address":{"@type":"PostalAddress","streetAddress":"Lehel utca 17/d","postalCode":"1134","addressLocality":"Budapest","addressCountry":"HU"},"telephone":"+36209132327","openingHoursSpecification":{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"11:00","closes":"16:00"}}
+</script>
+<style>
+@font-face{font-family:"Roboto Slab";font-weight:100 900;font-display:swap;src:url(fonts/roboto-slab-latin-ext-wght-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Roboto Slab";font-weight:100 900;font-display:swap;src:url(fonts/roboto-slab-latin-wght-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Figtree;font-weight:300 900;font-display:swap;src:url(fonts/figtree-latin-ext-wght-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:Figtree;font-weight:300 900;font-display:swap;src:url(fonts/figtree-latin-wght-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+
+:root{--red:#B3262B;--red-d:#8E1B20;--paper:#FAF6EE;--paper-2:#EFE7D6;--green:#1F3B2D;--green-2:#2C5340;--brass:#C79A2E;--ink:#1E1A17;--ink-2:#5A5048;--line:rgba(30,26,23,.18);--slab:"Roboto Slab",Georgia,serif;--sans:Figtree,system-ui,sans-serif}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:var(--sans);background:var(--paper);color:var(--ink);line-height:1.6;font-size:17px;overflow-x:clip}
+img,svg{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:var(--slab);font-weight:700;line-height:1.12;overflow-wrap:anywhere}
+:focus-visible{outline:3px solid var(--brass);outline-offset:3px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:var(--paper);padding:10px 16px;z-index:100}
+.skip:focus{left:8px}
+.wrap{width:min(1120px,100% - 40px);margin-inline:auto}
+.gingham{background:repeating-conic-gradient(var(--red) 0 25%,#fff 0 50%) 0 0/16px 16px;height:14px}
+.gingham.t{height:10px}
+
+/* header */
+header{position:sticky;top:0;z-index:50;background:var(--paper)}
+.nav{display:flex;align-items:center;gap:20px;min-height:72px}
+.brand{text-decoration:none;display:flex;flex-direction:column;line-height:1}
+.brand b{font-family:var(--slab);font-size:27px;font-weight:800;color:var(--red);letter-spacing:-.02em}
+.brand small{font:600 11px var(--sans);letter-spacing:.34em;text-transform:uppercase;margin-top:4px;color:var(--ink-2)}
+.menu{margin-left:auto;display:flex;align-items:center;gap:4px}
+.menu a{text-decoration:none;padding:10px 16px;font-weight:600;font-size:15px;border-bottom:3px solid transparent}
+.menu a:hover{border-color:var(--brass)}
+.menu a[aria-current=page]{border-color:var(--red);color:var(--red)}
+.lang{display:flex;margin-left:12px;border:2px solid var(--ink)}
+.lang button{font:700 13px var(--sans);padding:8px 12px;min-height:40px;min-width:44px;background:none;border:0;cursor:pointer;color:var(--ink)}
+.lang button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.burger{display:none;margin-left:auto;width:48px;height:48px;border:2px solid var(--ink);background:none;cursor:pointer}
+.burger span,.burger span:before,.burger span:after{display:block;width:22px;height:2.5px;background:var(--ink);position:relative;margin:auto;transition:.25s}
+.burger span:before,.burger span:after{content:"";position:absolute;left:0}
+.burger span:before{top:-7px}.burger span:after{top:7px}
+.burger[aria-expanded=true] span{background:transparent}
+.burger[aria-expanded=true] span:before{top:0;transform:rotate(45deg)}
+.burger[aria-expanded=true] span:after{top:0;transform:rotate(-45deg)}
+@media(max-width:820px){
+ .burger{display:block}
+ .menu{position:absolute;inset:72px 0 auto;flex-direction:column;align-items:stretch;background:var(--paper);padding:10px 20px 22px;border-bottom:4px solid var(--red);display:none;margin:0}
+ .menu.open{display:flex}
+ .menu a{font-size:19px;padding:14px 4px;border-bottom:1px solid var(--line)}
+ .lang{align-self:flex-start;margin:14px 0 0}
+}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 26px;font:700 16px var(--sans);text-decoration:none;border:2px solid var(--red);background:var(--red);color:#fff;cursor:pointer;transition:background .2s,transform .2s;border-radius:2px}
+.btn:hover{background:var(--red-d);border-color:var(--red-d);transform:translateY(-2px)}
+.btn.ghost{background:none;color:var(--ink);border-color:var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:var(--paper)}
+.btn.light{background:var(--brass);border-color:var(--brass);color:var(--ink)}
+.btn.light:hover{background:#E0B24A;border-color:#E0B24A}
+
+/* placeholder */
+.ph{position:relative;display:grid;place-items:center;background:var(--paper-2);color:var(--ink-2);overflow:hidden;border:2px solid var(--ink)}
+.ph:before{content:"";position:absolute;inset:0;background:repeating-conic-gradient(rgba(179,38,43,.14) 0 25%,transparent 0 50%) 0 0/28px 28px}
+.ph b{position:relative;font:700 12px var(--sans);letter-spacing:.22em;background:var(--paper);border:2px solid var(--ink);padding:6px 12px}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+
+/* hero */
+.hero{padding:clamp(34px,6vw,80px) 0 clamp(44px,7vw,90px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(26px,5vw,64px);align-items:stretch}
+.kick{display:inline-block;font:700 13px var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--red);border-top:3px solid var(--red);padding-top:10px;margin-bottom:20px}
+h1{font-size:clamp(38px,6vw,76px);letter-spacing:-.03em;font-weight:800}
+h1 span{color:var(--red)}
+.lead{font-size:clamp(18px,2vw,21px);color:var(--ink-2);margin:22px 0 30px;max-width:32em}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.board{background:var(--green);color:#F4ECD8;padding:clamp(22px,3vw,34px);border:6px solid var(--paper-2);outline:2px solid var(--green);display:flex;flex-direction:column}
+.board h2{font-size:26px;color:#fff;font-weight:700}
+.board .k{font:700 12px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:#E6C165;margin-bottom:8px}
+.board ul{list-style:none;padding:0;margin:20px 0}
+.board li{display:flex;justify-content:space-between;gap:12px;border-bottom:1px dashed rgba(244,236,216,.4);padding:11px 0;font-size:17px}
+.board li span:last-child{color:#E6C165;font-weight:700}
+.board p{font-size:14.5px;color:#D8CFB8;margin-bottom:18px}
+.board .btn{margin-top:auto}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+
+section{padding:clamp(50px,7vw,92px) 0}
+.sec-h{max-width:680px;margin-bottom:clamp(26px,4vw,44px)}
+.sec-h h2{font-size:clamp(30px,4.4vw,50px);letter-spacing:-.02em}
+.sec-h p{color:var(--ink-2);margin-top:14px}
+.alt{background:var(--paper-2)}
+
+/* how it works */
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border:2px solid var(--ink);background:#fff}
+.step{padding:26px;border-right:2px solid var(--ink)}
+.step:last-child{border:0}
+.step i{font:800 14px var(--slab);font-style:normal;color:var(--red);letter-spacing:.1em}
+.step h3{font-size:22px;margin:8px 0}
+.step p{font-size:15.5px;color:var(--ink-2)}
+@media(max-width:760px){.steps{grid-template-columns:minmax(0,1fr)}.step{border-right:0;border-bottom:2px solid var(--ink)}.step:last-child{border:0}}
+.links{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+
+/* about */
+.about{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(26px,5vw,64px);align-items:center}
+.about p{color:var(--ink-2);margin-top:16px;font-size:18px}
+.about .ph{aspect-ratio:4/3}
+@media(max-width:860px){.about{grid-template-columns:minmax(0,1fr)}}
+.facts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.facts span{border:2px solid var(--ink);padding:7px 14px;font-weight:700;font-size:14.5px;background:#fff}
+
+/* gallery bento */
+.bento{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:clamp(110px,17vw,200px);gap:12px}
+.bento figure{overflow:hidden;cursor:zoom-in}
+.bento figure:not(.has){cursor:default}
+.bento figure .ph{width:100%;height:100%}
+.bento figure:nth-child(1){grid-column:span 2;grid-row:span 2}
+.bento figure:nth-child(4){grid-column:span 2}
+@media(max-width:620px){.bento{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:130px}.bento figure:nth-child(4){grid-column:span 2}}
+.lb{position:fixed;inset:0;background:rgba(30,26,23,.94);display:none;place-items:center;z-index:90;padding:20px}
+.lb.on{display:grid}
+.lb img{max-height:86vh;max-width:min(94vw,1100px)}
+.lb button{position:absolute;top:14px;right:14px;width:48px;height:48px;border:0;background:var(--paper);font-size:26px;cursor:pointer}
+
+/* contact page */
+.page-h{padding:clamp(38px,6vw,72px) 0 8px}
+.page-h h1{font-size:clamp(36px,5.4vw,64px)}
+.info{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border:2px solid var(--ink);background:#fff}
+.card{padding:26px;border-right:2px solid var(--ink)}
+.card:last-child{border:0}
+.card h3{font-size:21px;margin-bottom:12px}
+.card li{list-style:none;display:flex;justify-content:space-between;gap:12px;padding:6px 0}
+.card ul{padding:0}
+.card a{font-weight:700;display:inline-block;padding:12px 0}.card li b{white-space:nowrap}.card li{flex-wrap:wrap}
+@media(max-width:860px){.info{grid-template-columns:minmax(0,1fr)}.card{border-right:0;border-bottom:2px solid var(--ink)}.card:last-child{border:0}}
+.two{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,5vw,64px);align-items:start}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+.notice{border-left:6px solid var(--red);background:var(--paper-2);padding:16px 20px;margin:18px 0;font-size:15.5px}
+form{display:grid;gap:14px;background:#fff;border:2px solid var(--ink);padding:clamp(20px,3vw,34px)}
+.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media(max-width:560px){.row{grid-template-columns:minmax(0,1fr)}}
+label{display:grid;gap:6px;font-weight:700;font-size:15px}
+input,select,textarea{font:400 16px var(--sans);padding:13px 14px;min-height:50px;border:2px solid var(--ink);border-radius:0;background:var(--paper);color:var(--ink);width:100%}
+textarea{min-height:120px;resize:vertical}
+input:focus,select:focus,textarea:focus{border-color:var(--red)}
+.hp{position:absolute;left:-9999px}
+.small{font-size:13.5px;color:var(--ink-2)}
+#st{font-weight:700;min-height:1.5em}
+#st.ok{color:var(--green-2)}#st.err{color:var(--red)}
+
+footer{background:var(--ink);color:#D9D0C0;padding:38px 0 32px;font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-between;align-items:center}
+footer a{color:#fff;display:inline-block;padding:12px 4px}
+.page{display:none}.page.on{display:block}
+.rv{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main" data-i18n="skip">Ugrás a tartalomra</a>
+<div class="gingham t" aria-hidden="true"></div>
+<header>
+ <div class="wrap nav">
+  <a class="brand" href="#/"><b>Lehel</b><small>vendéglő</small></a>
+  <button class="burger" aria-expanded="false" aria-controls="menu" aria-label="Menü" data-i18n-aria="menuBtn"><span></span></button>
+  <nav class="menu" id="menu" aria-label="Fő navigáció">
+   <a href="#/" data-route="/" data-i18n="nav1">Napi menü és étterem</a>
+   <a href="#/kapcsolat" data-route="/kapcsolat" data-i18n="nav2">Kapcsolat és foglalás</a>
+   <div class="lang" role="group" aria-label="Nyelv / Language">
+    <button type="button" data-lang="hu" aria-pressed="true">HU</button>
+    <button type="button" data-lang="en" aria-pressed="false">EN</button>
+   </div>
+  </nav>
+ </div>
+ <div class="gingham" aria-hidden="true"></div>
+</header>
+
+<main id="main" tabindex="-1">
+<!-- ========== PAGE 1 ========== -->
+<div class="page on" id="p-home" data-title-hu="Lehel Vendéglő – Házias ízek, napi menü Budapesten" data-title-en="Lehel Vendéglő – Home-style Hungarian lunch in Budapest">
+ <div class="hero"><div class="wrap">
+  <div>
+   <span class="kick" data-i18n="kick">Budapest XIII. · Lehel utca 17/d</span>
+   <h1 data-i18n-html="h1">Mindennap más menü. <span>Mindig házias.</span></h1>
+   <p class="lead" data-i18n="lead">Magyaros ételek, házias ízek: változatos napi menü és à la carte kínálat, hétköznap ebédidőben.</p>
+   <div class="cta">
+    <a class="btn" href="#/" data-go="menu" data-i18n="ctaMenu">Mai és heti menü</a>
+    <a class="btn ghost" href="#/kapcsolat" data-i18n="ctaVisit">Foglalás és kapcsolat</a>
+   </div>
+  </div>
+  <aside class="board" aria-labelledby="bt">
+   <span class="k" data-i18n="bk">Nyitva</span>
+   <h2 id="bt" data-i18n="bh">Hétfőtől péntekig</h2>
+   <ul><li><span data-i18n="bd">Ebédidő</span><span>11:00 – 16:00</span></li><li><span data-i18n="bw">Hétvégén</span><span data-i18n="closed">zárva</span></li></ul>
+   <p data-i18n="bp">A heti ajánlatot hétről hétre frissítjük.</p>
+   <a class="btn light" href="tel:+36209132327">+36 20 913 2327</a>
+  </aside>
+ </div></div>
+
+ <section class="alt" id="menu"><div class="wrap">
+  <div class="sec-h rv"><h2 data-i18n="mH">Napi menü és à la carte</h2><p data-i18n="mP">Minden nap változatos menü, mellette állandó à la carte kínálat.</p></div>
+  <div class="steps rv">
+   <div class="step"><i>01</i><h3 data-i18n="s1h">Heti ajánlat</h3><p data-i18n="s1p">Hétfőtől péntekig minden napra napi menüt és napi ajánlatot hirdetünk meg.</p></div>
+   <div class="step"><i>02</i><h3 data-i18n="s2h">À la carte</h3><p data-i18n="s2p">Az állandó étlapunk magyaros ételekből és házias ízekből áll.</p></div>
+   <div class="step"><i>03</i><h3 data-i18n="s3h">Itt fogyasztható</h3><p data-i18n="s3p">A napi menüt a helyszínen, hétköznap 11:00 és 16:00 között szolgáljuk fel.</p></div>
+  </div>
+  <div class="links">
+   <a class="btn" href="https://www.facebook.com/Lehel-Vend%C3%A9gl%C5%91-1648015122150475/" target="_blank" rel="noopener" data-i18n="fbBtn">Aktuális heti ajánlat ↗</a>
+   <a class="btn ghost" href="http://lehel-vendeglo.hu/assets/files/a_la_carte_duplicate.xlsx" target="_blank" rel="noopener" data-i18n="carte">À la carte étlap letöltése ↗</a>
+  </div>
+ </div></section>
+
+ <section id="rolunk"><div class="wrap about">
+  <div class="rv">
+   <span class="kick" data-i18n="aK">Rólunk</span>
+   <h2 data-i18n="aH" style="font-size:clamp(30px,4.4vw,50px)">Családias vendéglő a XIII. kerületben</h2>
+   <p data-i18n="aP">A Lehel Vendéglő házias, magyaros ételeket kínál. Naponta változó menüből és à la carte étlapról is választhatsz, kellemes, családias környezetben.</p>
+   <div class="facts"><span data-i18n="f1">Napi menü</span><span data-i18n="f2">À la carte</span><span data-i18n="f3">Magyaros ízek</span></div>
+  </div>
+  <div class="ph"><b>FOTÓ</b></div>
+ </div></section>
+
+ <section class="alt" id="galeria"><div class="wrap">
+  <div class="sec-h rv"><h2 data-i18n="gH">Egy pillantás a tányérokra</h2></div>
+  <div class="bento" id="grid"></div>
+ </div></section>
+</div>
+
+<!-- ========== PAGE 2 ========== -->
+<div class="page" id="p-contact" data-title-hu="Kapcsolat és foglalás – Lehel Vendéglő" data-title-en="Contact &amp; booking – Lehel Vendéglő">
+ <div class="wrap page-h"><span class="kick" data-i18n="cK">Kapcsolat</span><h1 data-i18n="cH">Várunk ebédre.</h1></div>
+ <section style="padding-top:28px"><div class="wrap">
+  <div class="info">
+   <div class="card"><h3 data-i18n="addrH">Cím</h3><p>Lehel utca 17/d<br>1134 Budapest</p><p style="margin-top:12px"><a href="https://goo.gl/maps/ravzjo4BrsS2" target="_blank" rel="noopener" data-i18n="map">Megnyitás a térképen ↗</a></p></div>
+   <div class="card"><h3 data-i18n="hoursH">Nyitvatartás</h3><ul><li><span data-i18n="bk2">Hétfő – péntek</span><b>11:00 – 16:00</b></li><li><span data-i18n="bw2">Szombat – vasárnap</span><b data-i18n="closedC">Zárva</b></li></ul></div>
+   <div class="card"><h3 data-i18n="contH">Elérhetőség</h3><p><a href="tel:+36209132327">+36 20 913 2327</a></p><p><a href="https://www.facebook.com/Lehel-Vend%C3%A9gl%C5%91-1648015122150475/" target="_blank" rel="noopener">Facebook ↗</a></p></div>
+  </div>
+ </div></section>
+ <section style="padding-top:0"><div class="wrap two">
+  <div>
+   <h2 style="font-size:clamp(28px,4vw,44px)" data-i18n="bookH">Asztalfoglalás és megkeresés</h2>
+   <p class="notice" data-i18n="bookNote">Csoportos ebédet, céges alkalmat vagy rendezvényt előre egyeztetünk. Küldd el az igényed: visszajelzünk, hogy tudunk-e helyet biztosítani.</p>
+   <p class="small" data-i18n="bookSmall">A kérés nem végleges foglalás. A megerősítést telefonon vagy e-mailben küldjük.</p>
+  </div>
+  <form id="f" novalidate>
+   <input class="hp" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+   <div class="row">
+    <label><span data-i18n="fName">Név</span><input name="name" required autocomplete="name"></label>
+    <label><span data-i18n="fGuests">Létszám</span><input name="guests" type="number" min="1" max="80" inputmode="numeric" placeholder="8"></label>
+   </div>
+   <div class="row">
+    <label><span data-i18n="fDate">Dátum</span><input name="date" type="date"></label>
+    <label><span data-i18n="fTime">Időpont</span><input name="time" type="time" min="11:00" max="16:00"></label>
+   </div>
+   <div class="row">
+    <label><span data-i18n="fEmail">E-mail</span><input name="email" type="email" required autocomplete="email"></label>
+    <label><span data-i18n="fPhone">Telefon</span><input name="phone" type="tel" autocomplete="tel"></label>
+   </div>
+   <label><span data-i18n="fMsg">Üzenet</span><textarea name="message" required></textarea></label>
+   <p class="small" data-i18n="fPriv">A megadott adatokat kizárólag a megkeresésed megválaszolására használjuk.</p>
+   <button class="btn" type="submit" data-i18n="fSend">Kérés elküldése</button>
+   <p id="st" role="status" aria-live="polite"></p>
+  </form>
+ </div></section>
+</div>
+</main>
+
+<footer><div class="wrap">
+ <span>© 2026 Lehel Vendéglő · Lehel utca 17/d, Budapest</span>
+ <span><a href="tel:+36209132327">+36 20 913 2327</a> · <a href="https://www.facebook.com/Lehel-Vend%C3%A9gl%C5%91-1648015122150475/" target="_blank" rel="noopener">Facebook</a></span>
+</div></footer>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Galéria"><button type="button" aria-label="Bezár">×</button><img alt="" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="></div>
+
+<script>
+var T={
+hu:{skip:"Ugrás a tartalomra",menuBtn:"Menü",nav1:"Napi menü és étterem",nav2:"Kapcsolat és foglalás",
+kick:"Budapest XIII. · Lehel utca 17/d",h1:"Mindennap más menü. <span>Mindig házias.</span>",
+lead:"Magyaros ételek, házias ízek: változatos napi menü és à la carte kínálat, hétköznap ebédidőben.",
+ctaMenu:"Mai és heti menü",ctaVisit:"Foglalás és kapcsolat",bk:"Nyitva",bh:"Hétfőtől péntekig",bd:"Ebédidő",bw:"Hétvégén",closed:"zárva",bp:"A heti ajánlatot hétről hétre frissítjük.",
+mH:"Napi menü és à la carte",mP:"Minden nap változatos menü, mellette állandó à la carte kínálat.",
+s1h:"Heti ajánlat",s1p:"Hétfőtől péntekig minden napra napi menüt és napi ajánlatot hirdetünk meg.",
+s2h:"À la carte",s2p:"Az állandó étlapunk magyaros ételekből és házias ízekből áll.",
+s3h:"Itt fogyasztható",s3p:"A napi menüt a helyszínen, hétköznap 11:00 és 16:00 között szolgáljuk fel.",
+fbBtn:"Aktuális heti ajánlat ↗",carte:"À la carte étlap letöltése ↗",
+aK:"Rólunk",aH:"Családias vendéglő a XIII. kerületben",aP:"A Lehel Vendéglő házias, magyaros ételeket kínál. Naponta változó menüből és à la carte étlapról is választhatsz, kellemes, családias környezetben.",
+f1:"Napi menü",f2:"À la carte",f3:"Magyaros ízek",gH:"Egy pillantás a tányérokra",
+cK:"Kapcsolat",cH:"Várunk ebédre.",addrH:"Cím",map:"Megnyitás a térképen ↗",hoursH:"Nyitvatartás",bk2:"Hétfő – péntek",bw2:"Szombat – vasárnap",closedC:"Zárva",contH:"Elérhetőség",
+bookH:"Asztalfoglalás és megkeresés",bookNote:"Csoportos ebédet, céges alkalmat vagy rendezvényt előre egyeztetünk. Küldd el az igényed: visszajelzünk, hogy tudunk-e helyet biztosítani.",
+bookSmall:"A kérés nem végleges foglalás. A megerősítést telefonon vagy e-mailben küldjük.",
+fName:"Név",fGuests:"Létszám",fDate:"Dátum",fTime:"Időpont",fEmail:"E-mail",fPhone:"Telefon",fMsg:"Üzenet",fPriv:"A megadott adatokat kizárólag a megkeresésed megválaszolására használjuk.",fSend:"Kérés elküldése",
+sending:"Küldés…",ok:"Köszönjük! Hamarosan jelentkezünk.",err:"Nem sikerült elküldeni. Kérjük, hívj minket: +36 20 913 2327.",req:"Kérjük, add meg a nevedet, az e-mail-címedet és az üzenetet.",
+subject:"Új megkeresés – Lehel Vendéglő",galLb:"Galéria"},
+en:{skip:"Skip to content",menuBtn:"Menu",nav1:"Daily menu & restaurant",nav2:"Contact & booking",
+kick:"Budapest XIII · Lehel utca 17/d",h1:"A different menu every day. <span>Always home-style.</span>",
+lead:"Hungarian dishes and home-style flavours: a varied daily menu and à la carte options, at weekday lunchtime.",
+ctaMenu:"Daily & weekly menu",ctaVisit:"Booking & contact",bk:"Open",bh:"Monday to Friday",bd:"Lunchtime",bw:"Weekends",closed:"closed",bp:"The weekly offer is refreshed week by week.",
+mH:"Daily menu and à la carte",mP:"A varied menu every day, alongside our regular à la carte choice.",
+s1h:"Weekly offer",s1p:"From Monday to Friday we announce a daily menu and a daily special for each day.",
+s2h:"À la carte",s2p:"Our regular menu is made of Hungarian dishes and home-style flavours.",
+s3h:"Eat in",s3p:"The daily menu is served on site, on weekdays between 11:00 and 16:00.",
+fbBtn:"This week's offer ↗",carte:"Download the à la carte menu ↗",
+aK:"About us",aH:"A family-style restaurant in District XIII",aP:"Lehel Vendéglő serves home-style Hungarian food. Choose from a menu that changes daily or from the à la carte list, in a pleasant, family atmosphere.",
+f1:"Daily menu",f2:"À la carte",f3:"Hungarian flavours",gH:"A glimpse of the plates",
+cK:"Contact",cH:"We look forward to lunch.",addrH:"Address",map:"Open in maps ↗",hoursH:"Opening hours",bk2:"Monday – Friday",bw2:"Saturday – Sunday",closedC:"Closed",contH:"Get in touch",
+bookH:"Table booking and enquiries",bookNote:"We arrange group lunches, company occasions and events in advance. Send your request and we will reply to confirm whether we can make room.",
+bookSmall:"This is a request, not a confirmed booking. We will confirm by phone or e-mail.",
+fName:"Name",fGuests:"Guests",fDate:"Date",fTime:"Time",fEmail:"E-mail",fPhone:"Phone",fMsg:"Message",fPriv:"We use your details only to answer your request.",fSend:"Send request",
+sending:"Sending…",ok:"Thank you! We will be in touch soon.",err:"Could not send. Please call us: +36 20 913 2327.",req:"Please enter your name, e-mail and a message.",
+subject:"New enquiry – Lehel Vendéglő",galLb:"Gallery"}
+};
+var lang="hu",$=function(s,r){return(r||document).querySelector(s)},$$=function(s,r){return[].slice.call((r||document).querySelectorAll(s))};
+try{var sv=localStorage.getItem("lv_lang");if(sv==="hu"||sv==="en")lang=sv}catch(e){}
+var GAL=[/* { src:"img/01.jpg", alt:{hu:"",en:""} } — kliens fotói ide kerülnek / client photos go here */];
+
+function renderGal(){
+ var g=$("#grid");g.innerHTML="";
+ for(var i=0;i<6;i++){var f=document.createElement("figure"),p=GAL[i];
+  if(p){f.className="has";f.innerHTML='<img src="'+p.src+'" alt="'+(p.alt?p.alt[lang]:"")+'" loading="lazy" style="width:100%;height:100%;object-fit:cover">';f.onclick=function(){var im=$("img",this);$("#lb img").src=im.src;$("#lb img").alt=im.alt;$("#lb").classList.add("on");$("#lb button").focus()}}
+  else f.innerHTML='<div class="ph"><b>FOTÓ</b></div>';
+  g.appendChild(f)}
+}
+function apply(){
+ var t=T[lang];document.documentElement.lang=lang;
+ $$("[data-i18n]").forEach(function(e){if(t[e.dataset.i18n]!=null)e.textContent=t[e.dataset.i18n]});
+ $$("[data-i18n-html]").forEach(function(e){e.innerHTML=t[e.dataset.i18nHtml]});
+ $$("[data-i18n-aria]").forEach(function(e){e.setAttribute("aria-label",t[e.dataset.i18nAria])});
+ $$("[data-lang]").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.lang===lang)});
+ $("#lb").setAttribute("aria-label",t.galLb);
+ renderGal();title();
+}
+function title(){var p=$(".page.on");document.title=p.getAttribute("data-title-"+lang).replace("&amp;","&")}
+function route(){
+ var r=location.hash.indexOf("#/kapcsolat")===0?"/kapcsolat":"/";
+ $("#p-home").classList.toggle("on",r==="/");$("#p-contact").classList.toggle("on",r!=="/");
+ $$("[data-route]").forEach(function(a){if(a.dataset.route===r)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+ $("#menu").classList.remove("open");$(".burger").setAttribute("aria-expanded","false");
+ title();window.scrollTo(0,0);reveal();
+}
+window.addEventListener("hashchange",route);
+document.addEventListener("click",function(e){
+ var l=e.target.closest("[data-lang]");if(l){lang=l.dataset.lang;try{localStorage.setItem("lv_lang",lang)}catch(x){}apply();return}
+ var g=e.target.closest("[data-go]");if(g){e.preventDefault();var go=function(){var s=document.getElementById(g.dataset.go);if(s)s.scrollIntoView({behavior:"smooth"})};if(location.hash.indexOf("#/kapcsolat")===0){location.hash="#/";setTimeout(go,60)}else go();return}
+ var b=e.target.closest(".burger");if(b){var o=$("#menu").classList.toggle("open");b.setAttribute("aria-expanded",o)}
+ if(e.target.closest("#lb")&&e.target.tagName!=="IMG")$("#lb").classList.remove("on");
+});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"){$("#lb").classList.remove("on");$("#menu").classList.remove("open")}});
+
+var io=("IntersectionObserver"in window)?new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target)}})},{threshold:.12}):null;
+function reveal(){$$(".rv:not(.in)").forEach(function(e){io?io.observe(e):e.classList.add("in")})}
+
+$("#f").addEventListener("submit",function(e){
+ e.preventDefault();var f=this,st=$("#st"),t=T[lang],d=new FormData(f);
+ if(d.get("_honey"))return;
+ if(!d.get("name").trim()||!/^\S+@\S+\.\S+$/.test(d.get("email"))||!d.get("message").trim()){st.className="err";st.textContent=t.req;return}
+ st.className="";st.textContent=t.sending;
+ d.append("_subject",t.subject);d.append("_template","table");d.append("_captcha","false");d.append("Language",lang);
+ fetch("https://formsubmit.co/ajax/aistudiobudapest@gmail.com",{method:"POST",headers:{Accept:"application/json"},body:d})
+ .then(function(r){return r.json()}).then(function(j){if(j.success==="true"||j.success===true){st.className="ok";st.textContent=t.ok;f.reset()}else throw 0})
+ .catch(function(){st.className="err";st.textContent=t.err});
+});
+apply();route();
+</script>
+</body>
+</html>
