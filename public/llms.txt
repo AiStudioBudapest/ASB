@@ -7,20 +7,34 @@
 - **Esszencia** (EN Essence, FR Essentiel, ES Esencia, DE Essenz, RU Эссенция) — 149 900 Ft. One-page site in 1 language: introduction, contact details, opening hours, photos. Monthly maintenance (hosting + domain + updates): 14 990 Ft/month from launch.
 - **Presztízs** (EN/FR/DE Prestige, ES Prestigio, RU Престиж) — 199 900 Ft. Everything in Esszencia, plus a two-page site in 2 languages, online appointment booking, photo gallery, contact form. Monthly maintenance: first week free, then 19 990 Ft/month.
 - **Prémium** (Premium in EN/FR/ES/DE) — 349 900 Ft. Everything in Presztízs, plus 5+ pages, multiple services presented, blog, guest reviews, custom design and animations, website in 3 languages. Monthly maintenance: first two weeks free, then 34 990 Ft/month.
-- **Ultra** — 999 900 Ft, available to order. A live demo (a fictional Italian restaurant, “Forno Nero”) is at /ultra/. Everything in Prémium, plus real-time 3D scenes and 3D product display, cinematic pre-rendered 3D animations, advanced scroll/motion animations, videos and video backgrounds, shop integration, website in 5 languages, advanced SEO and speed optimisation, custom features, priority support. Monthly maintenance 69 990 Ft/month (first 3 weeks free).
+- **Ultra** — 999 900 Ft, available to order. A live demo (a fictional Italian restaurant, “Forno Nero”) is at /ultra/. Everything in Prémium, plus real-time 3D scenes and 3D product display, cinematic pre-rendered 3D animations, advanced scroll/motion animations, videos and video backgrounds, shop integration, website in 5 languages, advanced SEO and speed optimisation, custom features, priority support. Monthly maintenance 49 990 Ft/month (first 3 weeks free).
 - **Bajnok ajánlat (EN Champion offer, FR Offre Champion, ES Oferta Campeón, DE Champion-Angebot, RU Предложение «Чемпион»)** — 199 900 Ft, reserved exclusively for sports clubs (MMA, handball, football, etc.). Premium-grade site without the online shop: match calendar and results, team and players, photo and video gallery, sponsors page, contact and new-member sign-up. Monthly maintenance: 19 990 Ft/month. The sports-club tab also shows four illustrative style examples (ice hockey, football, MMA, water polo) — concept mock-ups, not real client work.
-- **Online shop (selling products on the site)** — requires the Prémium tier with a 49 900 Ft surcharge; monthly maintenance is then 49 990 Ft/month instead of 34 990 Ft.
+- **Online shop (selling products on the site)** — requires the Prémium tier with a 49 900 Ft surcharge; monthly maintenance stays 34 990 Ft/month. Ultra already includes a webshop. Esszencia, Presztízs and Prémium without the surcharge have no shop.
 
 - **Optional add-on: professional photographer** — available with any tier: a professional photographer takes photos (and videos) of the client's business so the website launches with professional photos and videos. Price on request (no fixed price published yet). Photographer example: Anthony Saez, https://anthonysaez.com (shown as a clickable link in the add-on box, under both the business and the sports-club tabs).
 
 Typical turnaround: Esszencia 3–4 days, Presztízs 4–7 days, Prémium 7–12 days, depending on how quickly the client supplies content and feedback.
+
+## Monthly maintenance (mandatory)
+
+- Included in all plans: hosting, domain name, security (HTTPS/SSL certificate), backups, updates, website availability monitoring, small fixes, support by email and phone.
+- Statistics, cumulative: Esszencia — number of visitors; Presztízs (and the sports-club offer) — plus most viewed pages and traffic sources (Google, social networks); Prémium — plus devices, countries, clicks on "call" and "book"; Ultra — plus a monthly commented report with advice.
+
+## Prices and first meeting
+
+- Prices are final: no additional tax is added.
+- The first meeting is free (10–15 minutes) to talk about the project, and a first demo site can be made for free.
+
+## Legal provider
+
+Anthony Saez, sole trader (egyéni vállalkozó), operating under the AiStudioBudapest brand (AkilisPrague). Project realisation and contact: Alexandre Saez and Théo Alimondo.
 
 ## How the agency works
 
 1. Discussion: the client describes the business and goals; the agency recommends a tier and clarifies the content needed.
 2. Contract: signed in person (the site itself is a showcase and contact form, not a binding online order).
 3. Design and build: the site is built from scratch (no templates or page builders) from the client's text, photos and contact details, and shown on a live preview for feedback.
-4. Launch and support: hosting and domain are set up, the site goes live, and the monthly maintenance plan covers hosting, domain, updates, backups and minor fixes.
+4. Launch and support: hosting and domain are set up, the site goes live, and the mandatory monthly maintenance plan covers the items listed above.
 
 Sites are designed and tested for phones, tablets and desktops. No ranking on search engines is guaranteed.
 

@@ -328,6 +328,8 @@ header.nav{
 html.soft-gl #contactTitle .grad{animation:none;}
 .hero-sub{margin:calc(14*var(--u)) 0 0;color:var(--hero-sub);opacity:.8;font-size:clamp(16px,1.35vw,19px);line-height:1.75;max-width:36rem;}
 .hero-cta{display:inline-flex;align-items:center;justify-content:center;margin-top:calc(26*var(--u));padding:calc(18*var(--u)) calc(30*var(--u));min-height:48px;border-radius:999px;color:var(--text);font-size:clamp(14px,1.1vw,16px);font-weight:500;letter-spacing:.01em;transition:background .25s var(--ease),transform .25s var(--ease);}
+.hero-meet{margin:calc(18*var(--u)) 0 0;max-width:36rem;padding:calc(12*var(--u)) calc(20*var(--u));border:2px solid #34d399;border-radius:calc(14*var(--u));background:rgba(5,1,14,.72);color:#fff;font-size:clamp(13px,1.1vw,15.5px);line-height:1.5;}
+.hero-meet strong{display:block;font-size:clamp(17px,1.6vw,22px);color:#34d399;line-height:1.3;}
 @media (hover:hover){.hero-cta:hover{background:rgba(255,255,255,.1);transform:translateY(-2px);}}
 
 .scroll-arrow{display:flex;flex-direction:column;align-items:center;gap:calc(8*var(--u));
@@ -354,9 +356,9 @@ html.soft-gl #contactTitle .grad{animation:none;}
   .scroll-arrow-chevrons span{animation:none!important;opacity:.7;}
 }
 
-.hero.enter .tagline,.hero.enter .hero-sub,.hero.enter .hero-cta{opacity:0;transform:translateY(calc(14*var(--u)));}
+.hero.enter .tagline,.hero.enter .hero-sub,.hero.enter .hero-meet,.hero.enter .hero-cta{opacity:0;transform:translateY(calc(14*var(--u)));}
 .hero.enter.run .tagline{opacity:1;transform:none;transition:opacity .9s var(--ease) .1s,transform .9s var(--ease) .1s;}
-.hero.enter.run .hero-sub{opacity:1;transform:none;transition:opacity .8s var(--ease) .3s,transform .8s var(--ease) .3s;}
+.hero.enter.run .hero-sub,.hero.enter.run .hero-meet{opacity:1;transform:none;transition:opacity .8s var(--ease) .3s,transform .8s var(--ease) .3s;}
 .hero.enter.run .hero-cta{opacity:1;transform:none;transition:opacity .8s var(--ease) .45s,transform .8s var(--ease) .45s;}
 
 /* ============================================================
@@ -669,7 +671,7 @@ section.band .about p{padding:calc(26*var(--u)) calc(32*var(--u));border:1px sol
 .pricing-shop{--gold:#fcd34d;max-width:calc(1100*var(--u));margin:calc(20*var(--u)) auto 0;display:flex;align-items:center;justify-content:space-between;gap:calc(32*var(--u));
   padding:calc(22*var(--u)) calc(30*var(--u));border-radius:calc(16*var(--u));border:1.5px solid rgba(252,211,77,.8);
   background:linear-gradient(135deg,rgba(252,211,77,.14),rgba(252,211,77,.05)),rgba(6,8,16,.82);}
-.shop-main{flex:1 1 0;min-width:0;display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-areas:"icon tag" "icon lead";
+.shop-main{flex:1 1 0;min-width:0;display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-areas:"icon tag" "icon lead" "icon note";
   column-gap:calc(18*var(--u));row-gap:calc(5*var(--u));align-items:center;}
 .shop-icon{grid-area:icon;width:calc(34*var(--u));height:calc(34*var(--u));color:var(--gold);}
 .shop-tag{grid-area:tag;align-self:end;font-size:calc(12*var(--u));letter-spacing:.22em;text-transform:uppercase;font-weight:700;color:var(--gold);}
@@ -677,6 +679,7 @@ section.band .about p{padding:calc(26*var(--u)) calc(32*var(--u));border:1px sol
    fitShopLead() (JS) shrinks the font just enough on narrow screens. */
 .pricing-shop .shop-lead{grid-area:lead;align-self:start;margin:0;min-width:0;font-size:calc(15*var(--u));line-height:1.55;color:#fff;font-weight:500;}
 .shop-lead span{display:block;white-space:nowrap;}
+.shop-note{grid-area:note;margin:calc(4*var(--u)) 0 0;font-size:calc(13*var(--u));line-height:1.5;color:#e6e9ee;}
 .shop-amounts{flex:none;display:flex;gap:calc(28*var(--u));}
 .shop-amount{display:flex;flex-direction:column;gap:calc(2*var(--u));padding-left:calc(28*var(--u));border-left:1px solid rgba(252,211,77,.35);}
 .shop-amount strong{font-size:calc(23*var(--u));color:var(--gold);font-weight:700;white-space:nowrap;}
@@ -691,7 +694,7 @@ section.band .about p{padding:calc(26*var(--u)) calc(32*var(--u));border:1px sol
 }
 @media (max-width:640px){
   .pricing-shop{padding:calc(20*var(--u)) calc(16*var(--u));}
-  .shop-main{grid-template-areas:"icon tag" "lead lead";row-gap:calc(10*var(--u));}
+  .shop-main{grid-template-areas:"icon tag" "lead lead" "note note";row-gap:calc(10*var(--u));}
   .shop-amounts{flex-direction:column;}
   .shop-amount{padding:0;border-left:0;}
   .shop-amount + .shop-amount{margin-top:calc(12*var(--u));padding-top:calc(12*var(--u));border-top:1px solid rgba(252,211,77,.3);}
@@ -700,7 +703,29 @@ section.band .about p{padding:calc(26*var(--u)) calc(32*var(--u));border:1px sol
 .pricing-card li{position:relative;padding-left:calc(22*var(--u));color:var(--muted);font-size:calc(14.5*var(--u));line-height:1.5;}
 .pricing-card li::before{content:"";position:absolute;left:0;top:.55em;width:9px;height:9px;border-radius:50%;
   background:var(--cyan-soft);box-shadow:inset 0 0 0 1px rgba(127,233,222,.55);}
-.pricing-note{max-width:calc(560*var(--u));margin:calc(28*var(--u)) auto 0;text-align:center;color:var(--muted);font-size:calc(13*var(--u));}
+/* Free first meeting + final price (pricing) and the monthly maintenance box. */
+.meet-banner{max-width:calc(1100*var(--u));margin:0 auto calc(14*var(--u));display:flex;align-items:center;justify-content:space-between;gap:calc(20*var(--u));padding:calc(20*var(--u)) calc(28*var(--u));border-radius:calc(16*var(--u));border:2px solid #34d399;background:linear-gradient(135deg,rgba(52,211,153,.2),rgba(99,102,241,.12)),rgba(6,8,16,.85);}
+.meet-banner p{margin:0;color:#e6e9ee;font-size:calc(15*var(--u));line-height:1.55;}
+.meet-banner strong{display:block;font-family:var(--serif);font-weight:400;font-size:calc(24*var(--u));color:#34d399;line-height:1.25;}
+.meet-banner a{flex:none;text-align:center;}
+.final-price{max-width:calc(1100*var(--u));margin:0 auto calc(30*var(--u));text-align:center;font-weight:700;font-size:calc(16*var(--u));color:#fff;}
+@media (max-width:820px){.meet-banner{flex-direction:column;text-align:center;padding:calc(20*var(--u)) calc(16*var(--u));}}
+.maint-box{max-width:calc(1100*var(--u));margin:calc(20*var(--u)) auto 0;padding:calc(26*var(--u)) calc(24*var(--u));border-radius:calc(16*var(--u));border:1.5px solid rgba(127,233,222,.7);background:rgba(6,8,16,.86);}
+.maint-box h3{margin:0;text-align:center;font-family:var(--serif);font-weight:400;font-size:calc(26*var(--u));color:var(--cyan);text-transform:uppercase;letter-spacing:.02em;overflow-wrap:anywhere;}
+.maint-box h4{margin:calc(20*var(--u)) 0 calc(10*var(--u));font-size:calc(15*var(--u));color:#fff;}
+.maint-box ul{list-style:none;margin:0;padding:0;font-size:calc(13.5*var(--u));line-height:1.45;color:#d3dae4;}
+.maint-box li{position:relative;padding-left:1.4em;overflow-wrap:anywhere;}
+.maint-box li::before{content:"\2713";position:absolute;left:0;color:#34d399;font-weight:700;}
+.mb-all{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:calc(8*var(--u)) calc(14*var(--u));}
+.mb-tiers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:calc(12*var(--u));}
+.mb-tier{min-width:0;padding:calc(14*var(--u)) calc(12*var(--u));border:1px solid var(--line);border-radius:calc(12*var(--u));}
+.mb-tier h5{margin:0;font-family:var(--serif);font-weight:400;font-size:calc(18*var(--u));color:#fff;text-transform:uppercase;overflow-wrap:anywhere;}
+.mb-rate{margin:calc(2*var(--u)) 0 0;font-size:calc(12.5*var(--u));color:var(--cyan);font-weight:600;}
+.mb-meter{display:block;height:6px;border-radius:9px;margin:calc(10*var(--u)) 0;background:linear-gradient(90deg,#34d399 var(--p),rgba(255,255,255,.14) var(--p));}
+.mb-tier ul{display:flex;flex-direction:column;gap:calc(6*var(--u));}
+.mb-club{margin:calc(14*var(--u)) 0 0;text-align:center;font-size:calc(13.5*var(--u));color:#e6e9ee;}
+@media (max-width:820px){.mb-all,.mb-tiers{grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media (max-width:640px){.maint-box{padding:calc(20*var(--u)) calc(12*var(--u));}}
 
 
 /* Pricing tabs (businesses / sports clubs). On phones the 4 business cards sit 2 x 2 instead of one long column. */
@@ -746,7 +771,7 @@ section.band .about p{padding:calc(26*var(--u)) calc(32*var(--u));border:1px sol
 #pricingBiz .stage{min-height:0;padding:0 0 calc(50*var(--u));transform:none;}
 #pricingBiz .showcase{padding-top:0;}
 #pricingChoose{scroll-margin-top:calc(140*var(--u));}
-#pricing:not(.has-choice) #pricingAddon,#pricing:not(.has-choice) .pricing-note{display:none;}
+#pricing:not(.has-choice) #pricingAddon,#pricing:not(.has-choice) #maintBox{display:none;}
 @media (max-width:640px){
   .choose-q{font-size:calc(26*var(--u));}
   .pricing-tabs{grid-template-columns:minmax(0,1fr);gap:calc(12*var(--u));}
@@ -1193,6 +1218,8 @@ html.soft-gl *,html.soft-gl *::before,html.soft-gl *::after{backdrop-filter:none
   .hero-main{padding-top:calc(60*var(--u));padding-bottom:calc(10*var(--u));}
   .tagline{font-size:clamp(24px,9vh,44px);max-width:24em;}
   .hero-sub{font-size:clamp(12px,3.8vh,15.5px);margin-top:1.4vh;max-width:58ch;}
+  .hero-meet{margin-top:1.6vh;padding:8px 12px;font-size:clamp(11.5px,1.8vh,14px);}
+  .hero-meet strong{font-size:clamp(14px,2.3vh,18px);}
   .hero-cta{margin-top:1.8vh;padding-top:12px;padding-bottom:12px;min-height:44px;}
   .mnav{overflow-y:auto;justify-content:flex-start;padding:76px 0 24px;}
 }
@@ -1326,7 +1353,8 @@ html.soft-gl *,html.soft-gl *::before,html.soft-gl *::after{backdrop-filter:none
   <div class="hero-main">
     <h1 class="tagline">A kiválóság <span class="nobr"><span class="grad">az első benyomással</span></span> kezdődik.</h1>
     <p class="hero-sub" data-i18n="heroSub">Egyedi, gyors és mobilbarát weboldalak Budapestről — az egyoldalas bemutatkozástól a teljesen egyedi prémium élményig. Három szint, rögzített árak, élő prototípusok: görgess lejjebb, és próbáld ki őket.</p>
-    <a class="hero-cta liquid-glass" href="#contact" data-i18n="ctaWorkTogether">Dolgozzunk együtt</a>
+    <p class="hero-meet"><strong data-i18n="meetTitle">Az első találkozó ingyenes</strong><span data-i18n="meetText">10–15 perc a projektedről. Egy első bemutató oldalt is elkészíthetünk neked ingyen – neked egy forintba sem kerül.</span></p>
+    <a class="hero-cta liquid-glass" href="#contact" data-i18n="meetCta">Ingyenes találkozót kérek</a>
   </div>
 </section>
 
@@ -1336,6 +1364,11 @@ html.soft-gl *,html.soft-gl *::before,html.soft-gl *::after{backdrop-filter:none
     <h2 data-i18n="pricingH2">Három szint, egyértelmű árakkal</h2>
     <p class="pricing-lead" data-i18n="pricingP">Válaszd a vállalkozásodhoz illő szintet — mindegyik rögzített tartalommal, nem induló ártól.</p>
   </div>
+  <div class="meet-banner band-reveal" id="meetBanner">
+    <p><strong data-i18n="meetTitle">Az első találkozó ingyenes</strong><span data-i18n="meetText">10–15 perc a projektedről. Egy első bemutató oldalt is elkészíthetünk neked ingyen – neked egy forintba sem kerül.</span></p>
+    <a class="btn-primary" href="#contact" data-i18n="meetCta">Ingyenes találkozót kérek</a>
+  </div>
+  <p class="final-price band-reveal" data-i18n="finalPrice">Végleges ár, nincs további adó.</p>
   <div class="pricing-choose band-reveal" id="pricingChoose">
     <p class="choose-q" data-i18n="chooseQ">Ki vagy te?</p>
     <div class="pricing-tabs" role="tablist" aria-label="Csomagtípus" data-i18n-aria="tabsAria">
@@ -1424,7 +1457,7 @@ html.soft-gl *,html.soft-gl *::before,html.soft-gl *::after{backdrop-filter:none
       <h3>Ultra</h3>
       <a class="ultra-tag" href="/ultra/" data-i18n="detailOpenDemo">Élő demó megnyitása ↗</a>
       <div class="price">999&nbsp;900&nbsp;Ft</div>
-      <p class="maint" id="pricingUltraMaint"><span class="maint-rate">+ 69&nbsp;990&nbsp;Ft/hó karbantartás</span><span class="maint-note">(3 hét ingyenes)</span></p>
+      <p class="maint" id="pricingUltraMaint"><span class="maint-rate">+ 49&nbsp;990&nbsp;Ft/hó karbantartás</span><span class="maint-note">(3 hét ingyenes)</span></p>
       <ul id="pricingUltraList">
         <li>Minden, ami a Prémiumban</li>
         <li>Valós idejű 3D jelenetek és termékmegjelenítés</li>
@@ -1484,10 +1517,11 @@ html.soft-gl *,html.soft-gl *::before,html.soft-gl *::after{backdrop-filter:none
       <svg class="shop-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2.2l2 11h10.6l2-8H6.4"/><circle cx="9" cy="19.5" r="1.4"/><circle cx="17" cy="19.5" r="1.4"/></svg>
       <span class="shop-tag" data-i18n="shopTag">Webshop</span>
       <p class="shop-lead"><span class="shop-q" data-i18n="shopQ">Ha termékeket szeretnél árulni a weboldaladon,</span><span class="shop-a" data-i18n="shopA">a Prémium csomag szükséges:</span></p>
+      <p class="shop-note" data-i18n="shopNote">A karbantartás a webshoppal is 34&nbsp;990&nbsp;Ft/hó marad. Az Esszencia, a Presztízs és a felár nélküli Prémium nem tartalmaz webshopot.</p>
     </div>
     <div class="shop-amounts">
-      <div class="shop-amount"><strong data-i18n="shopPlusAmt">+&nbsp;49&nbsp;900&nbsp;Ft</strong><span data-i18n="shopPlus">felár a csomag árára</span></div>
-      <div class="shop-amount"><strong data-i18n="shopMaintAmt">49&nbsp;990&nbsp;Ft/hó</strong><span data-i18n="shopMaint">karbantartás, 34&nbsp;990 helyett</span></div>
+      <div class="shop-amount"><strong data-i18n="shopPlusAmt">+&nbsp;49&nbsp;900&nbsp;Ft</strong><span data-i18n="shopPlus">felár a Prémium csomagra</span></div>
+      <div class="shop-amount"><strong>Ultra</strong><span data-i18n="shopUltra">a webshop már benne van</span></div>
     </div>
   </div>
   </div>
@@ -1585,7 +1619,19 @@ html.soft-gl *,html.soft-gl *::before,html.soft-gl *::after{backdrop-filter:none
       <a class="btn-secondary" href="#contact" data-i18n="addonCta">Ajánlatkérés</a>
     </div>
   </div>
-  <p class="pricing-note band-reveal" data-i18n="pricingMaintNote">A havi karbantartás fedezi a tárhelyet, a domain nevet, a frissítéseket, a biztonsági mentéseket és a kisebb javításokat.</p>
+  <div class="maint-box band-reveal" id="maintBox">
+    <h3 data-i18n="maintTitle">Havi karbantartás: mit kapsz érte</h3>
+    <h4 data-i18n="maintAllTitle">Minden csomagban benne van</h4>
+    <ul class="mb-all" id="maintAll"><li>Tárhely</li><li>Domain név</li><li>Biztonság (HTTPS/SSL tanúsítvány)</li><li>Biztonsági mentések</li><li>Frissítések</li><li>A weboldal elérhetőségének figyelése</li><li>Kisebb javítások</li><li>Segítség e-mailben és telefonon</li></ul>
+    <h4 data-i18n="maintStatsTitle">Statisztikák: a magasabb csomag többet lát</h4>
+    <div class="mb-tiers" id="maintTiers">
+      <div class="mb-tier" style="--p:100%"><h5>Ultra</h5><p class="mb-rate">49&nbsp;990&nbsp;Ft/hó karbantartás</p><span class="mb-meter" aria-hidden="true"></span><ul><li>Látogatók száma</li><li>Legnézettebb oldalak</li><li>Honnan érkeznek a látogatók (Google, közösségi oldalak)</li><li>Milyen eszközről nézik</li><li>Melyik országból nézik</li><li>Kattintások a „Hívás” és a „Foglalás” gombra</li><li>Havi kommentált jelentés tanácsokkal</li></ul></div>
+      <div class="mb-tier" style="--p:86%"><h5>Prémium</h5><p class="mb-rate">34&nbsp;990&nbsp;Ft/hó karbantartás</p><span class="mb-meter" aria-hidden="true"></span><ul><li>Látogatók száma</li><li>Legnézettebb oldalak</li><li>Honnan érkeznek a látogatók (Google, közösségi oldalak)</li><li>Milyen eszközről nézik</li><li>Melyik országból nézik</li><li>Kattintások a „Hívás” és a „Foglalás” gombra</li></ul></div>
+      <div class="mb-tier" style="--p:43%"><h5>Presztízs</h5><p class="mb-rate">19&nbsp;990&nbsp;Ft/hó karbantartás</p><span class="mb-meter" aria-hidden="true"></span><ul><li>Látogatók száma</li><li>Legnézettebb oldalak</li><li>Honnan érkeznek a látogatók (Google, közösségi oldalak)</li></ul></div>
+      <div class="mb-tier" style="--p:14%"><h5>Esszencia</h5><p class="mb-rate">14&nbsp;990&nbsp;Ft/hó karbantartás</p><span class="mb-meter" aria-hidden="true"></span><ul><li>Látogatók száma</li></ul></div>
+    </div>
+    <p class="mb-club" data-i18n="maintClub">A Bajnok ajánlat (sportklubok) a Presztízs szintű statisztikákat kapja.</p>
+  </div>
 </section>
 
 <section class="band" id="services">
@@ -1661,7 +1707,7 @@ html.soft-gl *,html.soft-gl *::before,html.soft-gl *::after{backdrop-filter:none
     </div>
     <div class="faq-item band-reveal">
       <button type="button" class="faq-q" aria-expanded="false"><span>Mi van benne az árban?</span><span class="faq-icon" aria-hidden="true"></span></button>
-      <div class="faq-a-wrap"><div class="faq-a"><p>A tervezés, a fejlesztés és az első kör tartalom feltöltése a megadott szöveg, fotók és elérhetőségek alapján. Az indulás utáni módosításokat egy opcionális havi karbantartási csomag fedezi.</p></div></div>
+      <div class="faq-a-wrap"><div class="faq-a"><p>A tervezés, a fejlesztés és az első kör tartalom feltöltése a megadott szöveg, fotók és elérhetőségek alapján. Az indulás után a kötelező havi karbantartás gondoskodik az oldalról, a kisebb javításokkal együtt.</p></div></div>
     </div>
     <div class="faq-item band-reveal">
       <button type="button" class="faq-q" aria-expanded="false"><span>Frissíthetem magam a tartalmat indulás után?</span><span class="faq-icon" aria-hidden="true"></span></button>
@@ -1677,7 +1723,7 @@ html.soft-gl *,html.soft-gl *::before,html.soft-gl *::after{backdrop-filter:none
     </div>
     <div class="faq-item band-reveal">
       <button type="button" class="faq-q" aria-expanded="false"><span>Vállaltok folyamatos karbantartást?</span><span class="faq-icon" aria-hidden="true"></span></button>
-      <div class="faq-a-wrap"><div class="faq-a"><p>Igen — a pontos havi díjakat az árak mellett, feljebb találod. Ez fedezi a tárhelyet, a domain nevet, a frissítéseket, a biztonsági mentéseket és a kisebb javításokat.</p></div></div>
+      <div class="faq-a-wrap"><div class="faq-a"><p>Igen – a havi karbantartás minden csomaghoz kötelező. A díjakat az árak mellett, a tartalmát a „Havi karbantartás” dobozban találod: tárhely, domain név, biztonság, mentések, frissítések, elérhetőség-figyelés, kisebb javítások, segítség e-mailben és telefonon, valamint a csomag szintje szerinti statisztikák.</p></div></div>
     </div>
     <div class="faq-item band-reveal">
       <button type="button" class="faq-q" aria-expanded="false"><span>Mobilon is jól fog kinézni a weboldalam?</span><span class="faq-icon" aria-hidden="true"></span></button>
@@ -1844,7 +1890,7 @@ hu:{
   freeBadge3:'3 hét ajándék',
   pricingPremMaint:{rate:'+\u00a034\u00a0990\u00a0Ft/hó karbantartás', note:'(2 hét ingyenes)'},
   pricingUltraFeatures:["Minden, ami a Prémiumban","Valós idejű 3D jelenetek és termékmegjelenítés","Filmszerű, előre renderelt 3D animációk","Fejlett görgetés- és mozgóanimációk","Videók és videós hátterek","Webshop integráció","5 nyelvű weboldal","Fejlett SEO és sebességoptimalizálás","Egyedi funkciók az igényeid szerint","Elsőbbségi támogatás"],
-  pricingUltraMaint:{rate:"+\u00a069\u00a0990\u00a0Ft/hó karbantartás", note:"(3 hét ingyenes)"},
+  pricingUltraMaint:{rate:"+\u00a049\u00a0990\u00a0Ft/hó karbantartás", note:"(3 hét ingyenes)"},
   chooseQ:"Ki vagy te?", chooseHint:"Kattints az egyikre az ajánlatok megtekintéséhez", tabBiz:"Vállalkozás / Egyéni vállalkozó", tabBizSub:"Üzlet, szolgáltatás, szabadúszó", tabClubs:"Sportklub", tabClubsSub:"Egyesület, csapat, edzőterem", tabHotel:"Szálloda, panzió, iskola", tabHotelSub:"Szálláshelyek és oktatási intézmények", tabsAria:"Csomagtípus",
   clubExTag:"Stílusminták", clubExTitle:"Így nézhet ki a klubod weboldala", clubExSub:"Négy példa különböző sportágakra és színvilágokra. A klubod színeire, logójára és fotóira szabjuk.", clubExCta:"Ilyen oldalt szeretnék", clubExZoom:"Nagyítás", clubExClose:"Bezárás",
   clubExNote:"Illusztratív koncepciók, nem valódi ügyfelek munkái. A képeken látható nevek és jelzések a jogtulajdonosaik tulajdonai, kizárólag a stílus szemléltetésére szolgálnak.",
@@ -1859,16 +1905,27 @@ hu:{
   clubNoShop:"Webshop nem tartozik az ajánlathoz.", clubCta:"Ajánlatkérés",
   hotelBadge:"Szállás és oktatás", hotelTitle:"Szálloda, panzió, iskola", hotelSub:"Intézmények ajánlata", hotelDesc:"Szálláshelyek és oktatási intézmények számára összeállított weboldal. Az ajánlat részletei hamarosan itt jelennek meg.", hotelSoon:"Hamarosan", hotelNote:"Addig is kérj egyedi ajánlatot.",
   clubMaint:'+\u00a019\u00a0990\u00a0Ft/hó karbantartás',
-  pricingMaintNote:'A havi karbantartás fedezi a tárhelyet, a domain nevet, a frissítéseket, a biztonsági mentéseket és a kisebb javításokat.',
+  pricingMaintNote:"A kötelező havi karbantartás minden csomagban tartalmazza: tárhely, domain név, biztonság (HTTPS/SSL), biztonsági mentések, frissítések, elérhetőség-figyelés, kisebb javítások, segítség e-mailben és telefonon.",
+  meetTitle:"Az első találkozó ingyenes",
+  meetText:"10–15 perc a projektedről. Egy első bemutató oldalt is elkészíthetünk neked ingyen – neked egy forintba sem kerül.",
+  meetCta:"Ingyenes találkozót kérek",
+  finalPrice:"Végleges ár, nincs további adó.",
+  maintTitle:"Havi karbantartás: mit kapsz érte",
+  maintAllTitle:"Minden csomagban benne van",
+  maintAll:["Tárhely", "Domain név", "Biztonság (HTTPS/SSL tanúsítvány)", "Biztonsági mentések", "Frissítések", "A weboldal elérhetőségének figyelése", "Kisebb javítások", "Segítség e-mailben és telefonon"],
+  maintStatsTitle:"Statisztikák: a magasabb csomag többet lát",
+  maintStats:["Látogatók száma", "Legnézettebb oldalak", "Honnan érkeznek a látogatók (Google, közösségi oldalak)", "Milyen eszközről nézik", "Melyik országból nézik", "Kattintások a „Hívás” és a „Foglalás” gombra", "Havi kommentált jelentés tanácsokkal"],
+  maintClub:"A Bajnok ajánlat (sportklubok) a Presztízs szintű statisztikákat kapja.",
   addonTag:'Opció', addonTitle:'Professzionális fotós',
   addonDesc:'Bármelyik csomaghoz kérhető: egy profi fotós elkészíti a vállalkozásod fotóit, így a weboldalad professzionális fotókkal és videókkal jelenik meg.',
   addonPrice:'Ár kérésre', addonCta:'Ajánlatkérés', addonSiteLead:'Fotósunk: Anthony Saez – munkái:',
   shopTag:'Webshop',
   shopQ:'Ha termékeket szeretnél árulni a weboldaladon,',
   shopA:'a Prémium csomag szükséges:',
-  shopPlusAmt:'+\u00a049\u00a0900\u00a0Ft', shopMaintAmt:'49\u00a0990\u00a0Ft/hó',
-  shopPlus:'felár a csomag árára',
-  shopMaint:'karbantartás, 34\u00a0990 helyett',
+  shopPlusAmt:'+\u00a049\u00a0900\u00a0Ft',
+  shopPlus:"felár a Prémium csomagra",
+  shopUltra:"a webshop már benne van",
+  shopNote:"A karbantartás a webshoppal is 34\u00a0990\u00a0Ft/hó marad. Az Esszencia, a Presztízs és a felár nélküli Prémium nem tartalmaz webshopot.",
   servicesEyebrow:'Amit építünk', servicesH2:'Három szint, egy színvonal',
   servicesP:'Minden projektet a nulláról tervezünk és kódolunk, hogy illeszkedjen a mögötte álló vállalkozás ambícióihoz — és költségvetéséhez.',
   service1Title:'Egyoldalas weboldalak', service1Desc:"Fókuszált, elegáns egyoldalas megoldás, amely világosan mutatja be a vállalkozást: ki vagy, mit kínálsz, mikor vagy elérhető — és hívásokká alakítja a látogatókat. Ideális kisvállalkozásoknak, akik gyorsan és kedvező áron szeretnének professzionális online jelenlétet.",
@@ -1882,11 +1939,11 @@ hu:{
   faqP:'Még bizonytalan vagy valamiben? Íme, amit a legtöbben kérdeznek egy projekt indítása előtt.',
   faqItems:[
     {q:'Mennyi ideig tart egy projekt?', a:'Az Esszencia jellemzően 3–4 nap alatt elkészül, a Presztízs 4–7 nap, a Prémium 7–12 nap alatt — attól függően, milyen gyorsan érkezik vissza a tartalom és a visszajelzés.'},
-    {q:'Mi van benne az árban?', a:'A tervezés, a fejlesztés és az első kör tartalom feltöltése a megadott szöveg, fotók és elérhetőségek alapján. Az indulás utáni módosításokat egy opcionális havi karbantartási csomag fedezi.'},
+    {q:'Mi van benne az árban?', a:"A tervezés, a fejlesztés és az első kör tartalom feltöltése a megadott szöveg, fotók és elérhetőségek alapján. Az indulás után a kötelező havi karbantartás gondoskodik az oldalról, a kisebb javításokkal együtt."},
     {q:'Frissíthetem magam a tartalmat indulás után?', a:'Az Esszenciánál és a Presztízsnél bármikor kérhetők kisebb szöveg- vagy fotómódosítások. A Prémium teljesen egyedi felépítése miatt ott a módosítások jellemzően rajtunk keresztül mennek, hogy a dizájn épségben maradjon.'},
     {q:'Ti intézitek a tárhelyet és a domain nevet?', a:'Igen — a nulláról beállítjuk a tárhelyet és a domain nevet, vagy dolgozunk egy már meglévő domaineddel is.'},
     {q:'Mi van, ha később több oldalra vagy funkcióra lesz szükségem?', a:'Minden szint bővíthető. Amint tudjuk, mire van szükséged — egy extra oldalra, egy új szekcióra, egy funkcióra —, azt külön árazzuk, nem kötünk az eredeti tartalomhoz.'},
-    {q:'Vállaltok folyamatos karbantartást?', a:'Igen — a pontos havi díjakat az árak mellett, feljebb találod. Ez fedezi a tárhelyet, a domain nevet, a frissítéseket, a biztonsági mentéseket és a kisebb javításokat.'},
+    {q:'Vállaltok folyamatos karbantartást?', a:"Igen – a havi karbantartás minden csomaghoz kötelező. A díjakat az árak mellett, a tartalmát a „Havi karbantartás” dobozban találod: tárhely, domain név, biztonság, mentések, frissítések, elérhetőség-figyelés, kisebb javítások, segítség e-mailben és telefonon, valamint a csomag szintje szerinti statisztikák."},
     {q:"Mobilon is jól fog kinézni a weboldalam?", a:"Igen. Minden weboldalt telefonra, tabletre és asztali gépre egyaránt megtervezünk, és ki is próbálunk ezeken: az oldal alkalmazkodik a képernyő méretéhez, a szöveg olvasható, a gombok kényelmesen megérinthetők."},
     {q:"Milyen anyagokat kell előkészítenem?", a:"Elég a vállalkozásod bemutatása, az elérhetőségek, a nyitvatartás és néhány fotó — ha van logód, azt is használjuk. Ha nincs jó minőségű fotód, opcionálisan profi fotóst is szervezünk (ár kérésre)."},
     {q:"Hogyan zajlik a szerződéskötés és a fizetés?", a:"A szerződést személyesen írjuk alá. Ebben rögzítjük a csomagot, a határidőt, az előleg összegét és a fizetés részleteit, így az elejétől fogva minden egyértelmű."},
@@ -1965,7 +2022,7 @@ en:{
   freeBadge3:'3 weeks free',
   pricingPremMaint:{rate:'+\u00a034,990\u00a0Ft/month maintenance', note:'(2 weeks free)'},
   pricingUltraFeatures:["Everything in Premium","Real-time 3D scenes and 3D product display","Cinematic pre-rendered 3D animations","Advanced scroll and motion animations","Videos and video backgrounds","Online shop integration","Website in 5 languages","Advanced SEO and speed optimisation","Custom features tailored to your needs","Priority support"],
-  pricingUltraMaint:{rate:"+\u00a069,990\u00a0Ft/month maintenance", note:"(3 weeks free)"},
+  pricingUltraMaint:{rate:"+\u00a049,990\u00a0Ft/month maintenance", note:"(3 weeks free)"},
   chooseQ:"Who are you?", chooseHint:"Tap one of the three to see the offers", tabBiz:"Business / Self-employed", tabBizSub:"Shop, service, freelancer", tabClubs:"Sports club", tabClubsSub:"Club, team, gym", tabHotel:"Hotel, guesthouse, school", tabHotelSub:"Accommodation and educational institutions", tabsAria:"Plan type",
   clubExTag:"Style examples", clubExTitle:"What your club's website could look like", clubExSub:"Four examples for different sports and colour palettes. We tailor everything to your club's colours, logo and photos.", clubExCta:"I want a site like this", clubExZoom:"Enlarge", clubExClose:"Close",
   clubExNote:"Illustrative concepts, not the work of real clients. Names and marks shown in the images belong to their respective owners and only serve to illustrate a style.",
@@ -1980,16 +2037,27 @@ en:{
   clubNoShop:"The online shop is not included in this offer.", clubCta:"Request a quote",
   hotelBadge:"Accommodation and education", hotelTitle:"Hotel, guesthouse, school", hotelSub:"Offer for institutions", hotelDesc:"A website built for accommodation providers and schools. The details of this offer will appear here soon.", hotelSoon:"Coming soon", hotelNote:"In the meantime, ask us for a custom quote.",
   clubMaint:'+\u00a019,990\u00a0Ft/month maintenance',
-  pricingMaintNote:'Monthly maintenance covers hosting, the domain name, updates, backups and small fixes.',
+  pricingMaintNote:"Mandatory monthly maintenance includes in every plan: hosting, domain name, security (HTTPS/SSL), backups, updates, availability monitoring, small fixes, support by email and phone.",
+  meetTitle:"The first meeting is free",
+  meetText:"10–15 minutes to talk about your project. We can also make you a first demo site for free – it costs you nothing.",
+  meetCta:"Book the free meeting",
+  finalPrice:"Final price, no additional tax.",
+  maintTitle:"Monthly maintenance: what you get",
+  maintAllTitle:"Included in every plan",
+  maintAll:["Hosting", "Domain name", "Security (HTTPS/SSL certificate)", "Backups", "Updates", "Website availability monitoring", "Small fixes", "Support by email and phone"],
+  maintStatsTitle:"Statistics: the higher the plan, the more you see",
+  maintStats:["Number of visitors", "Most viewed pages", "Traffic sources (Google, social networks)", "Devices used", "Visitor countries", "Clicks on “Call” and “Book”", "Monthly commented report with advice"],
+  maintClub:"The Champion offer (sports clubs) gets the Prestige level of statistics.",
   addonTag:'Option', addonTitle:'Professional photographer',
   addonDesc:'Available with any tier: a professional photographer takes photos of your business, so your website launches with professional photos and videos.',
   addonPrice:'Price on request', addonCta:'Request a quote', addonSiteLead:'Our photographer: Anthony Saez – his work:',
   shopTag:'Online shop',
   shopQ:'Want to sell products on your website?',
   shopA:'The Premium tier is necessary:',
-  shopPlusAmt:'+\u00a049,900\u00a0Ft', shopMaintAmt:'49,990\u00a0Ft/month',
-  shopPlus:'surcharge on the plan price',
-  shopMaint:'maintenance, instead of 34,990\u00a0Ft',
+  shopPlusAmt:'+\u00a049,900\u00a0Ft',
+  shopPlus:"surcharge on the Premium plan",
+  shopUltra:"online shop already included",
+  shopNote:"Maintenance stays 34,990\u00a0Ft/month with the shop. Essence, Prestige and Premium without the surcharge have no online shop.",
   servicesEyebrow:'What I build', servicesH2:'Three tiers, one standard',
   servicesP:'Every project is designed and coded from scratch to fit the ambition — and the budget — of the business behind it.',
   service1Title:'One-page websites', service1Desc:"A focused, elegant one-page site that shows clearly who you are, what you offer and when you are available — and turns visitors into calls. Ideal for small businesses that want a professional online presence quickly and at a fair price.",
@@ -2003,11 +2071,11 @@ en:{
   faqP:"Still unsure about something? Here's what people usually ask before starting a project.",
   faqItems:[
     {q:'How long does a project take?', a:'Essence typically ships in 3–4 days, Prestige in 4–7 days, and Premium in 7–12 days — it depends on how quickly content and feedback come back to us.'},
-    {q:"What's included in the price?", a:'Design, development, and the first round of content using the text, photos and contact details you provide. Changes after launch are covered by an optional monthly maintenance plan.'},
+    {q:"What's included in the price?", a:"Design, development, and the first round of content using the text, photos and contact details you provide. After launch, the mandatory monthly maintenance looks after the site, small fixes included."},
     {q:'Can I update the content myself after launch?', a:"For Essence and Prestige, small text or photo changes can be requested anytime. Premium's fully custom build usually goes through us so the design stays intact."},
     {q:'Do you handle hosting and the domain name?', a:'Yes — we can set up hosting and a domain name for you from scratch, or work with a domain you already own.'},
     {q:'What if I need more pages or features later?', a:'Every tier can grow. Once we know what you need — an extra page, a new section, a feature — we quote it separately rather than locking you into the original scope.'},
-    {q:'Do you offer ongoing maintenance?', a:"Yes — you'll find the exact monthly rates next to the prices above. It covers hosting, the domain name, updates, backups and small fixes."},
+    {q:'Do you offer ongoing maintenance?', a:"Yes – monthly maintenance is mandatory with every plan. The rates are next to the prices and the content is in the “Monthly maintenance” box above: hosting, domain name, security, backups, updates, availability monitoring, small fixes, support by email and phone, plus statistics according to your plan."},
     {q:"Will my website look good on mobile?", a:"Yes. We design and test every website on phones, tablets and desktops: the page adapts to the screen size, the text stays readable and the buttons are easy to tap."},
     {q:"What materials do I need to prepare?", a:"A description of your business, contact details, opening hours and a few photos are enough — and your logo, if you have one. If you don't have good-quality photos, we can optionally arrange a professional photographer (price on request)."},
     {q:"How do the contract and payment work?", a:"We sign the contract in person. It sets out the package, the deadline, the deposit amount and the payment details, so everything is clear from the start."},
@@ -2086,7 +2154,7 @@ fr:{
   freeBadge3:'3 semaines offertes',
   pricingPremMaint:{rate:'+\u00a034\u00a0990\u00a0Ft/mois d\'entretien', note:'(2 semaines offertes)'},
   pricingUltraFeatures:["Tout ce qu'il y a dans Premium","Scènes 3D en temps réel et produits en 3D","Animations 3D cinématiques pré-calculées","Animations avancées au défilement et en mouvement","Vidéos et arrière-plans vidéo","Boutique en ligne intégrée","Site en 5 langues","SEO avancé et optimisation de la vitesse","Fonctionnalités sur mesure selon vos besoins","Support prioritaire"],
-  pricingUltraMaint:{rate:"+\u00a069\u00a0990\u00a0Ft/mois d'entretien", note:"(3 semaines offertes)"},
+  pricingUltraMaint:{rate:"+\u00a049\u00a0990\u00a0Ft/mois d'entretien", note:"(3 semaines offertes)"},
   chooseQ:"Vous êtes…", chooseHint:"Cliquez sur l’un des trois pour voir les offres", tabBiz:"Entreprise / Indépendant", tabBizSub:"Commerce, service, freelance", tabClubs:"Club sportif", tabClubsSub:"Club, équipe, salle de sport", tabHotel:"Hôtel, pension, école", tabHotelSub:"Hébergement et établissements scolaires", tabsAria:"Type de formule",
   clubExTag:"Exemples de style", clubExTitle:"À quoi peut ressembler le site de votre club", clubExSub:"Quatre exemples pour différents sports et palettes de couleurs. Nous adaptons tout aux couleurs, au logo et aux photos de votre club.", clubExCta:"Je veux un site comme ça", clubExZoom:"Agrandir", clubExClose:"Fermer",
   clubExNote:"Concepts illustratifs, pas des réalisations de vrais clients. Les noms et marques visibles sur les images appartiennent à leurs propriétaires et ne servent qu'à illustrer un style.",
@@ -2101,16 +2169,27 @@ fr:{
   clubNoShop:"La boutique en ligne n'est pas incluse dans cette offre.", clubCta:"Demander un devis",
   hotelBadge:"Hébergement et enseignement", hotelTitle:"Hôtel, pension, école", hotelSub:"Offre établissements", hotelDesc:"Un site conçu pour les hôtels, pensions et écoles. Le détail de cette offre arrive bientôt ici.", hotelSoon:"Bientôt", hotelNote:"En attendant, demandez-nous un devis sur mesure.",
   clubMaint:'+\u00a019\u00a0990\u00a0Ft/mois d\'entretien',
-  pricingMaintNote:"L'entretien mensuel couvre l'hébergement, le nom de domaine, les mises à jour, les sauvegardes et les petites corrections.",
+  pricingMaintNote:"L’entretien mensuel obligatoire comprend, dans toutes les formules : hébergement, nom de domaine, sécurité (HTTPS/SSL), sauvegardes, mises à jour, surveillance de la disponibilité, petites corrections, assistance par e-mail et téléphone.",
+  meetTitle:"Le premier rendez-vous est gratuit",
+  meetText:"10 à 15 minutes pour parler de votre projet. Nous pouvons aussi vous créer un premier site de démonstration gratuitement : cela ne vous coûte rien.",
+  meetCta:"Demander le rendez-vous gratuit",
+  finalPrice:"Prix final, aucune taxe en plus.",
+  maintTitle:"Entretien mensuel : ce que vous recevez",
+  maintAllTitle:"Compris dans toutes les formules",
+  maintAll:["Hébergement", "Nom de domaine", "Sécurité (certificat HTTPS/SSL)", "Sauvegardes", "Mises à jour", "Surveillance de la disponibilité du site", "Petites corrections", "Assistance par e-mail et téléphone"],
+  maintStatsTitle:"Statistiques : plus la formule est élevée, plus vous en voyez",
+  maintStats:["Nombre de visiteurs", "Pages les plus vues", "Provenance des visiteurs (Google, réseaux sociaux)", "Appareils utilisés", "Pays des visiteurs", "Clics sur « Appeler » et « Réserver »", "Rapport mensuel commenté avec des conseils"],
+  maintClub:"L’Offre Champion (clubs sportifs) reçoit les statistiques du niveau Prestige.",
   addonTag:'Option', addonTitle:'Photographe professionnel',
   addonDesc:"Disponible avec toutes les formules : un photographe professionnel réalise les photos de votre entreprise, pour que votre site soit mis en ligne avec des photos et vidéos professionnelles.",
   addonPrice:'Prix sur demande', addonCta:'Demander un devis', addonSiteLead:'Notre photographe : Anthony Saez – son travail :',
   shopTag:'Boutique en ligne',
   shopQ:'Vous voulez vendre des produits sur votre site\u00a0?',
   shopA:'La formule Premium est nécessaire\u00a0:',
-  shopPlusAmt:'+\u00a049\u00a0900\u00a0Ft', shopMaintAmt:'49\u00a0990\u00a0Ft/mois',
-  shopPlus:'de supplément sur le prix de la formule',
-  shopMaint:'de maintenance par mois, au lieu de 34\u00a0990\u00a0Ft',
+  shopPlusAmt:'+\u00a049\u00a0900\u00a0Ft',
+  shopPlus:"de supplément sur la formule Premium",
+  shopUltra:"boutique en ligne déjà comprise",
+  shopNote:"Avec la boutique, l’entretien reste à 34\u00a0990\u00a0Ft/mois. Essentiel, Prestige et Premium sans supplément n’ont pas de boutique.",
   servicesEyebrow:'Ce que je construis', servicesH2:'Trois niveaux, une seule exigence',
   servicesP:"Chaque projet est conçu et codé à partir de zéro pour correspondre à l'ambition — et au budget — de l'entreprise concernée.",
   service1Title:'Sites une page', service1Desc:"Un site d'une page, élégant et ciblé, qui montre clairement qui vous êtes, ce que vous proposez et quand vous êtes disponible — et transforme les visiteurs en appels. Idéal pour les petites entreprises qui veulent une présence en ligne professionnelle, rapidement et à prix juste.",
@@ -2124,11 +2203,11 @@ fr:{
   faqP:"Encore une hésitation ? Voici ce qu'on nous demande le plus souvent avant de démarrer un projet.",
   faqItems:[
     {q:'Combien de temps prend un projet ?', a:"L'Essentiel est généralement livré en 3 à 4 jours, le Prestige en 4 à 7 jours, et le Premium en 7 à 12 jours — selon la rapidité à laquelle le contenu et les retours nous parviennent."},
-    {q:"Qu'est-ce qui est inclus dans le prix ?", a:'La conception, le développement et la première mise en place du contenu à partir du texte, des photos et des coordonnées fournis. Les modifications après le lancement sont couvertes par un forfait de maintenance mensuel optionnel.'},
+    {q:"Qu'est-ce qui est inclus dans le prix ?", a:"La conception, le développement et la première mise en place du contenu à partir du texte, des photos et des coordonnées fournis. Après le lancement, l’entretien mensuel obligatoire prend le site en charge, petites corrections comprises."},
     {q:'Puis-je modifier le contenu moi-même après le lancement ?', a:"Pour l'Essentiel et le Prestige, de petites modifications de texte ou de photos peuvent être demandées à tout moment. Pour le Premium, entièrement sur mesure, les modifications passent généralement par nous afin de préserver le design."},
     {q:'Vous occupez-vous de l’hébergement et du nom de domaine ?', a:"Oui — nous pouvons configurer l'hébergement et un nom de domaine de A à Z, ou travailler avec un domaine que vous possédez déjà."},
     {q:"Et si j'ai besoin de plus de pages ou de fonctionnalités plus tard ?", a:'Chaque formule peut évoluer. Une fois que nous savons ce dont vous avez besoin — une page en plus, une nouvelle section, une fonctionnalité — nous la chiffrons séparément, sans vous enfermer dans le périmètre initial.'},
-    {q:'Proposez-vous une maintenance continue ?', a:"Oui — vous trouverez les tarifs mensuels exacts à côté des prix plus haut. Cela couvre l'hébergement, le nom de domaine, les mises à jour, les sauvegardes et les petites corrections."},
+    {q:'Proposez-vous une maintenance continue ?', a:"Oui – l’entretien mensuel est obligatoire avec chaque formule. Les tarifs sont à côté des prix et son contenu dans l’encadré « Entretien mensuel » plus haut : hébergement, nom de domaine, sécurité, sauvegardes, mises à jour, surveillance de la disponibilité, petites corrections, assistance par e-mail et téléphone, plus les statistiques selon votre formule."},
     {q:"Mon site sera-t-il bien lisible sur mobile ?", a:"Oui. Nous concevons et testons chaque site sur téléphone, tablette et ordinateur : la page s'adapte à la taille de l'écran, le texte reste lisible et les boutons sont faciles à toucher."},
     {q:"Quels éléments dois-je préparer ?", a:"Une présentation de votre activité, vos coordonnées, vos horaires et quelques photos suffisent — ainsi que votre logo, si vous en avez un. Si vous n'avez pas de photos de bonne qualité, nous pouvons en option organiser un photographe professionnel (prix sur demande)."},
     {q:"Comment se déroulent le contrat et le paiement ?", a:"Le contrat se signe en personne. Il fixe la formule, le délai, le montant de l'acompte et les modalités de paiement, pour que tout soit clair dès le départ."},
@@ -2207,7 +2286,7 @@ es:{
   freeBadge3:'3 semanas gratis',
   pricingPremMaint:{rate:'+\u00a034\u00a0990\u00a0Ft/mes de mantenimiento', note:'(2 semanas gratis)'},
   pricingUltraFeatures:["Todo lo de Premium","Escenas 3D en tiempo real y productos en 3D","Animaciones 3D cinematográficas prerrenderizadas","Animaciones avanzadas de scroll y movimiento","Vídeos y fondos de vídeo","Tienda en línea integrada","Sitio web en 5 idiomas","SEO avanzado y optimización de la velocidad","Funciones a medida según tus necesidades","Soporte prioritario"],
-  pricingUltraMaint:{rate:"+\u00a069\u00a0990\u00a0Ft/mes de mantenimiento", note:"(3 semanas gratis)"},
+  pricingUltraMaint:{rate:"+\u00a049\u00a0990\u00a0Ft/mes de mantenimiento", note:"(3 semanas gratis)"},
   chooseQ:"¿Quién eres?", chooseHint:"Pulsa una de las tres opciones para ver las ofertas", tabBiz:"Empresa / Autónomo", tabBizSub:"Negocio, servicio, freelance", tabClubs:"Club deportivo", tabClubsSub:"Club, equipo, gimnasio", tabHotel:"Hotel, pensión, escuela", tabHotelSub:"Alojamientos y centros educativos", tabsAria:"Tipo de plan",
   clubExTag:"Ejemplos de estilo", clubExTitle:"Así podría verse la web de tu club", clubExSub:"Cuatro ejemplos para distintos deportes y paletas de color. Adaptamos todo a los colores, el logo y las fotos de tu club.", clubExCta:"Quiero una web así", clubExZoom:"Ampliar", clubExClose:"Cerrar",
   clubExNote:"Conceptos ilustrativos, no trabajos de clientes reales. Los nombres y marcas que aparecen en las imágenes pertenecen a sus propietarios y solo sirven para ilustrar un estilo.",
@@ -2222,16 +2301,27 @@ es:{
   clubNoShop:"La tienda en línea no está incluida en esta oferta.", clubCta:"Pedir presupuesto",
   hotelBadge:"Alojamiento y educación", hotelTitle:"Hotel, pensión, escuela", hotelSub:"Oferta para centros", hotelDesc:"Un sitio web pensado para hoteles, pensiones y escuelas. Los detalles de esta oferta aparecerán aquí muy pronto.", hotelSoon:"Próximamente", hotelNote:"Mientras tanto, pídenos un presupuesto a medida.",
   clubMaint:'+\u00a019\u00a0990\u00a0Ft/mes de mantenimiento',
-  pricingMaintNote:'El mantenimiento mensual cubre el hosting, el nombre de dominio, las actualizaciones, las copias de seguridad y los pequeños ajustes.',
+  pricingMaintNote:"El mantenimiento mensual obligatorio incluye en todos los planes: hosting, nombre de dominio, seguridad (HTTPS/SSL), copias de seguridad, actualizaciones, vigilancia de la disponibilidad, pequeñas correcciones, asistencia por correo y teléfono.",
+  meetTitle:"La primera reunión es gratis",
+  meetText:"De 10 a 15 minutos para hablar de tu proyecto. También podemos crearte gratis una primera web de demostración: no te cuesta nada.",
+  meetCta:"Pedir la reunión gratis",
+  finalPrice:"Precio final, sin impuestos adicionales.",
+  maintTitle:"Mantenimiento mensual: qué recibes",
+  maintAllTitle:"Incluido en todos los planes",
+  maintAll:["Hosting", "Nombre de dominio", "Seguridad (certificado HTTPS/SSL)", "Copias de seguridad", "Actualizaciones", "Vigilancia de la disponibilidad del sitio", "Pequeñas correcciones", "Asistencia por correo y teléfono"],
+  maintStatsTitle:"Estadísticas: cuanto más alto el plan, más ves",
+  maintStats:["Número de visitantes", "Páginas más vistas", "Origen de las visitas (Google, redes sociales)", "Dispositivos usados", "Países de los visitantes", "Clics en «Llamar» y «Reservar»", "Informe mensual comentado con consejos"],
+  maintClub:"La Oferta Campeón (clubes deportivos) recibe las estadísticas del nivel Prestigio.",
   addonTag:'Opción', addonTitle:'Fotógrafo profesional',
   addonDesc:'Disponible con cualquier plan: un fotógrafo profesional hace las fotos de tu negocio, para que tu web se publique con fotos y vídeos profesionales.',
   addonPrice:'Precio a consultar', addonCta:'Pedir presupuesto', addonSiteLead:'Nuestro fotógrafo: Anthony Saez – su trabajo:',
   shopTag:'Tienda online',
   shopQ:'¿Quieres vender productos en tu web?',
   shopA:'El plan Premium es necesario:',
-  shopPlusAmt:'+\u00a049\u00a0900\u00a0Ft', shopMaintAmt:'49\u00a0990\u00a0Ft/mes',
-  shopPlus:'de suplemento sobre el precio del plan',
-  shopMaint:'de mantenimiento al mes, en lugar de 34\u00a0990\u00a0Ft',
+  shopPlusAmt:'+\u00a049\u00a0900\u00a0Ft',
+  shopPlus:"de suplemento sobre el plan Premium",
+  shopUltra:"tienda online ya incluida",
+  shopNote:"Con la tienda, el mantenimiento sigue en 34\u00a0990\u00a0Ft/mes. Esencia, Prestigio y Premium sin suplemento no tienen tienda online.",
   servicesEyebrow:'Lo que construimos', servicesH2:'Tres niveles, un mismo estándar',
   servicesP:'Cada proyecto se diseña y programa desde cero para ajustarse a la ambición — y el presupuesto — del negocio detrás de él.',
   service1Title:'Sitios de una página', service1Desc:"Un sitio de una página, elegante y enfocado, que muestra con claridad quién eres, qué ofreces y cuándo estás disponible — y convierte a los visitantes en llamadas. Ideal para pequeños negocios que quieren una presencia online profesional, rápido y a buen precio.",
@@ -2245,11 +2335,11 @@ es:{
   faqP:'¿Aún tienes dudas? Esto es lo que la gente suele preguntar antes de empezar un proyecto.',
   faqItems:[
     {q:'¿Cuánto tiempo lleva un proyecto?', a:'Esencia normalmente se entrega en 3 a 4 días, Prestigio en 4 a 7 días, y Premium en 7 a 12 días — depende de la rapidez con la que recibamos el contenido y los comentarios.'},
-    {q:'¿Qué incluye el precio?', a:'El diseño, el desarrollo y la primera carga de contenido con el texto, las fotos y los datos de contacto que nos proporciones. Los cambios después del lanzamiento se cubren con un plan de mantenimiento mensual opcional.'},
+    {q:'¿Qué incluye el precio?', a:"El diseño, el desarrollo y la primera carga de contenido con el texto, las fotos y los datos de contacto que nos proporciones. Después del lanzamiento, el mantenimiento mensual obligatorio se ocupa del sitio, pequeñas correcciones incluidas."},
     {q:'¿Puedo actualizar el contenido yo mismo después del lanzamiento?', a:'En Esencia y Prestigio se pueden pedir pequeños cambios de texto o fotos en cualquier momento. Al ser Premium totalmente a medida, los cambios normalmente pasan por nosotros para que el diseño se mantenga intacto.'},
     {q:'¿Se encargan del hosting y del dominio?', a:'Sí — podemos configurar el hosting y un dominio desde cero, o trabajar con uno que ya tengas.'},
     {q:'¿Y si más adelante necesito más páginas o funciones?', a:'Cada nivel puede crecer. En cuanto sepamos qué necesitas — una página extra, una nueva sección, una función — lo presupuestamos aparte, sin atarte al alcance original.'},
-    {q:'¿Ofrecen mantenimiento continuo?', a:'Sí — encontrarás las tarifas mensuales exactas junto a los precios más arriba. Esto cubre el hosting, el nombre de dominio, las actualizaciones, las copias de seguridad y los pequeños ajustes.'},
+    {q:'¿Ofrecen mantenimiento continuo?', a:"Sí: el mantenimiento mensual es obligatorio con todos los planes. Las tarifas están junto a los precios y el contenido en el recuadro «Mantenimiento mensual» de arriba: hosting, nombre de dominio, seguridad, copias de seguridad, actualizaciones, vigilancia de la disponibilidad, pequeñas correcciones, asistencia por correo y teléfono, más las estadísticas según tu plan."},
     {q:"¿Mi web se verá bien en el móvil?", a:"Sí. Diseñamos y probamos cada sitio en móviles, tabletas y ordenadores: la página se adapta al tamaño de la pantalla, el texto sigue siendo legible y los botones son fáciles de pulsar."},
     {q:"¿Qué materiales tengo que preparar?", a:"Basta con una descripción de tu negocio, los datos de contacto, el horario y algunas fotos — y tu logotipo, si lo tienes. Si no tienes fotos de buena calidad, podemos organizar opcionalmente un fotógrafo profesional (precio bajo petición)."},
     {q:"¿Cómo funcionan el contrato y el pago?", a:"El contrato se firma en persona. En él se fijan el paquete, el plazo, el importe del anticipo y los detalles de pago, para que todo quede claro desde el principio."},
@@ -2328,7 +2418,7 @@ de:{
   freeBadge3:'3 Wochen gratis',
   pricingPremMaint:{rate:'+\u00a034.990\u00a0Ft/Monat Wartung', note:'(2 Wochen kostenlos)'},
   pricingUltraFeatures:["Alles aus Premium","Echtzeit-3D-Szenen und 3D-Produktdarstellung","Filmreife, vorgerenderte 3D-Animationen","Fortgeschrittene Scroll- und Bewegungsanimationen","Videos und Videohintergründe","Integrierter Onlineshop","Website in 5 Sprachen","Fortgeschrittenes SEO und Geschwindigkeitsoptimierung","Individuelle Funktionen nach deinem Bedarf","Priorisierter Support"],
-  pricingUltraMaint:{rate:"+\u00a069.990\u00a0Ft/Monat Wartung", note:"(3 Wochen kostenlos)"},
+  pricingUltraMaint:{rate:"+\u00a049.990\u00a0Ft/Monat Wartung", note:"(3 Wochen kostenlos)"},
   chooseQ:"Wer sind Sie?", chooseHint:"Tippen Sie auf eine der drei Optionen, um die Angebote zu sehen", tabBiz:"Unternehmen / Selbstständig", tabBizSub:"Geschäft, Dienstleistung, Freiberufler", tabClubs:"Sportverein", tabClubsSub:"Verein, Team, Fitnessstudio", tabHotel:"Hotel, Pension, Schule", tabHotelSub:"Unterkünfte und Bildungseinrichtungen", tabsAria:"Pakettyp",
   clubExTag:"Stilbeispiele", clubExTitle:"So könnte die Website Ihres Vereins aussehen", clubExSub:"Vier Beispiele für verschiedene Sportarten und Farbwelten. Wir passen alles an Farben, Logo und Fotos Ihres Vereins an.", clubExCta:"Ich möchte so eine Seite", clubExZoom:"Vergrößern", clubExClose:"Schließen",
   clubExNote:"Illustrative Konzepte, keine Arbeiten echter Kunden. Die auf den Bildern gezeigten Namen und Zeichen gehören ihren jeweiligen Inhabern und dienen nur zur Veranschaulichung eines Stils.",
@@ -2343,16 +2433,27 @@ de:{
   clubNoShop:"Der Onlineshop ist in diesem Angebot nicht enthalten.", clubCta:"Angebot anfragen",
   hotelBadge:"Unterkunft und Bildung", hotelTitle:"Hotel, Pension, Schule", hotelSub:"Angebot für Einrichtungen", hotelDesc:"Eine Website für Hotels, Pensionen und Schulen. Die Details dieses Angebots erscheinen hier in Kürze.", hotelSoon:"Demnächst", hotelNote:"Fragen Sie in der Zwischenzeit ein individuelles Angebot an.",
   clubMaint:'+\u00a019.990\u00a0Ft/Monat Wartung',
-  pricingMaintNote:'Die monatliche Wartung deckt Hosting, den Domainnamen, Updates, Backups und kleine Korrekturen ab.',
+  pricingMaintNote:"Die verpflichtende monatliche Wartung umfasst in jedem Paket: Hosting, Domainname, Sicherheit (HTTPS/SSL), Backups, Updates, Überwachung der Erreichbarkeit, kleine Korrekturen, Hilfe per E-Mail und Telefon.",
+  meetTitle:"Das erste Gespräch ist kostenlos",
+  meetText:"10–15 Minuten, um über dein Projekt zu sprechen. Wir können dir auch kostenlos eine erste Demo-Website erstellen – das kostet dich nichts.",
+  meetCta:"Kostenloses Gespräch anfragen",
+  finalPrice:"Endpreis, es kommt keine Steuer hinzu.",
+  maintTitle:"Monatliche Wartung: das bekommst du",
+  maintAllTitle:"In jedem Paket enthalten",
+  maintAll:["Hosting", "Domainname", "Sicherheit (HTTPS/SSL-Zertifikat)", "Backups", "Updates", "Überwachung der Erreichbarkeit der Website", "Kleine Korrekturen", "Hilfe per E-Mail und Telefon"],
+  maintStatsTitle:"Statistiken: je höher das Paket, desto mehr siehst du",
+  maintStats:["Anzahl der Besucher", "Meistbesuchte Seiten", "Herkunft der Besucher (Google, soziale Netzwerke)", "Genutzte Geräte", "Länder der Besucher", "Klicks auf „Anrufen“ und „Buchen“", "Monatlicher kommentierter Bericht mit Tipps"],
+  maintClub:"Das Champion-Angebot (Sportvereine) erhält die Statistiken der Stufe Prestige.",
   addonTag:'Option', addonTitle:'Professioneller Fotograf',
   addonDesc:'Bei jedem Paket buchbar: Ein professioneller Fotograf erstellt die Fotos deines Unternehmens, damit deine Website mit professionellen Fotos und Videos online geht.',
   addonPrice:'Preis auf Anfrage', addonCta:'Angebot anfordern', addonSiteLead:'Unser Fotograf: Anthony Saez – seine Arbeiten:',
   shopTag:'Onlineshop',
   shopQ:'Möchtest du auf deiner Website Produkte verkaufen?',
   shopA:'Dafür ist das Premium-Paket notwendig:',
-  shopPlusAmt:'+\u00a049.900\u00a0Ft', shopMaintAmt:'49.990\u00a0Ft/Monat',
-  shopPlus:'Aufpreis auf den Paketpreis',
-  shopMaint:'Wartung, statt 34.990\u00a0Ft',
+  shopPlusAmt:'+\u00a049.900\u00a0Ft',
+  shopPlus:"Aufpreis auf das Premium-Paket",
+  shopUltra:"Onlineshop bereits enthalten",
+  shopNote:"Mit Shop bleibt die Wartung bei 34.990\u00a0Ft/Monat. Essenz, Prestige und Premium ohne Aufpreis haben keinen Onlineshop.",
   servicesEyebrow:'Was wir bauen', servicesH2:'Drei Stufen, ein Qualitätsstandard',
   servicesP:'Jedes Projekt wird von Grund auf entworfen und programmiert, passend zum Anspruch — und zum Budget — des dahinterstehenden Unternehmens.',
   service1Title:'One-Page-Websites', service1Desc:"Eine fokussierte, elegante einseitige Website, die klar zeigt, wer du bist, was du anbietest und wann du erreichbar bist — und Besucher in Anrufe verwandelt. Ideal für kleine Unternehmen, die schnell und zu einem fairen Preis einen professionellen Online-Auftritt wollen.",
@@ -2366,11 +2467,11 @@ de:{
   faqP:'Noch unsicher bei etwas? Das wird uns vor Projektbeginn am häufigsten gefragt.',
   faqItems:[
     {q:'Wie lange dauert ein Projekt?', a:'Essenz ist meist in 3–4 Tagen fertig, Prestige in 4–7 Tagen, Premium in 7–12 Tagen — abhängig davon, wie schnell Inhalte und Feedback bei uns eingehen.'},
-    {q:'Was ist im Preis enthalten?', a:'Design, Entwicklung und die erste Inhaltsrunde mit den von dir bereitgestellten Texten, Fotos und Kontaktdaten. Änderungen nach dem Launch deckt ein optionales monatliches Wartungspaket ab.'},
+    {q:'Was ist im Preis enthalten?', a:"Design, Entwicklung und die erste Inhaltsrunde mit den von dir bereitgestellten Texten, Fotos und Kontaktdaten. Nach dem Launch kümmert sich die verpflichtende monatliche Wartung um die Website, kleine Korrekturen inklusive."},
     {q:'Kann ich Inhalte nach dem Launch selbst aktualisieren?', a:'Bei Essenz und Prestige können jederzeit kleine Text- oder Fotoänderungen angefragt werden. Bei der vollständig individuellen Premium-Umsetzung laufen Änderungen meist über uns, damit das Design intakt bleibt.'},
     {q:'Kümmert ihr euch um Hosting und Domainnamen?', a:'Ja — wir richten Hosting und eine Domain von Grund auf für dich ein, oder arbeiten mit einer bereits vorhandenen Domain.'},
     {q:'Was, wenn ich später mehr Seiten oder Funktionen brauche?', a:'Jede Stufe kann wachsen. Sobald wir wissen, was gebraucht wird — eine zusätzliche Seite, ein neuer Abschnitt, eine Funktion —, kalkulieren wir das separat, ohne dich an den ursprünglichen Umfang zu binden.'},
-    {q:'Bietet ihr laufende Wartung an?', a:'Ja — die genauen monatlichen Preise findest du weiter oben neben den Preisen. Das deckt Hosting, den Domainnamen, Updates, Backups und kleine Korrekturen ab.'},
+    {q:'Bietet ihr laufende Wartung an?', a:"Ja – die monatliche Wartung ist bei jedem Paket verpflichtend. Die Preise stehen neben den Paketpreisen, der Inhalt im Kasten „Monatliche Wartung“ weiter oben: Hosting, Domainname, Sicherheit, Backups, Updates, Überwachung der Erreichbarkeit, kleine Korrekturen, Hilfe per E-Mail und Telefon sowie Statistiken je nach Paket."},
     {q:"Sieht meine Website auch auf dem Handy gut aus?", a:"Ja. Wir entwerfen und testen jede Website auf Smartphone, Tablet und Desktop: Die Seite passt sich der Bildschirmgröße an, der Text bleibt lesbar und die Schaltflächen sind leicht anzutippen."},
     {q:"Welche Unterlagen muss ich vorbereiten?", a:"Eine Beschreibung deines Unternehmens, Kontaktdaten, Öffnungszeiten und ein paar Fotos genügen — und dein Logo, falls vorhanden. Wenn du keine Fotos in guter Qualität hast, können wir optional einen professionellen Fotografen organisieren (Preis auf Anfrage)."},
     {q:"Wie laufen Vertrag und Zahlung ab?", a:"Den Vertrag unterschreiben wir persönlich. Darin sind Paket, Frist, Höhe der Anzahlung und Zahlungsdetails festgelegt, damit von Anfang an alles klar ist."},
@@ -2450,7 +2551,7 @@ ru:{
   freeBadge3:'3 недели в подарок',
   pricingPremMaint:{rate:'+ 34 990 Ft/мес. поддержка', note:'(2 недели бесплатно)'},
   pricingUltraFeatures:["Всё из «Премиума»","3D-сцены в реальном времени и 3D-показ товаров","Кинематографичные предрассчитанные 3D-анимации","Продвинутые анимации прокрутки и движения","Видео и видеофоны","Встроенный интернет-магазин","Сайт на 5 языках","Продвинутое SEO и оптимизация скорости","Индивидуальные функции под ваши задачи","Приоритетная поддержка"],
-  pricingUltraMaint:{rate:"+ 69 990 Ft/мес. поддержка", note:"(3 недели бесплатно)"},
+  pricingUltraMaint:{rate:"+ 49 990 Ft/мес. поддержка", note:"(3 недели бесплатно)"},
   chooseQ:"Кто вы?", chooseHint:"Нажмите на один из трёх вариантов, чтобы увидеть предложения", tabBiz:"Компания / ИП", tabBizSub:"Магазин, услуги, фрилансер", tabClubs:"Спортивный клуб", tabClubsSub:"Клуб, команда, спортзал", tabHotel:"Отель, пансион, школа", tabHotelSub:"Размещение и учебные заведения", tabsAria:"Тип пакета",
   clubExTag:"Примеры стиля", clubExTitle:"Как может выглядеть сайт вашего клуба", clubExSub:"Четыре примера для разных видов спорта и цветовых решений. Мы адаптируем всё под цвета, логотип и фото вашего клуба.", clubExCta:"Хочу такой сайт", clubExZoom:"Увеличить", clubExClose:"Закрыть",
   clubExNote:"Иллюстративные концепции, а не работы реальных клиентов. Названия и знаки на изображениях принадлежат их владельцам и служат только для демонстрации стиля.",
@@ -2463,17 +2564,28 @@ ru:{
   clubFeatures:["Всё из «Премиума» (кроме интернет-магазина)", "Календарь матчей и результаты", "Представление команды и игроков", "Фото- и видеогалерея", "Страница спонсоров", "Контакты и запись новых участников"],
   clubNoShop:"Интернет-магазин в это предложение не входит.", clubCta:"Запросить предложение",
   hotelBadge:"Размещение и обучение", hotelTitle:"Отель, пансион, школа", hotelSub:"Предложение для заведений", hotelDesc:"Сайт для отелей, пансионов и школ. Подробности этого предложения скоро появятся здесь.", hotelSoon:"Скоро", hotelNote:"А пока запросите индивидуальное предложение.",
-  clubMaint:'+ 14 990 Ft/мес. поддержка',
-  pricingMaintNote:'Ежемесячная поддержка включает хостинг, доменное имя, обновления, резервные копии и мелкие правки.',
+  clubMaint:'+ 19 990 Ft/мес. поддержка',
+  pricingMaintNote:"Обязательная ежемесячная поддержка во всех пакетах включает: хостинг, доменное имя, безопасность (HTTPS/SSL), резервные копии, обновления, контроль доступности, мелкие исправления, помощь по e-mail и телефону.",
+  meetTitle:"Первая встреча бесплатна",
+  meetText:"10–15 минут, чтобы обсудить ваш проект. Мы также можем бесплатно сделать для вас первый демонстрационный сайт — вам это ничего не стоит.",
+  meetCta:"Записаться на бесплатную встречу",
+  finalPrice:"Окончательная цена, без дополнительных налогов.",
+  maintTitle:"Ежемесячная поддержка: что вы получаете",
+  maintAllTitle:"Входит во все пакеты",
+  maintAll:["Хостинг", "Доменное имя", "Безопасность (сертификат HTTPS/SSL)", "Резервные копии", "Обновления", "Контроль доступности сайта", "Мелкие исправления", "Помощь по e-mail и телефону"],
+  maintStatsTitle:"Статистика: чем выше пакет, тем больше вы видите",
+  maintStats:["Количество посетителей", "Самые просматриваемые страницы", "Источники переходов (Google, соцсети)", "Устройства посетителей", "Страны посетителей", "Нажатия на «Позвонить» и «Забронировать»", "Ежемесячный отчёт с комментариями и советами"],
+  maintClub:"Предложение «Чемпион» (спортклубы) получает статистику уровня «Престиж».",
   addonTag:'Опция', addonTitle:'Профессиональный фотограф',
   addonDesc:'Можно добавить к любому пакету: профессиональный фотограф снимет ваш бизнес, чтобы сайт запустился с качественными фотографиями и видео.',
   addonPrice:'Цена по запросу', addonCta:'Запросить предложение', addonSiteLead:'Наш фотограф: Антони Саез – его работы:',
   shopTag:'Интернет-магазин',
   shopQ:'Хотите продавать товары на своём сайте?',
   shopA:'Для этого нужен пакет «Премиум»:',
-  shopPlusAmt:'+ 49 900 Ft', shopMaintAmt:'49 990 Ft/мес.',
-  shopPlus:'доплата к цене пакета',
-  shopMaint:'поддержка вместо 34 990 Ft',
+  shopPlusAmt:'+ 49 900 Ft',
+  shopPlus:"доплата к пакету «Премиум»",
+  shopUltra:"интернет-магазин уже включён",
+  shopNote:"С магазином поддержка остаётся 34\u00a0990\u00a0Ft/мес. В «Эссенции», «Престиже» и «Премиуме» без доплаты интернет-магазина нет.",
   servicesEyebrow:'Что мы создаём', servicesH2:'Три уровня, один стандарт качества',
   servicesP:'Каждый проект проектируется и программируется с нуля — под амбиции и бюджет бизнеса, который за ним стоит.',
   service1Title:'Одностраничные сайты', service1Desc:"Собранный, элегантный сайт на одной странице, который ясно показывает, кто вы, что предлагаете и когда с вами можно связаться, — и превращает посетителей в звонки. Идеально для малого бизнеса, которому нужно быстро и по честной цене получить профессиональное присутствие в сети.",
@@ -2487,11 +2599,11 @@ ru:{
   faqP:'Всё ещё есть сомнения? Вот что у нас чаще всего спрашивают перед началом проекта.',
   faqItems:[
     {q:'Сколько занимает проект?', a:'Эссенция обычно готова за 3–4 дня, Престиж — за 4–7 дней, Премиум — за 7–12 дней, в зависимости от того, как быстро мы получим материалы и ваши отзывы.'},
-    {q:'Что входит в цену?', a:'Дизайн, разработка и первый раунд наполнения на основе предоставленных вами текстов, фотографий и контактных данных. Изменения после запуска покрывает дополнительный пакет ежемесячной поддержки.'},
+    {q:'Что входит в цену?', a:"Дизайн, разработка и первый раунд наполнения на основе предоставленных вами текстов, фотографий и контактных данных. После запуска сайтом занимается обязательная ежемесячная поддержка, включая мелкие исправления."},
     {q:'Могу ли я сам обновлять содержимое после запуска?', a:'В «Эссенции» и «Престиже» можно в любой момент заказать небольшие правки текста или фотографий. В полностью индивидуальном Премиум изменения обычно вносим мы, чтобы сохранить дизайн в целостности.'},
     {q:'Вы занимаетесь хостингом и доменным именем?', a:'Да — мы настроим хостинг и домен с нуля либо будем работать с уже имеющимся у вас доменом.'},
     {q:'Что, если позже мне понадобится больше страниц или функций?', a:'Любой уровень можно развивать. Как только станет ясно, что нужно — дополнительная страница, новый раздел, функция, — мы оценим это отдельно, не привязывая вас к первоначальному объёму.'},
-    {q:'Вы предлагаете постоянную поддержку?', a:'Да — точные ежемесячные цены указаны выше, рядом с ценами пакетов. В неё входят хостинг, доменное имя, обновления, резервные копии и мелкие правки.'},
+    {q:'Вы предлагаете постоянную поддержку?', a:"Да — ежемесячная поддержка обязательна в каждом пакете. Цены указаны рядом с ценами пакетов, а состав — в блоке «Ежемесячная поддержка» выше: хостинг, доменное имя, безопасность, резервные копии, обновления, контроль доступности, мелкие исправления, помощь по e-mail и телефону, а также статистика по уровню пакета."},
     {q:"Будет ли мой сайт хорошо выглядеть на телефоне?", a:"Да. Мы проектируем и проверяем каждый сайт на смартфоне, планшете и компьютере: страница подстраивается под размер экрана, текст остаётся читаемым, а кнопки удобно нажимать."},
     {q:"Какие материалы нужно подготовить?", a:"Достаточно описания вашего бизнеса, контактных данных, часов работы и нескольких фотографий — и логотипа, если он есть. Если качественных фотографий нет, мы можем по желанию организовать профессионального фотографа (цена по запросу)."},
     {q:"Как устроены договор и оплата?", a:"Договор мы подписываем лично. В нём указаны пакет, срок, размер предоплаты и порядок оплаты, чтобы с самого начала всё было понятно."},
@@ -2968,6 +3080,17 @@ function renderPricing(){
   renderMaint(document.getElementById('pricingUltraMaint'), t.pricingUltraMaint);
   renderList(document.getElementById('pricingClubList'), t.clubFeatures);
   var cm = document.getElementById('pricingClubMaint'); if(cm) cm.textContent = t.clubMaint;
+  renderMaintBox(t);
+}
+/* Maintenance box: prices come from the same T keys as the cards; statistics are cumulative (first n items of maintStats). */
+function renderMaintBox(t){
+  renderList(document.getElementById('maintAll'), t.maintAll);
+  var tiers = [['Ultra', t.pricingUltraMaint, 7], [t.planPrem, t.pricingPremMaint, 6], [t.planPreszt, t.pricingPresztMaint, 3], [t.planEss, t.pricingEsszMaint, 1]];
+  document.querySelectorAll('#maintTiers .mb-tier').forEach(function(el, i){
+    el.querySelector('h5').textContent = tiers[i][0];
+    el.querySelector('.mb-rate').textContent = tiers[i][1].rate.replace(/^\+\s*/, '');
+    renderList(el.querySelector('ul'), t.maintStats.slice(0, tiers[i][2]));
+  });
 }
 /* Two-line maintenance badge (rate + free-trial/condition note) instead of
    one data-i18n string: letting the rate+note run together as one sentence
@@ -3285,6 +3408,7 @@ function setPricingTab(which){
   });
   if(biz && window.aisLoadFrames){ window.aisLoadFrames(); window.aisLoadFrames = null; } /* desktop: demos load only once "Business" is chosen */
   rescaleAll(); requestAnimationFrame(rescaleAll);
+  fitShopLead(); /* measurable only once the panel is visible */
   window.dispatchEvent(new Event('scroll')); /* recompute the reveal values of the newly shown cards */
 }
 (function(){
