@@ -1,5 +1,5 @@
 # HANDOFF — The Dosa Story + Lehel Vendéglő (formule Presztízs)
-Dernière mise à jour : 15/12/2026. Même contenu dans `clients/dosa-story/HANDOFF.md` et `clients/lehel-vendeglo/HANDOFF.md`. Mettre les deux à jour ensemble.
+Dernière mise à jour : 16/12/2026. Même contenu dans `clients/dosa-story/HANDOFF.md` et `clients/lehel-vendeglo/HANDOFF.md`. Mettre les deux à jour ensemble.
 
 ## Mission
 Deux sites distincts, formule **Presztízs** (199 900 Ft) : 2 pages, 2 langues (HU défaut + EN), galerie, réservation (formulaire de demande), formulaire de contact, responsive, SEO de base. Rien de Prémium/Ultra (pas de blog, avis, 3D, vidéo, boutique, disponibilités). HTML autonome (convention Presztízs : un `index.html`, objet `T` hu/en, routage `#/` et `#/kapcsolat`, polices auto-hébergées dans `fonts/`, `vercel.json` noindex). Deux validations seulement : **V1 faite et acceptée (15/12)** ; **V2 = avant toute mise en ligne** (ne rien déployer/pousser sans accord).
@@ -32,3 +32,15 @@ Photos manquantes ; horaires dimanche Dosa ; e-mail Lehel inconnu ; pages légal
 
 ## Prochaine étape
 Présenter la V2 à l'utilisateur et ATTENDRE son accord avant tout déploiement. Ensuite : retirer noindex, brancher e-mails clients, photos, domaines, fiches clients Obsidian (`Studio/Clients`).
+
+## Aperçu privé Vercel (15/12)
+Branche `preview/dosa-lehel` poussée sur GitHub (commit f2b29d9, contient seulement `clients/dosa-story` et `clients/lehel-vendeglo`, depuis origin/main). Création des projets Vercel par l'API **refusée (403)** : à créer à la main dans le tableau de bord (équipe ASB) — projets `dosa-story` (Root Directory `clients/dosa-story`) et `lehel-vendeglo` (Root Directory `clients/lehel-vendeglo`), dépôt AiStudioBudapest/ASB, Framework « Other », pas de build, Vercel Authentication activée, branche `preview/dosa-lehel` pour l'aperçu. Ensuite lire l'URL de déploiement. Si les fichiers changent : les recopier dans le worktree (ou une nouvelle branche) et repousser.
+
+## Aperçu privé Vercel : FAIT (15/12)
+Projets créés via l'interface Vercel (équipe asb17) : `asb-dosa-story` → https://asb-dosa-story.vercel.app et `asb-lehel-vendeglo` → https://asb-lehel-vendeglo.vercel.app. Source : branche GitHub `dosalehel` (même commit f2b29d9 que `preview/dosa-lehel` ; le nom sans « / » est nécessaire à l'import Vercel). Deployment Protection réglée sur « All Deployments » (sinon l'alias court *.vercel.app était public) : vérifié 302 vers la connexion. Le connecteur Vercel de Claude ne voit pas ces projets (lecture limitée à 3 projets, 403 en écriture). Pour mettre à jour l'aperçu : pousser les changements sur la branche `dosalehel`. Corrections faites APRÈS ce commit (le aria-label du logo etc.) : vérifier qu'elles sont bien dans la branche.
+
+## Photos : FAIT (15/12, 2e demande de l'utilisateur)
+`img/` : 8 WebP Unsplash par site (hero, section histoire/rólunk, 6 de galerie), intégrés avec alt HU/EN (`data-alt` + clés `heroAlt/storyAlt|aboutAlt`), note « illustrations » sous la galerie. Dosa : hero en arche, galerie arches alternées. Lehel : photo + carte horaires qui se chevauchent, bento 6 cases complet (les 2 dernières en `span 2`, piège : la classe `.hp` est déjà le champ anti-spam du formulaire). Testé : 1280 et 375 px, HU/EN, visionneuse, aucune image cassée, aucun défilement horizontal. Non testé : 320 px, Lighthouse performance. Les vraies photos du client restent à demander.
+
+## Photos : sélection revue (16/12)
+8 images remplacées (mêmes noms de fichiers, Unsplash) : Dosa `histoire`, `g2`, `g5` (l'ancienne g5 était un rajma-riz, cuisine du Nord) ; Lehel `hero`, `g3`, `g4`, `g5`, `g6` (bortsch, soupe à l'anis/citron vert, etc.). Alt HU/EN à jour, sources et auteurs dans chaque README. Les points « cases FOTÓ » plus haut sont périmés. Modifications locales, non commitées ni poussées : l'aperçu Vercel montre encore les anciennes. Les vraies photos des clients restent à demander.

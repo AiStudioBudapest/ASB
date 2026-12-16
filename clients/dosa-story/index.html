@@ -133,6 +133,7 @@ section{padding:clamp(52px,8vw,100px) 0}
 .grid figure .ph{width:100%;height:100%}
 .grid figure:not(.has) {cursor:default}
 @media(max-width:560px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
+.pnote{margin-top:16px;font-size:14px;color:#6b5646;text-align:center}
 .lb{position:fixed;inset:0;background:rgba(43,26,16,.94);display:none;place-items:center;z-index:90;padding:20px}
 .lb.on{display:grid}
 .lb img{max-height:86vh;max-width:min(94vw,1100px);border-radius:12px}
@@ -209,7 +210,7 @@ footer a{color:#fff;display:inline-block;padding:12px 4px}
    </div>
   </div>
   <div class="hero-art">
-   <div class="ph arch"><svg class="k" aria-hidden="true"><rect width="100%" height="100%" fill="url(#kp)"/></svg><b>FOTÓ</b></div>
+   <div class="ph arch"><img src="img/hero.webp" width="1200" height="890" alt="" data-alt="heroAlt" fetchpriority="high" style="object-position:30% 60%"></div>
    <p class="badge"><i>●</i> <span data-i18n="badge">Vegetáriánus · gluténmentes · vegán opciók</span></p>
   </div>
  </div></div>
@@ -217,7 +218,7 @@ footer a{color:#fff;display:inline-block;padding:12px 4px}
  <div class="kd" aria-hidden="true"><svg viewBox="0 0 360 26" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M0 13h140M220 13h140"/><path d="M180 2 192 13 180 24 168 13Z"/><circle cx="150" cy="13" r="2.5" fill="currentColor"/><circle cx="210" cy="13" r="2.5" fill="currentColor"/></svg></div>
 
  <section class="story" id="tortenet"><div class="wrap">
-  <div class="ph sq"><svg class="k" aria-hidden="true"><rect width="100%" height="100%" fill="url(#kp)"/></svg><b>FOTÓ</b></div>
+  <div class="ph sq"><img src="img/histoire.webp" width="1000" height="667" alt="" data-alt="storyAlt" loading="lazy" style="object-position:42% 50%"></div>
   <div class="rv">
    <p class="eyebrow" data-i18n="storyEy">Történetünk</p>
    <h2 data-i18n="storyH" style="font-size:clamp(32px,4.5vw,54px)">Egy kis szoba és egy nagy álom</h2>
@@ -244,6 +245,7 @@ footer a{color:#fff;display:inline-block;padding:12px 4px}
  <section class="gal" id="galeria"><div class="wrap">
   <div class="sec-h rv"><p class="eyebrow" data-i18n="galEy">Galéria</p><h2 data-i18n="galH">Pillantás a konyhába</h2></div>
   <div class="grid" id="grid"></div>
+  <p class="pnote" data-i18n="photoNote">A fotók illusztrációk, nem a helyszínen készültek.</p>
  </div></section>
 </div>
 
@@ -315,7 +317,7 @@ bookH:"Csoportos asztalfoglalás",bookNote:"Egyéni vendégeket asztalfoglalás 
 bookSmall:"A kérés nem végleges foglalás. A megerősítést e-mailben vagy telefonon küldjük.",
 fName:"Név",fGuests:"Létszám",fDate:"Dátum",fTime:"Időpont",fEmail:"E-mail",fPhone:"Telefon",fMsg:"Üzenet",fPriv:"A megadott adatokat kizárólag a megkeresésed megválaszolására használjuk.",fSend:"Kérés elküldése",
 sending:"Küldés…",ok:"Köszönjük! Hamarosan jelentkezünk.",err:"Nem sikerült elküldeni. Kérjük, hívj minket: +36 70 747 0918.",req:"Kérjük, add meg a nevedet, az e-mail-címedet és az üzenetet.",
-subject:"Új megkeresés – The Dosa Story",galLb:"Galéria",
+subject:"Új megkeresés – The Dosa Story",galLb:"Galéria",heroAlt:"Ropogós dosa banánlevélen, acéltálcán, szambárral és csatnival",storyAlt:"Idli banánlevélen, agyagtálkákban szambárral és csatnival",photoNote:"A fotók illusztrációk, nem a helyszínen készültek.",
 cats:{dosa:"Dosa",idli:"Idli",sweet:"Desszert",extra:"Extrák",drink:"Italok"}},
 en:{skip:"Skip to content",menuBtn:"Menu",nav1:"Menu & our story",nav2:"Contact & booking",
 eyebrow:"Budapest · Aradi utca 41",h1:"South Indian breakfast, <em>in the heart of Budapest.</em>",
@@ -335,7 +337,7 @@ bookH:"Group booking",bookNote:"Individual guests are welcome without a reservat
 bookSmall:"This is a request, not a confirmed booking. We will confirm by e-mail or phone.",
 fName:"Name",fGuests:"Guests",fDate:"Date",fTime:"Time",fEmail:"E-mail",fPhone:"Phone",fMsg:"Message",fPriv:"We use your details only to answer your request.",fSend:"Send request",
 sending:"Sending…",ok:"Thank you! We will be in touch soon.",err:"Could not send. Please call us: +36 70 747 0918.",req:"Please enter your name, e-mail and a message.",
-subject:"New enquiry – The Dosa Story",galLb:"Gallery",
+subject:"New enquiry – The Dosa Story",galLb:"Gallery",heroAlt:"Crisp dosa on a banana leaf and steel tray, with sambar and chutney",storyAlt:"Idli on a banana leaf with sambar and chutney in clay bowls",photoNote:"Photos are illustrations, not taken at the restaurant.",
 cats:{dosa:"Dosa",idli:"Idli",sweet:"Dessert",extra:"Extras",drink:"Drinks"}}
 };
 var MENU={
@@ -359,7 +361,7 @@ drink:[
 };
 var lang="hu",cat="dosa",$=function(s,r){return(r||document).querySelector(s)},$$=function(s,r){return[].slice.call((r||document).querySelectorAll(s))};
 try{var sv=localStorage.getItem("ds_lang");if(sv==="hu"||sv==="en")lang=sv}catch(e){}
-var GAL=[/* { src:"img/01.jpg", alt:{hu:"",en:""} } — kliens fotói ide kerülnek / client photos go here */];
+var GAL=[{src:"img/g1.webp",alt:{hu:"Masala dosa tányéron, négy csatnival",en:"Masala dosa on a plate with four chutneys"}},{src:"img/g2.webp",alt:{hu:"Hajtott, ropogós dosa acéltálcán, három kis tálka kísérővel",en:"A crisp folded dosa on a steel tray with three small side bowls"}},{src:"img/g3.webp",alt:{hu:"Hagyományos réz filterkávé-készlet",en:"A traditional brass filter-coffee set"}},{src:"img/g4.webp",alt:{hu:"Dosa banánlevélen, szambárral és csatnival",en:"Dosa on a banana leaf with sambar and chutney"}},{src:"img/g5.webp",alt:{hu:"Medu vada szambárral, csatnival és egy csésze kávéval",en:"Medu vada with sambar, chutney and a cup of coffee"}},{src:"img/g6.webp",alt:{hu:"Vékony fehér dosa csatnival és idlivel",en:"A thin white dosa with chutney and idli"}}];
 
 function renderMenu(){
  var tabs=$("#tabs");tabs.innerHTML="";
@@ -380,6 +382,7 @@ function apply(){
  $$("[data-i18n-aria]").forEach(function(e){e.setAttribute("aria-label",t[e.dataset.i18nAria])});
  $$("[data-lang]").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.lang===lang)});
  $("#lb").setAttribute("aria-label",t.galLb);
+ $$("img[data-alt]").forEach(function(e){e.alt=t[e.dataset.alt]});
  renderMenu();renderGal();title();
 }
 function title(){var p=$(".page.on");document.title=p.getAttribute("data-title-"+lang).replace("&amp;","&")}
