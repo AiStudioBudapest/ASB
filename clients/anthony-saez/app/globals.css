@@ -85,6 +85,35 @@ p { text-wrap: pretty; }
 .hero-in { animation: hero-in 1.3s .3s cubic-bezier(.2, .7, .2, 1) both; }
 @keyframes hero-in { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
 
+/* ---------- entrée : la mise au point se verrouille sur le nom ----------
+   Composant : components/Entrance.tsx. La classe `ent-on` sur <html> (script de RootShell) l'affiche ;
+   `ent-leave` libère le défilement et lance l'accueil. Une fois par session, jamais avec « réduire les animations ». */
+.entrance { display: none; position: fixed; inset: 0; z-index: 300; place-items: center; overflow: hidden; background: #131211; color: rgb(239 236 230); }
+html.ent-on .entrance { display: grid; }
+html.ent-on:not(.ent-leave) { overflow: hidden; }
+html.ent-on:not(.ent-leave) .focus-pull img, html.ent-on:not(.ent-leave) .hero-in { animation-play-state: paused; }
+.en-frame { position: relative; padding: clamp(18px, 3.4vw, 40px) clamp(22px, 4.6vw, 60px); }
+.en-name { @apply font-display; display: block; white-space: nowrap; font-weight: 400; font-size: clamp(2.4rem, 8.6vw, 6.4rem); line-height: 1; letter-spacing: -.012em; will-change: filter;
+  animation: en-in .9s cubic-bezier(.2, .7, .2, 1) both, en-search 1.25s .9s ease-in-out infinite; }
+@keyframes en-in { from { opacity: 0; filter: blur(26px); } to { opacity: 1; filter: blur(9px); } }
+@keyframes en-search { 0%, 100% { filter: blur(9px); } 34% { filter: blur(3.5px); } 70% { filter: blur(12px); } }
+.en-box { position: absolute; inset: 0; animation: en-box-in 1.15s .15s cubic-bezier(.2, .7, .2, 1) both; }
+.en-box i { position: absolute; width: clamp(14px, 2.2vw, 24px); height: clamp(14px, 2.2vw, 24px); border: 0 solid rgb(239 236 230 / .72); }
+.en-box i:nth-child(1) { left: 0; top: 0; border-width: 1px 0 0 1px; }
+.en-box i:nth-child(2) { right: 0; top: 0; border-width: 1px 1px 0 0; }
+.en-box i:nth-child(3) { left: 0; bottom: 0; border-width: 0 0 1px 1px; }
+.en-box i:nth-child(4) { right: 0; bottom: 0; border-width: 0 1px 1px 0; }
+@keyframes en-box-in { from { opacity: 0; transform: scale(2.1); } 45% { opacity: 1; } to { opacity: 1; transform: scale(1); } }
+.entrance.is-locked .en-box { animation: en-tick .28s ease-out both; }
+.entrance.is-locked .en-box i { border-color: rgb(217 162 95); }
+@keyframes en-tick { from { transform: scale(1); } 40% { transform: scale(.95); } to { transform: scale(1); } }
+.entrance.is-leaving { animation: en-out .9s .15s ease-in both; }
+.entrance.is-leaving .en-box { animation: en-box-out 1s cubic-bezier(.5, 0, .2, 1) both; }
+.entrance.is-leaving .en-name { animation: en-name-out .55s ease-in both; }
+@keyframes en-out { from { opacity: 1; } to { opacity: 0; } }
+@keyframes en-box-out { from { inset: 0; opacity: 1; } 60% { opacity: 1; } to { inset: -55vh -55vw; opacity: 0; } }
+@keyframes en-name-out { from { opacity: 1; filter: blur(0); transform: none; } to { opacity: 0; filter: blur(0); transform: scale(1.035); } }
+
 /* ---------- les quatre portes ---------- */
 .doors { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2px; background: #000; }
 .door { position: relative; min-height: 56svh; overflow: hidden; background: #000; --fg: 239 236 230; --accent: 217 162 95; color: rgb(var(--fg)); }
@@ -142,6 +171,7 @@ p { text-wrap: pretty; }
   html { scroll-behavior: auto; }
   .reveal { opacity: 1; transition: none; }
   .focus-pull img, .hero-in, .page { animation: none; }
+  .entrance { display: none !important; }
   .hero-slide, .door, .door-img { transition: none; }
 }
 

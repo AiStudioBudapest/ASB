@@ -29,7 +29,8 @@ Une salle = une classe `room-*` qui redéfinit `--wall`, `--fg`, `--fg-mute`, `-
 - Les photos gardent leurs proportions ; recadrage seulement pour les ouvertures plein écran.
 
 ## Mouvement
-- Accueil : mise au point (1,8 s, une fois), puis fondu enchaîné lent entre trois photos.
+- **Entrée (une fois par session)** : « la mise au point ». Un cadre de visée (quatre angles fins) se resserre sur le nom « Anthony Saez » pendant que le nom, flou, cherche sa netteté ; au verrouillage les angles passent à la lumière dorée et le nom devient net, puis le cadre s'ouvre vers les bords de l'écran et révèle l'accueil. Le verrouillage est réel : il attend la police et la première photo (1,7 s au minimum, 5,2 s au maximum ; réseau lent = l'objectif cherche plus longtemps). Un clic ou une touche la passe. Jamais avec « réduire les animations », jamais sans JavaScript. Code : `components/Entrance.tsx`, script de `<head>` dans `RootShell.tsx`, bloc « entrée » de `globals.css`. Pour la revoir : ajouter `?intro` à l'adresse.
+- Accueil : mise au point (1,8 s, une fois, lancée à l'ouverture du cadre), puis fondu enchaîné lent entre trois photos.
 - Galeries : les photos « se développent » à l'entrée dans l'écran (opacité, 900 ms).
 - Changement de page : fondu court.
 - `prefers-reduced-motion` : aucun mouvement.
