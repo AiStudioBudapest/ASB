@@ -5,9 +5,9 @@
   "featured": true,
   "order": 1,
   "title": {
-    "en": "Interiors",
-    "fr": "Intérieurs",
-    "hu": "Belsők"
+    "en": "Home Staging",
+    "fr": "Home Staging",
+    "hu": "Home Staging"
   },
   "summary": {
     "en": "A selection of interior photographs of apartments and homes.",
@@ -509,6 +509,15 @@
           "en": "Walkthrough of a second apartment",
           "fr": "Visite filmée d’un second appartement",
           "hu": "Egy második lakás végigjárása"
+        }
+      },
+      {
+        "url": "/portfolio/videos/vaci-utca.mp4",
+        "poster": "/portfolio/videos/vaci-utca.jpg",
+        "title": {
+          "en": "Video tour of a flat on Váci utca",
+          "fr": "Visite vidéo d’un appartement rue Váci",
+          "hu": "Váci utcai lakás videós bemutatója"
         }
       }
     ]

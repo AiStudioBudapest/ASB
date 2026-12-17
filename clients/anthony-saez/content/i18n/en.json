@@ -22,6 +22,7 @@
     }
   },
   "nav": {
+    "prices": "Prices",
     "home": "Home",
     "portfolio": "Portfolio",
     "services": "Services",
@@ -60,7 +61,7 @@
     "items": [
       {
         "slug": "real-estate",
-        "title": "Real Estate & Interior Transformation",
+        "title": "Home Staging",
         "short": "Photography, film and styling that show a property at its best, before it goes on the market."
       },
       {
@@ -127,7 +128,7 @@
     "existingTitle": "Existing work",
     "existingNote": "Projects I have actually carried out.",
     "cat": {
-      "real-estate": "Real Estate & Interior Transformation",
+      "real-estate": "Home Staging",
       "portraits": "Portraits & Models",
       "landscapes": "Landscapes"
     },
@@ -170,18 +171,18 @@
   "services": {
     "eyebrow": "Services",
     "title": "Four areas, one eye for detail.",
-    "intro": "Every project is quoted individually, according to your needs, location and timing. No packages, no surprises.",
+    "intro": "Four areas of work, with clear prices. For anything else, I prepare a tailored quote.",
     "benefits": "Benefits",
     "deliverables": "Possible deliverables",
     "cta": "Discuss this service",
-    "noPrice": "Tailored quotation on request",
+    "noPrice": "See prices",
     "inDevelopment": "Service in development",
     "illustrativeNote": "Illustrative imagery. Not commissioned work.",
     "allServices": "All services",
     "items": [
       {
         "slug": "real-estate",
-        "title": "Real Estate & Interior Transformation",
+        "title": "Home Staging",
         "kicker": "A key area of work",
         "lead": "I have bought, renovated, furnished, decorated and resold properties myself. I know what makes a space sell, rent or simply feel right, and I bring that eye to the photograph.",
         "desc": "From a light touch before a viewing to a full aesthetic transformation, I prepare the property first and photograph it afterwards. The result is images and films that do justice to the space.",
@@ -324,7 +325,7 @@
     "category": "Project category",
     "choose": "Choose a category",
     "categories": [
-      "Real Estate & Interior Transformation",
+      "Home Staging",
       "Portraits & People",
       "Business & Corporate",
       "Hospitality & Gastronomy",

@@ -11,28 +11,31 @@ npm run dev        # http://localhost:3000
 npm run build      # génère le site complet dans out/
 ```
 
-## Remplacer les images (le plus important)
+## Les photos (le plus important)
 
-Les photos des domaines Portraits et Intérieurs sont de vraies photos (fournies par Anthony). Les autres images (accueil, à propos, Business, Hospitality) sont des **illustrations provisoires** générées par `tools/make-placeholders.py`. Pour en remplacer une : déposer votre photo **avec le même nom de fichier** dans `public/images/` (ou changer le chemin dans le fichier de contenu).
+Toutes les photos affichées sont de vraies photos d'Anthony, réparties en quatre salles : Home Staging, Portraits & Models, Landscapes, Art of Nude (aucune photo pour l'instant).
 
-| Fichier | Où il apparaît |
+| Fichier | Rôle |
 |---|---|
-| `public/images/site/anthony-cutout.webp` (1100×1100, fond transparent) | portrait détouré d’Anthony : accueil (devant le grand mot « PORTFOLIO ») et page « À propos ». Pour changer de photo : détourer la nouvelle (fond transparent), la déposer sous ce nom |
-| `public/images/site/og.jpg` (1200×630) | aperçu sur WhatsApp, Facebook, LinkedIn |
-| `public/images/areas/real-estate.jpg`, `portraits.jpg`, `business.jpg`, `hospitality.jpg` | les 4 grands blocs (accueil, services) |
+| `content/photo-meta.json` | le catalogue : une ligne par photo (source, salle, chapitre, niveau A/B/C/D/X, texte alternatif EN/FR/HU). `X` = gardée mais non affichée. `pairs` = les avant/après |
+| `tools/build-photos.mjs` | fabrique les images web (AVIF + WebP, 640 à 2400 px), `content/photos.json`, `content/inventory.md` et les images de partage |
+| `public/photos/` | les images fabriquées (ne pas les modifier à la main) |
 
-Conseils : JPEG, 2000 px de large maximum, 300 à 500 Ko par image (le site reste rapide). Une fois les vrais visuels en place, passez `"temporaryImages"` à `false` dans `content/site.json` (retire la mention « images provisoires » du pied de page). Les domaines Business et Hospitality gardent le badge « Image illustrative » tant qu'ils n'ont pas de vrais projets.
+**Ajouter une photo** : déposer l'original (JPEG/PNG) dans le dossier des originaux (hors dépôt, sous-dossiers `app/`, `land/`, `mail/`, `port/`), ajouter sa ligne dans `photo-meta.json`, puis `node tools/build-photos.mjs <dossier des originaux>`. Les originaux HEIC doivent d'abord être convertis en JPEG. Rien n'est modifié dans les originaux et la géolocalisation n'est pas recopiée.
 
-## Ajouter un projet au portfolio
+Le portrait détouré d'Anthony (`public/images/site/anthony-cutout.webp`) reste utilisé sur l'accueil et « À propos ». Les anciennes images d'illustration de `public/images/` ne sont plus affichées.
 
-1. Créer un dossier `public/portfolio/mon-projet/` et y déposer les photos.
-2. Copier `content/projects/interiors.json` (intérieurs ; ajoutez `before`/`transformation`/`after` pour une transformation) ou `portraits.json` vers `content/projects/mon-projet.json`.
-3. Modifier le texte : chaque texte existe en `en`, `fr`, `hu`. Mettre `"placeholder": false` (ou supprimer la ligne), `"slug"` = le nom du fichier sans `.json`, `"category"` = `real-estate` ou `portraits`, `"featured": true` pour l'afficher sur l'accueil.
-4. Pour un projet de transformation : remplir `before`, `transformation` (avec `steps`), `after`, `beforeAfter` (curseur avant/après) et `film`. Les rubriques absentes ne s'affichent pas.
-5. Vidéo : coller le lien YouTube ou Vimeo dans `film.video.url` (elle ne se charge qu'au clic), ou déposer un `.mp4` léger dans `public/` et mettre son chemin (`/portfolio/mon-projet/film.mp4`).
-6. Les deux projets d'exemple (`placeholder: true`) sont à supprimer une fois les vrais projets ajoutés.
+**Art of Nude** : modèles adultes uniquement, accord écrit et droits de publication obtenus **avant** d'ajouter une image.
 
-Les fichiers dont le nom commence par `_` sont ignorés.
+## Les vidéos
+
+Les quatre visites filmées sont listées dans `content/projects/interiors.json` (`film.videos`), avec leur image d'attente. Elles ne se chargent qu'à la demande.
+
+## Voir le site construit
+
+```bash
+npm run build && node tools/serve.mjs   # http://localhost:4190
+```
 
 ## Réglages (`content/site.json`)
 
@@ -46,15 +49,20 @@ Les fichiers dont le nom commence par `_` sont ignorés.
 
 ## Formulaire de contact
 
-Le formulaire vérifie les champs (nom, e-mail, message) et envoie en JSON vers `formEndpoint`. Tant qu'il est vide, le formulaire est en **mode aperçu** : il affiche un message clair et n'envoie rien. Pour le brancher en 2 minutes : créer un compte gratuit sur FormSubmit (`https://formsubmit.co/ajax/VOTRE@EMAIL`) ou Formspree, copier l'adresse dans `formEndpoint`, envoyer un premier message pour activer. Un vrai service d'e-mail (Resend, etc.) pourra remplacer cela plus tard sans toucher au reste.
+Le formulaire vérifie les champs (nom, e-mail, message) et envoie en JSON vers `formEndpoint` (FormSubmit, réglé sur l'adresse d'Anthony). **Au premier message reçu, FormSubmit envoie un e-mail d'activation à cliquer.** Si `formEndpoint` est vide, le formulaire passe en mode aperçu : il affiche un message clair et n'envoie rien.
 
 ## Modifier les textes
 
-Tous les textes de l'interface sont dans `content/i18n/en.json`, `fr.json`, `hu.json` (même structure dans les trois : toujours modifier les trois). Le contenu des 4 services (description, bénéfices, livrables) est aussi dans ces fichiers, sous `services.items`. Aucun prix n'est affiché : devis sur demande.
+Chaque texte existe en `en`, `fr`, `hu` : toujours modifier les trois.
+
+- `content/copy.json` : salles, chapitres, avant/après, démarche, Art of Nude, les cinq services.
+- `content/i18n/*.json` : menu, formulaire, À propos, titres des pages.
+- `content/prices.json` : les prix en forints, sans mention de TVA (issus du mail d'Anthony).
+- `content/texts.json` : les phrases d'accroche fournies par Anthony.
 
 ## Règles de contenu
 
-Ne jamais inventer de clients, avis, récompenses ni références. Business & Corporate et Hospitality & Gastronomie sont présentés comme des **services en développement**, séparés des travaux existants, avec des images marquées « illustratives ».
+Ne jamais inventer de clients, avis, récompenses ni références. Business & Corporate et Hospitality & Gastronomie sont présentés comme des **services en développement** : aucune image ni faux projet tant qu'il n'y a pas de vrais travaux.
 
 ## SEO
 

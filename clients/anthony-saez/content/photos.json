@@ -1,0 +1,1354 @@
+{
+ "pairs": [
+  [
+   "app-img-9439",
+   "app-fullsizerender"
+  ],
+  [
+   "app-img-9443",
+   "app-img-8073"
+  ]
+ ],
+ "photos": {
+  "app-fullsizerender-b": {
+   "universe": "interiors",
+   "chapter": "dining",
+   "tier": "A",
+   "w": 2700,
+   "h": 3600,
+   "widths": [
+    640,
+    1280,
+    2400
+   ],
+   "alt": {
+    "en": "Dining table under copper pendant lamps, facing tall windows and the lake",
+    "fr": "Table à manger sous des suspensions cuivrées, face aux baies et au lac",
+    "hu": "Étkezőasztal réz függőlámpák alatt, a nagy ablakok és a tó felé"
+   }
+  },
+  "app-fullsizerender": {
+   "universe": "interiors",
+   "chapter": "living",
+   "tier": "B",
+   "w": 3600,
+   "h": 2700,
+   "widths": [
+    640,
+    1280,
+    2400
+   ],
+   "alt": {
+    "en": "Living room with a grey corner sofa beside floor-to-ceiling glass doors",
+    "fr": "Salon avec canapé d’angle gris le long de baies vitrées toute hauteur",
+    "hu": "Nappali szürke sarokkanapéval, padlótól mennyezetig érő üvegajtókkal"
+   }
+  },
+  "app-img-2215": {
+   "universe": "interiors",
+   "chapter": "living",
+   "tier": "A",
+   "w": 3600,
+   "h": 2700,
+   "widths": [
+    640,
+    1280,
+    2400
+   ],
+   "alt": {
+    "en": "Open living room in warm greys with sculptural pendant lights",
+    "fr": "Séjour ouvert dans des gris chauds avec suspensions sculpturales",
+    "hu": "Meleg szürke, nyitott nappali szoborszerű függőlámpákkal"
+   }
+  },
+  "app-img-2874": {
+   "universe": "interiors",
+   "chapter": "living",
+   "tier": "B",
+   "w": 3600,
+   "h": 2700,
+   "widths": [
+    640,
+    1280,
+    2400
+   ],
+   "alt": {
+    "en": "Cream sofa, electric fireplace and herringbone parquet",
+    "fr": "Canapé crème, cheminée électrique et parquet en point de Hongrie",
+    "hu": "Krémszínű kanapé, elektromos kandalló és halszálkaparketta"
+   }
+  },
+  "app-img-7551": {
+   "universe": "interiors",
+   "chapter": "living",
+   "tier": "B",
+   "w": 3600,
+   "h": 2700,
+   "widths": [
+    640,
+    1280,
+    2400
+   ],
+   "alt": {
+    "en": "Sunlit room with a velvet armchair and a tall window onto the trees",
+    "fr": "Pièce ensoleillée avec fauteuil en velours et grande fenêtre sur les arbres",
+    "hu": "Napfényes szoba bársonyfotellel és a fákra néző magas ablakkal"
+   }
+  },
+  "app-img-2887": {
+   "universe": "interiors",
+   "chapter": "living",
+   "tier": "C",
+   "w": 3600,
+   "h": 2700,
+   "widths": [
+    640,
+    1280,
+    2400
+   ],
+   "alt": {
+    "en": "Double-height room with teal sofas and a light staircase",
+    "fr": "Pièce en double hauteur avec canapés bleu canard et escalier clair",
+    "hu": "Galériás szoba kékeszöld kanapékkal és világos lépcsővel"
+   }
+  },
+  "app-img-2889": {
+   "universe": "interiors",
+   "chapter": "living",
+   "tier": "D",
+   "w": 3600,
+   "h": 2700,
+   "widths": [
+    640,
+    1280,
+    2400
+   ],
+   "alt": {
+    "en": "Mezzanine loft with ring-shaped ceiling light",
+    "fr": "Loft avec mezzanine et luminaire en anneaux",
+    "hu": "Galériás loft gyűrű alakú mennyezeti lámpával"
+   }
+  },
+  "app-img-0325": {
+   "universe": "interiors",
+   "chapter": "living",
+   "tier": "D",
+   "w": 2700,
+   "h": 3600,
+   "widths": [
+    640,
+    1280,
+    2400
+   ],
+   "alt": {
+    "en": "White apartment with a glazed mezzanine",
+    "fr": "Appartement blanc avec mezzanine vitrée",
+    "hu": "Fehér lakás üvegkorlátos galériával"
+   }
+  },
+  "app-img-1265": {
+   "universe": "interiors",
+   "chapter": "dining",
+   "tier": "B",
+   "w": 2700,
+   "h": 3600,
+   "widths": [
+    640,
+    1280,
+    2400
+   ],
+   "alt": {
+    "en": "Black velvet chairs around a dark table, chandelier above",
+    "fr": "Chaises en velours noir autour d’une table sombre, sous un lustre",
+    "hu": "Fekete bársonyszékek sötét asztal körül, fölötte csillár"
+   }
+  },
+  "app-img-2876": {
+   "universe": "interiors",
+   "chapter": "dining",
+   "tier": "C",
+   "w": 3600,
+   "h": 2700,
+   "widths": [
+    640,
+    1280,
+    2400
+   ],
+   "alt": {
+    "en": "Dining area and cream fitted kitchen beside a tall window",
+    "fr": "Coin repas et cuisine équipée crème près d’une haute fenêtre",
+    "hu": "Étkező és krémszínű beépített konyha a magas ablak mellett"
+   }
+  },
+  "app-img-0324": {
+   "universe": "interiors",
+   "chapter": "dining",
+   "tier": "D",
+   "w": 2700,
+   "h": 3600,
+   "widths": [
+    640,
+    1280,
+    2400
+   ],
+   "alt": {
+    "en": "White glossy kitchen under a mezzanine",
+    "fr": "Cuisine blanche laquée sous une mezzanine",
+    "hu": "Fényes fehér konyha a galéria alatt"
+   }
+  },
+  "app-img-3797": {
+   "universe": "interiors",
+   "chapter": "bedroom",
+   "tier": "B",
+   "w": 3600,
+   "h": 2700,
+   "widths": [
+    640,
+    1280,
+    2400
+   ],
+   "alt": {
+    "en": "Classic bedroom with wall panelling and a chandelier",
+    "fr": "Chambre classique avec boiseries et lustre",
+    "hu": "Klasszikus hálószoba falburkolattal és csillárral"
+   }
+  },
+  "app-img-2214": {
+   "universe": "interiors",
+   "chapter": "bedroom",
+   "tier": "B",
+   "w": 2700,
+   "h": 3600,
+   "widths": [
+    640,
+    1280,
+    2400
+   ],
+   "alt": {
+    "en": "Bedroom seen through a doorway, globe pendants and framed print",
+    "fr": "Chambre vue depuis la porte, suspensions globes et gravure encadrée",
+    "hu": "Hálószoba az ajtóból nézve, gömblámpákkal és keretezett képpel"
+   }
+  },
+  "app-img-0192": {
+   "universe": "interiors",
+   "chapter": "bedroom",
+   "tier": "C",
+   "w": 3600,
+   "h": 2700,
+   "widths": [
+    640,
+    1280,
+    2400
+   ],
+   "alt": {
+    "en": "Round bed with patterned linen in a room with tall windows",
+    "fr": "Lit rond au linge à motifs dans une chambre aux hautes fenêtres",
+    "hu": "Kerek ágy mintás ágyneművel, magas ablakos szobában"
+   }
+  },
+  "app-img-0190": {
+   "universe": "interiors",
+   "chapter": "bedroom",
+   "tier": "C",
+   "w": 3600,
+   "h": 2700,
+   "widths": [
+    640,
+    1280,
+    2400
+   ],
+   "alt": {
+    "en": "Bedroom with chandelier, herringbone floor and patterned curtains",
+    "fr": "Chambre avec lustre, parquet et rideaux à motifs",
+    "hu": "Hálószoba csillárral, parkettával és mintás függönnyel"
+   }
+  },
+  "app-img-2885": {
+   "universe": "interiors",
+   "chapter": "bedroom",
+   "tier": "D",
+   "w": 3600,
+   "h": 2700,
+   "widths": [
+    640,
+    1280,
+    2400
+   ],
+   "alt": {
+    "en": "Minimal bedroom with a tan upholstered bed",
+    "fr": "Chambre épurée avec lit capitonné caramel",
+    "hu": "Letisztult hálószoba karamellszínű kárpitozott ággyal"
+   }
+  },
+  "app-img-2208": {
+   "universe": "interiors",
+   "chapter": "bathroom",
+   "tier": "A",
+   "w": 3600,
+   "h": 2700,
+   "widths": [
+    640,
+    1280,
+    2400
+   ],
+   "alt": {
+    "en": "Freestanding bathtub and oval basin against grey stone",
+    "fr": "Baignoire îlot et vasque ovale sur fond de pierre grise",
+    "hu": "Szabadon álló kád és ovális mosdó szürke kőburkolattal"
+   }
+  },
+  "app-img-0197": {
+   "universe": "interiors",
+   "chapter": "bathroom",
+   "tier": "B",
+   "w": 3600,
+   "h": 2700,
+   "widths": [
+    640,
+    1280,
+    2400
+   ],
+   "alt": {
+    "en": "Black and white bathroom with twin basins under a window",
+    "fr": "Salle de bains noire et blanche à double vasque sous la fenêtre",
+    "hu": "Fekete-fehér fürdőszoba dupla mosdóval az ablak alatt"
+   }
+  },
+  "app-img-0342": {
+   "universe": "interiors",
+   "chapter": "bathroom",
+   "tier": "C",
+   "w": 3600,
+   "h": 2700,
+   "widths": [
+    640,
+    1280,
+    2400
+   ],
+   "alt": {
+    "en": "Walk-in shower with black and white marble stripes",
+    "fr": "Douche à l’italienne à rayures de marbre noir et blanc",
+    "hu": "Zuhanyzó fekete-fehér márványcsíkokkal"
+   }
+  },
+  "app-img-1333": {
+   "universe": "interiors",
+   "chapter": "bathroom",
+   "tier": "B",
+   "w": 2700,
+   "h": 3600,
+   "widths": [
+    640,
+    1280,
+    2400
+   ],
+   "alt": {
+    "en": "Narrow hallway with a black and white hexagon floor",
+    "fr": "Couloir étroit au sol hexagonal noir et blanc",
+    "hu": "Keskeny előszoba fekete-fehér hatszögletű padlóval"
+   }
+  },
+  "app-img-0195": {
+   "universe": "interiors",
+   "chapter": "bathroom",
+   "tier": "C",
+   "w": 2700,
+   "h": 3600,
+   "widths": [
+    640,
+    1280,
+    2400
+   ],
+   "alt": {
+    "en": "Long hallway with herringbone parquet and pendant lamp",
+    "fr": "Long couloir au parquet en point de Hongrie avec suspension",
+    "hu": "Hosszú folyosó halszálkaparkettával és függőlámpával"
+   }
+  },
+  "app-img-7853": {
+   "universe": "interiors",
+   "chapter": "bathroom",
+   "tier": "C",
+   "w": 2700,
+   "h": 3600,
+   "widths": [
+    640,
+    1280,
+    2400
+   ],
+   "alt": {
+    "en": "Folded towels on dark shelves beside a bathroom window",
+    "fr": "Serviettes pliées sur des étagères sombres près de la fenêtre",
+    "hu": "Összehajtott törölközők sötét polcon a fürdőszoba ablakánál"
+   }
+  },
+  "app-img-2882": {
+   "universe": "interiors",
+   "chapter": "bathroom",
+   "tier": "D",
+   "w": 2700,
+   "h": 3600,
+   "widths": [
+    640,
+    1280,
+    2400
+   ],
+   "alt": {
+    "en": "Glass shower next to a window with autumn leaves",
+    "fr": "Douche vitrée près d’une fenêtre sur les feuillages d’automne",
+    "hu": "Üvegfalú zuhanyzó az őszi lombokra néző ablaknál"
+   }
+  },
+  "app-img-2883": {
+   "universe": "interiors",
+   "chapter": "bathroom",
+   "tier": "D",
+   "w": 2700,
+   "h": 3600,
+   "widths": [
+    640,
+    1280,
+    2400
+   ],
+   "alt": {
+    "en": "Round mirror, floating vanity and towel radiator",
+    "fr": "Miroir rond, meuble vasque suspendu et sèche-serviettes",
+    "hu": "Kerek tükör, fali mosdószekrény és törölközőszárító"
+   }
+  },
+  "app-img-2890": {
+   "universe": "interiors",
+   "chapter": "bathroom",
+   "tier": "D",
+   "w": 3600,
+   "h": 2700,
+   "widths": [
+    640,
+    1280,
+    2400
+   ],
+   "alt": {
+    "en": "Compact white bathroom with a round mirror",
+    "fr": "Petite salle de bains blanche avec miroir rond",
+    "hu": "Kis fehér fürdőszoba kerek tükörrel"
+   }
+  },
+  "app-img-7797": {
+   "universe": "interiors",
+   "chapter": "terrace",
+   "tier": "A",
+   "w": 3600,
+   "h": 2700,
+   "widths": [
+    640,
+    1280,
+    2400
+   ],
+   "alt": {
+    "en": "Terrace with lounge sofa and yellow cushions above the lake",
+    "fr": "Terrasse avec salon bas et coussins jaunes au-dessus du lac",
+    "hu": "Terasz sárga párnás ülőgarnitúrával a tó fölött"
+   }
+  },
+  "app-img-8021": {
+   "universe": "interiors",
+   "chapter": "terrace",
+   "tier": "B",
+   "w": 3600,
+   "h": 2395,
+   "widths": [
+    640,
+    1280,
+    2400
+   ],
+   "alt": {
+    "en": "Wide roof terrace with glass railing and lake horizon",
+    "fr": "Grande terrasse avec garde-corps en verre et horizon sur le lac",
+    "hu": "Tágas tetőterasz üvegkorláttal és a tó látóhatárával"
+   }
+  },
+  "app-img-8073": {
+   "universe": "interiors",
+   "chapter": "after",
+   "tier": "B",
+   "w": 2700,
+   "h": 3600,
+   "widths": [
+    640,
+    1280,
+    2400
+   ],
+   "alt": {
+    "en": "The same space furnished: long wooden table set for dinner, copper lamps",
+    "fr": "Le même espace meublé : longue table en bois dressée, lampes cuivrées",
+    "hu": "Ugyanaz a tér berendezve: megterített hosszú faasztal, réz lámpák"
+   }
+  },
+  "app-img-9439": {
+   "universe": "interiors",
+   "chapter": "before",
+   "tier": "C",
+   "w": 3600,
+   "h": 2700,
+   "widths": [
+    640,
+    1280,
+    2400
+   ],
+   "alt": {
+    "en": "Before furnishing: empty room with bicycles beside the glass doors",
+    "fr": "Avant : pièce vide avec des vélos près des baies vitrées",
+    "hu": "Berendezés előtt: üres szoba kerékpárokkal az üvegajtók mellett"
+   }
+  },
+  "app-img-9443": {
+   "universe": "interiors",
+   "chapter": "before",
+   "tier": "C",
+   "w": 3600,
+   "h": 2700,
+   "widths": [
+    640,
+    1280,
+    2400
+   ],
+   "alt": {
+    "en": "Before furnishing: bare white space with cables, lake beyond",
+    "fr": "Avant : volume blanc et nu avec câbles apparents, lac au loin",
+    "hu": "Berendezés előtt: csupasz fehér tér kilógó kábelekkel, háttérben a tó"
+   }
+  },
+  "app-img-0135": {
+   "universe": "interiors",
+   "chapter": "works",
+   "tier": "C",
+   "w": 3600,
+   "h": 2700,
+   "widths": [
+    640,
+    1280,
+    2400
+   ],
+   "alt": {
+    "en": "Renovation site with exposed brick and demolished walls",
+    "fr": "Chantier avec briques apparentes et cloisons abattues",
+    "hu": "Felújítás alatt: csupasz tégla és kibontott falak"
+   }
+  },
+  "app-img-9733": {
+   "universe": "interiors",
+   "chapter": "works",
+   "tier": "C",
+   "w": 3600,
+   "h": 2700,
+   "widths": [
+    640,
+    1280,
+    2400
+   ],
+   "alt": {
+    "en": "Wall opened up during renovation, rubble on the floor",
+    "fr": "Mur ouvert pendant les travaux, gravats au sol",
+    "hu": "Kibontott fal a felújítás alatt, törmelék a padlón"
+   }
+  },
+  "app-img-9734": {
+   "universe": "interiors",
+   "chapter": "works",
+   "tier": "D",
+   "w": 2700,
+   "h": 3600,
+   "widths": [
+    640,
+    1280,
+    2400
+   ],
+   "alt": {
+    "en": "Scaffold in front of a demolished partition",
+    "fr": "Échafaudage devant une cloison abattue",
+    "hu": "Állvány a kibontott válaszfal előtt"
+   }
+  },
+  "app-img-9565": {
+   "universe": "interiors",
+   "chapter": "works",
+   "tier": "C",
+   "w": 3600,
+   "h": 2700,
+   "widths": [
+    640,
+    1280,
+    2400
+   ],
+   "alt": {
+    "en": "Old yellow reception room before renovation",
+    "fr": "Ancienne pièce de réception jaune avant rénovation",
+    "hu": "Régi, sárga fogadószoba felújítás előtt"
+   }
+  },
+  "app-img-9561": {
+   "universe": "interiors",
+   "chapter": "works",
+   "tier": "D",
+   "w": 2700,
+   "h": 3600,
+   "widths": [
+    640,
+    1280,
+    2400
+   ],
+   "alt": {
+    "en": "Old room with patterned glass doors before renovation",
+    "fr": "Ancienne pièce aux portes vitrées à motifs avant rénovation",
+    "hu": "Régi szoba mintás üvegajtókkal felújítás előtt"
+   }
+  },
+  "app-img-9554": {
+   "universe": "interiors",
+   "chapter": "works",
+   "tier": "D",
+   "w": 2700,
+   "h": 3600,
+   "widths": [
+    640,
+    1280,
+    2400
+   ],
+   "alt": {
+    "en": "Old double doors opening onto a yellow room",
+    "fr": "Anciennes doubles portes ouvrant sur une pièce jaune",
+    "hu": "Régi kétszárnyú ajtó, mögötte sárga szoba"
+   }
+  },
+  "app-img-9570": {
+   "universe": "interiors",
+   "chapter": "works",
+   "tier": "D",
+   "w": 2700,
+   "h": 3600,
+   "widths": [
+    640,
+    1280,
+    2400
+   ],
+   "alt": {
+    "en": "Old tiled bathroom before renovation",
+    "fr": "Ancienne salle de bains carrelée avant rénovation",
+    "hu": "Régi csempés fürdőszoba felújítás előtt"
+   }
+  },
+  "app-img-7395": {
+   "universe": "interiors",
+   "chapter": "works",
+   "tier": "D",
+   "w": 3600,
+   "h": 2700,
+   "widths": [
+    640,
+    1280,
+    2400
+   ],
+   "alt": {
+    "en": "Kitchen units being installed",
+    "fr": "Meubles de cuisine en cours de pose",
+    "hu": "Konyhabútor beépítés közben"
+   }
+  },
+  "app-img-9438": {
+   "universe": "interiors",
+   "chapter": "works",
+   "tier": "D",
+   "w": 3600,
+   "h": 2700,
+   "widths": [
+    640,
+    1280,
+    2400
+   ],
+   "alt": {
+    "en": "Empty white room awaiting finishes",
+    "fr": "Pièce blanche vide avant finitions",
+    "hu": "Üres fehér szoba a befejező munkák előtt"
+   }
+  },
+  "app-img-9440": {
+   "universe": "interiors",
+   "chapter": "works",
+   "tier": "D",
+   "w": 3600,
+   "h": 2700,
+   "widths": [
+    640,
+    1280,
+    2400
+   ],
+   "alt": {
+    "en": "White wall and large window before fitting out",
+    "fr": "Mur blanc et grande fenêtre avant aménagement",
+    "hu": "Fehér fal és nagy ablak a berendezés előtt"
+   }
+  },
+  "app-img-9768": {
+   "universe": "interiors",
+   "chapter": "works",
+   "tier": "D",
+   "w": 3600,
+   "h": 2700,
+   "widths": [
+    640,
+    1280,
+    2400
+   ],
+   "alt": {
+    "en": "Plasterboard work in an entrance hall",
+    "fr": "Travaux de placo dans une entrée",
+    "hu": "Gipszkartonozás az előszobában"
+   }
+  },
+  "land-img-8678": {
+   "universe": "landscapes",
+   "chapter": "dusk",
+   "tier": "A",
+   "w": 3600,
+   "h": 2700,
+   "widths": [
+    640,
+    1280,
+    2400
+   ],
+   "alt": {
+    "en": "A figure walks along a wooden jetty into the setting sun",
+    "fr": "Une silhouette avance sur un ponton de bois vers le soleil couchant",
+    "hu": "Egy alak sétál a fa stégen a lemenő nap felé"
+   }
+  },
+  "land-img-3023": {
+   "universe": "landscapes",
+   "chapter": "dusk",
+   "tier": "A",
+   "w": 3204,
+   "h": 2404,
+   "widths": [
+    640,
+    1280,
+    2400
+   ],
+   "alt": {
+    "en": "Birch tree framing a low sun over still water",
+    "fr": "Un bouleau encadre le soleil bas sur l’eau calme",
+    "hu": "Nyírfa keretezi az alacsony napot a sima víz fölött"
+   }
+  },
+  "land-img-5680": {
+   "universe": "landscapes",
+   "chapter": "dusk",
+   "tier": "B",
+   "w": 3600,
+   "h": 2700,
+   "widths": [
+    640,
+    1280,
+    2400
+   ],
+   "alt": {
+    "en": "Golden path of light across the lake at sunset",
+    "fr": "Chemin de lumière dorée sur le lac au couchant",
+    "hu": "Arany fényösvény a tavon napnyugtakor"
+   }
+  },
+  "land-img-3025": {
+   "universe": "landscapes",
+   "chapter": "dusk",
+   "tier": "B",
+   "w": 3264,
+   "h": 2448,
+   "widths": [
+    640,
+    1280,
+    2400
+   ],
+   "alt": {
+    "en": "Orange sun dropping behind the far shore",
+    "fr": "Soleil orange qui plonge derrière l’autre rive",
+    "hu": "Narancs nap bukik le a túlpart mögött"
+   }
+  },
+  "land-img-1853": {
+   "universe": "landscapes",
+   "chapter": "dusk",
+   "tier": "B",
+   "w": 1600,
+   "h": 901,
+   "widths": [
+    640,
+    1280,
+    1600
+   ],
+   "alt": {
+    "en": "Bands of red and orange where sky meets water",
+    "fr": "Bandes rouges et orangées entre ciel et eau",
+    "hu": "Vörös és narancs sávok, ahol az ég a vízzel találkozik"
+   }
+  },
+  "land-img-1035": {
+   "universe": "landscapes",
+   "chapter": "dusk",
+   "tier": "B",
+   "w": 2700,
+   "h": 3600,
+   "widths": [
+    640,
+    1280,
+    2400
+   ],
+   "alt": {
+    "en": "Sun seen through a carved wooden gate above the lake",
+    "fr": "Soleil vu à travers un portique en bois sculpté au-dessus du lac",
+    "hu": "A nap egy faragott fakapun át, a tó fölött"
+   }
+  },
+  "land-img-5675": {
+   "universe": "landscapes",
+   "chapter": "dusk",
+   "tier": "C",
+   "w": 3600,
+   "h": 2700,
+   "widths": [
+    640,
+    1280,
+    2400
+   ],
+   "alt": {
+    "en": "Two people on a bench under a wide evening sky",
+    "fr": "Deux personnes sur un banc sous un grand ciel du soir",
+    "hu": "Ketten ülnek egy padon a tágas esti ég alatt"
+   }
+  },
+  "land-img-1854": {
+   "universe": "landscapes",
+   "chapter": "dusk",
+   "tier": "C",
+   "w": 1600,
+   "h": 901,
+   "widths": [
+    640,
+    1280,
+    1600
+   ],
+   "alt": {
+    "en": "Boat pontoons on the water at dusk",
+    "fr": "Pontons d’amarrage au crépuscule",
+    "hu": "Stégek a vízen alkonyatkor"
+   }
+  },
+  "land-img-3213": {
+   "universe": "landscapes",
+   "chapter": "dusk",
+   "tier": "C",
+   "w": 1286,
+   "h": 949,
+   "widths": [
+    640,
+    1280,
+    1286
+   ],
+   "alt": {
+    "en": "Sun rays breaking out above a cloud over the water",
+    "fr": "Rayons de soleil au-dessus d’un nuage sur l’eau",
+    "hu": "Napsugarak törnek elő egy felhő mögül a víz fölött"
+   }
+  },
+  "land-img-8829": {
+   "universe": "landscapes",
+   "chapter": "dusk",
+   "tier": "B",
+   "w": 3600,
+   "h": 2700,
+   "widths": [
+    640,
+    1280,
+    2400
+   ],
+   "alt": {
+    "en": "Sunset behind small clouds over a city skyline",
+    "fr": "Coucher de soleil moutonné sur la ligne d’une ville",
+    "hu": "Bárányfelhős naplemente a város sziluettje fölött"
+   }
+  },
+  "land-img-8203": {
+   "universe": "landscapes",
+   "chapter": "dusk",
+   "tier": "C",
+   "w": 2700,
+   "h": 3600,
+   "widths": [
+    640,
+    1280,
+    2400
+   ],
+   "alt": {
+    "en": "Pink and violet sky over bare trees",
+    "fr": "Ciel rose et violet au-dessus d’arbres nus",
+    "hu": "Rózsaszín és lila ég a kopasz fák fölött"
+   }
+  },
+  "land-img-7373": {
+   "universe": "landscapes",
+   "chapter": "dusk",
+   "tier": "C",
+   "w": 2700,
+   "h": 3600,
+   "widths": [
+    640,
+    1280,
+    2400
+   ],
+   "alt": {
+    "en": "A boy seated on a railing watches the sunset",
+    "fr": "Un garçon assis sur une rambarde regarde le couchant",
+    "hu": "Egy fiú a korláton ülve nézi a naplementét"
+   }
+  },
+  "land-ce2d9d3d": {
+   "universe": "landscapes",
+   "chapter": "dusk",
+   "tier": "D",
+   "w": 1086,
+   "h": 1448,
+   "widths": [
+    640,
+    1086
+   ],
+   "alt": {
+    "en": "Red moon rising above a lit hilltop citadel",
+    "fr": "Lune rouge au-dessus d’une citadelle illuminée",
+    "hu": "Vörös hold a kivilágított várdomb fölött"
+   }
+  },
+  "land-img-5977": {
+   "universe": "landscapes",
+   "chapter": "water",
+   "tier": "A",
+   "w": 3600,
+   "h": 2700,
+   "widths": [
+    640,
+    1280,
+    2400
+   ],
+   "alt": {
+    "en": "Pale blue lake and sky merging, two thin buoys",
+    "fr": "Lac et ciel bleu pâle qui se confondent, deux fines balises",
+    "hu": "Halványkék tó és ég olvad egybe, két karcsú bója"
+   }
+  },
+  "land-img-5893": {
+   "universe": "landscapes",
+   "chapter": "water",
+   "tier": "A",
+   "w": 3600,
+   "h": 2700,
+   "widths": [
+    640,
+    1280,
+    2400
+   ],
+   "alt": {
+    "en": "Heavy clouds opening over dark green water",
+    "fr": "Nuages lourds qui s’ouvrent sur une eau vert sombre",
+    "hu": "Súlyos felhők nyílnak meg a sötétzöld víz fölött"
+   }
+  },
+  "land-img-3032": {
+   "universe": "landscapes",
+   "chapter": "water",
+   "tier": "B",
+   "w": 3264,
+   "h": 2448,
+   "widths": [
+    640,
+    1280,
+    2400
+   ],
+   "alt": {
+    "en": "Small boat moored on a quiet shore at first light",
+    "fr": "Barque au repos sur une rive calme à l’aube",
+    "hu": "Kis csónak pihen a csendes parton hajnalban"
+   }
+  },
+  "land-img-8195": {
+   "universe": "landscapes",
+   "chapter": "water",
+   "tier": "B",
+   "w": 3600,
+   "h": 2700,
+   "widths": [
+    640,
+    1280,
+    2400
+   ],
+   "alt": {
+    "en": "Couple standing under a bare tree beside a silver lake",
+    "fr": "Couple sous un arbre nu au bord d’un lac argenté",
+    "hu": "Pár áll egy kopasz fa alatt az ezüstös tó partján"
+   }
+  },
+  "land-img-8333": {
+   "universe": "landscapes",
+   "chapter": "water",
+   "tier": "B",
+   "w": 2700,
+   "h": 3600,
+   "widths": [
+    640,
+    1280,
+    2400
+   ],
+   "alt": {
+    "en": "Tree in full blossom by turquoise water",
+    "fr": "Arbre en pleine floraison au bord d’une eau turquoise",
+    "hu": "Virágba borult fa a türkiz víz partján"
+   }
+  },
+  "land-img-1124": {
+   "universe": "landscapes",
+   "chapter": "water",
+   "tier": "C",
+   "w": 2700,
+   "h": 3600,
+   "widths": [
+    640,
+    1280,
+    2400
+   ],
+   "alt": {
+    "en": "Winter decorations framing a beach and a long pier",
+    "fr": "Décorations d’hiver encadrant une plage et un long ponton",
+    "hu": "Téli díszek keretezik a partot és a hosszú mólót"
+   }
+  },
+  "mail-img-5397": {
+   "universe": "landscapes",
+   "chapter": "water",
+   "tier": "B",
+   "w": 3024,
+   "h": 4032,
+   "widths": [
+    640,
+    1280,
+    2400
+   ],
+   "alt": {
+    "en": "Palm tree against a deep blue sea and sky at golden hour",
+    "fr": "Palmier devant une mer et un ciel bleu profond, à l’heure dorée",
+    "hu": "Pálmafa a mélykék tenger és ég előtt, az aranyórában"
+   }
+  },
+  "land-img-1852": {
+   "universe": "landscapes",
+   "chapter": "moments",
+   "tier": "B",
+   "w": 901,
+   "h": 1600,
+   "widths": [
+    640,
+    901
+   ],
+   "alt": {
+    "en": "Frozen bench on a stony shore under an apricot sky",
+    "fr": "Banc givré sur une rive de pierres sous un ciel abricot",
+    "hu": "Jeges pad a köves parton barackszínű ég alatt"
+   }
+  },
+  "land-f8ed334a": {
+   "universe": "landscapes",
+   "chapter": "moments",
+   "tier": "B",
+   "w": 899,
+   "h": 1600,
+   "widths": [
+    640,
+    899
+   ],
+   "alt": {
+    "en": "Bicycle leaning against an orange wall under a vine",
+    "fr": "Vélo appuyé contre un mur orange sous la treille",
+    "hu": "Kerékpár a narancssárga falnál, lugas alatt"
+   }
+  },
+  "land-img-5413": {
+   "universe": "landscapes",
+   "chapter": "moments",
+   "tier": "C",
+   "w": 2700,
+   "h": 3600,
+   "widths": [
+    640,
+    1280,
+    2400
+   ],
+   "alt": {
+    "en": "Ginger cat on a rail looking out to sea",
+    "fr": "Chat roux sur une rambarde face à la mer",
+    "hu": "Vörös macska a korláton a tengert nézi"
+   }
+  },
+  "land-img-3857": {
+   "universe": "landscapes",
+   "chapter": "moments",
+   "tier": "D",
+   "w": 623,
+   "h": 731,
+   "widths": [
+    623
+   ],
+   "alt": {
+    "en": "Silhouettes playing in the water against the sun",
+    "fr": "Silhouettes jouant dans l’eau à contre-jour",
+    "hu": "Vízben játszó sziluettek ellenfényben"
+   }
+  },
+  "land-img-2879": {
+   "universe": "landscapes",
+   "chapter": "moments",
+   "tier": "D",
+   "w": 2700,
+   "h": 3600,
+   "widths": [
+    640,
+    1280,
+    2400
+   ],
+   "alt": {
+    "en": "Courtyard balconies with autumn vines",
+    "fr": "Balcons sur cour avec vigne d’automne",
+    "hu": "Udvari erkélyek őszi futónövénnyel"
+   }
+  },
+  "land-02e75a79": {
+   "universe": "landscapes",
+   "chapter": "moments",
+   "tier": "D",
+   "w": 576,
+   "h": 1024,
+   "widths": [
+    576
+   ],
+   "alt": {
+    "en": "Iced drink with lime at the edge of a pool",
+    "fr": "Verre glacé au citron vert au bord d’une piscine",
+    "hu": "Jeges ital lime-mal a medence szélén"
+   }
+  },
+  "land-d5cd251b": {
+   "universe": "landscapes",
+   "chapter": "moments",
+   "tier": "D",
+   "w": 1024,
+   "h": 1024,
+   "widths": [
+    640,
+    1024
+   ],
+   "alt": {
+    "en": "Painted hearts and the words je t’aime on a blue shutter",
+    "fr": "Cœurs peints et « je t’aime » sur un volet bleu",
+    "hu": "Festett szívek és „je t’aime” felirat egy kék spalettán"
+   }
+  },
+  "port-portraits-7": {
+   "universe": "portraits",
+   "chapter": "",
+   "tier": "A",
+   "w": 1232,
+   "h": 816,
+   "widths": [
+    640,
+    1232
+   ],
+   "alt": {
+    "en": "Close portrait of a young woman with copper hair, hand in her hair",
+    "fr": "Portrait rapproché d’une jeune femme aux cheveux cuivrés, la main dans les cheveux",
+    "hu": "Közeli portré egy rézszínű hajú fiatal nőről, kezével a hajában"
+   }
+  },
+  "port-portrait-10": {
+   "universe": "portraits",
+   "chapter": "",
+   "tier": "A",
+   "w": 758,
+   "h": 1139,
+   "widths": [
+    640,
+    758
+   ],
+   "alt": {
+    "en": "Young woman with copper hair looking into the camera",
+    "fr": "Jeune femme aux cheveux cuivrés, regard face à l’objectif",
+    "hu": "Rézszínű hajú fiatal nő a kamerába néz"
+   }
+  },
+  "port-portrait-11": {
+   "universe": "portraits",
+   "chapter": "",
+   "tier": "A",
+   "w": 756,
+   "h": 1139,
+   "widths": [
+    640,
+    756
+   ],
+   "alt": {
+    "en": "Black and white portrait, direct gaze and loose hair",
+    "fr": "Portrait noir et blanc, regard direct et cheveux libres",
+    "hu": "Fekete-fehér portré, egyenes tekintet, kiengedett haj"
+   }
+  },
+  "port-portrait-09": {
+   "universe": "portraits",
+   "chapter": "",
+   "tier": "B",
+   "w": 756,
+   "h": 1138,
+   "widths": [
+    640,
+    756
+   ],
+   "alt": {
+    "en": "Black and white portrait with one hand in the hair",
+    "fr": "Portrait noir et blanc, une main dans les cheveux",
+    "hu": "Fekete-fehér portré, egyik kéz a hajban"
+   }
+  },
+  "port-portrait-08": {
+   "universe": "portraits",
+   "chapter": "",
+   "tier": "B",
+   "w": 759,
+   "h": 1139,
+   "widths": [
+    640,
+    759
+   ],
+   "alt": {
+    "en": "Close colour portrait of a woman with dark curls",
+    "fr": "Portrait serré en couleur d’une femme aux boucles brunes",
+    "hu": "Színes közeli portré egy sötét fürtös nőről"
+   }
+  },
+  "port-portrait-03": {
+   "universe": "portraits",
+   "chapter": "",
+   "tier": "B",
+   "w": 760,
+   "h": 1139,
+   "widths": [
+    640,
+    760
+   ],
+   "alt": {
+    "en": "Man in a black sweater holding a jacket over his shoulder",
+    "fr": "Homme en pull noir, veste sur l’épaule",
+    "hu": "Fekete pulóveres férfi, vállára vetett kabáttal"
+   }
+  },
+  "port-portrait-02": {
+   "universe": "portraits",
+   "chapter": "",
+   "tier": "B",
+   "w": 760,
+   "h": 1139,
+   "widths": [
+    640,
+    760
+   ],
+   "alt": {
+    "en": "Profile of a bearded man in low warm sunlight",
+    "fr": "Profil d’un homme barbu dans une lumière chaude et rasante",
+    "hu": "Szakállas férfi profilja meleg, alacsony napfényben"
+   }
+  },
+  "port-portrait-05": {
+   "universe": "portraits",
+   "chapter": "",
+   "tier": "B",
+   "w": 760,
+   "h": 1139,
+   "widths": [
+    640,
+    760
+   ],
+   "alt": {
+    "en": "Black and white portrait of a man in shirt and tie",
+    "fr": "Portrait noir et blanc d’un homme en chemise et cravate",
+    "hu": "Fekete-fehér portré inges, nyakkendős férfiról"
+   }
+  },
+  "port-portrait-01": {
+   "universe": "portraits",
+   "chapter": "",
+   "tier": "C",
+   "w": 760,
+   "h": 1139,
+   "widths": [
+    640,
+    760
+   ],
+   "alt": {
+    "en": "Close portrait of a man in a dark suit",
+    "fr": "Portrait serré d’un homme en costume sombre",
+    "hu": "Közeli portré sötét öltönyös férfiról"
+   }
+  },
+  "port-portrait-04": {
+   "universe": "portraits",
+   "chapter": "",
+   "tier": "C",
+   "w": 760,
+   "h": 1139,
+   "widths": [
+    640,
+    760
+   ],
+   "alt": {
+    "en": "Man in a dinner jacket against a light backdrop",
+    "fr": "Homme en veste de smoking sur fond clair",
+    "hu": "Szmokingos férfi világos háttér előtt"
+   }
+  },
+  "port-portrait-06": {
+   "universe": "portraits",
+   "chapter": "",
+   "tier": "C",
+   "w": 760,
+   "h": 1139,
+   "widths": [
+    640,
+    760
+   ],
+   "alt": {
+    "en": "Man in a white shirt adjusting his cuff",
+    "fr": "Homme en chemise blanche ajustant son poignet",
+    "hu": "Fehér inges férfi igazítja a mandzsettáját"
+   }
+  },
+  "port-portrait-07": {
+   "universe": "portraits",
+   "chapter": "",
+   "tier": "C",
+   "w": 756,
+   "h": 1139,
+   "widths": [
+    640,
+    756
+   ],
+   "alt": {
+    "en": "Anthony Saez in a white shirt, arms folded, outdoors",
+    "fr": "Anthony Saez en chemise blanche, bras croisés, en extérieur",
+    "hu": "Anthony Saez fehér ingben, karba tett kézzel a szabadban"
+   }
+  }
+ }
+}

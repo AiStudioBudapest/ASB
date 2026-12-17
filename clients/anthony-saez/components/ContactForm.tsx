@@ -24,7 +24,8 @@ export default function ContactForm({ c, endpoint, lang }: { c: Dict['contact'];
     else if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v('email'))) errs.email = c.invalidEmail
     if (!v('message')) errs.message = c.required
     setErrors(errs)
-    if (Object.keys(errs).length) { (form.querySelector('[aria-invalid="true"]') as HTMLElement | null)?.focus(); return }
+    const firstError = Object.keys(errs)[0]
+    if (firstError) { (form.elements.namedItem(firstError) as HTMLElement).focus(); return }
     if (!endpoint) { setStatus('unconfigured'); return }
     setStatus('sending')
     try {
