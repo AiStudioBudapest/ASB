@@ -1,0 +1,137 @@
+{
+  "_aide": "Textes propres à la refonte (salles, sections, services). Toujours les trois langues : en, fr, hu. Le reste de l'interface est dans content/i18n/.",
+  "pause": { "en": "Pause slideshow", "fr": "Mettre en pause", "hu": "Vetítés szüneteltetése" },
+  "play": { "en": "Play slideshow", "fr": "Relancer", "hu": "Vetítés indítása" },
+  "scroll": { "en": "Enter the exhibition", "fr": "Entrer dans l’exposition", "hu": "Belépés a kiállításba" },
+  "roomsTitle": { "en": "Four universes", "fr": "Quatre univers", "hu": "Négy világ" },
+  "room": { "en": "Room", "fr": "Salle", "hu": "Terem" },
+  "rooms": {
+    "interiors": {
+      "name": { "en": "Home Staging", "fr": "Home Staging", "hu": "Home Staging" },
+      "sub": { "en": "Interiors and real estate", "fr": "Intérieurs et immobilier", "hu": "Enteriőr és ingatlan" },
+      "text": { "en": "Architecture, natural light and the transformation of a space, before and after.", "fr": "L’architecture, la lumière naturelle et la transformation d’un lieu, avant et après.", "hu": "Építészet, természetes fény és egy tér átalakulása, előtte és utána." }
+    },
+    "portraits": {
+      "name": { "en": "Portraits and Models", "fr": "Portraits et modèles", "hu": "Portrék és modellek" },
+      "sub": { "en": "Faces and presence", "fr": "Visages et présence", "hu": "Arcok és jelenlét" },
+      "text": { "en": "Expression, light and composition, in colour and in black and white.", "fr": "L’expression, la lumière et la composition, en couleur et en noir et blanc.", "hu": "Kifejezés, fény és kompozíció, színesben és fekete-fehérben." }
+    },
+    "landscapes": {
+      "name": { "en": "Landscapes", "fr": "Paysages", "hu": "Tájképek" },
+      "sub": { "en": "Water, sky and evening light", "fr": "L’eau, le ciel et la lumière du soir", "hu": "Víz, ég és esti fény" },
+      "text": { "en": "Slower photographs: atmosphere, colour and distance.", "fr": "Des photographies plus lentes : l’atmosphère, la couleur, la distance.", "hu": "Lassabb képek: hangulat, szín és távolság." }
+    },
+    "art-of-nude": {
+      "name": { "en": "Art of Nude", "fr": "Art du nu", "hu": "Aktművészet" },
+      "sub": { "en": "Fine art photography", "fr": "Photographie d’art", "hu": "Művészi fotográfia" },
+      "text": { "en": "Form, shadow and light. A series in preparation.", "fr": "La forme, l’ombre et la lumière. Une série en préparation.", "hu": "Forma, árnyék és fény. Készülő sorozat." }
+    }
+  },
+  "chapters": {
+    "living": { "en": "Living rooms", "fr": "Pièces à vivre", "hu": "Nappalik" },
+    "dining": { "en": "Kitchens and dining", "fr": "Cuisines et repas", "hu": "Konyhák és étkezők" },
+    "bedroom": { "en": "Bedrooms", "fr": "Chambres", "hu": "Hálószobák" },
+    "bathroom": { "en": "Bathrooms, hallways and details", "fr": "Salles de bains, couloirs et détails", "hu": "Fürdőszobák, előszobák és részletek" },
+    "terrace": { "en": "Terraces", "fr": "Terrasses", "hu": "Teraszok" },
+    "dusk": { "en": "Evening on the water", "fr": "Le soir sur l’eau", "hu": "Este a vízparton" },
+    "water": { "en": "Still water and sky", "fr": "Eau calme et ciel", "hu": "Csendes víz és ég" },
+    "moments": { "en": "Moments", "fr": "Instants", "hu": "Pillanatok" }
+  },
+  "baTitle": { "en": "Before and after: transforming spaces", "fr": "Avant et après : transformer les espaces", "hu": "Előtte és utána: terek átalakítása" },
+  "baText": { "en": "The same rooms, before furnishing and once prepared for the camera.", "fr": "Les mêmes pièces, avant l’ameublement puis une fois préparées pour la photo.", "hu": "Ugyanazok a helyiségek a berendezés előtt és a fotózásra előkészítve." },
+  "before": { "en": "Before", "fr": "Avant", "hu": "Előtte" },
+  "after": { "en": "After", "fr": "Après", "hu": "Utána" },
+  "worksTitle": { "en": "During the works", "fr": "Pendant les travaux", "hu": "Munka közben" },
+  "worksText": { "en": "Photographs taken during renovation. The starting point of a transformation.", "fr": "Des photos prises pendant la rénovation : le point de départ d’une transformation.", "hu": "A felújítás közben készült képek: egy átalakulás kiindulópontja." },
+  "filmTitle": { "en": "Film", "fr": "Films", "hu": "Film" },
+  "filmText": { "en": "Property visits, filmed on site.", "fr": "Des visites de biens, filmées sur place.", "hu": "Helyszínen filmezett ingatlanbejárások." },
+  "approachTitle": { "en": "Thirty years behind the camera", "fr": "Trente ans derrière la caméra", "hu": "Harminc év a kamera mögött" },
+  "moreFilms": { "en": "All films in the Home Staging room", "fr": "Tous les films dans la salle Home Staging", "hu": "Minden film a Home Staging teremben" },
+  "otherRooms": { "en": "Other rooms", "fr": "Les autres salles", "hu": "További termek" },
+  "nude": {
+    "intro": { "en": "Art of Nude is approached as fine art photography: sculptural composition, light and shadow, the human form, in black and white where it serves the picture.", "fr": "L’art du nu est abordé comme une photographie d’art : composition sculpturale, ombre et lumière, le corps humain, en noir et blanc quand l’image le demande.", "hu": "Az aktfotózást művészi fotográfiaként közelítem meg: szoborszerű kompozíció, fény és árnyék, az emberi forma, fekete-fehérben, ha a kép ezt kívánja." },
+    "points": [
+      { "t": { "en": "Light and shadow", "fr": "Ombre et lumière", "hu": "Fény és árnyék" }, "d": { "en": "Light draws the volume. The shadow does the rest.", "fr": "La lumière dessine le volume. L’ombre fait le reste.", "hu": "A fény megrajzolja a formát, a többit az árnyék végzi el." } },
+      { "t": { "en": "Restraint", "fr": "Retenue", "hu": "Visszafogottság" }, "d": { "en": "Few elements, a calm set, nothing that distracts from the line.", "fr": "Peu d’éléments, un plateau calme, rien qui détourne de la ligne.", "hu": "Kevés elem, nyugodt helyszín, semmi, ami elterelné a figyelmet a vonalakról." } },
+      { "t": { "en": "Consent", "fr": "Consentement", "hu": "Beleegyezés" }, "d": { "en": "Adult models only, and no image is published without their written agreement.", "fr": "Uniquement des modèles majeurs, et aucune image publiée sans leur accord écrit.", "hu": "Kizárólag nagykorú modellek, és írásos hozzájárulás nélkül egyetlen kép sem jelenik meg." } }
+    ],
+    "status": { "en": "This series is being prepared. No photographs are shown yet.", "fr": "La série est en préparation. Aucune photographie n’est encore présentée.", "hu": "A sorozat készül. Még nincs megjelenített fénykép." },
+    "cta": { "en": "Ask about an art session", "fr": "Se renseigner sur une séance", "hu": "Érdeklődés művészi fotózásról" }
+  },
+  "services": {
+    "title": { "en": "Five services, one eye for light", "fr": "Cinq services, un même regard sur la lumière", "hu": "Öt szolgáltatás, egy érzék a fényhez" },
+    "intro": { "en": "What I offer, who it is for and how a project runs. Prices are shown below.", "fr": "Ce que je propose, à qui cela s’adresse et comment se déroule un projet. Les prix sont indiqués plus bas.", "hu": "Mit kínálok, kinek szól, és hogyan zajlik egy projekt. Az árak lentebb találhatók." },
+    "offered": { "en": "What is offered", "fr": "Ce qui est proposé", "hu": "Mit kínálok" },
+    "forWho": { "en": "Who it is for", "fr": "Pour qui", "hu": "Kinek szól" },
+    "problem": { "en": "What it solves", "fr": "Ce que cela résout", "hu": "Mire ad megoldást" },
+    "receive": { "en": "What you receive", "fr": "Ce que vous recevez", "hu": "Amit Ön kap" },
+    "process": { "en": "How it works", "fr": "Le déroulé", "hu": "A folyamat" },
+    "onQuote": { "en": "Price on quote", "fr": "Sur devis", "hu": "Egyedi ajánlat" },
+    "more": { "en": "Details of this service", "fr": "Le détail de ce service", "hu": "A szolgáltatás részletei" },
+    "items": {
+      "real-estate": {
+        "title": { "en": "Home Staging and Interior Transformation", "fr": "Home Staging et transformation intérieure", "hu": "Home staging és enteriőr-átalakítás" },
+        "forWho": { "en": "Owners who want to sell or rent, people planning a renovation, property professionals.", "fr": "Les propriétaires qui vendent ou louent, ceux qui préparent des travaux, les professionnels de l’immobilier.", "hu": "Eladni vagy kiadni kívánó tulajdonosoknak, felújítást tervezőknek, ingatlanos szakembereknek." },
+        "problem": { "en": "A property that does not show its potential, in real life or in its listing.", "fr": "Un bien qui ne montre pas son potentiel, sur place comme dans l’annonce.", "hu": "Olyan ingatlan, amely sem élőben, sem a hirdetésben nem mutatja meg a lehetőségeit." },
+        "process": [
+          { "en": "Visit and analysis of the home", "fr": "Visite et analyse du logement", "hu": "A lakás bejárása és felmérése" },
+          { "en": "Advice on layout, colours and lighting", "fr": "Conseils d’aménagement, de couleurs et d’éclairage", "hu": "Tanácsok az elrendezésről, színekről, világításról" },
+          { "en": "Preparation of the rooms", "fr": "Préparation des pièces", "hu": "A helyiségek előkészítése" },
+          { "en": "Photographs and, if you wish, a film", "fr": "Photos et, si vous le souhaitez, un film", "hu": "Fotók és igény szerint videó" }
+        ]
+      },
+      "portraits": {
+        "title": { "en": "Portrait and Model Photography", "fr": "Portrait et photo de modèle", "hu": "Portré- és modellfotózás" },
+        "forWho": { "en": "Individuals, professionals, artists and models building a portfolio.", "fr": "Les particuliers, les professionnels, les artistes et les modèles qui construisent un book.", "hu": "Magánszemélyeknek, szakembereknek, művészeknek és portfóliót építő modelleknek." },
+        "problem": { "en": "Pictures that do not look like you, or that do not serve what you want them for.", "fr": "Des images qui ne vous ressemblent pas ou qui ne servent pas l’usage que vous visez.", "hu": "Olyan képek, amelyek nem hasonlítanak Önre, vagy nem szolgálják a célját." },
+        "process": [
+          { "en": "A conversation about the use of the pictures", "fr": "Un échange sur l’usage des images", "hu": "Egyeztetés a képek felhasználásáról" },
+          { "en": "Choice of place, mood and wardrobe", "fr": "Choix du lieu, de l’ambiance et des tenues", "hu": "Helyszín, hangulat és ruhák kiválasztása" },
+          { "en": "A calm session with clear direction", "fr": "Une séance calme, avec une direction claire", "hu": "Nyugodt fotózás, egyértelmű instrukciókkal" },
+          { "en": "Selection and retouching", "fr": "Sélection et retouche", "hu": "Válogatás és retusálás" }
+        ]
+      },
+      "business": {
+        "title": { "en": "Business and Corporate Photography", "fr": "Photographie d’entreprise", "hu": "Üzleti és céges fotózás" },
+        "forWho": { "en": "Companies, managers, teams and sports clubs.", "fr": "Les entreprises, les dirigeants, les équipes et les clubs sportifs.", "hu": "Vállalkozásoknak, vezetőknek, csapatoknak és sportkluboknak." },
+        "problem": { "en": "A company that looks more ordinary online than it is.", "fr": "Une entreprise qui paraît plus banale en ligne qu’elle ne l’est.", "hu": "Egy cég, amely az interneten átlagosabbnak látszik, mint amilyen." },
+        "process": [
+          { "en": "Understanding the activity and the message", "fr": "Comprendre l’activité et le message", "hu": "A tevékenység és az üzenet megismerése" },
+          { "en": "A shooting plan", "fr": "Un plan de prise de vue", "hu": "Fotózási terv" },
+          { "en": "Shooting on your premises", "fr": "Prises de vue dans vos locaux", "hu": "Fotózás az Ön telephelyén" },
+          { "en": "Images and films ready for web, print and social media", "fr": "Images et films prêts pour le web, l’impression et les réseaux", "hu": "Webre, nyomtatásra és közösségi médiára kész anyagok" }
+        ]
+      },
+      "hospitality": {
+        "title": { "en": "Hospitality and Gastronomy Photography", "fr": "Photo pour l’hôtellerie et la restauration", "hu": "Vendéglátós és gasztrofotózás" },
+        "forWho": { "en": "Restaurants, cafés, bars, hair salons and hotels.", "fr": "Les restaurants, cafés, bars, salons de coiffure et hôtels.", "hu": "Éttermeknek, kávézóknak, bároknak, fodrászszalonoknak és szállodáknak." },
+        "problem": { "en": "A place that feels right in person but flat on a screen.", "fr": "Un lieu agréable sur place mais plat à l’écran.", "hu": "Egy hely, amely élőben hangulatos, a képernyőn viszont lapos." },
+        "process": [
+          { "en": "A visit to read the light and the space", "fr": "Une visite pour lire la lumière et l’espace", "hu": "Helyszíni bejárás a fény és a tér felméréséhez" },
+          { "en": "Choice of dishes, moments and people", "fr": "Choix des plats, des moments et des personnes", "hu": "Ételek, pillanatok és szereplők kiválasztása" },
+          { "en": "Shooting that respects your service", "fr": "Une prise de vue qui respecte votre service", "hu": "Fotózás a kiszolgálás megzavarása nélkül" },
+          { "en": "Content for menus, websites and social media", "fr": "Contenus pour la carte, le site et les réseaux", "hu": "Anyagok az étlapra, a weboldalra és a közösségi médiára" }
+        ]
+      },
+      "artistic": {
+        "title": { "en": "Artistic Photography", "fr": "Photographie artistique", "hu": "Művészi fotográfia" },
+        "lead": { "en": "A person, a place or an idea treated as a picture in its own right.", "fr": "Une personne, un lieu ou une idée traités comme une image à part entière.", "hu": "Egy személy, egy hely vagy egy gondolat önálló képként megfogalmazva." },
+        "desc": { "en": "Personal or commissioned work, built around light and composition: portraits, landscapes and fine art nude.", "fr": "Un travail personnel ou de commande, construit sur la lumière et la composition : portraits, paysages et nu artistique.", "hu": "Saját vagy megrendelésre készülő munkák a fényre és a kompozícióra építve: portré, tájkép és művészi akt." },
+        "deliverables": [
+          { "en": "Art portraits", "fr": "Portraits artistiques", "hu": "Művészi portrék" },
+          { "en": "Landscape photography", "fr": "Photographie de paysage", "hu": "Tájfotózás" },
+          { "en": "Fine art nude, adults with written consent", "fr": "Nu artistique, majeurs avec accord écrit", "hu": "Művészi akt, nagykorúaknak, írásos hozzájárulással" },
+          { "en": "Commissioned series", "fr": "Séries sur commande", "hu": "Megrendelésre készülő sorozatok" }
+        ],
+        "forWho": { "en": "Anyone looking for a picture to keep rather than a document.", "fr": "Ceux qui cherchent une image à garder plutôt qu’un document.", "hu": "Azoknak, akik nem dokumentumot, hanem megőrzendő képet keresnek." },
+        "problem": { "en": "Images that record without saying anything.", "fr": "Des images qui enregistrent sans rien raconter.", "hu": "Képek, amelyek rögzítenek, de nem mondanak semmit." },
+        "process": [
+          { "en": "A conversation about the intention", "fr": "Un échange sur l’intention", "hu": "Beszélgetés a szándékról" },
+          { "en": "References and agreement on the framework", "fr": "Références et accord sur le cadre", "hu": "Referenciák és a keretek egyeztetése" },
+          { "en": "The session", "fr": "La séance", "hu": "A fotózás" },
+          { "en": "A small, carefully edited series", "fr": "Une petite série, soigneusement retouchée", "hu": "Kisméretű, gondosan kidolgozott sorozat" }
+        ]
+      }
+    }
+  }
+}

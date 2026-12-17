@@ -1,0 +1,550 @@
+{
+  "title": {
+    "en": "Prices",
+    "fr": "Prix de mes prestations",
+    "hu": "Áraim"
+  },
+  "from": { "en": "from", "fr": "dès", "hu": "ártól" },
+  "cta": { "en": "See prices", "fr": "Voir les prix", "hu": "Árak megtekintése" },
+  "homeTitle": { "en": "My prices", "fr": "Mes prix", "hu": "Áraim" },
+  "homeText": { "en": "Clear prices, shown upfront. Choose your field to see what is included.", "fr": "Des prix clairs, annoncés d’avance. Choisissez votre domaine pour voir ce qui est compris.", "hu": "Világos, előre megadott árak. Válassza ki a területét a részletekért." },
+  "includesTitle": {
+    "en": "The service includes",
+    "fr": "La prestation comprend",
+    "hu": "A szolgáltatás tartalma"
+  },
+  "groups": [
+    {
+      "title": {
+        "en": "Home staging: preparing a property for sale",
+        "fr": "Home Staging : préparer un bien à la vente",
+        "hu": "Home staging: ingatlan felkészítése eladásra"
+      },
+      "note": {
+        "en": "You already own an apartment or a house: I show you how to improve its appearance without a full renovation.",
+        "fr": "Vous possédez déjà un appartement ou une maison : je vous explique comment améliorer son apparence sans entreprendre une rénovation complète.",
+        "hu": "Már van lakása vagy háza: megmutatom, hogyan javítható a megjelenése teljes felújítás nélkül."
+      },
+      "items": [
+        {
+          "name": {
+            "en": "Up to 50 m²",
+            "fr": "Jusqu’à 50 m²",
+            "hu": "50 m²-ig"
+          },
+          "price": {
+            "en": "69 000 Ft",
+            "fr": "69 000 Ft",
+            "hu": "69 000 Ft"
+          },
+          "lines": []
+        },
+        {
+          "name": {
+            "en": "51–80 m²",
+            "fr": "51 à 80 m²",
+            "hu": "51–80 m²"
+          },
+          "price": {
+            "en": "99 000 Ft",
+            "fr": "99 000 Ft",
+            "hu": "99 000 Ft"
+          },
+          "lines": []
+        },
+        {
+          "name": {
+            "en": "81–120 m²",
+            "fr": "81 à 120 m²",
+            "hu": "81–120 m²"
+          },
+          "price": {
+            "en": "139 000 Ft",
+            "fr": "139 000 Ft",
+            "hu": "139 000 Ft"
+          },
+          "lines": []
+        },
+        {
+          "name": {
+            "en": "121–180 m²",
+            "fr": "121 à 180 m²",
+            "hu": "121–180 m²"
+          },
+          "price": {
+            "en": "179 000 Ft",
+            "fr": "179 000 Ft",
+            "hu": "179 000 Ft"
+          },
+          "lines": []
+        },
+        {
+          "name": {
+            "en": "Over 180 m²",
+            "fr": "Plus de 180 m²",
+            "hu": "180 m² felett"
+          },
+          "price": {
+            "en": "On quote",
+            "fr": "Sur devis",
+            "hu": "Egyedi ajánlat"
+          },
+          "lines": []
+        }
+      ],
+      "includes": [
+        {
+          "en": "Visit and assessment of the home",
+          "fr": "Visite et analyse du logement",
+          "hu": "A lakás bejárása és felmérése"
+        },
+        {
+          "en": "Furniture layout review",
+          "fr": "Analyse de la disposition du mobilier",
+          "hu": "A bútorok elrendezésének elemzése"
+        },
+        {
+          "en": "Decoration and layout advice",
+          "fr": "Conseils de décoration et d’aménagement",
+          "hu": "Lakberendezési és dekorációs tanácsok"
+        },
+        {
+          "en": "Wall colour recommendations",
+          "fr": "Recommandations sur les couleurs des murs",
+          "hu": "Javaslatok a falak színére"
+        },
+        {
+          "en": "Accessory and lighting suggestions",
+          "fr": "Suggestions d’accessoires et d’éclairage",
+          "hu": "Kiegészítő- és világítási ötletek"
+        },
+        {
+          "en": "Decluttering and presentation advice",
+          "fr": "Conseils de désencombrement et de présentation",
+          "hu": "Tanácsok a rendrakáshoz és a bemutatáshoz"
+        },
+        {
+          "en": "List of priority improvements",
+          "fr": "Liste des améliorations prioritaires",
+          "hu": "A legfontosabb javítások listája"
+        },
+        {
+          "en": "A few AI visual proposals to illustrate the changes",
+          "fr": "Quelques propositions visuelles IA pour illustrer les changements",
+          "hu": "Néhány MI-látványterv a változások szemléltetésére"
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "Property packages",
+        "fr": "Offres immobilières",
+        "hu": "Ingatlancsomagok"
+      },
+      "items": [
+        {
+          "name": {
+            "en": "Sell My Property",
+            "fr": "Sell My Property",
+            "hu": "Sell My Property"
+          },
+          "price": {
+            "en": "169 000 Ft",
+            "fr": "169 000 Ft",
+            "hu": "169 000 Ft"
+          },
+          "lines": [
+            {
+              "en": "For owners who want to sell.",
+              "fr": "Pour les propriétaires qui veulent vendre.",
+              "hu": "Eladni kívánó tulajdonosoknak."
+            },
+            {
+              "en": "Property photos · presentation video · advice to enhance the home · two AI visual proposals",
+              "fr": "Photos immobilières · vidéo de présentation · conseils pour valoriser le logement · deux propositions visuelles IA",
+              "hu": "Ingatlanfotók · bemutatóvideó · tanácsok a lakás értékének kiemeléséhez · két MI-látványterv"
+            }
+          ]
+        },
+        {
+          "name": {
+            "en": "Transform My Home",
+            "fr": "Transform My Home",
+            "hu": "Transform My Home"
+          },
+          "price": {
+            "en": "from 269 000 Ft",
+            "fr": "à partir de 269 000 Ft",
+            "hu": "269 000 Ft-tól"
+          },
+          "lines": [
+            {
+              "en": "For owners who want to renovate.",
+              "fr": "Pour les propriétaires qui veulent rénover.",
+              "hu": "Felújítani kívánó tulajdonosoknak."
+            },
+            {
+              "en": "Interior assessment · redesign suggestions · colours and materials · AI visualisations · presentation file",
+              "fr": "Analyse de l’intérieur · suggestions de réaménagement · couleurs et matériaux · visualisations IA · dossier de présentation",
+              "hu": "A belső tér elemzése · átrendezési javaslatok · színek és anyagok · MI-látványképek · bemutató dokumentáció"
+            }
+          ]
+        },
+        {
+          "name": {
+            "en": "Before & After",
+            "fr": "Before & After",
+            "hu": "Before & After"
+          },
+          "price": {
+            "en": "from 399 000 Ft",
+            "fr": "à partir de 399 000 Ft",
+            "hu": "399 000 Ft-tól"
+          },
+          "lines": [
+            {
+              "en": "For complete renovation projects.",
+              "fr": "Pour les projets de rénovation complète.",
+              "hu": "Teljes felújítási projektekhez."
+            },
+            {
+              "en": "Study and layout proposals · photos and video before works · project visualisations · photos and video after works",
+              "fr": "Étude et propositions d’aménagement · photos et vidéo avant travaux · visualisations du projet · photos et vidéo après travaux",
+              "hu": "Felmérés és elrendezési javaslatok · fotók és videó a munkák előtt · látványtervek · fotók és videó a munkák után"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "Portraits & portfolios",
+        "fr": "Portraits et portfolios",
+        "hu": "Portrék és portfóliók"
+      },
+      "items": [
+        {
+          "name": {
+            "en": "Essential",
+            "fr": "Essential",
+            "hu": "Essential"
+          },
+          "price": {
+            "en": "79 000 Ft",
+            "fr": "79 000 Ft",
+            "hu": "79 000 Ft"
+          },
+          "lines": [
+            {
+              "en": "20 retouched photos",
+              "fr": "20 photos retouchées",
+              "hu": "20 retusált fotó"
+            }
+          ]
+        },
+        {
+          "name": {
+            "en": "Professional",
+            "fr": "Professional",
+            "hu": "Professional"
+          },
+          "price": {
+            "en": "119 000 Ft",
+            "fr": "119 000 Ft",
+            "hu": "119 000 Ft"
+          },
+          "lines": [
+            {
+              "en": "40–50 retouched photos",
+              "fr": "40 à 50 photos retouchées",
+              "hu": "40–50 retusált fotó"
+            }
+          ]
+        },
+        {
+          "name": {
+            "en": "Complete Portfolio",
+            "fr": "Complete Portfolio",
+            "hu": "Complete Portfolio"
+          },
+          "price": {
+            "en": "159 000 Ft",
+            "fr": "159 000 Ft",
+            "hu": "159 000 Ft"
+          },
+          "lines": [
+            {
+              "en": "60–70 retouched photos",
+              "fr": "60 à 70 photos retouchées",
+              "hu": "60–70 retusált fotó"
+            }
+          ]
+        },
+        {
+          "name": {
+            "en": "Premium Portfolio",
+            "fr": "Premium Portfolio",
+            "hu": "Premium Portfolio"
+          },
+          "price": {
+            "en": "199 000 Ft",
+            "fr": "199 000 Ft",
+            "hu": "199 000 Ft"
+          },
+          "lines": [
+            {
+              "en": "80–90 retouched photos",
+              "fr": "80 à 90 photos retouchées",
+              "hu": "80–90 retusált fotó"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "Corporate films",
+        "fr": "Films d’entreprise",
+        "hu": "Céges filmek"
+      },
+      "items": [
+        {
+          "name": {
+            "en": "Corporate Portrait",
+            "fr": "Corporate Portrait",
+            "hu": "Corporate Portrait"
+          },
+          "price": {
+            "en": "350 000 Ft",
+            "fr": "350 000 Ft",
+            "hu": "350 000 Ft"
+          },
+          "lines": [
+            {
+              "en": "Interview with the director · some images of the company · 1–2 minute film · 10 retouched photos",
+              "fr": "Interview du dirigeant · quelques images de l’entreprise · film de 1 à 2 minutes · 10 photographies retouchées",
+              "hu": "Interjú a vezetővel · képek a vállalkozásról · 1–2 perces film · 10 retusált fotó"
+            }
+          ]
+        },
+        {
+          "name": {
+            "en": "Corporate Identity",
+            "fr": "Corporate Identity",
+            "hu": "Corporate Identity"
+          },
+          "price": {
+            "en": "550 000 Ft",
+            "fr": "550 000 Ft",
+            "hu": "550 000 Ft"
+          },
+          "lines": [
+            {
+              "en": "Interview with the director and 3–5 employees · images of the premises and activity · 2–3 minute film · 20–25 retouched photos · music, colour grading and titles · short version for social media",
+              "fr": "Interviews du dirigeant et de 3 à 5 employés · images des locaux et de l’activité · film final de 2 à 3 minutes · 20 à 25 photographies retouchées · musique, étalonnage et titrage · version courte pour les réseaux sociaux",
+              "hu": "Interjú a vezetővel és 3–5 munkatárssal · képek a helyszínről és a tevékenységről · 2–3 perces kész film · 20–25 retusált fotó · zene, fényelés és feliratozás · rövid változat a közösségi oldalakra"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "Restaurants and cafés",
+        "fr": "Restaurants et cafés",
+        "hu": "Éttermek és kávézók"
+      },
+      "items": [
+        {
+          "name": {
+            "en": "Photo",
+            "fr": "Photo",
+            "hu": "Fotó"
+          },
+          "price": {
+            "en": "75 000 Ft",
+            "fr": "75 000 Ft",
+            "hu": "75 000 Ft"
+          },
+          "lines": [
+            {
+              "en": "15–20 retouched photos",
+              "fr": "15 à 20 photos retouchées",
+              "hu": "15–20 retusált fotó"
+            }
+          ]
+        },
+        {
+          "name": {
+            "en": "Photo + video",
+            "fr": "Photo + vidéo",
+            "hu": "Fotó + videó"
+          },
+          "price": {
+            "en": "145 000 Ft",
+            "fr": "145 000 Ft",
+            "hu": "145 000 Ft"
+          },
+          "lines": [
+            {
+              "en": "20–25 photos + one 30–60 sec video",
+              "fr": "20 à 25 photos + 1 vidéo de 30 à 60 s",
+              "hu": "20–25 fotó + 1 db 30–60 mp-es videó"
+            }
+          ]
+        },
+        {
+          "name": {
+            "en": "Premium",
+            "fr": "Premium",
+            "hu": "Prémium"
+          },
+          "price": {
+            "en": "220 000 Ft",
+            "fr": "220 000 Ft",
+            "hu": "220 000 Ft"
+          },
+          "lines": [
+            {
+              "en": "30–40 photos + 2 videos + staff portraits",
+              "fr": "30 à 40 photos + 2 vidéos + portraits du personnel",
+              "hu": "30–40 fotó + 2 videó + portrék a személyzetről"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "Small bars and hair salons",
+        "fr": "Petits bars et salons de coiffure",
+        "hu": "Kisebb bárok és fodrászatok"
+      },
+      "items": [
+        {
+          "name": {
+            "en": "Photo",
+            "fr": "Photo",
+            "hu": "Fotó"
+          },
+          "price": {
+            "en": "55 000 Ft",
+            "fr": "55 000 Ft",
+            "hu": "55 000 Ft"
+          },
+          "lines": [
+            {
+              "en": "10–15 photos",
+              "fr": "10 à 15 photos",
+              "hu": "10–15 fotó"
+            }
+          ]
+        },
+        {
+          "name": {
+            "en": "Photo + video",
+            "fr": "Photo + vidéo",
+            "hu": "Fotó + videó"
+          },
+          "price": {
+            "en": "110 000 Ft",
+            "fr": "110 000 Ft",
+            "hu": "110 000 Ft"
+          },
+          "lines": [
+            {
+              "en": "15–20 photos + 1 Reel",
+              "fr": "15 à 20 photos + 1 Reel",
+              "hu": "15–20 fotó + 1 Reel"
+            }
+          ]
+        },
+        {
+          "name": {
+            "en": "Premium",
+            "fr": "Premium",
+            "hu": "Prémium"
+          },
+          "price": {
+            "en": "165 000 Ft",
+            "fr": "165 000 Ft",
+            "hu": "165 000 Ft"
+          },
+          "lines": [
+            {
+              "en": "25 photos + 2 Reels + team portraits",
+              "fr": "25 photos + 2 Reels + portraits de l’équipe",
+              "hu": "25 fotó + 2 Reel + csapatportrék"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "Sports teams and clubs",
+        "fr": "Équipes sportives et clubs",
+        "hu": "Sportcsapatok és klubok"
+      },
+      "items": [
+        {
+          "name": {
+            "en": "Team",
+            "fr": "Équipe",
+            "hu": "Csapat"
+          },
+          "price": {
+            "en": "75 000 Ft",
+            "fr": "75 000 Ft",
+            "hu": "75 000 Ft"
+          },
+          "lines": [
+            {
+              "en": "Individual portraits + group photo",
+              "fr": "Portraits individuels + photo collective",
+              "hu": "Egyéni portrék + csapatfotó"
+            }
+          ]
+        },
+        {
+          "name": {
+            "en": "Photo + video",
+            "fr": "Photo + vidéo",
+            "hu": "Fotó + videó"
+          },
+          "price": {
+            "en": "150 000 Ft",
+            "fr": "150 000 Ft",
+            "hu": "150 000 Ft"
+          },
+          "lines": [
+            {
+              "en": "Photos + 60 sec presentation video",
+              "fr": "Photos + vidéo de présentation de 60 s",
+              "hu": "Fotók + 60 mp-es bemutatkozó videó"
+            }
+          ]
+        },
+        {
+          "name": {
+            "en": "Premium",
+            "fr": "Premium",
+            "hu": "Prémium"
+          },
+          "price": {
+            "en": "250 000 Ft",
+            "fr": "250 000 Ft",
+            "hu": "250 000 Ft"
+          },
+          "lines": [
+            {
+              "en": "Portraits + training + match + promotional video",
+              "fr": "Portraits + entraînement + match + vidéo promotionnelle",
+              "hu": "Portrék + edzés + mérkőzés + promóciós videó"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

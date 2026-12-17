@@ -1,7 +1,7 @@
 {
   "_aide": "Réglages généraux du site. Voir le README pour le mode d'emploi.",
   "name": "Anthony Saez",
-  "baseUrl": "https://anthonysaez.com",
+  "baseUrl": "https://www.anthonysaez.com",
   "email": "anthonybudapest@gmail.com",
   "phone": "",
   "instagram": "",
@@ -10,5 +10,5 @@
     "googleAnalyticsId": "",
     "googleSearchConsoleToken": ""
   },
-  "temporaryImages": true
+  "temporaryImages": false
 }

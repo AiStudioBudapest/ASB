@@ -1,61 +1,37 @@
-import fs from 'node:fs'
-import path from 'node:path'
 import site from '@/content/site.json'
-import type { L } from './i18n'
+import data from '@/content/photos.json'
+import interiors from '@/content/projects/interiors.json'
+import type { L, Lang } from './i18n'
 
 export { site }
 
-export type Img = { src: string; alt: L; width?: number; height?: number }
-export type Block = { text?: L; images?: Img[] }
-export type Project = {
-  placeholder?: boolean
-  slug: string
-  category: 'real-estate' | 'portraits' | 'landscapes'
-  featured?: boolean
-  order?: number
-  year?: string
-  location?: L
-  title: L
-  summary: L
-  intro?: L
-  scope?: { en: string[]; fr?: string[]; hu?: string[] }
-  cover: string
-  coverAlt: L
-  before?: Block
-  transformation?: Block & { steps?: { title: L; text: L }[] }
-  after?: Block
-  beforeAfter?: { before: string; after: string; alt: L }
-  film?: Block & { video?: { url?: string; poster?: string }; videos?: { url: string; poster?: string; title: L }[] }
-  gallery?: Img[]
-}
+export const UNIVERSES = ['interiors', 'portraits', 'landscapes', 'art-of-nude'] as const
+export type Universe = (typeof UNIVERSES)[number]
+export const SERVICES = ['real-estate', 'portraits', 'business', 'hospitality', 'artistic'] as const
+export type Service = (typeof SERVICES)[number]
+/** Groupes de prix (content/prices.json, dans l'ordre) rattachés à chaque service. */
+export const SERVICE_PRICES: Record<Service, number[]> = { 'real-estate': [0, 1], portraits: [2], business: [3, 6], hospitality: [4, 5], artistic: [] }
 
-/** Lit tous les fichiers content/projects/*.json (ceux qui commencent par « _ » sont ignorés). */
-export function getProjects(): Project[] {
-  const dir = path.join(process.cwd(), 'content', 'projects')
-  return fs
-    .readdirSync(dir)
-    .filter(f => f.endsWith('.json') && !f.startsWith('_'))
-    .map(f => JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8')) as Project)
-    .sort((a, b) => (a.order ?? 999) - (b.order ?? 999) || (b.year ?? '').localeCompare(a.year ?? ''))
-}
-export const getProject = (slug: string) => getProjects().find(p => p.slug === slug)
+type Meta = { universe: string; chapter: string; tier: string; w: number; h: number; widths: number[]; alt: L }
+const photos = data.photos as Record<string, Meta>
+export const pairs = data.pairs as [string, string][]
 
-export const AREAS = ['real-estate', 'portraits', 'business', 'hospitality'] as const
-export type Area = (typeof AREAS)[number]
-export const AREA_IMAGE: Record<Area, { src: string; w: number; h: number }> = {
-  'real-estate': { src: '/images/areas/real-estate.jpg', w: 1000, h: 750 },
-  portraits: { src: '/images/areas/portraits.jpg', w: 828, h: 1239 },
-  business: { src: '/images/areas/business.jpg', w: 1600, h: 1200 },
-  hospitality: { src: '/images/areas/hospitality.jpg', w: 1600, h: 1200 },
+/** Données d'une image prêtes pour <Photo> et la visionneuse. */
+export type Pic = { id: string; alt: string; w: number; h: number; avif: string; webp: string; src: string }
+export function pic(id: string, lang: Lang): Pic {
+  const m = photos[id]
+  if (!m) throw new Error('photo inconnue : ' + id)
+  const set = (ext: string) => m.widths.map(w => `/photos/${id}-${w}.${ext} ${w}w`).join(', ')
+  return { id, alt: m.alt[lang] ?? m.alt.en, w: m.w, h: m.h, avif: set('avif'), webp: set('webp'), src: `/photos/${id}-${m.widths[Math.min(1, m.widths.length - 1)]}.webp` }
 }
-/** Domaines qui sont des services à développer (images illustratives, pas de vrais projets). */
-export const SERVICE_ONLY: Area[] = ['business', 'hospitality']
+/** Photos d'un univers (et d'un chapitre), dans l'ordre du catalogue. */
+export const idsOf = (universe: Universe, chapter?: string) =>
+  Object.keys(photos).filter(id => photos[id].universe === universe && (chapter === undefined || photos[id].chapter === chapter))
+export const tierOf = (id: string) => photos[id].tier
+
+export const videos = interiors.film.videos as { url: string; poster: string; title: L }[]
 
 /** Toutes les pages (hors préfixe de langue) : sert au routage statique et au sitemap. */
 export function allPaths(): string[][] {
-  return [
-    [], ['portfolio'], ['services'], ['about'], ['contact'],
-    ...getProjects().map(p => ['portfolio', p.slug]),
-    ...AREAS.map(a => ['services', a]),
-  ]
+  return [[], ['portfolio'], ['services'], ['about'], ['contact'], ...UNIVERSES.map(u => ['portfolio', u]), ...SERVICES.map(s => ['services', s])]
 }

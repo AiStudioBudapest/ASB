@@ -5,7 +5,7 @@
     "pages": {
       "portfolio": {
         "title": "Portfolio — Transformations de biens et portraits",
-        "description": "Une sélection de travaux d’Anthony Saez : transformations de biens, photographie d’intérieur, portraits et photographie de mode, ainsi que les services commerciaux en développement."
+        "description": "Une sélection de travaux d’Anthony Saez : transformations de biens, photographie d’intérieur, portraits et photographie de mode, ainsi que les services commerciaux en développement."
       },
       "services": {
         "title": "Services — Photo immobilière, home staging, portraits, entreprises et hôtellerie",
@@ -17,11 +17,12 @@
       },
       "contact": {
         "title": "Contact — Photographe à Budapest",
-        "description": "Parlez de votre projet à Anthony Saez : photographie et film immobilier, portrait, entreprise ou hôtellerie-restauration, à Budapest et en Europe."
+        "description": "Parlez de votre projet à Anthony Saez : photographie et film immobilier, portrait, entreprise ou hôtellerie-restauration, à Budapest et en Europe."
       }
     }
   },
   "nav": {
+    "prices": "Prix",
     "home": "Accueil",
     "portfolio": "Portfolio",
     "services": "Services",
@@ -49,7 +50,7 @@
     "eyebrow": "Présentation",
     "title": "Faire des images, avec le sens des lieux qu’elles montrent.",
     "p1": "Je suis photographe et réalisateur indépendant, installé à Budapest, avec une trentaine d’années de pratique derrière la caméra. Je sais éclairer une pièce, cadrer un visage et monter un film qui tient debout.",
-    "p2": "Je connais aussi tout ce qui précède la photographie : acheter, rénover, meubler et présenter un bien. C’est pourquoi je peux vous aider à préparer un lieu, et pas seulement à le photographier.",
+    "p2": "Je connais aussi tout ce qui précède la photographie : acheter, rénover, meubler et présenter un bien. C’est pourquoi je peux vous aider à préparer un lieu, et pas seulement à le photographier.",
     "years": "ans de photographie et de vidéo",
     "approx": "env."
   },
@@ -60,7 +61,7 @@
     "items": [
       {
         "slug": "real-estate",
-        "title": "Immobilier et transformation d’intérieurs",
+        "title": "Home Staging",
         "short": "Photographie, film et stylisme pour montrer un bien sous son meilleur jour, avant sa mise sur le marché."
       },
       {
@@ -91,11 +92,11 @@
     "items": [
       {
         "t": "Regarder",
-        "d": "Je commence par comprendre le lieu ou la personne : la lumière, les proportions, le caractère, ce qui mérite d’être vu."
+        "d": "Je commence par comprendre le lieu ou la personne : la lumière, les proportions, le caractère, ce qui mérite d’être vu."
       },
       {
         "t": "Préparer",
-        "d": "De petites décisions changent une image : mobilier, objets, couleurs, ordre. Je peux vous conseiller sur tout cela, ou m’en charger."
+        "d": "De petites décisions changent une image : mobilier, objets, couleurs, ordre. Je peux vous conseiller sur tout cela, ou m’en charger."
       },
       {
         "t": "Capturer",
@@ -127,12 +128,12 @@
     "existingTitle": "Travaux existants",
     "existingNote": "Des projets que j’ai réellement réalisés.",
     "cat": {
-      "real-estate": "Immobilier et transformation d’intérieurs",
+      "real-estate": "Home Staging",
       "portraits": "Portraits et modèles",
       "landscapes": "Paysages"
     },
     "developTitle": "Services en développement",
-    "developNote": "Des domaines dans lesquels je suis qualifié et que je souhaite développer. Ce sont des services, pas des projets terminés : les images présentées sont illustratives.",
+    "developNote": "Des domaines dans lesquels je suis qualifié et que je souhaite développer. Ce sont des services, pas des projets terminés : les images présentées sont illustratives.",
     "illustrative": "Image illustrative",
     "placeholder": "Exemple de mise en page — à remplacer par un vrai projet",
     "view": "Voir le projet",
@@ -157,7 +158,7 @@
     "video": "Film",
     "openImage": "Ouvrir l’image en plein écran",
     "next": "Projet suivant",
-    "enquire": "Un projet similaire en tête ?",
+    "enquire": "Un projet similaire en tête ?",
     "enquireBtn": "Parlons de votre projet",
     "placeholderNote": "Ce projet est un exemple provisoire qui montre la mise en page. Ses images sont des illustrations, pas un vrai travail."
   },
@@ -170,21 +171,21 @@
   "services": {
     "eyebrow": "Services",
     "title": "Quatre domaines, un même sens du détail.",
-    "intro": "Chaque projet fait l’objet d’un devis individuel, selon vos besoins, le lieu et le calendrier. Pas de forfaits, pas de surprises.",
+    "intro": "Quatre domaines, avec des prix clairs. Pour toute autre demande, je prépare un devis sur mesure.",
     "benefits": "Les bénéfices",
     "deliverables": "Livrables possibles",
     "cta": "Parler de ce service",
-    "noPrice": "Devis sur mesure sur demande",
+    "noPrice": "Voir les prix",
     "inDevelopment": "Service en développement",
     "illustrativeNote": "Images illustratives. Il ne s’agit pas de commandes réalisées.",
     "allServices": "Tous les services",
     "items": [
       {
         "slug": "real-estate",
-        "title": "Immobilier et transformation d’intérieurs",
+        "title": "Home Staging",
         "kicker": "Un domaine clé",
         "lead": "J’ai moi-même acheté, rénové, meublé, décoré et revendu des biens. Je sais ce qui fait vendre, louer ou simplement qu’un lieu semble juste, et j’apporte ce regard à la photographie.",
-        "desc": "D’une simple retouche avant une visite à une transformation complète, je prépare d’abord le bien, puis je le photographie. Le résultat : des images et des films à la hauteur du lieu.",
+        "desc": "D’une simple retouche avant une visite à une transformation complète, je prépare d’abord le bien, puis je le photographie. Le résultat : des images et des films à la hauteur du lieu.",
         "benefits": [
           "Un bien préparé et présenté à son plein potentiel",
           "Une photographie signée par quelqu’un qui comprend les intérieurs",
@@ -206,7 +207,7 @@
         "title": "Portraits et personnes",
         "kicker": "Photographie et film",
         "lead": "Des portraits qui ressemblent à la personne, dans une lumière et un cadre qui lui conviennent. Des séances calmes, une direction claire, une retouche soignée.",
-        "desc": "Pour les particuliers, les professionnels, les artistes et les modèles. Chaque séance se construit autour de vous : lieu, ambiance, tenues et usage prévu.",
+        "desc": "Pour les particuliers, les professionnels, les artistes et les modèles. Chaque séance se construit autour de vous : lieu, ambiance, tenues et usage prévu.",
         "benefits": [
           "Une séance détendue, menée par un photographe expérimenté",
           "Une direction naturelle, sans poses figées",
@@ -228,7 +229,7 @@
         "title": "Entreprises",
         "kicker": "Service en développement",
         "lead": "Des contenus visuels clairs et soignés pour les entreprises qui veulent se présenter avec assurance.",
-        "desc": "Je développe ce domaine et j’accueille volontiers les premières collaborations. Je ne prétends pas avoir un portfolio d’entreprise que je n’ai pas encore : vous trouverez un professionnel direct et attentif, dont vous pouvez juger le travail à travers mes portraits et mes intérieurs.",
+        "desc": "Je développe ce domaine et j’accueille volontiers les premières collaborations. Je ne prétends pas avoir un portfolio d’entreprise que je n’ai pas encore : vous trouverez un professionnel direct et attentif, dont vous pouvez juger le travail à travers mes portraits et mes intérieurs.",
         "benefits": [
           "Un interlocuteur unique et direct",
           "Un style visuel adapté à votre marque",
@@ -250,7 +251,7 @@
         "slug": "hospitality",
         "title": "Hôtellerie et gastronomie",
         "kicker": "Service en développement",
-        "lead": "Des images qui portent l’atmosphère d’un lieu : la lumière, les matières, la table et les gens.",
+        "lead": "Des images qui portent l’atmosphère d’un lieu : la lumière, les matières, la table et les gens.",
         "desc": "Un autre domaine que je construis. Mon expérience des intérieurs et de la lumière se transpose naturellement aux restaurants, bars, cafés et hôtels. Chaque projet est discuté individuellement.",
         "benefits": [
           "Un regard sur l’atmosphère et les intérieurs",
@@ -276,7 +277,7 @@
     "lead": "Français installé à Budapest depuis de nombreuses années, je suis professionnel de l’image depuis plus de 30 ans.",
     "p1": "Mon parcours m’a permis de développer une solide expérience dans la photographie et la réalisation vidéo, avec une attention particulière portée à l’esthétique, à la lumière, à la composition et aux détails.",
     "p2": "Au fil des années, j’ai également développé une véritable sensibilité pour l’univers de l’immobilier et de la décoration intérieure. De la rénovation à l’aménagement, en passant par le choix des matériaux, des couleurs, du mobilier et de la décoration, j’aime imaginer et créer des espaces harmonieux, en révélant tout leur potentiel.",
-    "p3": "Aujourd’hui, je réunis ces différentes compétences autour d’une même approche : mettre en valeur les lieux, les personnes et les projets à travers un regard esthétique, créatif et professionnel.",
+    "p3": "Aujourd’hui, je réunis ces différentes compétences autour d’une même approche : mettre en valeur les lieux, les personnes et les projets à travers un regard esthétique, créatif et professionnel.",
     "factsTitle": "En bref",
     "facts": [
       {
@@ -324,7 +325,7 @@
     "category": "Catégorie de projet",
     "choose": "Choisir une catégorie",
     "categories": [
-      "Immobilier et transformation d’intérieurs",
+      "Home Staging",
       "Portraits et personnes",
       "Entreprises",
       "Hôtellerie et gastronomie",
@@ -337,10 +338,10 @@
     "sending": "Envoi en cours…",
     "success": "Merci. Votre message a bien été envoyé, je vous réponds très vite.",
     "error": "Un problème est survenu. Veuillez réessayer ou m’écrire directement.",
-    "unconfigured": "Mode aperçu : le formulaire fonctionne mais n’est pas encore relié à une adresse e-mail, donc rien n’a été envoyé.",
+    "unconfigured": "Mode aperçu : le formulaire fonctionne mais n’est pas encore relié à une adresse e-mail, donc rien n’a été envoyé.",
     "required": "Veuillez remplir ce champ.",
     "invalidEmail": "Veuillez saisir une adresse e-mail valide.",
-    "direct": "Vous préférez écrire directement ?",
+    "direct": "Vous préférez écrire directement ?",
     "based": "Basé à Budapest, actif dans toute la Hongrie et en Europe.",
     "privacy": "Vos informations servent uniquement à répondre à votre demande."
   },
@@ -366,7 +367,7 @@
       },
       {
         "n": "3",
-        "l": "Langues : EN · FR · HU"
+        "l": "Langues : EN · FR · HU"
       }
     ],
     "landCardTitle": "Paysages",

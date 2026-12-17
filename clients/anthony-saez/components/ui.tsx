@@ -1,67 +1,72 @@
 import Link from 'next/link'
 import { href, loc, type Lang, type Dict } from '@/lib/i18n'
-import { AREA_IMAGE, SERVICE_ONLY, type Area, type Project } from '@/lib/content'
+import { UNIVERSES, pic, type Universe } from '@/lib/content'
+import copy from '@/content/copy.json'
+import Photo from './Photo'
+import VideoBlock from './VideoBlock'
 import Reveal from './Reveal'
+import { videos } from '@/lib/content'
 
-export function PageHero({ eyebrow, title, intro }: { eyebrow: string; title: string; intro?: string }) {
+export const ROMAN: Record<Universe, string> = { interiors: 'I', portraits: 'II', landscapes: 'III', 'art-of-nude': 'IV' }
+/** Image d'ouverture de chaque salle (aucune pour le nu tant qu'aucune photo n'est fournie). */
+export const COVER: Record<Universe, { id: string; position: string } | null> = {
+  interiors: { id: 'app-img-2215', position: '60% 50%' },
+  portraits: { id: 'port-portrait-10', position: '50% 30%' },
+  landscapes: { id: 'land-img-3023', position: '45% 50%' },
+  'art-of-nude': null,
+}
+
+/** Les quatre salles : quatre hautes portes côte à côte (empilées sur téléphone). */
+export function Rooms({ lang, only, level = 'h3', detail }: { lang: Lang; only?: Universe[]; level?: 'h2' | 'h3'; detail?: boolean }) {
+  const H = level
   return (
-    <section className="border-b border-bone/10 pb-16 pt-36 sm:pb-24 sm:pt-44">
-      <div className="wrap">
-        <p className="eyebrow">{eyebrow}</p>
-        <h1 className="h-xl mt-6 max-w-[16ch]">{title}</h1>
-        {intro && <p className="lead mt-8 max-w-2xl">{intro}</p>}
-      </div>
-    </section>
+    <ul className={`doors ${detail ? 'doors-index' : ''}`}>
+      {(only || [...UNIVERSES]).map(u => {
+        const r = copy.rooms[u]; const c = COVER[u]
+        return (
+          <li key={u} className="door">
+            <Link href={href(lang, `/portfolio/${u}`)} className="door-link">
+              {c ? <Photo p={{ ...pic(c.id, lang), alt: '' }} sizes="(min-width: 1024px) 40vw, 100vw" position={c.position} className="door-img" /> : <span aria-hidden className="door-dark" />}
+              <span className="door-veil" aria-hidden />
+              <span className="door-text">
+                <span aria-hidden className="d-sm block text-light">{ROMAN[u]}</span>
+                <H className="d-md mt-3">{loc(r.name, lang)}</H>
+                <span className="mt-2 block text-sm text-bone/85">{loc(r.sub, lang)}</span>
+                {detail && <span className="mt-3 block max-w-[34ch] text-[13px] leading-relaxed text-bone/75">{loc(r.text, lang)}</span>}
+              </span>
+            </Link>
+          </li>
+        )
+      })}
+    </ul>
   )
 }
 
-export function CtaBand({ lang, d }: { lang: Lang; d: Dict }) {
+export function Films({ lang, play, limit }: { lang: Lang; play: string; limit?: number }) {
   return (
-    <section className="section border-t border-bone/10 bg-coal">
-      <div className="wrap grid items-end gap-10 lg:grid-cols-12">
-        <Reveal className="lg:col-span-8"><h2 className="h-lg max-w-[18ch]">{d.cta.title}</h2></Reveal>
-        <Reveal className="lg:col-span-4" delay={150}>
-          <p className="lead mb-8">{d.cta.text}</p>
-          <Link href={href(lang, '/contact')} className="btn btn-solid">{d.cta.button}</Link>
+    <div className="grid gap-x-6 gap-y-10 lg:grid-cols-3">
+      {videos.slice(0, limit).map((v, i) => (
+        <figure key={v.url} className={i === 0 ? 'lg:col-span-3' : ''}>
+          <VideoBlock url={v.url} poster={v.poster} title={loc(v.title, lang) || ''} play={play} />
+          <figcaption className="cartel">{loc(v.title, lang)}</figcaption>
+        </figure>
+      ))}
+    </div>
+  )
+}
+
+export function Invite({ lang, d }: { lang: Lang; d: Dict }) {
+  return (
+    <section className="section border-t rule">
+      <div className="wrap">
+        <Reveal>
+          <h2 className="d-lg max-w-[14ch]">{d.cta.title}</h2>
+          <div className="mt-10 flex flex-col gap-8 md:flex-row md:items-center md:justify-between">
+            <p className="lead max-w-xl">{d.cta.text}</p>
+            <Link href={href(lang, '/contact')} className="btn btn-solid">{d.cta.button}</Link>
+          </div>
         </Reveal>
       </div>
     </section>
-  )
-}
-
-export function ProjectCard({ p, lang, d, tall }: { p: Project; lang: Lang; d: Dict; tall?: boolean }) {
-  return (
-    <Link href={href(lang, `/portfolio/${p.slug}`)} className="hover-zoom group block">
-      <div className={`relative overflow-hidden bg-anthracite ${tall ? 'aspect-[4/5]' : 'aspect-[4/3]'}`}>
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={p.cover} alt={loc(p.coverAlt, lang) || ''} loading="lazy" decoding="async" className="h-full w-full object-cover" />
-        {p.placeholder && <span className="badge absolute left-3 top-3">{d.portfolio.placeholder}</span>}
-      </div>
-      <p className="eyebrow mt-5">{d.portfolio.cat[p.category]}{p.year ? ` · ${p.year}` : ''}</p>
-      <h3 className="h-md mt-2">{loc(p.title, lang)}</h3>
-      <p className="mt-3 max-w-md text-sm leading-relaxed text-stone">{loc(p.summary, lang)}</p>
-    </Link>
-  )
-}
-
-export function AreaCard({ area, lang, d, className = '', ratio = 'aspect-[4/3]', index }: { area: Area; lang: Lang; d: Dict; className?: string; ratio?: string; index: number }) {
-  const item = d.areas.items.find(i => i.slug === area)!
-  const im = AREA_IMAGE[area]
-  const dev = SERVICE_ONLY.includes(area)
-  return (
-    <Link href={href(lang, `/services/${area}`)} className={`hover-zoom group relative block overflow-hidden bg-anthracite ${className}`}>
-      <div className={`relative w-full ${ratio} min-h-[340px]`}>
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={im.src} alt="" width={im.w} height={im.h} loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" />
-        <div className="absolute inset-0 bg-gradient-to-t from-ink/90 via-ink/25 to-ink/10" />
-        <span className="absolute left-5 top-5 text-[11px] tracking-[0.24em] text-bone/70">0{index + 1}</span>
-        {dev && <span className="badge absolute right-5 top-5">{d.services.inDevelopment}</span>}
-        <div className="absolute inset-x-0 bottom-0 p-5 sm:p-8">
-          <h3 className="h-md max-w-[16ch]">{item.title}</h3>
-          <p className="mt-3 max-w-md text-sm leading-relaxed text-sand/85">{item.short}</p>
-          <span className="mt-5 inline-block text-[11px] font-medium uppercase tracking-[0.22em] text-bone">{d.areas.explore} →</span>
-        </div>
-      </div>
-    </Link>
   )
 }

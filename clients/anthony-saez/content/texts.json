@@ -1,0 +1,31 @@
+{
+  "quote": {
+    "en": "Because you never get a second chance to make a first impression.",
+    "fr": "Parce que vous n’avez jamais deux fois l’occasion de faire une première impression.",
+    "hu": "Mert az első benyomásra soha nincs második esély."
+  },
+  "scene": {
+    "title": {
+      "en": "Picture the scene…",
+      "fr": "Imaginez la scène…",
+      "hu": "Képzelje el a jelenetet…"
+    },
+    "text": {
+      "en": "A client discovers your business for the first time. A buyer visits your property. A future partner discovers your company. Before even meeting you, they are already forming an opinion.",
+      "fr": "Un client découvre votre établissement pour la première fois. Un acheteur visite votre bien immobilier. Un futur partenaire découvre votre entreprise. Avant même de vous rencontrer, il se fait déjà une opinion.",
+      "hu": "Egy vendég először lép be az üzletébe. Egy vevő megnézi az ingatlanát. Egy leendő partner megismeri a vállalkozását. Még mielőtt találkoznának Önnel, már véleményt alkotnak."
+    }
+  },
+  "portrait": {
+    "title": {
+      "en": "What if your image made all the difference?",
+      "fr": "Et si votre image faisait toute la différence ?",
+      "hu": "És ha a képe jelentené a különbséget?"
+    },
+    "text": {
+      "en": "A beautiful photograph does more than show: it attracts, stirs emotion, tells a story and makes people want to go further. That is where my work takes on its full meaning: creating professional, authentic and carefully crafted images that showcase your business, your place or your personality.",
+      "fr": "Une belle photographie ne se contente pas de montrer : elle attire, suscite une émotion, raconte une histoire et donne envie d’aller plus loin. C’est là que mon travail prend tout son sens : créer des images professionnelles, authentiques et soignées qui valorisent votre activité, votre lieu ou votre personnalité.",
+      "hu": "Egy szép fotó nem csupán megmutat: megragadja a figyelmet, érzelmet kelt, történetet mesél, és kedvet ad a továbblépéshez. Itt nyer igazán értelmet a munkám: professzionális, hiteles és gondos képeket készítek, amelyek kiemelik a vállalkozását, a helyszínét vagy a személyiségét."
+    }
+  }
+}

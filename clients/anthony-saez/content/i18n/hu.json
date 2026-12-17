@@ -22,6 +22,7 @@
     }
   },
   "nav": {
+    "prices": "Árak",
     "home": "Főoldal",
     "portfolio": "Portfólió",
     "services": "Szolgáltatások",
@@ -60,7 +61,7 @@
     "items": [
       {
         "slug": "real-estate",
-        "title": "Ingatlan és belső terek átalakítása",
+        "title": "Home Staging",
         "short": "Fotó, film és styling, amellyel az ingatlan a piacra lépés előtt a legjobb arcát mutatja."
       },
       {
@@ -127,7 +128,7 @@
     "existingTitle": "Meglévő munkák",
     "existingNote": "Olyan projektek, amelyeket valóban elvégeztem.",
     "cat": {
-      "real-estate": "Ingatlan és belső terek átalakítása",
+      "real-estate": "Home Staging",
       "portraits": "Portrék és modellek",
       "landscapes": "Tájképek"
     },
@@ -170,18 +171,18 @@
   "services": {
     "eyebrow": "Szolgáltatások",
     "title": "Négy terület, egyforma figyelem a részletekre.",
-    "intro": "Minden projektre egyedi árajánlatot adok, az igények, a helyszín és az időzítés alapján. Nincsenek csomagok, nincsenek meglepetések.",
+    "intro": "Négy terület, átlátható árakkal. Minden egyéb kérésre egyedi ajánlatot készítek.",
     "benefits": "Előnyök",
     "deliverables": "Lehetséges szállítandók",
     "cta": "Beszéljünk erről a szolgáltatásról",
-    "noPrice": "Egyedi árajánlat kérésre",
+    "noPrice": "Árak megtekintése",
     "inDevelopment": "Fejlesztés alatt álló szolgáltatás",
     "illustrativeNote": "Illusztrációk. Nem megrendelésre készült munkák.",
     "allServices": "Minden szolgáltatás",
     "items": [
       {
         "slug": "real-estate",
-        "title": "Ingatlan és belső terek átalakítása",
+        "title": "Home Staging",
         "kicker": "Kiemelt terület",
         "lead": "Magam is vásároltam, felújítottam, berendeztem, díszítettem és eladtam ingatlanokat. Tudom, mitől kel el, kerül bérbe vagy egyszerűen mitől hat jól egy tér, és ezt a szemléletet viszem a fényképezésbe is.",
         "desc": "A megtekintés előtti apró igazítástól a teljes esztétikai átalakításig: először előkészítem az ingatlant, utána fényképezem. Az eredmény olyan kép és film, amely méltó a térhez.",
@@ -324,7 +325,7 @@
     "category": "Projekt kategóriája",
     "choose": "Válasszon kategóriát",
     "categories": [
-      "Ingatlan és belső terek átalakítása",
+      "Home Staging",
       "Portrék és emberek",
       "Vállalkozások és cégek",
       "Vendéglátás és gasztronómia",
