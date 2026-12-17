@@ -145,3 +145,7 @@ Détection dans le `<head>` (`WEBGL_debug_renderer_info` : « Microsoft Basic Re
 ## Contrats et prestataire (16/12/2026)
 
 Prestataire des contrats et mentions légales : Anthony Saez, egyéni vállalkozó (marque AiStudioBudapest) ; Alexandre Saez et Théo Alimondo réalisent et signent par procuration. Adresse et numéros restent en blanc (dépôt public). Cela remplace les anciennes mentions « les deux associés doivent signer ». La procuration et les PDF sont dans `contrats/` (local, jamais commité).
+
+## alexstudio : ajustements du 16/12/2026 (soir)
+
+Ces points remplacent les descriptions plus anciennes : **plus de bloc « premier rendez-vous » dans le hero** (bouton « Dolgozzunk együtt » rétabli ; seul `#meetBanner` reste). La ligne `.final-price` est supprimée : la mention (`finalPrice`) est sous chaque prix (`.price-tax`) : « áfával » / « taxes comprises » (demande explicite du 16/12, remplace l’ancienne règle). Ordre de `#pricing` : cartes, `#maintBox`, `#pricingShop` et `#maintBox` (les deux masquées hors onglet entreprises ; l’onglet clubs a sa petite case `#clubIncl`, sans dire que c’est le niveau Presztízs), `#pricingAddon`. Les 4 cases de statistiques listent les 7 lignes, croix grise pour ce qui n'est pas inclus. Option photo renommée « Créateur de contenu visuel » (`addonTitle/addonDesc`).

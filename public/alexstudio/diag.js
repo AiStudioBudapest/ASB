@@ -279,8 +279,11 @@ function mount(){
     '#aisDiag,#aisDiag *{cursor:auto !important;box-sizing:border-box}#aisDiag button{cursor:pointer !important}' +
     '#aisDiag .dh{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px}#aisDiag .dt{flex:1 1 100%;color:#7fe9de;font-weight:700;font-size:12px}' +
     '#aisDiag button{font:inherit;color:#07080a;background:#7fe9de;border:0;border-radius:6px;padding:8px 10px;min-height:36px;font-weight:700}#aisDiag button.sec{background:#26313d;color:#d7e2ee}' +
-    '#aisDiag .hint{color:#9fb0c2;margin:0 0 8px}#aisDiag .v{margin:0 0 4px;padding:6px 8px;border-radius:6px;background:#1a222c;border-left:3px solid #7fe9de;white-space:normal}' +
-    '#aisDiag .v.warn{border-left-color:#ffb454}#aisDiag .v.bad{border-left-color:#ff5f6d}#aisDiag .v.ok{border-left-color:#5fe08a}' +
+    '#aisDiag .hint{color:#9fb0c2;margin:0 0 8px}#aisDiag .v{margin:0 0 4px;padding:6px 8px 6px 26px;border-radius:6px;background:#1a222c;position:relative;white-space:normal}' +
+    '#aisDiag .v::before{position:absolute;left:8px;top:6px;font-weight:700}' +
+    '#aisDiag .v.ok{background:#15251d}#aisDiag .v.ok::before{content:"\\2713";color:#5fe08a}' +
+    '#aisDiag .v.warn{background:#2a2216}#aisDiag .v.warn::before{content:"\\26A0";color:#ffb454}' +
+    '#aisDiag .v.bad{background:#2b1a1e}#aisDiag .v.bad::before{content:"\\2715";color:#ff5f6d}' +
     '#aisDiag pre{margin:8px 0 0;white-space:pre-wrap;word-break:break-word;font:inherit;color:#c3d0dd}#aisDiag.min pre,#aisDiag.min .hint,#aisDiag.min .vs{display:none}';
   document.head.appendChild(css);
   panel = document.createElement('div'); panel.id = 'aisDiag'; panel.setAttribute('role', 'region'); panel.setAttribute('aria-label', 'Diagnostic');
