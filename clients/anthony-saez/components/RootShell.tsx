@@ -4,8 +4,13 @@ import '@/app/globals.css'
 import Header from './Header'
 import Footer from './Footer'
 import SmoothScroll from './SmoothScroll'
+import Entrance from './Entrance'
 import { getDict, href, type Lang } from '@/lib/i18n'
 import { site } from '@/lib/content'
+
+// Pose `ent-on` sur <html> avant le premier affichage (le chargement couvre la page dès la première image, sans clignotement).
+// Filet de sécurité : la classe disparaît d'elle-même après 9 s même si le script de la page ne démarre pas.
+const ENTRANCE_BOOT = `(function(){try{var d=document.documentElement;if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;var again=location.search.indexOf('intro')>-1;if(!again&&sessionStorage.getItem('as-entrance'))return;sessionStorage.setItem('as-entrance','1');d.classList.add('ent-on');setTimeout(function(){d.classList.remove('ent-on','ent-leave')},9000)}catch(e){}})()`
 
 /** Enveloppe commune : <html lang>, en-tête, pied de page, données structurées, analytics (si renseignés). */
 export default function RootShell({ lang, children }: { lang: Lang; children: ReactNode }) {
@@ -27,12 +32,15 @@ export default function RootShell({ lang, children }: { lang: Lang; children: Re
   }
   const ga = site.analytics.googleAnalyticsId
   return (
-    <html lang={lang}>
+    <html lang={lang} suppressHydrationWarning>
       <head>
+        {/* Entrée « mise au point » : une fois par session, jamais avec « réduire les animations » ; `?intro` la rejoue. Sans JS : rien. */}
+        <script dangerouslySetInnerHTML={{ __html: ENTRANCE_BOOT }} />
         {site.analytics.googleSearchConsoleToken && <meta name="google-site-verification" content={site.analytics.googleSearchConsoleToken} />}
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
       </head>
       <body>
+        <Entrance />
         <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[200] focus:bg-bone focus:px-4 focus:py-3 focus:text-ink">{d.nav.skip}</a>
         <SmoothScroll />
         <Header lang={lang} nav={d.nav} />

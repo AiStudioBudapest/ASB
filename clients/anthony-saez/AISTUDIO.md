@@ -33,8 +33,13 @@ Références lues (textes seulement) : Nadav Kander (séries nommées, légendes
 - Rien d'inventé : ni lieux, ni clients, ni prix (prix = `content/prices.json`, issus de son mail).
 - Art of Nude : modèles adultes, accord écrit et droits de publication avant toute image.
 
+## État (17/12, soir)
+La refonte a été **fusionnée dans `main` le 17/12 à 18 h 39 (PR n° 168)** et déployée par le projet Vercel « anthony-saez » (toujours `noindex`).
+
+**Chargement d'entrée « mise au point » (demande d'Anthony, 17/12 soir, local, pas encore commité)** : cadre de visée qui se resserre sur le nom, nom flou qui cherche sa netteté, verrouillage doré quand la police et la première photo sont prêtes (1,7–5,2 s), puis ouverture sur l'accueil. Une fois par session ; `?intro` le rejoue ; jamais avec « réduire les animations » ni sans JavaScript ; un clic le passe. Détails : `DESIGN.md` (« Mouvement »). Piège rencontré : la classe posée sur `<html>` ne doit pas porter le nom de l'élément (`ent-on` / `ent-leave` sur `<html>`, `.entrance` sur l'écran), sinon la page se masque elle-même.
+
 ## État (17/12, matin)
-Refonte terminée **en local** : rien commité, rien en ligne.
+Refonte terminée **en local** (depuis : fusionnée, voir ci-dessus).
 
 Vérifié : construction et types ; 42 pages (liens, ancres, fichiers, titres, descriptions, hreflang, images de partage, textes alternatifs) ; aucune erreur JavaScript ; visionneuse (clavier, balayage), menu téléphone, langues, formulaire (envoi simulé, rien n'est parti), animations réduites, affichage sans JavaScript ; captures 375 et 1440 px relues ; garde-fou mobile/tablette `scripts/check-mobile.mjs` (29 pages × 6 tailles, aucun débordement).
 

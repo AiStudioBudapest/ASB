@@ -37,6 +37,10 @@ Les quatre visites filmées sont listées dans `content/projects/interiors.json`
 npm run build && node tools/serve.mjs   # http://localhost:4190
 ```
 
+## Chargement d'entrée
+
+À la première page d'une session, un écran « mise au point » précède le site (voir `DESIGN.md`, « Mouvement »). Il ne revient pas tant que l'onglet reste ouvert. Pour le revoir : ajouter `?intro` à l'adresse (`http://localhost:4190/fr/?intro`). Il est absent avec « réduire les animations » et sans JavaScript.
+
 ## Réglages (`content/site.json`)
 
 | Champ | Rôle |
