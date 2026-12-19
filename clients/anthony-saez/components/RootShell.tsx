@@ -10,7 +10,7 @@ import { site } from '@/lib/content'
 
 // Pose `ent-on` sur <html> avant le premier affichage (le chargement couvre la page dès la première image, sans clignotement).
 // Filet de sécurité : la classe disparaît d'elle-même après 9 s même si le script de la page ne démarre pas.
-const ENTRANCE_BOOT = `(function(){try{var d=document.documentElement;if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;var again=location.search.indexOf('intro')>-1;if(!again&&sessionStorage.getItem('as-entrance'))return;sessionStorage.setItem('as-entrance','1');d.classList.add('ent-on');setTimeout(function(){d.classList.remove('ent-on','ent-leave')},9000)}catch(e){}})()`
+const ENTRANCE_BOOT = `(function(){try{var d=document.documentElement;if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;var again=location.search.indexOf('intro')>-1;if(!again&&sessionStorage.getItem('as-entrance'))return;sessionStorage.setItem('as-entrance','1');d.classList.add('ent-on','fly-on');setTimeout(function(){d.classList.remove('ent-on','ent-leave','fly-on')},9000)}catch(e){}})()`
 
 /** Enveloppe commune : <html lang>, en-tête, pied de page, données structurées, analytics (si renseignés). */
 export default function RootShell({ lang, children }: { lang: Lang; children: ReactNode }) {

@@ -59,7 +59,7 @@
     "cta": { "en": "Ask about an art session", "fr": "Se renseigner sur une séance", "hu": "Érdeklődés művészi fotózásról" }
   },
   "services": {
-    "title": { "en": "Five services, one eye for light", "fr": "Cinq services, un même regard sur la lumière", "hu": "Öt szolgáltatás, egy érzék a fényhez" },
+    "title": { "en": "Six services, one eye for light", "fr": "Six services, un même regard sur la lumière", "hu": "Hat szolgáltatás, egy érzék a fényhez" },
     "intro": { "en": "What I offer, who it is for and how a project runs. Prices are shown below.", "fr": "Ce que je propose, à qui cela s’adresse et comment se déroule un projet. Les prix sont indiqués plus bas.", "hu": "Mit kínálok, kinek szól, és hogyan zajlik egy projekt. Az árak lentebb találhatók." },
     "offered": { "en": "What is offered", "fr": "Ce qui est proposé", "hu": "Mit kínálok" },
     "forWho": { "en": "Who it is for", "fr": "Pour qui", "hu": "Kinek szól" },
@@ -130,6 +130,26 @@
           { "en": "References and agreement on the framework", "fr": "Références et accord sur le cadre", "hu": "Referenciák és a keretek egyeztetése" },
           { "en": "The session", "fr": "La séance", "hu": "A fotózás" },
           { "en": "A small, carefully edited series", "fr": "Une petite série, soigneusement retouchée", "hu": "Kisméretű, gondosan kidolgozott sorozat" }
+        ]
+      },
+      "editing": {
+        "title": { "en": "Photo & Video Editing", "fr": "Montage photo et vidéo", "hu": "Fotó- és videószerkesztés" },
+        "lead": { "en": "Retouching, colour and editing for photographs and films, from raw files to finished content ready to publish.", "fr": "Retouche, couleur et montage de photographies et de films, des fichiers bruts jusqu’au contenu final prêt à publier.", "hu": "Fényképek és filmek retusálása, színkorrekciója és vágása a nyers anyagtól a közzétételre kész végeredményig." },
+        "desc": { "en": "I edit photographs and films with the same eye I bring behind the camera: a coherent look, clean cuts and files ready for web, print and social media.", "fr": "Je monte et retouche photos et films avec le même regard que derrière l’appareil : un rendu cohérent, des coupes nettes et des fichiers prêts pour le web, l’impression et les réseaux sociaux.", "hu": "A fényképeket és filmeket ugyanazzal a szemmel szerkesztem, amellyel a kamera mögött dolgozom: egységes megjelenés, tiszta vágás, webre, nyomtatásra és közösségi médiára kész fájlok." },
+        "deliverables": [
+          { "en": "Photo editing and retouching", "fr": "Montage et retouche photo", "hu": "Fotószerkesztés és retusálás" },
+          { "en": "Colour correction", "fr": "Correction des couleurs", "hu": "Színkorrekció" },
+          { "en": "Video editing", "fr": "Montage vidéo", "hu": "Videóvágás" },
+          { "en": "Short films and presentation videos", "fr": "Courts films et vidéos de présentation", "hu": "Rövidfilmek és bemutatóvideók" },
+          { "en": "Formats for web, print and social media", "fr": "Formats pour le web, l’impression et les réseaux sociaux", "hu": "Formátumok webre, nyomtatásra és közösségi médiára" }
+        ],
+        "forWho": { "en": "Anyone with photographs or footage that deserve a finished, coherent result.", "fr": "Celles et ceux qui ont des photos ou des images vidéo qui méritent un résultat abouti et cohérent.", "hu": "Azoknak, akiknek fényképei vagy videófelvételei egységes, kidolgozott végeredményt érdemelnek." },
+        "problem": { "en": "Good material that stays unfinished or inconsistent.", "fr": "De la bonne matière qui reste inachevée ou hétérogène.", "hu": "Jó alapanyag, amely befejezetlen vagy következetlen marad." },
+        "process": [
+          { "en": "A conversation about the material and the goal", "fr": "Un échange sur la matière et l’objectif", "hu": "Beszélgetés az anyagról és a célról" },
+          { "en": "Agreement on the look and the formats", "fr": "Accord sur le rendu et les formats", "hu": "A megjelenés és a formátumok egyeztetése" },
+          { "en": "Editing and retouching", "fr": "Montage et retouche", "hu": "Szerkesztés és retusálás" },
+          { "en": "Delivery of the final files", "fr": "Livraison des fichiers finaux", "hu": "A végleges fájlok átadása" }
         ]
       }
     }

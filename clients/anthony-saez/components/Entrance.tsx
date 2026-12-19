@@ -12,6 +12,7 @@ import { useEffect, useRef, useState } from 'react'
  */
 export default function Entrance() {
   const root = useRef<HTMLDivElement>(null)
+  const fly = useRef<HTMLSpanElement>(null)
   const [gone, setGone] = useState(false)
 
   useEffect(() => {
@@ -30,15 +31,59 @@ export default function Entrance() {
     el.classList.remove('is-locked', 'is-leaving')
     html.classList.remove('ent-leave')
 
+    // Le nom glisse du viseur et se pose sur le grand nom de l'accueil (évite deux fois « Anthony Saez » à l'écran).
+    let landed = false
+    let flight: Animation | null = null
+    let flight2: Animation | null = null
+    const target = () => document.querySelector<HTMLElement>('h1.name')
+    const land = () => {
+      if (landed) return
+      landed = true
+      flight?.cancel(); flight2?.cancel()
+      const h = target()
+      if (h) h.style.animation = 'none' // le vrai titre apparaît net, déjà à sa place
+      html.classList.remove('fly-on')
+      if (fly.current) fly.current.style.display = 'none'
+    }
+    const startFly = () => {
+      const f = fly.current, n = el.querySelector<HTMLElement>('.en-name'), h = target()
+      if (!f || !n || !h) return false
+      const hr = h.getBoundingClientRect()
+      if (!hr.width) return false
+      const nr = n.getBoundingClientRect()
+      const hfs = parseFloat(getComputedStyle(h).fontSize) || 100
+      const sc = (parseFloat(getComputedStyle(n).fontSize) || hfs) / hfs
+      const dy = new DOMMatrix(getComputedStyle(h).transform).m42 // le titre monte de 18 px à l'arrivée : on vise sa place finale
+      f.style.fontSize = hfs + 'px'
+      const w = f.offsetWidth, ht = f.offsetHeight
+      const from = `translate(${nr.left + (nr.width - w * sc) / 2}px, ${nr.top + (nr.height - ht * sc) / 2}px) scale(${sc})`
+      const to = `translate(${hr.left}px, ${hr.top - dy}px) scale(1)`
+      f.style.transform = from
+      f.style.opacity = '1'
+      n.style.visibility = 'hidden'
+      flight = f.animate([{ transform: from }, { transform: to }], { duration: 1100, easing: 'cubic-bezier(.3,.7,.2,1)', fill: 'forwards' })
+      flight.onfinish = land
+      // sur écran étroit le titre passe sur deux lignes : « Saez » descend en même temps qu'il se pose
+      const a = h.children[0] as HTMLElement | undefined, b = h.children[1] as HTMLElement | undefined, fb = f.children[1] as HTMLElement | undefined
+      if (a && b && fb && b.getBoundingClientRect().top - a.getBoundingClientRect().top > 5) {
+        const br = b.getBoundingClientRect()
+        const ox = br.left - hr.left - fb.offsetLeft, oy = br.top - hr.top - fb.offsetTop
+        flight2 = fb.animate([{ transform: 'translate(0,0)' }, { transform: `translate(${ox}px, ${oy}px)` }], { duration: 1100, easing: 'cubic-bezier(.3,.7,.2,1)', fill: 'forwards' })
+      }
+      return true
+    }
     const finish = () => {
       if (finished) return
       finished = true
-      html.classList.remove('ent-on', 'ent-leave')
+      land()
+      html.classList.remove('ent-on', 'ent-leave', 'fly-on')
       setGone(true)
     }
     const leave = () => {
+      const flying = startFly()
       html.classList.add('ent-leave') // libère le défilement et lance l'animation de l'accueil
       el.classList.add('is-leaving')
+      if (!flying) html.classList.remove('fly-on')
       later(finish, 1100)
     }
     const lock = () => {
@@ -81,11 +126,14 @@ export default function Entrance() {
 
   if (gone) return null
   return (
-    <div ref={root} className="entrance" aria-hidden="true">
-      <div className="en-frame">
-        <div className="en-box"><i /><i /><i /><i /></div>
-        <span className="en-name">Anthony Saez</span>
+    <>
+      <div ref={root} className="entrance" aria-hidden="true">
+        <div className="en-frame">
+          <div className="en-box"><i /><i /><i /><i /></div>
+          <span className="en-name">Anthony Saez</span>
+        </div>
       </div>
-    </div>
+      <span ref={fly} className="name en-fly" aria-hidden="true"><span>Anthony</span> <span>Saez</span></span>
+    </>
   )
 }

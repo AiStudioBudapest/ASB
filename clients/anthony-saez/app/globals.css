@@ -110,6 +110,10 @@ html.ent-on:not(.ent-leave) .focus-pull img, html.ent-on:not(.ent-leave) .hero-i
 .entrance.is-leaving { animation: en-out .9s .15s ease-in both; }
 .entrance.is-leaving .en-box { animation: en-box-out 1s cubic-bezier(.5, 0, .2, 1) both; }
 .entrance.is-leaving .en-name { animation: en-name-out .55s ease-in both; }
+/* le nom qui se pose : `fly-on` cache le vrai titre de l'accueil le temps du vol (retiré à l'atterrissage) */
+.en-fly { display: none; position: fixed; left: 0; top: 0; z-index: 301; width: max-content; white-space: nowrap; transform-origin: 0 0; pointer-events: none; opacity: 0; will-change: transform; color: rgb(239 236 230); }
+html.ent-on .en-fly { display: block; }
+html.fly-on h1.name { visibility: hidden; }
 @keyframes en-out { from { opacity: 1; } to { opacity: 0; } }
 @keyframes en-box-out { from { inset: 0; opacity: 1; } 60% { opacity: 1; } to { inset: -55vh -55vw; opacity: 0; } }
 @keyframes en-name-out { from { opacity: 1; filter: blur(0); transform: none; } to { opacity: 0; filter: blur(0); transform: scale(1.035); } }

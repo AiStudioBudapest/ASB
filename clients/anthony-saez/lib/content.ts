@@ -7,10 +7,10 @@ export { site }
 
 export const UNIVERSES = ['interiors', 'portraits', 'landscapes', 'art-of-nude'] as const
 export type Universe = (typeof UNIVERSES)[number]
-export const SERVICES = ['real-estate', 'portraits', 'business', 'hospitality', 'artistic'] as const
+export const SERVICES = ['real-estate', 'portraits', 'business', 'hospitality', 'artistic', 'editing'] as const
 export type Service = (typeof SERVICES)[number]
 /** Groupes de prix (content/prices.json, dans l'ordre) rattachés à chaque service. */
-export const SERVICE_PRICES: Record<Service, number[]> = { 'real-estate': [0, 1], portraits: [2], business: [3, 6], hospitality: [4, 5], artistic: [] }
+export const SERVICE_PRICES: Record<Service, number[]> = { 'real-estate': [0, 1], portraits: [2], business: [3, 6], hospitality: [4, 5], artistic: [], editing: [] }
 
 type Meta = { universe: string; chapter: string; tier: string; w: number; h: number; widths: number[]; alt: L }
 const photos = data.photos as Record<string, Meta>

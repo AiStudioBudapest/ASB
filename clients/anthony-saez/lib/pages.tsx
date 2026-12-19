@@ -43,7 +43,7 @@ export function pageMetadata(lang: Lang, rest: string[] = []): Metadata {
   if (a === 'services' && b) {
     if (!isService(b)) return {}
     title = `${serviceTitle(b, lang)} — Budapest`
-    description = b === 'artistic' ? loc(copy.services.items.artistic.lead, lang)! : d.services.items.find(i => i.slug === b)!.lead
+    description = b === 'artistic' || b === 'editing' ? loc(copy.services.items[b].lead, lang)! : d.services.items.find(i => i.slug === b)!.lead
   }
   const languages: Record<string, string> = Object.fromEntries(LANGS.map(l => [l, abs(l, rest)]))
   languages['x-default'] = abs(DEFAULT_LANG, rest)
@@ -414,12 +414,12 @@ function Nude({ lang }: { lang: Lang }) {
 }
 
 /* ---------- services ---------- */
-const SERVICE_PHOTO: Partial<Record<Service, string>> = { 'real-estate': 'app-img-2874', portraits: 'port-portrait-09', artistic: 'land-img-5977' }
+const SERVICE_PHOTO: Partial<Record<Service, string>> = { 'real-estate': 'app-img-2874', portraits: 'port-portrait-09', artistic: 'land-img-5977', editing: 'land-img-8678' }
 
 function ServiceBlock({ lang, s, solo }: { lang: Lang; s: Service; solo?: boolean }) {
   const d = getDict(lang); const c = copy.services
   const base = d.services.items.find(i => i.slug === s)
-  const art = c.items.artistic
+  const art = s === 'editing' ? c.items.editing : c.items.artistic
   const lead = base ? base.lead : loc(art.lead, lang)!
   const desc = base ? base.desc : loc(art.desc, lang)!
   const receive = base ? base.deliverables : art.deliverables.map(x => loc(x, lang)!)
@@ -569,7 +569,7 @@ function About({ lang }: { lang: Lang }) {
 /* ---------- contact ---------- */
 function Contact({ lang }: { lang: Lang }) {
   const d = getDict(lang); const c = d.contact
-  const form = { ...c, categories: [...c.categories.slice(0, -1), serviceTitle('artistic', lang), c.categories[c.categories.length - 1]] }
+  const form = { ...c, categories: [...c.categories.slice(0, -1), serviceTitle('artistic', lang), serviceTitle('editing', lang), c.categories[c.categories.length - 1]] }
   return (
     <>
       <header className="wrap pb-6 pt-36 sm:pt-44">
