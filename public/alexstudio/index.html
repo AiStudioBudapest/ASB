@@ -328,6 +328,8 @@ header.nav{
 html.soft-gl #contactTitle .grad{animation:none;}
 .hero-sub{margin:calc(14*var(--u)) 0 0;color:var(--hero-sub);opacity:.8;font-size:clamp(16px,1.35vw,19px);line-height:1.75;max-width:36rem;}
 .hero-cta{display:inline-flex;align-items:center;justify-content:center;margin-top:calc(26*var(--u));padding:calc(18*var(--u)) calc(30*var(--u));min-height:48px;border-radius:999px;color:var(--text);font-size:clamp(14px,1.1vw,16px);font-weight:500;letter-spacing:.01em;transition:background .25s var(--ease),transform .25s var(--ease);}
+.hero-meet{margin:calc(18*var(--u)) 0 0;max-width:36rem;padding:calc(12*var(--u)) calc(20*var(--u));border:2px solid #34d399;border-radius:calc(14*var(--u));background:rgba(5,1,14,.72);color:#fff;font-size:clamp(13px,1.1vw,15.5px);line-height:1.5;}
+.hero-meet strong{display:block;font-size:clamp(17px,1.6vw,22px);color:#34d399;line-height:1.3;}
 @media (hover:hover){.hero-cta:hover{background:rgba(255,255,255,.1);transform:translateY(-2px);}}
 
 .scroll-arrow{display:flex;flex-direction:column;align-items:center;gap:calc(8*var(--u));
@@ -354,9 +356,9 @@ html.soft-gl #contactTitle .grad{animation:none;}
   .scroll-arrow-chevrons span{animation:none!important;opacity:.7;}
 }
 
-.hero.enter .tagline,.hero.enter .hero-sub,.hero.enter .hero-cta{opacity:0;transform:translateY(calc(14*var(--u)));}
+.hero.enter .tagline,.hero.enter .hero-sub,.hero.enter .hero-meet,.hero.enter .hero-cta{opacity:0;transform:translateY(calc(14*var(--u)));}
 .hero.enter.run .tagline{opacity:1;transform:none;transition:opacity .9s var(--ease) .1s,transform .9s var(--ease) .1s;}
-.hero.enter.run .hero-sub{opacity:1;transform:none;transition:opacity .8s var(--ease) .3s,transform .8s var(--ease) .3s;}
+.hero.enter.run .hero-sub,.hero.enter.run .hero-meet{opacity:1;transform:none;transition:opacity .8s var(--ease) .3s,transform .8s var(--ease) .3s;}
 .hero.enter.run .hero-cta{opacity:1;transform:none;transition:opacity .8s var(--ease) .45s,transform .8s var(--ease) .45s;}
 
 /* ============================================================
@@ -706,7 +708,7 @@ section.band .about p{padding:calc(26*var(--u)) calc(32*var(--u));border:1px sol
 .meet-banner p{margin:0;color:#e6e9ee;font-size:calc(15*var(--u));line-height:1.55;}
 .meet-banner strong{display:block;font-family:var(--serif);font-weight:400;font-size:calc(24*var(--u));color:#34d399;line-height:1.25;}
 .meet-banner a{flex:none;text-align:center;}
-.price-tax{font-size:calc(12.5*var(--u));font-weight:700;color:#e6e9ee;line-height:1.3;margin:0 0 calc(8*var(--u));}
+.final-price{max-width:calc(1100*var(--u));margin:0 auto calc(30*var(--u));text-align:center;font-weight:700;font-size:calc(16*var(--u));color:#fff;}
 @media (max-width:820px){.meet-banner{flex-direction:column;text-align:center;padding:calc(20*var(--u)) calc(16*var(--u));}}
 .maint-box{max-width:calc(1100*var(--u));margin:calc(20*var(--u)) auto 0;padding:calc(26*var(--u)) calc(24*var(--u));border-radius:calc(16*var(--u));border:1.5px solid rgba(127,233,222,.7);background:rgba(6,8,16,.86);}
 .maint-box h3{margin:0;text-align:center;font-family:var(--serif);font-weight:400;font-size:calc(26*var(--u));color:var(--cyan);text-transform:uppercase;letter-spacing:.02em;overflow-wrap:anywhere;}
@@ -714,8 +716,6 @@ section.band .about p{padding:calc(26*var(--u)) calc(32*var(--u));border:1px sol
 .maint-box ul{list-style:none;margin:0;padding:0;font-size:calc(13.5*var(--u));line-height:1.45;color:#d3dae4;}
 .maint-box li{position:relative;padding-left:1.4em;overflow-wrap:anywhere;}
 .maint-box li::before{content:"\2713";position:absolute;left:0;color:#34d399;font-weight:700;}
-.maint-box li.off{color:#8b93a1;}
-.maint-box li.off::before{content:"\2715";color:#8b93a1;}
 .mb-all{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:calc(8*var(--u)) calc(14*var(--u));}
 .mb-tiers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:calc(12*var(--u));}
 .mb-tier{min-width:0;padding:calc(14*var(--u)) calc(12*var(--u));border:1px solid var(--line);border-radius:calc(12*var(--u));}
@@ -723,6 +723,7 @@ section.band .about p{padding:calc(26*var(--u)) calc(32*var(--u));border:1px sol
 .mb-rate{margin:calc(2*var(--u)) 0 0;font-size:calc(12.5*var(--u));color:var(--cyan);font-weight:600;}
 .mb-meter{display:block;height:6px;border-radius:9px;margin:calc(10*var(--u)) 0;background:linear-gradient(90deg,#34d399 var(--p),rgba(255,255,255,.14) var(--p));}
 .mb-tier ul{display:flex;flex-direction:column;gap:calc(6*var(--u));}
+.mb-club{margin:calc(14*var(--u)) 0 0;text-align:center;font-size:calc(13.5*var(--u));color:#e6e9ee;}
 @media (max-width:820px){.mb-all,.mb-tiers{grid-template-columns:repeat(2,minmax(0,1fr));}}
 @media (max-width:640px){.maint-box{padding:calc(20*var(--u)) calc(12*var(--u));}}
 
@@ -770,7 +771,7 @@ section.band .about p{padding:calc(26*var(--u)) calc(32*var(--u));border:1px sol
 #pricingBiz .stage{min-height:0;padding:0 0 calc(50*var(--u));transform:none;}
 #pricingBiz .showcase{padding-top:0;}
 #pricingChoose{scroll-margin-top:calc(140*var(--u));}
-#pricing:not(.has-choice) #pricingAddon,#pricing:not(.has-choice) #maintBox,#pricing:not(.has-choice) #pricingShop,#pricingBiz[hidden]~#pricingShop,#pricingBiz[hidden]~#maintBox{display:none;}
+#pricing:not(.has-choice) #pricingAddon,#pricing:not(.has-choice) #maintBox{display:none;}
 @media (max-width:640px){
   .choose-q{font-size:calc(26*var(--u));}
   .pricing-tabs{grid-template-columns:minmax(0,1fr);gap:calc(12*var(--u));}
@@ -1217,6 +1218,8 @@ html.soft-gl *,html.soft-gl *::before,html.soft-gl *::after{backdrop-filter:none
   .hero-main{padding-top:calc(60*var(--u));padding-bottom:calc(10*var(--u));}
   .tagline{font-size:clamp(24px,9vh,44px);max-width:24em;}
   .hero-sub{font-size:clamp(12px,3.8vh,15.5px);margin-top:1.4vh;max-width:58ch;}
+  .hero-meet{margin-top:1.6vh;padding:8px 12px;font-size:clamp(11.5px,1.8vh,14px);}
+  .hero-meet strong{font-size:clamp(14px,2.3vh,18px);}
   .hero-cta{margin-top:1.8vh;padding-top:12px;padding-bottom:12px;min-height:44px;}
   .mnav{overflow-y:auto;justify-content:flex-start;padding:76px 0 24px;}
 }
@@ -1283,7 +1286,6 @@ html.soft-gl *,html.soft-gl *::before,html.soft-gl *::after{backdrop-filter:none
         <h3 data-i18n="detailOffer">Az ajánlatunk</h3>
         <div class="pm-price-label" data-i18n="detailPriceLabel">Egyszeri ár</div>
         <div class="pm-price" id="pmPrice"></div>
-        <div class="price-tax" data-i18n="finalPrice">áfával</div>
         <p class="pm-maint"><span class="pm-rate" id="pmRate"></span><span class="pm-note" id="pmNote"></span></p>
         <p class="pm-row"><span data-i18n="detailDelivery">Átfutás</span>: <strong id="pmDelivery"></strong></p>
         <p class="pm-fine" id="pmInc"></p>
@@ -1351,7 +1353,8 @@ html.soft-gl *,html.soft-gl *::before,html.soft-gl *::after{backdrop-filter:none
   <div class="hero-main">
     <h1 class="tagline">A kiválóság <span class="nobr"><span class="grad">az első benyomással</span></span> kezdődik.</h1>
     <p class="hero-sub" data-i18n="heroSub">Egyedi, gyors és mobilbarát weboldalak Budapestről — az egyoldalas bemutatkozástól a teljesen egyedi prémium élményig. Három szint, rögzített árak, élő prototípusok: görgess lejjebb, és próbáld ki őket.</p>
-    <a class="hero-cta liquid-glass" href="#contact" data-i18n="ctaWorkTogether">Dolgozzunk együtt</a>
+    <p class="hero-meet"><strong data-i18n="meetTitle">Az első találkozó ingyenes</strong><span data-i18n="meetText">10–15 perc a projektedről. Egy első bemutató oldalt is elkészíthetünk neked ingyen – neked egy forintba sem kerül.</span></p>
+    <a class="hero-cta liquid-glass" href="#contact" data-i18n="meetCta">Ingyenes találkozót kérek</a>
   </div>
 </section>
 
@@ -1365,6 +1368,7 @@ html.soft-gl *,html.soft-gl *::before,html.soft-gl *::after{backdrop-filter:none
     <p><strong data-i18n="meetTitle">Az első találkozó ingyenes</strong><span data-i18n="meetText">10–15 perc a projektedről. Egy első bemutató oldalt is elkészíthetünk neked ingyen – neked egy forintba sem kerül.</span></p>
     <a class="btn-primary" href="#contact" data-i18n="meetCta">Ingyenes találkozót kérek</a>
   </div>
+  <p class="final-price band-reveal" data-i18n="finalPrice">Végleges ár, nincs további adó.</p>
   <div class="pricing-choose band-reveal" id="pricingChoose">
     <p class="choose-q" data-i18n="chooseQ">Ki vagy te?</p>
     <div class="pricing-tabs" role="tablist" aria-label="Csomagtípus" data-i18n-aria="tabsAria">
@@ -1453,7 +1457,6 @@ html.soft-gl *,html.soft-gl *::before,html.soft-gl *::after{backdrop-filter:none
       <h3>Ultra</h3>
       <a class="ultra-tag" href="/ultra/" data-i18n="detailOpenDemo">Élő demó megnyitása ↗</a>
       <div class="price">999&nbsp;900&nbsp;Ft</div>
-      <div class="price-tax" data-i18n="finalPrice">áfával</div>
       <p class="maint" id="pricingUltraMaint"><span class="maint-rate">+ 49&nbsp;990&nbsp;Ft/hó karbantartás</span><span class="maint-note">(3 hét ingyenes)</span></p>
       <ul id="pricingUltraList">
         <li>Minden, ami a Prémiumban</li>
@@ -1472,7 +1475,6 @@ html.soft-gl *,html.soft-gl *::before,html.soft-gl *::after{backdrop-filter:none
       <span class="free-badge" data-i18n="freeBadge2">2 hét ajándék</span>
       <h3 id="planPremName" data-i18n="planPrem">Prémium</h3>
       <div class="price">349&nbsp;900&nbsp;Ft</div>
-      <div class="price-tax" data-i18n="finalPrice">áfával</div>
       <p class="maint" id="pricingPremMaint"><span class="maint-rate">+ 34&nbsp;990&nbsp;Ft/hó karbantartás</span><span class="maint-note">(2 hét ingyenes)</span></p>
       <ul id="pricingPremList">
         <li>Minden, ami a Presztízsben</li>
@@ -1488,7 +1490,6 @@ html.soft-gl *,html.soft-gl *::before,html.soft-gl *::after{backdrop-filter:none
       <span class="free-badge" data-i18n="freeBadge">1 hét ajándék</span>
       <h3 id="planPresztName" data-i18n="planPreszt">Presztízs</h3>
       <div class="price">199&nbsp;900&nbsp;Ft</div>
-      <div class="price-tax" data-i18n="finalPrice">áfával</div>
       <p class="maint" id="pricingPresztMaint"><span class="maint-rate">+ 19&nbsp;990&nbsp;Ft/hó karbantartás</span><span class="maint-note">(1 hét ingyenes)</span></p>
       <ul id="pricingPresztList">
         <li>Minden, ami az Esszenciában</li>
@@ -1502,7 +1503,6 @@ html.soft-gl *,html.soft-gl *::before,html.soft-gl *::after{backdrop-filter:none
     <div class="pricing-card band-reveal">
       <h3 id="planEssName" data-i18n="planEss">Esszencia</h3>
       <div class="price">149&nbsp;900&nbsp;Ft</div>
-      <div class="price-tax" data-i18n="finalPrice">áfával</div>
       <p class="maint" id="pricingEsszMaint"><span class="maint-rate">+ 14&nbsp;990&nbsp;Ft/hó karbantartás</span><span class="maint-note">az indulástól</span></p>
       <ul id="pricingEsszList">
         <li>1 oldalas weboldal</li>
@@ -1510,6 +1510,18 @@ html.soft-gl *,html.soft-gl *::before,html.soft-gl *::after{backdrop-filter:none
         <li>Nyitvatartás és fotók</li>
         <li>1 nyelvű weboldal</li>
       </ul>
+    </div>
+  </div>
+  <div class="pricing-shop band-reveal" id="pricingShop">
+    <div class="shop-main">
+      <svg class="shop-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2.2l2 11h10.6l2-8H6.4"/><circle cx="9" cy="19.5" r="1.4"/><circle cx="17" cy="19.5" r="1.4"/></svg>
+      <span class="shop-tag" data-i18n="shopTag">Webshop</span>
+      <p class="shop-lead"><span class="shop-q" data-i18n="shopQ">Ha termékeket szeretnél árulni a weboldaladon,</span><span class="shop-a" data-i18n="shopA">a Prémium csomag szükséges:</span></p>
+      <p class="shop-note" data-i18n="shopNote">A karbantartás a webshoppal is 34&nbsp;990&nbsp;Ft/hó marad. Az Esszencia, a Presztízs és a felár nélküli Prémium nem tartalmaz webshopot.</p>
+    </div>
+    <div class="shop-amounts">
+      <div class="shop-amount"><strong data-i18n="shopPlusAmt">+&nbsp;49&nbsp;900&nbsp;Ft</strong><span data-i18n="shopPlus">felár a Prémium csomagra</span></div>
+      <div class="shop-amount"><strong>Ultra</strong><span data-i18n="shopUltra">a webshop már benne van</span></div>
     </div>
   </div>
   </div>
@@ -1532,16 +1544,9 @@ html.soft-gl *,html.soft-gl *::before,html.soft-gl *::after{backdrop-filter:none
     </div>
     <div class="club-side">
       <div class="club-price">199&nbsp;900&nbsp;Ft</div>
-      <div class="price-tax" data-i18n="finalPrice">áfával</div>
       <div class="club-maint" id="pricingClubMaint">+&nbsp;19&nbsp;990&nbsp;Ft/hó karbantartás</div>
       <a class="btn-secondary" href="#contact" data-i18n="clubCta">Ajánlatkérés</a>
     </div>
-  </div>
-  <div class="maint-box band-reveal" id="clubIncl">
-    <h3 data-i18n="clubInclTitle">A havi karbantartás tartalma</h3>
-    <ul class="mb-all" id="clubInclAll"><li>Tárhely</li><li>Domain név</li><li>Biztonság (HTTPS/SSL tanúsítvány)</li><li>Biztonsági mentések</li><li>Frissítések</li><li>A weboldal elérhetőségének figyelése</li><li>Kisebb javítások</li><li>Segítség e-mailben és telefonon</li></ul>
-    <h4 data-i18n="clubStatsTitle">Statisztikák, amiket látsz</h4>
-    <ul class="mb-all" id="clubInclStats"><li>Látogatók száma</li><li>Legnézettebb oldalak</li><li>Honnan érkeznek a látogatók (Google, közösségi oldalak)</li></ul>
   </div>
   <section class="cx" id="clubExamples" aria-labelledby="cxTitle">
     <div class="cx-head">
@@ -1599,6 +1604,21 @@ html.soft-gl *,html.soft-gl *::before,html.soft-gl *::after{backdrop-filter:none
     </div>
   </div>
   </div>
+  <div class="pricing-addon band-reveal" id="pricingAddon">
+    <span class="addon-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8.5A1.5 1.5 0 0 1 5.5 7H8l1.2-2h5.6L16 7h2.5A1.5 1.5 0 0 1 20 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 17.5z"/><circle cx="12" cy="13" r="3.6"/></svg>
+    </span>
+    <div class="addon-body">
+      <span class="addon-tag" data-i18n="addonTag">Opció</span>
+      <h3 data-i18n="addonTitle">Professzionális fotós</h3>
+      <p data-i18n="addonDesc">Bármelyik csomaghoz kérhető: egy profi fotós elkészíti a vállalkozásod fotóit, így a weboldalad professzionális fotókkal és videókkal jelenik meg.</p>
+      <p class="addon-site"><span data-i18n="addonSiteLead">Fotósunk: Anthony Saez – munkái:</span> <a class="fdc-button" href="https://anthonysaez.com" target="_blank" rel="noopener"><span class="fdc-points_wrapper" aria-hidden="true"><i class="fdc-point"></i><i class="fdc-point"></i><i class="fdc-point"></i><i class="fdc-point"></i><i class="fdc-point"></i><i class="fdc-point"></i><i class="fdc-point"></i><i class="fdc-point"></i><i class="fdc-point"></i><i class="fdc-point"></i></span><span class="fdc-inner">anthonysaez.com<svg class="fdc-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></a></p>
+    </div>
+    <div class="addon-cta">
+      <span class="addon-price" data-i18n="addonPrice">Ár kérésre</span>
+      <a class="btn-secondary" href="#contact" data-i18n="addonCta">Ajánlatkérés</a>
+    </div>
+  </div>
   <div class="maint-box band-reveal" id="maintBox">
     <h3 data-i18n="maintTitle">Havi karbantartás: mit kapsz érte</h3>
     <h4 data-i18n="maintAllTitle">Minden csomagban benne van</h4>
@@ -1606,37 +1626,11 @@ html.soft-gl *,html.soft-gl *::before,html.soft-gl *::after{backdrop-filter:none
     <h4 data-i18n="maintStatsTitle">Statisztikák: a magasabb csomag többet lát</h4>
     <div class="mb-tiers" id="maintTiers">
       <div class="mb-tier" style="--p:100%"><h5>Ultra</h5><p class="mb-rate">49&nbsp;990&nbsp;Ft/hó karbantartás</p><span class="mb-meter" aria-hidden="true"></span><ul><li>Látogatók száma</li><li>Legnézettebb oldalak</li><li>Honnan érkeznek a látogatók (Google, közösségi oldalak)</li><li>Milyen eszközről nézik</li><li>Melyik országból nézik</li><li>Kattintások a „Hívás” és a „Foglalás” gombra</li><li>Havi kommentált jelentés tanácsokkal</li></ul></div>
-      <div class="mb-tier" style="--p:86%"><h5>Prémium</h5><p class="mb-rate">34&nbsp;990&nbsp;Ft/hó karbantartás</p><span class="mb-meter" aria-hidden="true"></span><ul><li>Látogatók száma</li><li>Legnézettebb oldalak</li><li>Honnan érkeznek a látogatók (Google, közösségi oldalak)</li><li>Milyen eszközről nézik</li><li>Melyik országból nézik</li><li>Kattintások a „Hívás” és a „Foglalás” gombra</li><li class="off">Havi kommentált jelentés tanácsokkal<span class="sr-only"> (nem része)</span></li></ul></div>
-      <div class="mb-tier" style="--p:43%"><h5>Presztízs</h5><p class="mb-rate">19&nbsp;990&nbsp;Ft/hó karbantartás</p><span class="mb-meter" aria-hidden="true"></span><ul><li>Látogatók száma</li><li>Legnézettebb oldalak</li><li>Honnan érkeznek a látogatók (Google, közösségi oldalak)</li><li class="off">Milyen eszközről nézik<span class="sr-only"> (nem része)</span></li><li class="off">Melyik országból nézik<span class="sr-only"> (nem része)</span></li><li class="off">Kattintások a „Hívás” és a „Foglalás” gombra<span class="sr-only"> (nem része)</span></li><li class="off">Havi kommentált jelentés tanácsokkal<span class="sr-only"> (nem része)</span></li></ul></div>
-      <div class="mb-tier" style="--p:14%"><h5>Esszencia</h5><p class="mb-rate">14&nbsp;990&nbsp;Ft/hó karbantartás</p><span class="mb-meter" aria-hidden="true"></span><ul><li>Látogatók száma</li><li class="off">Legnézettebb oldalak<span class="sr-only"> (nem része)</span></li><li class="off">Honnan érkeznek a látogatók (Google, közösségi oldalak)<span class="sr-only"> (nem része)</span></li><li class="off">Milyen eszközről nézik<span class="sr-only"> (nem része)</span></li><li class="off">Melyik országból nézik<span class="sr-only"> (nem része)</span></li><li class="off">Kattintások a „Hívás” és a „Foglalás” gombra<span class="sr-only"> (nem része)</span></li><li class="off">Havi kommentált jelentés tanácsokkal<span class="sr-only"> (nem része)</span></li></ul></div>
+      <div class="mb-tier" style="--p:86%"><h5>Prémium</h5><p class="mb-rate">34&nbsp;990&nbsp;Ft/hó karbantartás</p><span class="mb-meter" aria-hidden="true"></span><ul><li>Látogatók száma</li><li>Legnézettebb oldalak</li><li>Honnan érkeznek a látogatók (Google, közösségi oldalak)</li><li>Milyen eszközről nézik</li><li>Melyik országból nézik</li><li>Kattintások a „Hívás” és a „Foglalás” gombra</li></ul></div>
+      <div class="mb-tier" style="--p:43%"><h5>Presztízs</h5><p class="mb-rate">19&nbsp;990&nbsp;Ft/hó karbantartás</p><span class="mb-meter" aria-hidden="true"></span><ul><li>Látogatók száma</li><li>Legnézettebb oldalak</li><li>Honnan érkeznek a látogatók (Google, közösségi oldalak)</li></ul></div>
+      <div class="mb-tier" style="--p:14%"><h5>Esszencia</h5><p class="mb-rate">14&nbsp;990&nbsp;Ft/hó karbantartás</p><span class="mb-meter" aria-hidden="true"></span><ul><li>Látogatók száma</li></ul></div>
     </div>
-  </div>
-  <div class="pricing-shop band-reveal" id="pricingShop">
-    <div class="shop-main">
-      <svg class="shop-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2.2l2 11h10.6l2-8H6.4"/><circle cx="9" cy="19.5" r="1.4"/><circle cx="17" cy="19.5" r="1.4"/></svg>
-      <span class="shop-tag" data-i18n="shopTag">Webshop</span>
-      <p class="shop-lead"><span class="shop-q" data-i18n="shopQ">Ha termékeket szeretnél árulni a weboldaladon,</span><span class="shop-a" data-i18n="shopA">a Prémium csomag szükséges:</span></p>
-      <p class="shop-note" data-i18n="shopNote">A karbantartás a webshoppal is 34&nbsp;990&nbsp;Ft/hó marad. Az Esszencia, a Presztízs és a felár nélküli Prémium nem tartalmaz webshopot.</p>
-    </div>
-    <div class="shop-amounts">
-      <div class="shop-amount"><strong data-i18n="shopPlusAmt">+&nbsp;49&nbsp;900&nbsp;Ft</strong><span data-i18n="shopPlus">felár a Prémium csomagra</span></div>
-      <div class="shop-amount"><strong>Ultra</strong><span data-i18n="shopUltra">a webshop már benne van</span></div>
-    </div>
-  </div>
-  <div class="pricing-addon band-reveal" id="pricingAddon">
-    <span class="addon-icon" aria-hidden="true">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8.5A1.5 1.5 0 0 1 5.5 7H8l1.2-2h5.6L16 7h2.5A1.5 1.5 0 0 1 20 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 17.5z"/><circle cx="12" cy="13" r="3.6"/></svg>
-    </span>
-    <div class="addon-body">
-      <span class="addon-tag" data-i18n="addonTag">Opció</span>
-      <h3 data-i18n="addonTitle">Vizuális tartalomkészítő</h3>
-      <p data-i18n="addonDesc">Egy szakembert biztosítunk, aki fotókat és videókat készít a vállalkozásáról a közösségi médiás hirdetéseihez, és kiemeli a weboldalát.</p>
-      <p class="addon-site"><span data-i18n="addonSiteLead">Fotósunk: Anthony Saez – munkái:</span> <a class="fdc-button" href="https://anthonysaez.com" target="_blank" rel="noopener"><span class="fdc-points_wrapper" aria-hidden="true"><i class="fdc-point"></i><i class="fdc-point"></i><i class="fdc-point"></i><i class="fdc-point"></i><i class="fdc-point"></i><i class="fdc-point"></i><i class="fdc-point"></i><i class="fdc-point"></i><i class="fdc-point"></i><i class="fdc-point"></i></span><span class="fdc-inner">anthonysaez.com<svg class="fdc-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></a></p>
-    </div>
-    <div class="addon-cta">
-      <span class="addon-price" data-i18n="addonPrice">Ár kérésre</span>
-      <a class="btn-secondary" href="#contact" data-i18n="addonCta">Ajánlatkérés</a>
-    </div>
+    <p class="mb-club" data-i18n="maintClub">A Bajnok ajánlat (sportklubok) a Presztízs szintű statisztikákat kapja.</p>
   </div>
 </section>
 
@@ -1766,8 +1760,11 @@ html.soft-gl *,html.soft-gl *::before,html.soft-gl *::after{backdrop-filter:none
       <p class="contact-note" data-i18n="contactNote">Írj, vagy hívj bátran — az első beszélgetés semmire nem kötelez. Budapesten személyes találkozót is egyeztethetünk.</p>
     </div>
 
-    <form class="contact-form" id="contactForm" action="https://formsubmit.co/ajax/aistudiobudapest@gmail.com" method="POST">
-      <input type="hidden" name="_subject" id="formSubjectInput" value="Új üzenet az AiStudioBudapest oldalról">
+    <form class="contact-form" id="contactForm" action="https://api.web3forms.com/submit" method="POST">
+      <input type="hidden" name="access_key" value="ab176a09-2097-46ac-ba6f-a577737d38b5">
+      <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+      <input type="hidden" name="from_name" value="AiStudioBudapest">
+      <input type="hidden" name="subject" id="formSubjectInput" value="Új üzenet az AiStudioBudapest oldalról">
       <h3 class="form-title" data-i18n="formDivider">A te projekted itt kezdődik.</h3>
       <div class="form-row">
         <div>
@@ -1915,14 +1912,15 @@ hu:{
   meetTitle:"Az első találkozó ingyenes",
   meetText:"10–15 perc a projektedről. Egy első bemutató oldalt is elkészíthetünk neked ingyen – neked egy forintba sem kerül.",
   meetCta:"Ingyenes találkozót kérek",
-  finalPrice:"áfával",
+  finalPrice:"Végleges ár, nincs további adó.",
   maintTitle:"Havi karbantartás: mit kapsz érte",
   maintAllTitle:"Minden csomagban benne van",
   maintAll:["Tárhely", "Domain név", "Biztonság (HTTPS/SSL tanúsítvány)", "Biztonsági mentések", "Frissítések", "A weboldal elérhetőségének figyelése", "Kisebb javítások", "Segítség e-mailben és telefonon"],
   maintStatsTitle:"Statisztikák: a magasabb csomag többet lát",
-  clubInclTitle:"A havi karbantartás tartalma", clubStatsTitle:"Statisztikák, amiket látsz", maintOff:"nem része", maintStats:["Látogatók száma", "Legnézettebb oldalak", "Honnan érkeznek a látogatók (Google, közösségi oldalak)", "Milyen eszközről nézik", "Melyik országból nézik", "Kattintások a „Hívás” és a „Foglalás” gombra", "Havi kommentált jelentés tanácsokkal"],
-  addonTag:'Opció', addonTitle:"Vizuális tartalomkészítő",
-  addonDesc:"Egy szakembert biztosítunk, aki fotókat és videókat készít a vállalkozásáról a közösségi médiás hirdetéseihez, és kiemeli a weboldalát.",
+  maintStats:["Látogatók száma", "Legnézettebb oldalak", "Honnan érkeznek a látogatók (Google, közösségi oldalak)", "Milyen eszközről nézik", "Melyik országból nézik", "Kattintások a „Hívás” és a „Foglalás” gombra", "Havi kommentált jelentés tanácsokkal"],
+  maintClub:"A Bajnok ajánlat (sportklubok) a Presztízs szintű statisztikákat kapja.",
+  addonTag:'Opció', addonTitle:'Professzionális fotós',
+  addonDesc:'Bármelyik csomaghoz kérhető: egy profi fotós elkészíti a vállalkozásod fotóit, így a weboldalad professzionális fotókkal és videókkal jelenik meg.',
   addonPrice:'Ár kérésre', addonCta:'Ajánlatkérés', addonSiteLead:'Fotósunk: Anthony Saez – munkái:',
   shopTag:'Webshop',
   shopQ:'Ha termékeket szeretnél árulni a weboldaladon,',
@@ -2046,14 +2044,15 @@ en:{
   meetTitle:"The first meeting is free",
   meetText:"10–15 minutes to talk about your project. We can also make you a first demo site for free – it costs you nothing.",
   meetCta:"Book the free meeting",
-  finalPrice:"taxes included",
+  finalPrice:"Final price, no additional tax.",
   maintTitle:"Monthly maintenance: what you get",
   maintAllTitle:"Included in every plan",
   maintAll:["Hosting", "Domain name", "Security (HTTPS/SSL certificate)", "Backups", "Updates", "Website availability monitoring", "Small fixes", "Support by email and phone"],
   maintStatsTitle:"Statistics: the higher the plan, the more you see",
-  clubInclTitle:"What the monthly maintenance includes", clubStatsTitle:"The statistics you see", maintOff:"not included", maintStats:["Number of visitors", "Most viewed pages", "Traffic sources (Google, social networks)", "Devices used", "Visitor countries", "Clicks on “Call” and “Book”", "Monthly commented report with advice"],
-  addonTag:'Option', addonTitle:"Visual content creator",
-  addonDesc:"We provide a professional who can shoot photos and videos of your business for your social media ads and to showcase your website.",
+  maintStats:["Number of visitors", "Most viewed pages", "Traffic sources (Google, social networks)", "Devices used", "Visitor countries", "Clicks on “Call” and “Book”", "Monthly commented report with advice"],
+  maintClub:"The Champion offer (sports clubs) gets the Prestige level of statistics.",
+  addonTag:'Option', addonTitle:'Professional photographer',
+  addonDesc:'Available with any tier: a professional photographer takes photos of your business, so your website launches with professional photos and videos.',
   addonPrice:'Price on request', addonCta:'Request a quote', addonSiteLead:'Our photographer: Anthony Saez – his work:',
   shopTag:'Online shop',
   shopQ:'Want to sell products on your website?',
@@ -2177,14 +2176,15 @@ fr:{
   meetTitle:"Le premier rendez-vous est gratuit",
   meetText:"10 à 15 minutes pour parler de votre projet. Nous pouvons aussi vous créer un premier site de démonstration gratuitement : cela ne vous coûte rien.",
   meetCta:"Demander le rendez-vous gratuit",
-  finalPrice:"taxes comprises",
+  finalPrice:"Prix final, aucune taxe en plus.",
   maintTitle:"Entretien mensuel : ce que vous recevez",
   maintAllTitle:"Compris dans toutes les formules",
   maintAll:["Hébergement", "Nom de domaine", "Sécurité (certificat HTTPS/SSL)", "Sauvegardes", "Mises à jour", "Surveillance de la disponibilité du site", "Petites corrections", "Assistance par e-mail et téléphone"],
   maintStatsTitle:"Statistiques : plus la formule est élevée, plus vous en voyez",
-  clubInclTitle:"Ce que comprend l’entretien mensuel", clubStatsTitle:"Les statistiques que vous voyez", maintOff:"non inclus", maintStats:["Nombre de visiteurs", "Pages les plus vues", "Provenance des visiteurs (Google, réseaux sociaux)", "Appareils utilisés", "Pays des visiteurs", "Clics sur « Appeler » et « Réserver »", "Rapport mensuel commenté avec des conseils"],
-  addonTag:'Option', addonTitle:"Créateur de contenu visuel",
-  addonDesc:"Nous mettons à disposition un professionnel qui pourra réaliser des photos et vidéos de votre entreprise pour vos publicités réseaux sociaux et mettre en valeur votre site.",
+  maintStats:["Nombre de visiteurs", "Pages les plus vues", "Provenance des visiteurs (Google, réseaux sociaux)", "Appareils utilisés", "Pays des visiteurs", "Clics sur « Appeler » et « Réserver »", "Rapport mensuel commenté avec des conseils"],
+  maintClub:"L’Offre Champion (clubs sportifs) reçoit les statistiques du niveau Prestige.",
+  addonTag:'Option', addonTitle:'Photographe professionnel',
+  addonDesc:"Disponible avec toutes les formules : un photographe professionnel réalise les photos de votre entreprise, pour que votre site soit mis en ligne avec des photos et vidéos professionnelles.",
   addonPrice:'Prix sur demande', addonCta:'Demander un devis', addonSiteLead:'Notre photographe : Anthony Saez – son travail :',
   shopTag:'Boutique en ligne',
   shopQ:'Vous voulez vendre des produits sur votre site\u00a0?',
@@ -2308,14 +2308,15 @@ es:{
   meetTitle:"La primera reunión es gratis",
   meetText:"De 10 a 15 minutos para hablar de tu proyecto. También podemos crearte gratis una primera web de demostración: no te cuesta nada.",
   meetCta:"Pedir la reunión gratis",
-  finalPrice:"impuestos incluidos",
+  finalPrice:"Precio final, sin impuestos adicionales.",
   maintTitle:"Mantenimiento mensual: qué recibes",
   maintAllTitle:"Incluido en todos los planes",
   maintAll:["Hosting", "Nombre de dominio", "Seguridad (certificado HTTPS/SSL)", "Copias de seguridad", "Actualizaciones", "Vigilancia de la disponibilidad del sitio", "Pequeñas correcciones", "Asistencia por correo y teléfono"],
   maintStatsTitle:"Estadísticas: cuanto más alto el plan, más ves",
-  clubInclTitle:"Qué incluye el mantenimiento mensual", clubStatsTitle:"Las estadísticas que ves", maintOff:"no incluido", maintStats:["Número de visitantes", "Páginas más vistas", "Origen de las visitas (Google, redes sociales)", "Dispositivos usados", "Países de los visitantes", "Clics en «Llamar» y «Reservar»", "Informe mensual comentado con consejos"],
-  addonTag:'Opción', addonTitle:"Creador de contenido visual",
-  addonDesc:"Ponemos a tu disposición un profesional que puede hacer fotos y vídeos de tu negocio para tus anuncios en redes sociales y para realzar tu web.",
+  maintStats:["Número de visitantes", "Páginas más vistas", "Origen de las visitas (Google, redes sociales)", "Dispositivos usados", "Países de los visitantes", "Clics en «Llamar» y «Reservar»", "Informe mensual comentado con consejos"],
+  maintClub:"La Oferta Campeón (clubes deportivos) recibe las estadísticas del nivel Prestigio.",
+  addonTag:'Opción', addonTitle:'Fotógrafo profesional',
+  addonDesc:'Disponible con cualquier plan: un fotógrafo profesional hace las fotos de tu negocio, para que tu web se publique con fotos y vídeos profesionales.',
   addonPrice:'Precio a consultar', addonCta:'Pedir presupuesto', addonSiteLead:'Nuestro fotógrafo: Anthony Saez – su trabajo:',
   shopTag:'Tienda online',
   shopQ:'¿Quieres vender productos en tu web?',
@@ -2439,14 +2440,15 @@ de:{
   meetTitle:"Das erste Gespräch ist kostenlos",
   meetText:"10–15 Minuten, um über dein Projekt zu sprechen. Wir können dir auch kostenlos eine erste Demo-Website erstellen – das kostet dich nichts.",
   meetCta:"Kostenloses Gespräch anfragen",
-  finalPrice:"inkl. Steuern",
+  finalPrice:"Endpreis, es kommt keine Steuer hinzu.",
   maintTitle:"Monatliche Wartung: das bekommst du",
   maintAllTitle:"In jedem Paket enthalten",
   maintAll:["Hosting", "Domainname", "Sicherheit (HTTPS/SSL-Zertifikat)", "Backups", "Updates", "Überwachung der Erreichbarkeit der Website", "Kleine Korrekturen", "Hilfe per E-Mail und Telefon"],
   maintStatsTitle:"Statistiken: je höher das Paket, desto mehr siehst du",
-  clubInclTitle:"Was die monatliche Wartung umfasst", clubStatsTitle:"Diese Statistiken siehst du", maintOff:"nicht enthalten", maintStats:["Anzahl der Besucher", "Meistbesuchte Seiten", "Herkunft der Besucher (Google, soziale Netzwerke)", "Genutzte Geräte", "Länder der Besucher", "Klicks auf „Anrufen“ und „Buchen“", "Monatlicher kommentierter Bericht mit Tipps"],
-  addonTag:'Option', addonTitle:"Visual Content Creator",
-  addonDesc:"Wir stellen dir einen Profi zur Seite, der Fotos und Videos deines Unternehmens für deine Social-Media-Werbung erstellt und deine Website zur Geltung bringt.",
+  maintStats:["Anzahl der Besucher", "Meistbesuchte Seiten", "Herkunft der Besucher (Google, soziale Netzwerke)", "Genutzte Geräte", "Länder der Besucher", "Klicks auf „Anrufen“ und „Buchen“", "Monatlicher kommentierter Bericht mit Tipps"],
+  maintClub:"Das Champion-Angebot (Sportvereine) erhält die Statistiken der Stufe Prestige.",
+  addonTag:'Option', addonTitle:'Professioneller Fotograf',
+  addonDesc:'Bei jedem Paket buchbar: Ein professioneller Fotograf erstellt die Fotos deines Unternehmens, damit deine Website mit professionellen Fotos und Videos online geht.',
   addonPrice:'Preis auf Anfrage', addonCta:'Angebot anfordern', addonSiteLead:'Unser Fotograf: Anthony Saez – seine Arbeiten:',
   shopTag:'Onlineshop',
   shopQ:'Möchtest du auf deiner Website Produkte verkaufen?',
@@ -2570,14 +2572,15 @@ ru:{
   meetTitle:"Первая встреча бесплатна",
   meetText:"10–15 минут, чтобы обсудить ваш проект. Мы также можем бесплатно сделать для вас первый демонстрационный сайт — вам это ничего не стоит.",
   meetCta:"Записаться на бесплатную встречу",
-  finalPrice:"с учётом налогов",
+  finalPrice:"Окончательная цена, без дополнительных налогов.",
   maintTitle:"Ежемесячная поддержка: что вы получаете",
   maintAllTitle:"Входит во все пакеты",
   maintAll:["Хостинг", "Доменное имя", "Безопасность (сертификат HTTPS/SSL)", "Резервные копии", "Обновления", "Контроль доступности сайта", "Мелкие исправления", "Помощь по e-mail и телефону"],
   maintStatsTitle:"Статистика: чем выше пакет, тем больше вы видите",
-  clubInclTitle:"Что входит в ежемесячное обслуживание", clubStatsTitle:"Ваша статистика", maintOff:"не входит", maintStats:["Количество посетителей", "Самые просматриваемые страницы", "Источники переходов (Google, соцсети)", "Устройства посетителей", "Страны посетителей", "Нажатия на «Позвонить» и «Забронировать»", "Ежемесячный отчёт с комментариями и советами"],
-  addonTag:'Опция', addonTitle:"Создатель визуального контента",
-  addonDesc:"Мы предоставляем специалиста, который снимет фото и видео вашего бизнеса для рекламы в социальных сетях и подчеркнёт достоинства вашего сайта.",
+  maintStats:["Количество посетителей", "Самые просматриваемые страницы", "Источники переходов (Google, соцсети)", "Устройства посетителей", "Страны посетителей", "Нажатия на «Позвонить» и «Забронировать»", "Ежемесячный отчёт с комментариями и советами"],
+  maintClub:"Предложение «Чемпион» (спортклубы) получает статистику уровня «Престиж».",
+  addonTag:'Опция', addonTitle:'Профессиональный фотограф',
+  addonDesc:'Можно добавить к любому пакету: профессиональный фотограф снимет ваш бизнес, чтобы сайт запустился с качественными фотографиями и видео.',
   addonPrice:'Цена по запросу', addonCta:'Запросить предложение', addonSiteLead:'Наш фотограф: Антони Саез – его работы:',
   shopTag:'Интернет-магазин',
   shopQ:'Хотите продавать товары на своём сайте?',
@@ -3085,20 +3088,11 @@ function renderPricing(){
 /* Maintenance box: prices come from the same T keys as the cards; statistics are cumulative (first n items of maintStats). */
 function renderMaintBox(t){
   renderList(document.getElementById('maintAll'), t.maintAll);
-  renderList(document.getElementById('clubInclAll'), t.maintAll);
-  renderList(document.getElementById('clubInclStats'), t.maintStats.slice(0, 3));
   var tiers = [['Ultra', t.pricingUltraMaint, 7], [t.planPrem, t.pricingPremMaint, 6], [t.planPreszt, t.pricingPresztMaint, 3], [t.planEss, t.pricingEsszMaint, 1]];
   document.querySelectorAll('#maintTiers .mb-tier').forEach(function(el, i){
     el.querySelector('h5').textContent = tiers[i][0];
     el.querySelector('.mb-rate').textContent = tiers[i][1].rate.replace(/^\+\s*/, '');
-    var ul = el.querySelector('ul');
-    renderList(ul, t.maintStats);
-    Array.prototype.forEach.call(ul.children, function(li, k){
-      if(k < tiers[i][2]) return;
-      li.className = 'off';
-      var sr = document.createElement('span'); sr.className = 'sr-only'; sr.textContent = ' (' + t.maintOff + ')';
-      li.appendChild(sr);
-    });
+    renderList(el.querySelector('ul'), t.maintStats.slice(0, tiers[i][2]));
   });
 }
 /* Two-line maintenance badge (rate + free-trial/condition note) instead of
@@ -3877,12 +3871,11 @@ if(faqList){
   });
 }
 
-/* ---------------- contact form: submits via fetch to FormSubmit's AJAX
+/* ---------------- contact form: submits via fetch to Web3Forms (api.web3forms.com;
+   public access key, delivers to aistudiobudapest@gmail.com)
    endpoint so the visitor never leaves the page — a plain HTML POST would
-   redirect to FormSubmit's own confirmation page instead. Note for future
-   maintenance: the very first message sent to a given address must be
-   confirmed once (FormSubmit emails a confirmation link) before delivery
-   starts working. ---------------- */
+   redirect to FormSubmit's own confirmation page instead. 15 s timeout so the
+   button never hangs (FormSubmit was taking up to 64 s). ---------------- */
 var contactForm = document.getElementById('contactForm');
 if(contactForm){
   var formStatus = document.getElementById('formStatus');
@@ -3895,14 +3888,18 @@ if(contactForm){
     formStatus.textContent = '';
     formStatus.className = 'form-status';
 
+    var ctrl = new AbortController();
+    var timer = setTimeout(function(){ ctrl.abort(); }, 15000);
     fetch(contactForm.action, {
       method: 'POST',
       body: new FormData(contactForm),
-      headers: { 'Accept': 'application/json' }
+      headers: { 'Accept': 'application/json' },
+      signal: ctrl.signal
     }).then(function(res){
-      if(!res.ok) throw new Error('bad status');
+      clearTimeout(timer);
       return res.json();
-    }).then(function(){
+    }).then(function(data){
+      if(!data || !data.success) throw new Error('bad status');
       formStatus.textContent = T[currentLang].formSuccess;
       formStatus.className = 'form-status ok';
       contactForm.reset();
