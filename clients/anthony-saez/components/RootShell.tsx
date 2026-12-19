@@ -30,14 +30,14 @@ export default function RootShell({ lang, children }: { lang: Lang; children: Re
   return (
     <html lang={lang}>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js');try{if(!sessionStorage.getItem('as_intro')&&/^\\/(fr|hu)?\\/?$/.test(location.pathname)&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('intro-on')}catch(e){}" }} />
+        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js');try{if(!sessionStorage.getItem('as_intro')&&/^\\/(fr|hu)?\\/?$/.test(location.pathname)&&!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('intro-on','fly-on')}}catch(e){}" }} />
         {site.analytics.googleSearchConsoleToken && <meta name="google-site-verification" content={site.analytics.googleSearchConsoleToken} />}
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
       </head>
       <body>
         <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[200] focus:bg-bone focus:px-4 focus:py-3 focus:text-ink">{d.nav.skip}</a>
         <SmoothScroll />
-        <Intro label="Anthony Saez · Studio" skip={d.nav.skipIntro} />
+        <Intro skip={d.nav.skipIntro} />
         <Header lang={lang} nav={d.nav} />
         <main id="main">{children}</main>
         <Footer lang={lang} d={d} />

@@ -54,7 +54,7 @@
     "approx": "env."
   },
   "areas": {
-    "eyebrow": "Quatre domaines",
+    "eyebrow": "Cinq domaines",
     "title": "Ce que je fais",
     "explore": "Découvrir",
     "items": [
@@ -77,6 +77,11 @@
         "slug": "hospitality",
         "title": "Hôtellerie et gastronomie",
         "short": "Ambiance, cuisine et lieu pour restaurants, bars, cafés et hôtels."
+      },
+      {
+        "slug": "editing",
+        "title": "Montage photo et vidéo",
+        "short": "Retouche photo et montage vidéo, des fichiers bruts au contenu final."
       }
     ]
   },
@@ -169,7 +174,7 @@
   },
   "services": {
     "eyebrow": "Services",
-    "title": "Quatre domaines, un même sens du détail.",
+    "title": "Cinq domaines, un même sens du détail.",
     "intro": "Chaque projet fait l’objet d’un devis individuel, selon vos besoins, le lieu et le calendrier. Pas de forfaits, pas de surprises.",
     "benefits": "Les bénéfices",
     "deliverables": "Livrables possibles",
@@ -267,6 +272,25 @@
           "Vidéos promotionnelles",
           "Contenus visuels pour l’hôtellerie et le tourisme"
         ]
+      },
+      {
+        "slug": "editing",
+        "title": "Montage photo et vidéo",
+        "kicker": "Service disponible",
+        "lead": "Retouche, couleur et montage de photographies et de films, des fichiers bruts jusqu’au contenu final prêt à publier.",
+        "desc": "Je monte et retouche photos et films avec le même regard que derrière l’appareil : un rendu cohérent, des coupes nettes et des fichiers prêts pour le web, l’impression et les réseaux sociaux.",
+        "benefits": [
+          "Un rendu cohérent entre photos et films",
+          "Des fichiers prêts pour le web, l’impression et les réseaux sociaux",
+          "Un interlocuteur direct et attentif"
+        ],
+        "deliverables": [
+          "Montage et retouche photo",
+          "Correction des couleurs",
+          "Montage vidéo",
+          "Courts films et vidéos de présentation",
+          "Formats pour le web, l’impression et les réseaux sociaux"
+        ]
       }
     ]
   },
@@ -361,7 +385,7 @@
         "l": "Ans de photo et de vidéo"
       },
       {
-        "n": "4",
+        "n": "5",
         "l": "Domaines d’activité"
       },
       {

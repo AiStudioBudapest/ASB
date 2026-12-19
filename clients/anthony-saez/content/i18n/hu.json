@@ -54,7 +54,7 @@
     "approx": "kb."
   },
   "areas": {
-    "eyebrow": "Négy szakterület",
+    "eyebrow": "Öt szakterület",
     "title": "Amit csinálok",
     "explore": "Megismerem",
     "items": [
@@ -77,6 +77,11 @@
         "slug": "hospitality",
         "title": "Vendéglátás és gasztronómia",
         "short": "Hangulat, ételek és helyszín éttermeknek, bároknak, kávézóknak és szállodáknak."
+      },
+      {
+        "slug": "editing",
+        "title": "Fotó- és videószerkesztés",
+        "short": "Fotóretusálás és videóvágás a nyers anyagtól a kész tartalomig."
       }
     ]
   },
@@ -169,7 +174,7 @@
   },
   "services": {
     "eyebrow": "Szolgáltatások",
-    "title": "Négy terület, egyforma figyelem a részletekre.",
+    "title": "Öt terület, egyforma figyelem a részletekre.",
     "intro": "Minden projektre egyedi árajánlatot adok, az igények, a helyszín és az időzítés alapján. Nincsenek csomagok, nincsenek meglepetések.",
     "benefits": "Előnyök",
     "deliverables": "Lehetséges szállítandók",
@@ -267,6 +272,25 @@
           "Promóciós videók",
           "Vendéglátós és turisztikai vizuális tartalom"
         ]
+      },
+      {
+        "slug": "editing",
+        "title": "Fotó- és videószerkesztés",
+        "kicker": "Elérhető szolgáltatás",
+        "lead": "Fényképek és filmek retusálása, színkorrekciója és vágása a nyers anyagtól a közzétételre kész végeredményig.",
+        "desc": "A fényképeket és filmeket ugyanazzal a szemmel szerkesztem, amellyel a kamera mögött dolgozom: egységes megjelenés, tiszta vágás, webre, nyomtatásra és közösségi médiára kész fájlok.",
+        "benefits": [
+          "Egységes megjelenés a fényképeken és a filmeken",
+          "Webre, nyomtatásra és közösségi médiára kész fájlok",
+          "Közvetlen, figyelmes kapcsolattartó"
+        ],
+        "deliverables": [
+          "Fotószerkesztés és retusálás",
+          "Színkorrekció",
+          "Videóvágás",
+          "Rövidfilmek és bemutatóvideók",
+          "Formátumok webre, nyomtatásra és közösségi médiára"
+        ]
       }
     ]
   },
@@ -361,7 +385,7 @@
         "l": "Év fotó és videó"
       },
       {
-        "n": "4",
+        "n": "5",
         "l": "Szakterület"
       },
       {

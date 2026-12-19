@@ -54,7 +54,7 @@
     "approx": "approx."
   },
   "areas": {
-    "eyebrow": "Four areas of work",
+    "eyebrow": "Five areas of work",
     "title": "What I do",
     "explore": "Discover",
     "items": [
@@ -77,6 +77,11 @@
         "slug": "hospitality",
         "title": "Hospitality & Gastronomy",
         "short": "Atmosphere, food and place for restaurants, bars, cafés and hotels."
+      },
+      {
+        "slug": "editing",
+        "title": "Photo & Video Editing",
+        "short": "Photo retouching and video editing, from raw files to finished content."
       }
     ]
   },
@@ -169,7 +174,7 @@
   },
   "services": {
     "eyebrow": "Services",
-    "title": "Four areas, one eye for detail.",
+    "title": "Five areas, one eye for detail.",
     "intro": "Every project is quoted individually, according to your needs, location and timing. No packages, no surprises.",
     "benefits": "Benefits",
     "deliverables": "Possible deliverables",
@@ -267,6 +272,25 @@
           "Promotional videos",
           "Hospitality and tourism visual content"
         ]
+      },
+      {
+        "slug": "editing",
+        "title": "Photo & Video Editing",
+        "kicker": "Available service",
+        "lead": "Retouching, colour and editing for photographs and films, from raw files to finished content ready to publish.",
+        "desc": "I edit photographs and films with the same eye I bring behind the camera: a coherent look, clean cuts and files ready for web, print and social media.",
+        "benefits": [
+          "A coherent look across photographs and films",
+          "Files ready for web, print and social media",
+          "A direct, attentive contact"
+        ],
+        "deliverables": [
+          "Photo editing and retouching",
+          "Colour correction",
+          "Video editing",
+          "Short films and presentation videos",
+          "Formats for web, print and social media"
+        ]
       }
     ]
   },
@@ -361,7 +385,7 @@
         "l": "Years in photography & video"
       },
       {
-        "n": "4",
+        "n": "5",
         "l": "Areas of work"
       },
       {

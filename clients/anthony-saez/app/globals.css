@@ -148,7 +148,10 @@ html.intro-on .hero2-in, html.intro-on .hero2-fade { animation-play-state: pause
 .intro-flash .vf-focus, .intro-out .vf-focus { border-color: #e1262d; opacity: 1; transform: translate(-50%, -50%) scale(.9); animation: none; }
 .vf-rec { position: absolute; left: 2%; top: -26px; display: flex; align-items: center; gap: 8px; font-size: 11px; letter-spacing: .25em; color: #f6f1ea; opacity: 0; animation: vfFade .4s .5s ease forwards; }
 .vf-rec b { width: 8px; height: 8px; border-radius: 50%; background: #e1262d; animation: vfBlink 1s steps(2, jump-none) infinite; }
-.vf-name { position: absolute; left: 0; right: 0; bottom: -30px; text-align: center; font-size: 11px; letter-spacing: .32em; text-transform: uppercase; color: #a79b95; opacity: 0; animation: vfFade .5s .6s ease forwards; }
+.intro-name { position: fixed; left: 0; top: 0; z-index: 301; margin: 0; width: max-content; transform-origin: 0 0; pointer-events: none; opacity: 0; will-change: transform; animation: vfFade .5s .6s ease forwards; }
+html.fly-on, html.fly-on body { overflow: hidden; }
+html.fly-on h1.hero2-name { opacity: 0; animation: flyReveal 0s 6s forwards; }
+@keyframes flyReveal { to { opacity: 1; } }
 @keyframes vfFade { to { opacity: 1; } }
 @keyframes vfBlink { 50% { opacity: .15; } }
 .intro-flash { position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; transition: opacity .06s linear; }

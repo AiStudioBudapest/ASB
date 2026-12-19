@@ -40,13 +40,14 @@ export function getProjects(): Project[] {
 }
 export const getProject = (slug: string) => getProjects().find(p => p.slug === slug)
 
-export const AREAS = ['real-estate', 'portraits', 'business', 'hospitality'] as const
+export const AREAS = ['real-estate', 'portraits', 'business', 'hospitality', 'editing'] as const
 export type Area = (typeof AREAS)[number]
 export const AREA_IMAGE: Record<Area, { src: string; w: number; h: number }> = {
   'real-estate': { src: '/images/areas/real-estate.jpg', w: 1000, h: 750 },
   portraits: { src: '/images/areas/portraits.jpg', w: 828, h: 1239 },
   business: { src: '/images/areas/business.jpg', w: 1600, h: 1200 },
   hospitality: { src: '/images/areas/hospitality.jpg', w: 1600, h: 1200 },
+  editing: { src: '/portfolio/landscape/landscape-01.webp', w: 1600, h: 1200 },
 }
 /** Domaines qui sont des services à développer (images illustratives, pas de vrais projets). */
 export const SERVICE_ONLY: Area[] = ['business', 'hospitality']
