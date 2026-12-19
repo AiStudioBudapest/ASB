@@ -45,6 +45,7 @@ ul{list-style:none;padding:0;width:100%;display:grid;gap:14px;margin-top:clamp(2
   transition:transform .35s var(--ease),border-color .3s,box-shadow .35s}
 .link .ico{flex:none;width:52px;height:52px;border-radius:15px;display:grid;place-items:center;background:linear-gradient(145deg,#1b1052,#0b0620);border:1px solid rgba(255,255,255,.16)}
 .link .ico img{width:36px;height:auto;display:block}
+.link .ico svg{width:26px;height:26px;display:block;color:var(--text)}
 .link .t{flex:1;min-width:0;display:grid;gap:2px}
 .link .t strong{font-size:17px;font-weight:600;letter-spacing:.005em}
 .link .t span{font-size:13.5px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -57,7 +58,7 @@ footer{margin-top:auto;padding-top:44px;color:#7d8394;font-size:12.5px;letter-sp
 footer span{color:var(--gold)}
 /* entrée */
 .logo-wrap,.tag,.sub,li,footer{opacity:0;transform:translateY(14px);animation:in .9s var(--ease) forwards}
-.tag{animation-delay:.12s}.sub{animation-delay:.2s}li:nth-child(1){animation-delay:.3s}li:nth-child(2){animation-delay:.4s}li:nth-child(3){animation-delay:.5s}footer{animation-delay:.7s}
+.tag{animation-delay:.12s}.sub{animation-delay:.2s}li:nth-child(1){animation-delay:.3s}li:nth-child(2){animation-delay:.4s}li:nth-child(3){animation-delay:.5s}li:nth-child(4){animation-delay:.6s}footer{animation-delay:.8s}
 @keyframes in{to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.logo-wrap,.tag,.sub,li,footer{opacity:1;transform:none}}
 @media (max-width:360px){.link{padding-right:16px}.link .ico{width:46px;height:46px}}
@@ -74,6 +75,27 @@ footer span{color:var(--gold)}
       <a class="link" href="https://aistudiobudapest.com">
         <span class="ico"><img src="/mark.png" alt="" width="430" height="210"></span>
         <span class="t"><strong>Weboldalunk</strong><span>aistudiobudapest.com</span></span>
+        <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+      </a>
+    </li>
+    <li>
+      <a class="link" href="https://www.instagram.com/aistudiobudapest/" target="_blank" rel="noopener">
+        <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor"/></svg></span>
+        <span class="t"><strong>Instagram</strong><span>@aistudiobudapest</span></span>
+        <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+      </a>
+    </li>
+    <li>
+      <a class="link" href="https://www.facebook.com/profile.php?id=61597479178867" target="_blank" rel="noopener">
+        <span class="ico"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.5h2.6l.5-3.1h-3.1V8.5c0-.9.4-1.6 1.7-1.6h1.5V4.2c-.3 0-1.2-.2-2.3-.2-2.4 0-4 1.4-4 4.1v2.3H7.6v3.1h2.8V21z"/></svg></span>
+        <span class="t"><strong>Facebook</strong><span>AiStudioBudapest</span></span>
+        <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+      </a>
+    </li>
+    <li>
+      <a class="link" href="https://www.tiktok.com/@aistudiobudapest" target="_blank" rel="noopener">
+        <span class="ico"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 3c.3 2.3 1.7 3.8 3.9 4v2.9c-1.4.1-2.7-.3-3.9-1.1v5.4c0 3.4-2.6 5.8-5.7 5.8-3.200 0-5.800-2.500-5.800-5.700 0-3.400 2.800-5.900 6.200-5.600v3c-1.700-.4-3.200.7-3.200 2.500 0 1.500 1.200 2.700 2.700 2.700 1.600 0 2.700-1.100 2.700-2.800V3z"/></svg></span>
+        <span class="t"><strong>TikTok</strong><span>@aistudiobudapest</span></span>
         <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
       </a>
     </li>
